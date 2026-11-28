@@ -1,2 +1,2 @@
-# NF618 Batch29 independent source replay
-Authenticate native producer 46175891646 and regenerate exact source from frozen inputs. Verify 110 tables, 565 rows, 1236 audit targets, 163 modules. No ledger promotion or universal dispatch.
+# NF618 Batch30 independent admission replay
+Native producer 0792ba6c21bd1b8bfc497ba14f07bffb745a492b, custody 8d6f26feb386c87b3dc689186e9a22c3f0d20ccf, run 46179761816. Exact parent Batch29 ebd25775df7579861cbacdd6302a0f5de6292dce. 112 tables, 610 rows, 1279 strict targets, 162 modules, 1170 per-slot targets. Deterministic source regeneration and authenticated native audit, not a fresh Lean build. No ledger promotion or universal dispatch.

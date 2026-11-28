@@ -11,14 +11,14 @@ with open('payload.zip','wb') as out:
 assert H(Path('payload.zip').read_bytes())=='2327fbf952d4894c9f28f81cad9e94d226c93131d9ef2fafa14c35f482211b70'
 phase=Path('direct/archives/14580099864/part0000.bin')
 assert H(phase.read_bytes())=='fba35eada4a0614260109add6e3762b90447bf047541817c7529348121f33ab3'
-p=Path('producer/custody/run_46175891646-attempt_1/evidence.zip')
+p=Path('producer/custody/run_46179761816-attempt_1/evidence.zip')
 md=json.loads(p.with_name('metadata.json').read_bytes())
-assert md['workflow_run']['id']==46175891646 and md['workflow_run']['head_sha']=='86e2d6b854f944a3bedb1def7036e41f9aab2cc7' and md['name']=='nf618-w02-batch29'
-assert md['digest']=='sha256:feefec20fac37607ce54696418b85435ff0f0703a3f19470bc8590d186c83568'
+assert md['workflow_run']['id']==46179761816 and md['workflow_run']['head_sha']=='0792ba6c21bd1b8bfc497ba14f07bffb745a492b' and md['name']=='nf618-w02-batch30'
+assert md['digest']=='sha256:c8c4824fb13913cd6cd49061dcd4b63b1e16203f87296903146d5cdd8e2ee895'
 assert H(p.read_bytes())==md['digest'].removeprefix('sha256:') and p.stat().st_size==md['size_in_bytes']
 with zipfile.ZipFile(p) as z:
     assert z.testzip() is None
-    for n in ('generate.py','emit_pi.py','GuardParams.lean','GuardPiBase.lean','NF618W02Seeds.lean','RootAttachmentCandidate.lean','audit.py','release.json','parent-admission.json','Batch29Plan.json','FrequencyDecomposition.json'):
+    for n in ('generate.py','emit_pi.py','GuardParams.lean','GuardPiBase.lean','NF618W02Seeds.lean','RootAttachmentCandidate.lean','audit.py','release.json','parent-admission.json','Batch30Plan.json','FrequencyDecomposition.json'):
         assert z.read(n)==(Path('candidate')/n).read_bytes(),n
     d=Path('regen').resolve();d.mkdir()
     research=Path('research').resolve()
