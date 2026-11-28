@@ -1,0 +1,71 @@
+{
+  "schema": "NF618-branch-local-dispatch-isolation-v1",
+  "branch": "research/nf618-admission-b24",
+  "parent": "e36f1cb9785cc2b608b8fe32788a49d300401886",
+  "scope": "Only ten observed zero-job legacy failures; original workflow blobs unchanged; no mathematical source, historical receipt, or other branch modified. Original Git history retained. Replay requires explicit restoration to a dedicated authorized branch.",
+  "legacy_run_ids": [
+    46175670661,
+    46175671500,
+    46175669733,
+    46175668731,
+    46175667862,
+    46175665947,
+    46175666903,
+    46175665052,
+    46175663122,
+    46175664134
+  ],
+  "verified_ledger": "a962e28a736f3e6d23b95c467c768d252fd2deea9547dedf31e57ea2910bfc11",
+  "entries": [
+    {
+      "original": ".github/workflows/nf390-original-selected-moment.yml",
+      "archived": "notes/custody/ci-legacy-dispatch-archive/nf390-original-selected-moment.yml",
+      "blob": "4bb2685f5cd881415fc47c7eb1fa12c6862e331a"
+    },
+    {
+      "original": ".github/workflows/nf392-original-j387-norm-and-native.yml",
+      "archived": "notes/custody/ci-legacy-dispatch-archive/nf392-original-j387-norm-and-native.yml",
+      "blob": "d2c4975d17a42655f899c0c3e8627de5f8d74cfe"
+    },
+    {
+      "original": ".github/workflows/nf393-original-direct-pole-native.yml",
+      "archived": "notes/custody/ci-legacy-dispatch-archive/nf393-original-direct-pole-native.yml",
+      "blob": "5db9588a231ab3dfc16f58443175dc359d2024a5"
+    },
+    {
+      "original": ".github/workflows/nf394-original-native-selected-receipt.yml",
+      "archived": "notes/custody/ci-legacy-dispatch-archive/nf394-original-native-selected-receipt.yml",
+      "blob": "8422320acbd9f935eb32424215a0fd13b0839650"
+    },
+    {
+      "original": ".github/workflows/nf459-native-original-christoffel.yml",
+      "archived": "notes/custody/ci-legacy-dispatch-archive/nf459-native-original-christoffel.yml",
+      "blob": "fe9991d3e4af8f84c1ed2409c9fcedbeadf667ac"
+    },
+    {
+      "original": ".github/workflows/nf505-original-J8-support-saturated-independent.yml",
+      "archived": "notes/custody/ci-legacy-dispatch-archive/nf505-original-J8-support-saturated-independent.yml",
+      "blob": "2fd3f0f0f1066c3ee36d4ea0051775d893dd98be"
+    },
+    {
+      "original": ".github/workflows/nf506-original-J8-independent-posterior-schur.yml",
+      "archived": "notes/custody/ci-legacy-dispatch-archive/nf506-original-J8-independent-posterior-schur.yml",
+      "blob": "6eaf62379a60c99a3ce3ce9becce8483675e67ea"
+    },
+    {
+      "original": ".github/workflows/nf509-original-microcell-leverage-source-focused.yml",
+      "archived": "notes/custody/ci-legacy-dispatch-archive/nf509-original-microcell-leverage-source-focused.yml",
+      "blob": "3bdf25f4bceba2408c656130323bd3bb99f283a2"
+    },
+    {
+      "original": ".github/workflows/nf512-original-H4095-direct-J242-residual-focused.yml",
+      "archived": "notes/custody/ci-legacy-dispatch-archive/nf512-original-H4095-direct-J242-residual-focused.yml",
+      "blob": "5c2db47c308c12fe1dc844fb0637c949d16bb4d8"
+    },
+    {
+      "original": ".github/workflows/nf626-original-integer-centers.yml",
+      "archived": "notes/custody/ci-legacy-dispatch-archive/nf626-original-integer-centers.yml",
+      "blob": "7cac97fb233b21c41380a9b8b86da9a1c9ef0e12"
+    }
+  ]
+}
