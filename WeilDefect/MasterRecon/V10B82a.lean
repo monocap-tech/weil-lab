@@ -204,21 +204,21 @@ theorem smooth_integrable (a x M : ℝ) (φ : ℝ → ℝ) (hφ : Continuous φ)
     IntegrableOn (fun r => smoothPart r * φ (x-r)) (Ioc 0 a) volume := by
   have hm : Measurable φ := hφ.measurable
   apply IntegrableOn.of_bound measure_Ioc_lt_top
-    (Measurable.aestronglyMeasurable (by unfold smoothPart kt; fun_prop)) (|φ x| + |M|*a)
+    (Measurable.aestronglyMeasurable (by unfold smoothPart kt; fun_prop)) (|φ x| + |M| * a)
   filter_upwards [ae_restrict_mem measurableSet_Ioc] with r hr
   have hs := smooth_bounds r hr.1
   have h1 : |smoothPart r| ≤ 1 := abs_le.mpr ⟨by linarith [hs.1], hs.2⟩
-  have h2 : |φ (x-r)| ≤ |φ x| + |M|*a := by
+  have h2 : |φ (x-r)| ≤ |φ x| + |M| * a := by
     have h3 : |φ (x-r)| - |φ x| ≤ |φ x - φ (x-r)| := by
       rw [abs_sub_comm]
       exact abs_sub_abs_le_abs_sub _ _
-    have h4 : M*r ≤ |M|*a :=
+    have h4 : M*r ≤ |M| * a :=
       (mul_le_mul_of_nonneg_right (le_abs_self M) hr.1.le).trans
         (mul_le_mul_of_nonneg_left hr.2 (abs_nonneg M))
     linarith [hL r hr]
   rw [Real.norm_eq_abs, abs_mul]
   calc
-    _ ≤ 1 * (|φ x| + |M|*a) := mul_le_mul h1 h2 (abs_nonneg _) zero_le_one
+    _ ≤ 1 * (|φ x| + |M| * a) := mul_le_mul h1 h2 (abs_nonneg _) zero_le_one
     _ = _ := one_mul _
 
 theorem half_head_eq (t x : ℝ) (φ : ℝ → ℝ) (hx : x ≤ t) (r : ℝ)
