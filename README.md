@@ -1,2 +1,2 @@
-# NF618 Batch32 independent admission replay
-Native producer 90a05d041d0f129eb969e0346eb146688cd7e6fa, custody 4720a75190865bf1d9f66f1dba33af71e4239cf5, run 46193595738. Parent Batch31 ca4e766676b2f63e103365927e43a682a973be3c. 109 tables, 592 rows, 1242 strict targets, 156 modules, 1137 per-slot targets. Deterministic source replay and authenticated native audit, not a fresh Lean build. No ledger promotion or universal dispatch.
+# NF618 W02 Batch33 independent replay
+Authenticate Batch33 native evidence, replay source generation from frozen inputs, verify exact 120 tables, 516 rows, 166 modules, 128 guard pi files and 1213 audit targets. No ledger promotion; universal dispatch held.
