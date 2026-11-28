@@ -1,2 +1,2 @@
-# NF618 Batch27 exact qualification
-Batch26 admitted at b4bdb00d103f3473090c43e0a908b38edacce0b0. Authenticate parent ledger using executable transition replay; qualify 114 original tables, 594 rows, 26 signed phases, h=0, max degree 17. Historical direct control, then +4 guard digits, escalate to +6/+8 only if required. No native admission or universal dispatch.
+# NF618 Batch28 exact qualification
+Parent Batch27 ledger authenticated by executable replay. 112 tables, 579 rows, 16 signed frozen phases, 27 reduced phase pairs; h in {-1/2,0,1/2}. Historical direct control followed by shared-root +4/+6/+8 guard digits using historical real_exp factors and residual budget. No admission or universal dispatch.

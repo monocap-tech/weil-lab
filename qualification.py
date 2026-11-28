@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Qualification of exactly frozen Batch27, external integer replay, not native admission."""
+"""Qualification of exactly frozen Batch28, external integer replay, not native admission."""
 import hashlib, json, re, sys, zipfile, io
 from pathlib import Path
 from fractions import Fraction as F
@@ -20,17 +20,18 @@ def archive(base,rec,digest):
     z=zipfile.ZipFile(io.BytesIO(b)); require(z.testzip() is None,'CRC');return z
 base=Path('historical/custody/run_46076027949-attempt_1')
 rec=next(x for x in json.loads((base/'recovery.json').read_text())['records'] if x['artifact_id']==14558233793)
-plan=json.loads(Path('research/notes/provisional/NF618Batch27Plan.json').read_text())
+plan=json.loads(Path('research/notes/provisional/NF618Batch28Plan.json').read_text())
 demand=json.loads(Path('research/notes/provisional/NF618W02RootAttachment/FrequencyDecomposition.json').read_text())['rows']
 hold=json.loads(Path('release/notes/provisional/NF618CustodyHold.json').read_text())
 require(hold['allow_native_batches_25_39'] and not hold['allow_dependent_universal_dispatch'],'scope')
 ids=[i for g in plan['groups'] for i,sign in g['slots']]
-parent=Path('release/notes/provisional/NF618CertifiedSlotLedgerBatch26.json').read_bytes()
-require(H(parent)=='52c53dae7339950755b094be4534f8d27e83ac6e80b79472dc53e9e994e01dee','parent ledger')
+parent=Path('release/notes/provisional/NF618CertifiedSlotLedgerBatch27.json').read_bytes()
+require(H(parent)=='10fd5f2826aec726e01e1b906dfad348050ab3ae1c87ff0ea80665135dcf695d','parent ledger')
 ledger=json.loads(parent)
-require(sorted(ids)==[s['index'] for s in ledger['slots'] if s['scheduled_batch']==27 and s['certified_group'] is None],'parent residual partition')
-require(plan['batch']==27 and len(ids)==len(set(ids))==114,'plan identity')
-require(set(ids)=={r[0] for r in demand if r[8]==27 and r[7] is None},'demand partition')
+require(sorted(ids)==[s['index'] for s in ledger['slots'] if s['scheduled_batch']==28 and s['certified_group'] is None],'parent residual partition')
+require(len({(x[5],x[6]) for x in demand if x[0] in ids})==27,'reduced phase census')
+require(plan['batch']==28 and len(ids)==len(set(ids))==112,'plan identity')
+require(set(ids)=={r[0] for r in demand if r[8]==28 and r[7] is None},'demand partition')
 data=[]
 with archive(base,rec,'2327fbf952d4894c9f28f81cad9e94d226c93131d9ef2fafa14c35f482211b70') as z:
     raw=z.read('manifest.json')
@@ -38,7 +39,7 @@ with archive(base,rec,'2327fbf952d4894c9f28f81cad9e94d226c93131d9ef2fafa14c35f48
     m=json.loads(raw);files={r['file']:r['sha256'] for r in m['files']};chunks={}
     for i in sorted(ids):
         s=m['slots'][i]; d=demand[i]; h,f=map(F,s['key'])
-        require(s['index']==d[0]==i and h==0 and 2*h==d[1] and 1408*f==d[2] and s['rows']==d[3]+1,'slot identity')
+        require(s['index']==d[0]==i and h in (F(-1,2),F(0),F(1,2)) and 2*h==d[1] and 1408*f==d[2] and s['rows']==d[3]+1,'slot identity')
         require(d[2]==1280*d[4]+320*d[5]+d[6] and 0<=d[5]<4 and abs(d[6])<=160,'phase decomposition')
         name=s['chunk']+'.lean'
         if name not in chunks:
@@ -49,8 +50,8 @@ with archive(base,rec,'2327fbf952d4894c9f28f81cad9e94d226c93131d9ef2fafa14c35f48
         require(len(nums)==3*s['rows'],'row grammar')
         rows=[tuple(nums[k:k+3]) for k in range(0,len(nums),3)]
         require(literal==',\n    '.join('⟨'+','.join(f'({x}:ℚ)/(neutralNF616Q:ℚ)' for x in row)+'⟩' for row in rows),'full literal roundtrip')
-        data.append((i,f,d[5],d[6],rows,H(literal.encode()),files[name]))
-require(sum(len(x[4]) for x in data)==plan['rows']==594,'row count')
+        data.append((i,h,f,d[5],d[6],rows,H(literal.encode()),files[name]))
+require(sum(len(x[5]) for x in data)==plan['rows']==579,'row count')
 Q=v.Q
 def reset(q):
     v.Q=q;v.ONE=(q,0);v.pi.cache_clear();v.phase_reduced.cache_clear();v.real_exp.cache_clear()
@@ -89,7 +90,7 @@ def phases(extra):
     # This matches the rounded generic phase decomposition, not an
     # unproved exact coordinate rotation. Project only once afterward.
     result={}
-    for _,_,q,r,*_ in data:
+    for _,_,_,q,r,*_ in data:
         if (q,r) not in result:
             a=powers[abs(r)]
             if r<0:a=conj(a)
@@ -97,23 +98,25 @@ def phases(extra):
     reset(Q);return result
 def run(label,p=None):
     results=[]
-    for i,f,q,r,rows,lh,ch in data:
-        z=(v.ZERO,v.mul(v.pi(),v.exact(2*f)))
+    for i,h,f,q,r,rows,lh,ch in data:
+        z=(v.exact(h),v.mul(v.pi(),v.exact(2*f)))
         if p is None:
-            pos=v.endpoint(0,f);neg=v.endpoint(0,-f)
+            pos=v.endpoint(h,f);neg=v.endpoint(-h,-f)
         else:
-            a=p[q,r];pos=v.zmul(v.real(1),a);neg=v.zmul(v.real(1),conj(a))
-        rs=measure(z,pos,neg,rows,6*abs(f))
-        results.append({'slot':i,'f':str(f),'q':q,'r':r,'literal_sha256':lh,'chunk_sha256':ch,'rows':rs})
+            a=p[q,r];pos=v.zmul(v.real_exp(h),a);neg=v.zmul(v.real_exp(-h),conj(a))
+        rs=measure(z,pos,neg,rows,max(abs(h),6*abs(f)))
+        results.append({'slot':i,'h':str(h),'f':str(f),'q':q,'r':r,'literal_sha256':lh,'chunk_sha256':ch,'rows':rs})
     flat=[r for s in results for r in s['rows']]
     summary={'label':label,'table_pass':sum(all(r['pass'] for r in s['rows']) for s in results),'row_pass':sum(r['pass'] for r in flat),'max_ratio':max(r['ratio'] for r in flat),'failed_slots':[s['slot'] for s in results if not all(r['pass'] for r in s['rows'])]}
     print(json.dumps(summary),flush=True);return {'summary':summary,'slots':results}
 reset(Q)
 runs=[run('historical direct control')]
-require(runs[0]['summary']['row_pass']==594,'original control')
+require(runs[0]['summary']['row_pass']==579,'original control')
 for extra in (4,6,8):
     runs.append(run('shared root +'+str(extra)+' digits',phases(extra)))
-    if runs[-1]['summary']['row_pass']==594:break
+    if runs[-1]['summary']['row_pass']==579:break
 out=Path('evidence');out.mkdir(exist_ok=True)
-(out/'qualification.json').write_text(json.dumps({'scope':'exact external Batch27 qualification only; native certification and admission not performed','plan_git_blob':'ed7119ed73f589cd3ac6f4ca289415c427f5a57a','tables':114,'rows':594,'phase_pairs':len({(x[2],x[3]) for x in data}),'historical_head':'Batch26','runs':runs},indent=2)+'\n')
+(out/'qualification.json').write_text(json.dumps({'scope':'exact external Batch28 qualification only; native certification and admission not performed','plan_git_blob':'8cdcb93839151d730db3981abe49c2765ac7b143','tables':112,'rows':579,'phase_pairs':len({(x[3],x[4]) for x in data}),'historical_head':'Batch27','runs':runs},indent=2)+'\n')
 (out/'summary.json').write_text(json.dumps([r['summary'] for r in runs],indent=2)+'\n')
+
+require(runs[-1]['summary']['row_pass']==579 and runs[-1]['summary']['table_pass']==112,'shared-root qualification failed')
