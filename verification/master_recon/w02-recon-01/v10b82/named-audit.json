@@ -1,0 +1,58 @@
+{
+  "source": "724d8f62565c92ad17debc99cef3f59c2b24701a",
+  "run": 46203289667,
+  "job": 141160132716,
+  "blob": "e32d98cbd4504cb3335cf49a3022443c81e80e5d",
+  "names": [
+    "WeilDefect.MasterRecon.V10B82a.denom_pos",
+    "WeilDefect.MasterRecon.V10B82a.weight_le",
+    "WeilDefect.MasterRecon.V10B82a.gap_bounds",
+    "WeilDefect.MasterRecon.V10B82a.smooth_bounds",
+    "WeilDefect.MasterRecon.V10B82a.weight_hasDeriv",
+    "WeilDefect.MasterRecon.V10B82a.weight_tendsto_top",
+    "WeilDefect.MasterRecon.V10B82a.weight_integrable_tail",
+    "WeilDefect.MasterRecon.V10B82a.weight_integral_tail",
+    "WeilDefect.MasterRecon.V10B82a.gap_zero_limit",
+    "WeilDefect.MasterRecon.V10B82a.weight_gap_integrable",
+    "WeilDefect.MasterRecon.V10B82a.weight_head",
+    "WeilDefect.MasterRecon.V10B82a.quotient_integrable",
+    "WeilDefect.MasterRecon.V10B82a.smooth_integrable",
+    "WeilDefect.MasterRecon.V10B82a.half_head_eq",
+    "WeilDefect.MasterRecon.V10B82a.half_tail_eq",
+    "WeilDefect.MasterRecon.V10B82a.half_integrable",
+    "WeilDefect.MasterRecon.V10B82a.half_integral",
+    "WeilDefect.MasterRecon.V10B82a.full_eq_halves",
+    "WeilDefect.MasterRecon.V10B82a.full_integrable",
+    "WeilDefect.MasterRecon.V10B82a.full_integral"
+  ],
+  "output": [
+    "2026-11-28T23:52:50.7402761Z 'WeilDefect.MasterRecon.V10B82a.denom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7403461Z 'WeilDefect.MasterRecon.V10B82a.weight_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7404180Z 'WeilDefect.MasterRecon.V10B82a.gap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7404906Z 'WeilDefect.MasterRecon.V10B82a.smooth_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7405643Z 'WeilDefect.MasterRecon.V10B82a.weight_hasDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7406398Z 'WeilDefect.MasterRecon.V10B82a.weight_tendsto_top' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7407161Z 'WeilDefect.MasterRecon.V10B82a.weight_integrable_tail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7407925Z 'WeilDefect.MasterRecon.V10B82a.weight_integral_tail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7408663Z 'WeilDefect.MasterRecon.V10B82a.gap_zero_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7409412Z 'WeilDefect.MasterRecon.V10B82a.weight_gap_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7410372Z 'WeilDefect.MasterRecon.V10B82a.weight_head' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7411107Z 'WeilDefect.MasterRecon.V10B82a.quotient_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7411858Z 'WeilDefect.MasterRecon.V10B82a.smooth_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7412579Z 'WeilDefect.MasterRecon.V10B82a.half_head_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7413269Z 'WeilDefect.MasterRecon.V10B82a.half_tail_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7414002Z 'WeilDefect.MasterRecon.V10B82a.half_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7414737Z 'WeilDefect.MasterRecon.V10B82a.half_integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7415447Z 'WeilDefect.MasterRecon.V10B82a.full_eq_halves' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7416159Z 'WeilDefect.MasterRecon.V10B82a.full_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:52:50.7416866Z 'WeilDefect.MasterRecon.V10B82a.full_integral' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "pass": "2026-11-28T23:52:51.0175721Z V10B82a: strict axiom audit PASS (20 declarations)",
+  "artifacts": [
+    {
+      "digest": "sha256:cc05a5278c9f840b9fbf44eb75a7958257f150c2b130ba3722a38b8bed2bebb6",
+      "id": 15286777781,
+      "size": 9354
+    }
+  ]
+}
