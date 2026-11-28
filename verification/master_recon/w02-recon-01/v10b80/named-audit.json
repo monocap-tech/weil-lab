@@ -1,0 +1,52 @@
+{
+  "source": "5812f6b26cc8d5980e16b8de856ca0fc5e2ff54d",
+  "run": 46200345039,
+  "job": 141150889255,
+  "blob": "9f16da48395fc4332e601ff9b2d6fde14337fc8d",
+  "names": [
+    "WeilDefect.MasterRecon.V10B80a.exp_diff_bound",
+    "WeilDefect.MasterRecon.V10B80a.term_eq",
+    "WeilDefect.MasterRecon.V10B80a.term_integrable",
+    "WeilDefect.MasterRecon.V10B80a.term_integral",
+    "WeilDefect.MasterRecon.V10B80a.moment_one",
+    "WeilDefect.MasterRecon.V10B80a.term_norm_integral_le",
+    "WeilDefect.MasterRecon.V10B80a.tsum_term",
+    "WeilDefect.MasterRecon.V10B80a.weight_nonneg",
+    "WeilDefect.MasterRecon.V10B80a.weight_linear",
+    "WeilDefect.MasterRecon.V10B80a.weighted_integrable",
+    "WeilDefect.MasterRecon.V10B80a.exp_integrable",
+    "WeilDefect.MasterRecon.V10B80a.kernel_split",
+    "WeilDefect.MasterRecon.V10B80a.kernel_integrable",
+    "WeilDefect.MasterRecon.V10B80a.digamma_integral",
+    "WeilDefect.MasterRecon.V10B80a.kernel_re",
+    "WeilDefect.MasterRecon.V10B80a.symbol_integrable",
+    "WeilDefect.MasterRecon.V10B80a.symbol_integral"
+  ],
+  "output": [
+    "2026-11-28T23:14:58.8820876Z 'WeilDefect.MasterRecon.V10B80a.exp_diff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:14:58.8821515Z 'WeilDefect.MasterRecon.V10B80a.term_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:14:58.8822178Z 'WeilDefect.MasterRecon.V10B80a.term_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:14:58.8822833Z 'WeilDefect.MasterRecon.V10B80a.term_integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:14:58.8823487Z 'WeilDefect.MasterRecon.V10B80a.moment_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:14:58.8823917Z 'WeilDefect.MasterRecon.V10B80a.term_norm_integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:14:58.8824321Z 'WeilDefect.MasterRecon.V10B80a.tsum_term' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:14:58.8824728Z 'WeilDefect.MasterRecon.V10B80a.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:14:58.8825135Z 'WeilDefect.MasterRecon.V10B80a.weight_linear' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:14:58.8825580Z 'WeilDefect.MasterRecon.V10B80a.weighted_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:14:58.8826009Z 'WeilDefect.MasterRecon.V10B80a.exp_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:14:58.8826418Z 'WeilDefect.MasterRecon.V10B80a.kernel_split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:14:58.8826819Z 'WeilDefect.MasterRecon.V10B80a.kernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:14:58.8827385Z 'WeilDefect.MasterRecon.V10B80a.digamma_integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:14:58.8827793Z 'WeilDefect.MasterRecon.V10B80a.kernel_re' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:14:58.8828199Z 'WeilDefect.MasterRecon.V10B80a.symbol_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:14:58.8828618Z 'WeilDefect.MasterRecon.V10B80a.symbol_integral' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "pass": "2026-11-28T23:14:59.1294661Z V10B80a: strict axiom audit PASS (17 declarations)",
+  "artifacts": [
+    {
+      "id": 15284874897,
+      "digest": "sha256:9935dadd33f85d7bb2cd19ca68b7ce16571bc6d7d88015080c215014353b3c05",
+      "size": 8833
+    }
+  ]
+}
