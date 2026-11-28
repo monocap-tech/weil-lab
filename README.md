@@ -1,2 +1,2 @@
-# NF618 Batch30 independent admission replay
-Native producer 0792ba6c21bd1b8bfc497ba14f07bffb745a492b, custody 8d6f26feb386c87b3dc689186e9a22c3f0d20ccf, run 46179761816. Exact parent Batch29 ebd25775df7579861cbacdd6302a0f5de6292dce. 112 tables, 610 rows, 1279 strict targets, 162 modules, 1170 per-slot targets. Deterministic source regeneration and authenticated native audit, not a fresh Lean build. No ledger promotion or universal dispatch.
+# NF618 Batch31 independent admission replay
+Native producer c9de216a328f07f29d560925e78b3a02c95bca95, custody f463d1121f1138a9c394679a79aaeabc176e6460, run 46183388782. Exact parent Batch30 6029b5914678b292d570bd55ee953e838be9a6f7. 117 tables, 604 rows, 1302 strict targets, 169 modules, 1189 per-slot targets. Deterministic source regeneration and authenticated native audit, not a fresh Lean build. No ledger promotion or universal dispatch.
