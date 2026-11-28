@@ -11,10 +11,10 @@ with open('payload.zip','wb') as out:
 assert H(Path('payload.zip').read_bytes())=='2327fbf952d4894c9f28f81cad9e94d226c93131d9ef2fafa14c35f482211b70'
 phase=Path('direct/archives/14580099864/part0000.bin')
 assert H(phase.read_bytes())=='fba35eada4a0614260109add6e3762b90447bf047541817c7529348121f33ab3'
-p=Path('producer/custody/run_46105392388-attempt_1/evidence.zip')
+p=Path('producer/custody/run_46166010114-attempt_1/evidence.zip')
 md=json.loads(p.with_name('metadata.json').read_bytes())
-assert md['workflow_run']['id']==46105392388 and md['workflow_run']['head_sha']=='e5a3d704a1fadd23c76164f259d1e323b045224c' and md['name']=='nf618-w02-batch27'
-assert md['digest']=='PRODUCER_EVIDENCE_DIGEST_PENDING'
+assert md['workflow_run']['id']==46166010114 and md['workflow_run']['head_sha']=='41f433c29c5139c4a0b3b59024c1c4e8bf4366e4' and md['name']=='nf618-w02-batch27'
+assert md['digest']=='sha256:4f799b58fe1d84831259bab304967ea8827e948520cd5d8176588b1261a6303f'
 assert H(p.read_bytes())==md['digest'].removeprefix('sha256:') and p.stat().st_size==md['size_in_bytes']
 with zipfile.ZipFile(p) as z:
     assert z.testzip() is None
