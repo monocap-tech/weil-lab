@@ -1,4 +1,4 @@
-name: RETURN109-F-D1 density assembly
+name: RETURN109-F-D2 density repair
 on:
   push:
     branches: [research/return108s-kernel-core]
@@ -17,7 +17,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object research/return109f/transport.py)" = a76ec055b4037ae44820b7a94da693ef79fb5a0d
+          test "$(git hash-object research/return109f/transport.py)" = f2ac982f7388f2c3d03641198dbc113e90f4e812
           cp -r research/return109f "$RUNNER_TEMP/return109f"
           F="$RUNNER_TEMP/return109f"
           python3 "$F/transport.py" research/return108w/assemble_closure.py "$F/assembled.py" "$F/plan.json" 2>&1 | tee "$F/transport.log"
@@ -71,7 +71,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: return109f-d1-integration
+          name: return109f-d2-integration
           path: |
             ${{ runner.temp }}/return109f/transport.log
             ${{ runner.temp }}/return109f/fixture.log
