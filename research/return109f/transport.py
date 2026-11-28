@@ -2,15 +2,15 @@
 """Authenticated transport adapter for the unchanged F6R generator."""
 import hashlib, importlib.util, json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent
-CANONICAL = "5140df79d4138a410c38713b709c4df32732a057"
+CANONICAL = "2ec72a84f357765f3c345cf738ce02ee4758adbc"
 BUNDLES = {
-    "bundle-1.json": "e583c4798e0d07d76d4d9a69322ccbf7edbaff70",
-    "bundle-2.json": "91cf80f2d2523a5814805f1f8457fde4845a63f0",
-    "bundle-3.json": "fbbc70dd23ce0d71d36052352d7b7eb1b7105a73",
+    "bundle-1.json": "596b70c9edc45b54ecf5e4342aa19bf299559cd7",
+    "bundle-2.json": "09dc6c31f882cbabb28fa565f12f1633740bbf6a",
+    "bundle-3.json": "e4b290cdeb270f8609092403af8a0c640cd7e634",
 }
 SCRIPTS = {
-    "prepare_f_assembly.py": "db60c087d10ca6dcfd0a8e39973537cf984152ba",
-    "audit_f_stage.py": "1e9c3e926ff63f7be69df11071da2b6a33db83ea",
+    "prepare_f_assembly.py": "6d2a82759956bdc05b1b3746d3e1a5b45d9e553f",
+    "audit_f_stage.py": "b8b84d578a0d603199a1761f85663c9937dfaa4d",
     "test_f6r.py": "73fe3934d514f970380b364c0086d5dc6945ea8b",
 }
 def digest(b):
@@ -53,7 +53,7 @@ def main():
         return b
     gen.read = read
     plan_key = "research/master-return-109f/F6_STAGED_AUDIT.json"
-    plan_bytes = read(ROOT, plan_key, "ef360721b1190e6d86aaed278aa517fad8191e75")
+    plan_bytes = read(ROOT, plan_key, "9740396a30307ff10af43894ba49e6ded9bba5f0")
     sys.argv = ["prepare_f_assembly.py", str(base), str(ROOT), str(out)]
     gen.main()
     assert used == set(files), sorted(set(files)-used)
