@@ -118,3 +118,5 @@ jobs:
           git fetch --no-tags origin "research/nf618-w02-batch32-admission"
           test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
           test "$(git show "FETCH_HEAD:$d/evidence.zip" | sha256sum | cut -d' ' -f1)" = "$hash"
+
+# Retry: restore exact release blob pin; no gate changes.

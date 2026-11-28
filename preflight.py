@@ -45,7 +45,7 @@ def main():
     parent=read(a.ledger,'eef10cd25780f9ab0e5fa63474d1a85d8f20c2e64d66e73cda74a5dc9b0b67a1')
     l=json.loads(parent);need(census(l)==[6902,33379,933,4615],'parent standing')
     plan=read(a.plan,'0ed8e50b32f9c42616b98112fc8d6de706891fcf',True)
-    release=json.loads(read(a.release,'f24125a700a156d9f71fda4b5b80d09cc62d6457',True))
+    release=json.loads(read(a.release,'f24125a700a169d9f71fda4b5b80d09cc62d6457',True))
     need(release['allow_native_batches_25_39'] and not release['allow_dependent_universal_dispatch'],'scope')
     need(release['current_ledger']['sha256']==H(parent),'released parent ledger')
     plan=json.loads(plan);need(plan['batch']==32,'batch identity');ids=sorted(i for g in plan['groups'] for i,_ in g['slots'])
