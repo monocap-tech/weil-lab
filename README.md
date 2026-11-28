@@ -1,2 +1,2 @@
-# NF618 Batch28 native production
-Parent Batch27 admission at 2e35f71c10cca4ed6ace49b46309c98b2d85301f. Qualification custody e3872be67b2c32e6558347e2bda39f453a8f3360. 112 tables, 579 rows, 27 reduced phase pairs, +4 guard digits, 1252 expected strict targets, 161 expected modules. Reuse NF703 amplitude certificates via historical hybrid pilot. Native evidence only; independent admission separate; universal dispatch held.
+# NF618 Batch29 native production
+Parent Batch28 admission e36f1cb9785cc2b608b8fe32788a49d300401886. Qualification custody 69d26bf0550ed6c57d6885e4de70e016889eaab5. 110 tables, 565 rows, 29 reduced phase pairs, +4 guard digits, 1236 strict targets, 163 expected modules. Reuse successful Batch28 nonzero-h certificate attachment. Native evidence only; independent admission separate; universal dispatch held.
