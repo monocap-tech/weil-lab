@@ -1,4 +1,4 @@
-name: RETURN109-F-A3 arithmetic receiver coercion repair
+name: RETURN109-F-B1 density foundation
 on:
   push:
     branches: [research/return108s-kernel-core]
@@ -17,7 +17,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object research/return109f/transport.py)" = 3b6e6f93fe1fc7d3826409a530215dcf38d7ef1d
+          test "$(git hash-object research/return109f/transport.py)" = 01d82e129b410f8719335840b7f6e5d461d25a8e
           cp -r research/return109f "$RUNNER_TEMP/return109f"
           F="$RUNNER_TEMP/return109f"
           python3 "$F/transport.py" research/return108w/assemble_closure.py "$F/assembled.py" "$F/plan.json" 2>&1 | tee "$F/transport.log"
@@ -55,17 +55,17 @@ jobs:
         run: |
           set -euo pipefail
           lake build WeilDefect.MasterReturn.LogCarrierBoundedAnalysis 2>&1 | tee return109f-E-rebuild.log
-      - name: F-A arithmetic only strict named audit
+      - name: F-B density foundation only strict named audit
         shell: bash
         run: |
           set -euo pipefail
           F="$RUNNER_TEMP/return109f"
-          python3 "$F/audit_f_stage.py" "$F/plan.json" F-A-arithmetic return109f-a-evidence 2>&1 | tee return109f-a-audit.log
+          python3 "$F/audit_f_stage.py" "$F/plan.json" F-B-density-foundation return109f-b-evidence 2>&1 | tee return109f-b-audit.log
       - name: Preserve verification evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: return109f-a3-integration
+          name: return109f-b1-integration
           path: |
             ${{ runner.temp }}/return109f/transport.log
             ${{ runner.temp }}/return109f/fixture.log
@@ -75,6 +75,6 @@ jobs:
             return109f-closure.json
             return109f-assembly.log
             return109f-E-rebuild.log
-            return109f-a-audit.log
-            return109f-a-evidence/
+            return109f-b-audit.log
+            return109f-b-evidence/
             lake-manifest.json
