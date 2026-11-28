@@ -1,2 +1,2 @@
-# NF618 Batch30 exact qualification
-Parent Batch29 ledger executable audit PASS (46178688893). 112 tables, 610 rows, 13 signed frozen phases, 26 reduced phase pairs, all h=0. Reuse qualified Batch29 evaluator and residual budget; historical direct control then +4/+6/+8. No admission or universal dispatch.
+# NF618 Batch31 exact qualification
+Parent Batch30 ledger executable audit PASS (46181525325). 117 tables, 604 rows, 14 phase families, 27 reduced phase pairs, all h=0. Reuse qualified evaluator and residual budget; historical direct control then +4/+6/+8. No admission or universal dispatch.
