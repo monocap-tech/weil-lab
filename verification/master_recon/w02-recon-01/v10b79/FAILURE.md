@@ -1,0 +1,2 @@
+# V10B79 failure (recorded 2026-11-28)
+Source bdaf1f74f79178897485d48d1f1a3191c5b54d46, run 46106212652, job 140859435586, completed failure. V10B79a.lean 14:7: abbrev E must be noncomputable. 53:6: add_le_add_right has the wrong orientation. corrected_error, trial_entry_error, corrected_pair_error print only propext, Classical.choice, Quot.sound; gram_entry_error and corrected_gram_error report sorryAx. Module not admitted; accepted head remains V10B78. Provenance: text of the job page as displayed; transcript and artifact not downloaded or byte-verified.

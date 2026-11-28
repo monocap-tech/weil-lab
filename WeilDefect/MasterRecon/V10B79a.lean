@@ -11,7 +11,7 @@ open V08K (supportMeasure)
 open V10B69a (J dividedTrial)
 open V10B78a (archPole load correctedLoad)
 
-abbrev E := V08F.PhysicalL2 (supportMeasure (1/4))
+noncomputable abbrev E := V08F.PhysicalL2 (supportMeasure (1/4))
 
 noncomputable def rowCorrection (a : Fin 16 → ℂ) : E :=
   ∑ i, a i • V10B68a.rowVector i
@@ -50,7 +50,7 @@ theorem gram_entry_error (r s p q : E) :
     _ ≤ ‖inner ℂ (r-p) (s-q)+inner ℂ (r-p) q‖+‖inner ℂ p (s-q)‖ :=
       norm_add_le _ _
     _ ≤ ‖inner ℂ (r-p) (s-q)‖+‖inner ℂ (r-p) q‖+‖inner ℂ p (s-q)‖ :=
-      add_le_add_right (norm_add_le _ _) _
+      add_le_add (norm_add_le _ _) le_rfl
     _ ≤ _ := add_le_add
       (add_le_add (norm_inner_le_norm _ _) (norm_inner_le_norm _ _))
       (norm_inner_le_norm _ _)
