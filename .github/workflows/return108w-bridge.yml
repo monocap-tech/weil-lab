@@ -1,4 +1,4 @@
-name: RETURN109-F-B3 density foundation repair
+name: RETURN109-F-C1 dilation
 on:
   push:
     branches: [research/return108s-kernel-core]
@@ -17,7 +17,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object research/return109f/transport.py)" = ebbc322534f0c0452e72e1e4a6c787065991d604
+          test "$(git hash-object research/return109f/transport.py)" = 2ce26c15e8c29dadda6db2fafba5a167850af6f8
           cp -r research/return109f "$RUNNER_TEMP/return109f"
           F="$RUNNER_TEMP/return109f"
           python3 "$F/transport.py" research/return108w/assemble_closure.py "$F/assembled.py" "$F/plan.json" 2>&1 | tee "$F/transport.log"
@@ -59,19 +59,19 @@ jobs:
         shell: bash
         run: |
           set -uo pipefail
-          lake build WeilDefect.MasterReturn.LogCarrierFormDensityReceivers WeilDefect.MasterReturn.LogCarrierDilationFourier WeilDefect.MasterReturn.LogCarrierInteriorMollifier WeilDefect.MasterReturn.LogCarrierCompressionL2 WeilDefect.MasterReturn.LogCarrierDilationEnergy WeilDefect.MasterReturn.LogCarrierDilationConvergence WeilDefect.MasterReturn.LogCarrierCompressionLift WeilDefect.MasterReturn.LogCarrierMollifierLift WeilDefect.MasterReturn.LogCarrierInteriorDensity WeilDefect.MasterReturn.LogCarrierClosedDomainIdentity > return109f-sweep.log 2>&1 || true
+          lake build WeilDefect.MasterReturn.LogCarrierCompressionL2 WeilDefect.MasterReturn.LogCarrierDilationEnergy WeilDefect.MasterReturn.LogCarrierDilationConvergence WeilDefect.MasterReturn.LogCarrierCompressionLift WeilDefect.MasterReturn.LogCarrierMollifierLift WeilDefect.MasterReturn.LogCarrierInteriorDensity WeilDefect.MasterReturn.LogCarrierClosedDomainIdentity > return109f-sweep.log 2>&1 || true
           grep -E -A12 '^(error|✖)|^- ' return109f-sweep.log | head -c 60000 || true
-      - name: F-B density foundation only strict named audit
+      - name: F-C dilation only strict named audit
         shell: bash
         run: |
           set -euo pipefail
           F="$RUNNER_TEMP/return109f"
-          python3 "$F/audit_f_stage.py" "$F/plan.json" F-B-density-foundation return109f-b-evidence 2>&1 | tee return109f-b-audit.log
+          python3 "$F/audit_f_stage.py" "$F/plan.json" F-C-dilation return109f-c-evidence 2>&1 | tee return109f-c-audit.log
       - name: Preserve verification evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: return109f-b3-integration
+          name: return109f-c1-integration
           path: |
             ${{ runner.temp }}/return109f/transport.log
             ${{ runner.temp }}/return109f/fixture.log
@@ -81,7 +81,7 @@ jobs:
             return109f-closure.json
             return109f-assembly.log
             return109f-E-rebuild.log
-            return109f-b-audit.log
+            return109f-c-audit.log
             return109f-sweep.log
-            return109f-b-evidence/
+            return109f-c-evidence/
             lake-manifest.json
