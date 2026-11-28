@@ -1,0 +1,7 @@
+# V10B81 — weak form of the physical Archimedean action
+
+Accepted V10B80 +154, parent 27c6e7f32dc47d50dcd7ff87ff560e3469360c3e. Second link of the open literal attachment. V10B81a states, for every physical L2 vector g and each of the 16 divided trials f_j, that the pairing of g with the spectral action V10B78a.action j equals (-gamma - log pi) <g, f_j> plus the integral over r in (0,inf) of (2 exp(-2r) <g,f_j> - exp(-r/2) <g, tau_r f_j + tau_-r f_j>)/(1 - exp(-2r)), with integrability in r stated separately. The integrability needed for Fubini comes from V10B80a alone: |K(u,r)| <= K(u,r) - 2 K(0,r), so the radial L1 norm of K(u,.) is at most gammaSymbol u - 2 gammaSymbol 0 - gamma - log pi. 17 candidate theorems. Suppliers: V10B80a, V10B78a, V10B8d (translation), V08H (Fourier transform on L1 and L2), V08I (support), Mathlib 5ed2965256430c3649e86755f9576b54eca72435.
+
+Weak form only: no L2-valued integral is formed. Not proved here: the restricted log-polynomial formula for the action, exact moments, any matrix entry, A/R certification, positivity, first crossing. Prime-zero, Bochner-chain and Taylor suspensions, original V10B19 provenance, W consumption prohibition unchanged. Phase IV adoption 0.
+
+Pre-submission review (self, not independent): theorem set equals print set (17); no sorry or axiom declaration; lemma names read at the pinned Mathlib sources; translation phase and sign conventions checked by hand against the V10B19 pilot formula. Not compiled locally.
