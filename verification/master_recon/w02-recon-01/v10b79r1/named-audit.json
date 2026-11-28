@@ -1,0 +1,28 @@
+{
+  "source": "ad5e3f0e632a8c5aa373c881e7ef0e0ceb0bf6cb",
+  "run": 46167278972,
+  "job": 141047503001,
+  "blob": "c0d4b311799ddef0a9e7590defc5d0420faefdcb",
+  "names": [
+    "WeilDefect.MasterRecon.V10B79a.corrected_error",
+    "WeilDefect.MasterRecon.V10B79a.trial_entry_error",
+    "WeilDefect.MasterRecon.V10B79a.corrected_pair_error",
+    "WeilDefect.MasterRecon.V10B79a.gram_entry_error",
+    "WeilDefect.MasterRecon.V10B79a.corrected_gram_error"
+  ],
+  "output": [
+    "2026-11-28T16:56:21.9312541Z 'WeilDefect.MasterRecon.V10B79a.corrected_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T16:56:21.9313404Z 'WeilDefect.MasterRecon.V10B79a.trial_entry_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T16:56:21.9314499Z 'WeilDefect.MasterRecon.V10B79a.corrected_pair_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T16:56:21.9315334Z 'WeilDefect.MasterRecon.V10B79a.gram_entry_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T16:56:21.9316102Z 'WeilDefect.MasterRecon.V10B79a.corrected_gram_error' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "pass": "2026-11-28T16:56:22.2046237Z V10B79a: strict axiom audit PASS (5 declarations)",
+  "artifacts": [
+    {
+      "id": 15271519489,
+      "digest": "sha256:c749da06686b5746e2f4369a64e50a11059eb4c8b85b50ec09722b56c4f6d557",
+      "size": 12422
+    }
+  ]
+}
