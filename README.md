@@ -1,2 +1,2 @@
-# NF618 Batch27 independent admission candidate
-Native producer 46105392388 at e5a3d704a1fadd23c76164f259d1e323b045224c is in progress at preparation. Reuse successful Batch26 independent replay contract for exactly 114 tables, 594 rows, 164 generated modules, 1270 named axiom targets and admitted Batch26 parent. Both producer custody commit and evidence digest must be bound after verified native success. The pending workflow is intentionally outside .github/workflows. No new runner, no ledger promotion, no universal dispatch. Cross-batch import compatibility remains untested.
+# NF618 Batch27 independent admission replay
+Native producer 46166010114 passed strict audit and custody at 580d43f2aa62967c9126dd8efd6bcd61d1bfd10a. Bind repaired generator and exact evidence digest. Existing Batch26 replay contract: 114 tables, 594 rows, 164 modules, 1270 audit targets. No ledger promotion or universal dispatch by this runner.
