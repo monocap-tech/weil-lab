@@ -1,4 +1,4 @@
-name: RETURN109-F-C3 convergence repair
+name: RETURN109-F-D1 density assembly
 on:
   push:
     branches: [research/return108s-kernel-core]
@@ -17,7 +17,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object research/return109f/transport.py)" = 857a51a5277e30941749e58a830a5be409891c22
+          test "$(git hash-object research/return109f/transport.py)" = a76ec055b4037ae44820b7a94da693ef79fb5a0d
           cp -r research/return109f "$RUNNER_TEMP/return109f"
           F="$RUNNER_TEMP/return109f"
           python3 "$F/transport.py" research/return108w/assemble_closure.py "$F/assembled.py" "$F/plan.json" 2>&1 | tee "$F/transport.log"
@@ -59,19 +59,19 @@ jobs:
         shell: bash
         run: |
           set -uo pipefail
-          lake build WeilDefect.MasterReturn.LogCarrierCompressionL2 WeilDefect.MasterReturn.LogCarrierDilationEnergy WeilDefect.MasterReturn.LogCarrierDilationConvergence WeilDefect.MasterReturn.LogCarrierCompressionLift WeilDefect.MasterReturn.LogCarrierMollifierLift WeilDefect.MasterReturn.LogCarrierInteriorDensity WeilDefect.MasterReturn.LogCarrierClosedDomainIdentity > return109f-sweep.log 2>&1 || true
+          lake build WeilDefect.MasterReturn.LogCarrierCompressionLift WeilDefect.MasterReturn.LogCarrierMollifierLift WeilDefect.MasterReturn.LogCarrierInteriorDensity WeilDefect.MasterReturn.LogCarrierClosedDomainIdentity > return109f-sweep.log 2>&1 || true
           grep -E -A12 '^(error|✖)|^- ' return109f-sweep.log | head -c 60000 || true
-      - name: F-C dilation only strict named audit
+      - name: F-D density assembly strict named audit
         shell: bash
         run: |
           set -euo pipefail
           F="$RUNNER_TEMP/return109f"
-          python3 "$F/audit_f_stage.py" "$F/plan.json" F-C-dilation return109f-c-evidence 2>&1 | tee return109f-c-audit.log
+          python3 "$F/audit_f_stage.py" "$F/plan.json" F-D-density-assembly return109f-d-evidence 2>&1 | tee return109f-d-audit.log
       - name: Preserve verification evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: return109f-c3-integration
+          name: return109f-d1-integration
           path: |
             ${{ runner.temp }}/return109f/transport.log
             ${{ runner.temp }}/return109f/fixture.log
@@ -81,7 +81,7 @@ jobs:
             return109f-closure.json
             return109f-assembly.log
             return109f-E-rebuild.log
-            return109f-c-audit.log
+            return109f-d-audit.log
             return109f-sweep.log
-            return109f-c-evidence/
+            return109f-d-evidence/
             lake-manifest.json
