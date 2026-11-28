@@ -1,0 +1,52 @@
+{
+  "source": "b121145748df065cddeaf9a57cf1596256721235",
+  "run": 46201546177,
+  "job": 141154644252,
+  "blob": "713605e82a404aa6ec191b7b8c2c5e59e29ac5ee",
+  "names": [
+    "WeilDefect.MasterRecon.V10B81a.physical_integrable",
+    "WeilDefect.MasterRecon.V10B81a.fourier_translate",
+    "WeilDefect.MasterRecon.V10B81a.shift_fourier",
+    "WeilDefect.MasterRecon.V10B81a.shiftPair_fourier",
+    "WeilDefect.MasterRecon.V10B81a.kernel_abs_le",
+    "WeilDefect.MasterRecon.V10B81a.kernel_value",
+    "WeilDefect.MasterRecon.V10B81a.kernel_norm_integral_le",
+    "WeilDefect.MasterRecon.V10B81a.majorant_memLp",
+    "WeilDefect.MasterRecon.V10B81a.pairKernel_integrable",
+    "WeilDefect.MasterRecon.V10B81a.fibre_in_radius",
+    "WeilDefect.MasterRecon.V10B81a.pairing_spectral",
+    "WeilDefect.MasterRecon.V10B81a.pairing_integrable",
+    "WeilDefect.MasterRecon.V10B81a.fibre_in_frequency",
+    "WeilDefect.MasterRecon.V10B81a.weak_integrable",
+    "WeilDefect.MasterRecon.V10B81a.weak_action",
+    "WeilDefect.MasterRecon.V10B81a.trial_weak_integrable",
+    "WeilDefect.MasterRecon.V10B81a.trial_weak_action"
+  ],
+  "output": [
+    "2026-11-28T23:31:43.4404641Z 'WeilDefect.MasterRecon.V10B81a.physical_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:31:43.4406181Z 'WeilDefect.MasterRecon.V10B81a.fourier_translate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:31:43.4407514Z 'WeilDefect.MasterRecon.V10B81a.shift_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:31:43.4408794Z 'WeilDefect.MasterRecon.V10B81a.shiftPair_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:31:43.4409646Z 'WeilDefect.MasterRecon.V10B81a.kernel_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:31:43.4410458Z 'WeilDefect.MasterRecon.V10B81a.kernel_value' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:31:43.4411331Z 'WeilDefect.MasterRecon.V10B81a.kernel_norm_integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:31:43.4412643Z 'WeilDefect.MasterRecon.V10B81a.majorant_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:31:43.4413895Z 'WeilDefect.MasterRecon.V10B81a.pairKernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:31:43.4414790Z 'WeilDefect.MasterRecon.V10B81a.fibre_in_radius' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:31:43.4415632Z 'WeilDefect.MasterRecon.V10B81a.pairing_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:31:43.4416393Z 'WeilDefect.MasterRecon.V10B81a.pairing_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:31:43.4417142Z 'WeilDefect.MasterRecon.V10B81a.fibre_in_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:31:43.4417927Z 'WeilDefect.MasterRecon.V10B81a.weak_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:31:43.4418666Z 'WeilDefect.MasterRecon.V10B81a.weak_action' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:31:43.4419422Z 'WeilDefect.MasterRecon.V10B81a.trial_weak_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-28T23:31:43.4420186Z 'WeilDefect.MasterRecon.V10B81a.trial_weak_action' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "pass": "2026-11-28T23:31:43.7077656Z V10B81a: strict axiom audit PASS (17 declarations)",
+  "artifacts": [
+    {
+      "digest": "sha256:0b21b4b1aaa6848771f16a597561569fd5dd89c31207a578d462e8fe83cc9058",
+      "id": 15285704277,
+      "size": 13252
+    }
+  ]
+}
