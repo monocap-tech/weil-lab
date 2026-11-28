@@ -1,4 +1,4 @@
-name: RETURN109-F-B1 density foundation
+name: RETURN109-F-B2 density foundation repair
 on:
   push:
     branches: [research/return108s-kernel-core]
@@ -17,7 +17,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object research/return109f/transport.py)" = 01d82e129b410f8719335840b7f6e5d461d25a8e
+          test "$(git hash-object research/return109f/transport.py)" = cabbf05ab291b32b1c3dd863ff4655cad9b72ca5
           cp -r research/return109f "$RUNNER_TEMP/return109f"
           F="$RUNNER_TEMP/return109f"
           python3 "$F/transport.py" research/return108w/assemble_closure.py "$F/assembled.py" "$F/plan.json" 2>&1 | tee "$F/transport.log"
@@ -55,6 +55,12 @@ jobs:
         run: |
           set -euo pipefail
           lake build WeilDefect.MasterReturn.LogCarrierBoundedAnalysis 2>&1 | tee return109f-E-rebuild.log
+      - name: Diagnostic build of remaining F modules (non-admitting)
+        shell: bash
+        run: |
+          set -uo pipefail
+          lake build WeilDefect.MasterReturn.LogCarrierFormDensityReceivers WeilDefect.MasterReturn.LogCarrierDilationFourier WeilDefect.MasterReturn.LogCarrierInteriorMollifier WeilDefect.MasterReturn.LogCarrierCompressionL2 WeilDefect.MasterReturn.LogCarrierDilationEnergy WeilDefect.MasterReturn.LogCarrierDilationConvergence WeilDefect.MasterReturn.LogCarrierCompressionLift WeilDefect.MasterReturn.LogCarrierMollifierLift WeilDefect.MasterReturn.LogCarrierInteriorDensity WeilDefect.MasterReturn.LogCarrierClosedDomainIdentity > return109f-sweep.log 2>&1 || true
+          grep -E -A12 '^(error|✖)|^- ' return109f-sweep.log | head -c 60000 || true
       - name: F-B density foundation only strict named audit
         shell: bash
         run: |
@@ -65,7 +71,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: return109f-b1-integration
+          name: return109f-b2-integration
           path: |
             ${{ runner.temp }}/return109f/transport.log
             ${{ runner.temp }}/return109f/fixture.log
@@ -76,5 +82,6 @@ jobs:
             return109f-assembly.log
             return109f-E-rebuild.log
             return109f-b-audit.log
+            return109f-sweep.log
             return109f-b-evidence/
             lake-manifest.json
