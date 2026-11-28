@@ -26,7 +26,7 @@ need(r['producer']['native_acceptance']==r['independent']['source_regeneration']
 need(r['producer']['sha256']=='4f799b58fe1d84831259bab304967ea8827e948520cd5d8176588b1261a6303f' and r['independent']['sha256']=='01623b178dc00f0fe3f98b18a089c26f495276c93efc2b4e409efe658f6072a8','evidence pins')
 need(r['checkpoint_gate']=='NOT_APPLICABLE_TO_NEW_SOURCE_REPLAY_CONTRACT' and r['universal_dispatch']=='HELD','scope')
 l=json.loads(raw);need(census(l)==[6337,30427,1498,7567],'prior')
-ids=r['slots'];need(ids==[s['index'] for s in l['slots'] if s['scheduled_batch']==26 and s['certified_group'] is None] and len(ids)==len(set(ids))==114 and sum(l['slots'][i]['rows'] for i in ids)==594,'partition')
+ids=r['slots'];need(ids==[s['index'] for s in l['slots'] if s['scheduled_batch']==27 and s['certified_group'] is None] and len(ids)==len(set(ids))==114 and sum(l['slots'][i]['rows'] for i in ids)==594,'partition')
 l['archives']['nf618-batch27-native-source-evidence']=r['producer']['sha256']
 l['archives']['nf618-batch27-independent-replay']=r['independent']['sha256']
 l['groups'].append(dict(group='batch27',run=r['producer']['run'],tables=114,rows=594,audit_targets=1270,manifest_sha256=r['manifest_sha256'],evidence_sha256=r['producer']['sha256'],custody_contract='W02-source-replay-v1',independent_replay_sha256=r['independent']['sha256']))
