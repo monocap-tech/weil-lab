@@ -1,0 +1,7 @@
+# V10B80 — integral representation of the Archimedean symbol
+
+Accepted V10B79 +137, parent 8db078785e7fb962bcfaae246dc062e0e975c9fa. First link of the open literal attachment: V10B78a proves the operator pairing for the spectral symbol V10B8e.gammaSymbol, while the V10B19 pilot computes with a physical translation-difference integral. V10B80a states the Fourier side of that identification: digamma(z)+gamma as an integral over (0,inf) for 0<re z with z in the integer complement, and gammaSymbol u = -gamma - log pi + integral of (2 exp(-2r) - 2 exp(-r/2) cos(2 pi u r))/(1-exp(-2r)), with integrability stated separately. 17 candidate theorems. Suppliers: V10B77a quarter_not_integer, the pinned Zeta23 digamma series, Mathlib 5ed2965256430c3649e86755f9576b54eca72435.
+
+Not proved here: the physical action identity (inverse Fourier of gammaSymbol F_j equals the translation integral), carrier or moment attachment, any matrix entry, A/R certification, positivity, first crossing. Prime-zero, Bochner-chain and Taylor suspensions, original V10B19 provenance, W consumption prohibition unchanged. Phase IV adoption 0.
+
+Pre-submission review (self, not independent): theorem set equals print set (17); no sorry or axiom declaration; lemma names and signatures read at the pinned Mathlib sources; both integral identities checked numerically in floating point at sample points (differences about 5e-12), which is not a proof. Not compiled locally.
