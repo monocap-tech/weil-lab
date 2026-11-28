@@ -1,2 +1,2 @@
-# NF618 Batch30 native production
-Parent Batch29 admission ebd25775df7579861cbacdd6302a0f5de6292dce. Qualification custody b898ab620c6d2fc00cd20ab6551453f1c42a10db. 112 tables, 610 rows, 26 reduced phase pairs, +4 guard digits, 1279 strict targets, 162 expected modules. Reuse successful Batch29 generator including common real endpoint proofs, though all demanded slots have h=0. Native evidence only; independent admission separate; universal dispatch held.
+# NF618 Batch31 native production
+Parent Batch30 admission 6029b5914678b292d570bd55ee953e838be9a6f7. Qualification custody 3f675f6cb08bc57aec15e4afa6cd0370624730fb. 117 tables, 604 rows, 27 reduced phase pairs, +4 guard digits, 1302 strict targets, 169 expected modules. Reuse successful generator including common real endpoint proofs, though all demanded slots have h=0. Native evidence only; independent admission separate; universal dispatch held.

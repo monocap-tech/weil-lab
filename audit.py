@@ -1,11 +1,11 @@
 import json,re,sys,hashlib
 from pathlib import Path
 p=Path(sys.argv[1]);raw=(p/'manifest.json').read_bytes();m=json.loads(raw);targets=set(m['theorems'])
-assert len(m['tables'])==112 and sum(t['rows'] for t in m['tables'])==610
-assert len(targets)==len(m['theorems'])==1279
-assert len(m['files'])==162
+assert len(m['tables'])==117 and sum(t['rows'] for t in m['tables'])==604
+assert len(targets)==len(m['theorems'])==1302
+assert len(m['files'])==169
 assert all(hashlib.sha256((p/n).read_bytes()).hexdigest()==h for n,h in m['files'].items())
-s=(p/'batch30-axioms.log').read_text();found={}
+s=(p/'batch31-axioms.log').read_text();found={}
 for n,ax in re.findall(r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]",s):
     if n in targets:
         assert n not in found
@@ -17,5 +17,5 @@ for n in re.findall(r"'WeilDefect\.(\w+)' does not depend on any axioms",s):
 assert set(found)==targets,(len(found),len(targets),sorted(targets-set(found)))
 assert all(set(x)<={'propext','Classical.choice','Quot.sound'} for x in found.values())
 assert all(t['concrete'] in found for t in m['tables'])
-(p/'batch30-audit.json').write_text(json.dumps({'scope':'native evidence only; independent admission pending','manifest_sha256':hashlib.sha256(raw).hexdigest(),'tables':112,'rows':610,'theorems':found},indent=2)+'\n')
-print('Strict Batch30 native audit PASS',len(found), '112 tables 610 rows')
+(p/'batch31-audit.json').write_text(json.dumps({'scope':'native evidence only; independent admission pending','manifest_sha256':hashlib.sha256(raw).hexdigest(),'tables':117,'rows':604,'theorems':found},indent=2)+'\n')
+print('Strict Batch31 native audit PASS',len(found), '117 tables 604 rows')
