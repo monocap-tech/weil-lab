@@ -1,8 +1,8 @@
-name: NF618 W02 independent Batch28 admission replay
+name: NF618 W02 independent Batch29 admission replay
 on:
   push:
-    branches: [research/nf618-w02-batch28-admission]
-    paths: ['.github/workflows/nf618-w02-batch28-admission.yml']
+    branches: [research/nf618-w02-batch29-admission]
+    paths: ['.github/workflows/nf618-w02-batch29-admission.yml']
 permissions:
   contents: read
   actions: read
@@ -14,12 +14,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: 448057a0fcc0a83894b1cabe7e21b2a4280eb10e
+          ref: bf4095e74cd2626a5b1b2a2759b4a63da283dc8c
           path: producer
-          sparse-checkout: custody/run_46170928647-attempt_1
+          sparse-checkout: custody/run_46175891646-attempt_1
       - uses: actions/checkout@v4
         with:
-          ref: 32a6e4e55fc6d210bd0cb57344066126b0f9d46a
+          ref: 86e2d6b854f944a3bedb1def7036e41f9aab2cc7
           path: candidate
           sparse-checkout: |
             generate.py
@@ -31,16 +31,16 @@ jobs:
             audit.py
             release.json
             parent-admission.json
-            Batch28Plan.json
+            Batch29Plan.json
             FrequencyDecomposition.json
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4
         with:
-          ref: 2e35f71c10cca4ed6ace49b46309c98b2d85301f
+          ref: 32576be2a8074103b64e88eaca9be0016fa28fc0
           path: research
           sparse-checkout: |
-            notes/provisional/NF618CertifiedSlotLedgerBatch27.json
-            notes/provisional/NF618Batch28Plan.json
+            notes/provisional/NF618CertifiedSlotLedgerBatch28.json
+            notes/provisional/NF618Batch29Plan.json
             notes/provisional/NF618W02RootAttachment/FrequencyDecomposition.json
             scripts/verify_nf620_physical_key_tables.py
           sparse-checkout-cone-mode: false
@@ -64,19 +64,19 @@ jobs:
           set -euo pipefail
           mkdir evidence
           cp preflight.py regenerate.py README.md evidence/
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46170928647" > evidence/run.json
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46170928647/jobs" > evidence/jobs.json
-          cp producer/custody/run_46170928647-attempt_1/metadata.json evidence/metadata.json
-          cp producer/custody/run_46170928647-attempt_1/status.txt evidence/producer-status.txt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46175891646" > evidence/run.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46175891646/jobs" > evidence/jobs.json
+          cp producer/custody/run_46175891646-attempt_1/metadata.json evidence/metadata.json
+          cp producer/custody/run_46175891646-attempt_1/status.txt evidence/producer-status.txt
           python3 regenerate.py 2>&1 | tee evidence/regeneration.log
       - name: Independently verify actual bank attachments and strict audit
         run: |
           set -euo pipefail
-          python3 preflight.py --evidence producer/custody/run_46170928647-attempt_1/evidence.zip --payload payload.zip --ledger research/notes/provisional/NF618CertifiedSlotLedgerBatch27.json --plan research/notes/provisional/NF618Batch28Plan.json --release candidate/release.json --run evidence/run.json --jobs evidence/jobs.json --metadata evidence/metadata.json --generator candidate/generate.py --out evidence/admission-preflight.json 2>&1 | tee evidence/admission.log
+          python3 preflight.py --evidence producer/custody/run_46175891646-attempt_1/evidence.zip --payload payload.zip --ledger research/notes/provisional/NF618CertifiedSlotLedgerBatch28.json --plan research/notes/provisional/NF618Batch29Plan.json --release candidate/release.json --run evidence/run.json --jobs evidence/jobs.json --metadata evidence/metadata.json --generator candidate/generate.py --out evidence/admission-preflight.json 2>&1 | tee evidence/admission.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: nf618-w02-batch28-admission
+          name: nf618-w02-batch29-admission
           path: evidence/
           if-no-files-found: error
   custody:
@@ -89,7 +89,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: research/nf618-w02-batch28-admission
+          ref: research/nf618-w02-batch29-admission
       - name: Preserve independent replay
         env:
           GH_TOKEN: ${{ github.token }}
@@ -99,7 +99,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           d="custody/run_$GITHUB_RUN_ID-attempt_$GITHUB_RUN_ATTEMPT"
           mkdir -p "$d"
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="nf618-w02-batch28-admission" and .expired==false)] | if length==1 then .[0] else error("missing evidence") end' > "$d/metadata.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="nf618-w02-batch29-admission" and .expired==false)] | if length==1 then .[0] else error("missing evidence") end' > "$d/metadata.json"
           id=$(jq -er .id "$d/metadata.json")
           hash=$(jq -er '.digest | sub("^sha256:";"")' "$d/metadata.json")
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$d/evidence.zip"
@@ -109,12 +109,12 @@ jobs:
             unzip -p "$d/evidence.zip" admission-preflight.json > "$d/admission-preflight.json"
             unzip -p "$d/evidence.zip" regeneration.json > "$d/regeneration.json"
           fi
-          printf 'independent_replay=%s\nhead=Batch27\nnew_admissions=0\nuniversal_hold=unchanged\n' "$RESULT" > "$d/status.txt"
+          printf 'independent_replay=%s\nhead=Batch28\nnew_admissions=0\nuniversal_hold=unchanged\n' "$RESULT" > "$d/status.txt"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$d"
-          git commit -m 'NF618 preserve independent Batch28 admission replay [skip ci]'
-          git push origin "HEAD:refs/heads/research/nf618-w02-batch28-admission"
-          git fetch --no-tags origin "research/nf618-w02-batch28-admission"
+          git commit -m 'NF618 preserve independent Batch29 admission replay [skip ci]'
+          git push origin "HEAD:refs/heads/research/nf618-w02-batch29-admission"
+          git fetch --no-tags origin "research/nf618-w02-batch29-admission"
           test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
           test "$(git show "FETCH_HEAD:$d/evidence.zip" | sha256sum | cut -d' ' -f1)" = "$hash"
