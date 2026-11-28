@@ -1,4 +1,4 @@
-name: RETURN109-F-C2 dilation repair
+name: RETURN109-F-C3 convergence repair
 on:
   push:
     branches: [research/return108s-kernel-core]
@@ -17,7 +17,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object research/return109f/transport.py)" = 5f81a04d579de663284247b5b31d7c6a2a52ffb0
+          test "$(git hash-object research/return109f/transport.py)" = 857a51a5277e30941749e58a830a5be409891c22
           cp -r research/return109f "$RUNNER_TEMP/return109f"
           F="$RUNNER_TEMP/return109f"
           python3 "$F/transport.py" research/return108w/assemble_closure.py "$F/assembled.py" "$F/plan.json" 2>&1 | tee "$F/transport.log"
@@ -71,7 +71,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: return109f-c2-integration
+          name: return109f-c3-integration
           path: |
             ${{ runner.temp }}/return109f/transport.log
             ${{ runner.temp }}/return109f/fixture.log
