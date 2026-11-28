@@ -1,0 +1,2 @@
+# Raw residual 01
+Cardinal02 native 9/9 and remote custody PASS at 8eb22ec393c39a4d8e2524cc94691052c617e51b. Actual ambient multiplier plus both crossed pole columns, physical adjoint, literal 665 cell annihilation and exterior annihilation, exact projected pairing and norm bound. Scalar 17 route first; weighted reciprocal refinement not asserted. No numerical bank or sign. 77 overlays, 41 refs, 39 generated F08, six named audits. Archive runner-verified, not independently downloaded. Native pending.
