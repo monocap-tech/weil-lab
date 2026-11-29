@@ -1,0 +1,181 @@
+"""Generate the V10B97 integer data and check modules; every check is also
+evaluated here in exact arithmetic before any file is written."""
+import re, sys, math, json
+from fractions import Fraction as F
+from math import comb, factorial, gcd
+root='/home/claude/work/wl-recon/WeilDefect/MasterRecon/'
+bsrc=open(root+'V10B45a.lean').read()
+bt=bsrc.split('def trialBank : List (List ℤ) := [')[1].split('\ndef v ')[0]
+bank=[[int(x.strip().strip('()')) for x in row.split(',')] for row in re.findall(r'\[([^\[\]]*)\]',bt)]
+assert len(bank)==16 and all(len(r)==160 for r in bank)
+q=re.findall(r'\(\((-?\d+) : ℤ\), (\d+)\)',open(root+'V10B96a.lean').read())
+q=[(int(a),int(b)) for a,b in q]; assert len(q)==29
+D=2**48
+def lcm(a,b): return a*b//gcd(a,b)
+def addL(a,b):
+    n=max(len(a),len(b)); return [(a[i] if i<len(a) else 0)+(b[i] if i<len(b) else 0) for i in range(n)]
+negL=lambda a:[-x for x in a]
+smulL=lambda s,a:[s*x for x in a]
+mulL=lambda a,b:[x*y for x,y in zip(a,b)]
+dotL=lambda a,b:sum(x*y for x,y in zip(a,b))
+def compL(a):
+    acc=[]
+    for c in reversed(a):
+        acc=addL([c],addL(acc,[0]+negL(acc)))
+    return acc
+def kernL(T,p):
+    acc=[]
+    for t in reversed(T): acc=[0]+addL(mulL(t,p),acc)
+    return acc
+def contractL(a,mom,n): return [dotL(a,mom[i:]) for i in range(n)]
+def legL(n):
+    c=1; out=[]
+    for k in range(n+1):
+        out.append(c); num=c*(-((n-k)*(n+k+1))); assert num%((k+1)**2)==0; c=num//((k+1)**2)
+    return out
+def pilotL(j):
+    acc=[]
+    for k in reversed(range(160)):
+        c=bank[j][k]; acc=addL(smulL(c if k%2==0 else -c,legL(k)),acc)
+    return acc
+H=[F(0)]
+for k in range(1,161): H.append(H[-1]+F(1,k))
+c0=F(-17219455,10**7)
+tc=[]
+for i in range(29):
+    row=[F(1,(i+1)*2**(i+1))]
+    for n in range(159): row.append(row[-1]*(n+1)/(i+n+2))
+    tc.append(row)
+Tq=[[F(q[i][0],q[i][1])*tc[i][n] for n in range(160)] for i in range(29)]
+S=10**7
+for h in H[:160]: S=lcm(S,(h/2).denominator)
+for row in Tq:
+    for t in row: S=lcm(S,t.denominator)
+L=1
+for k in range(1,351): L=lcm(L,k)
+sc=int(S*c0); sh=[int(S*H[k]/2) for k in range(160)]
+T=[[int(S*t) for t in row] for row in Tq]
+assert all(F(T[i][0])*q[i][1]*(i+1)*2**(i+1)==S*q[i][0] for i in range(29))
+mom1=[L//(k+1) for k in range(350)]; mom2=[L*L//(k+1)**2 for k in range(320)]
+expP=[9327679927,2331919982,291489996,24290840,1518160,75936,3136,128]
+expM=[11976978105,-2994244526,374280564,-31190040,1949360,-97440,4032,-128]
+E=10569646080
+eP=contractL(expP,mom1,160); eM=contractL(expM,mom1,160)
+cols=[]
+for j in range(16):
+    p=pilotL(j); assert len(p)==160; r=compL(p)
+    cols.append(dict(p=p,r=r,lw=contractL(p,mom2,160),lr=contractL(r,mom2,160),gm=contractL(p,mom1,160),
+                     mp=dotL(p,eP),mm=dotL(p,eM)))
+rows=[]; GM=[]
+for i in range(16):
+    p,r=cols[i]['p'],cols[i]['r']
+    h1=mulL(sh,p); h2=mulL(sh,r); ch2=compL(h2); k1=kernL(T,p); k2=kernL(T,r); ck2=compL(k2)
+    A=addL(smulL(sc,p),addL(h1,addL(ch2,negL(addL(k1,ck2))))); w=contractL(A,mom1,160)
+    a=[];
+    for j in range(16):
+        cj=cols[j]
+        rowv=2*L*dotL(w,cj['p'])+S*(dotL(cols[i]['lw'],cj['p'])+dotL(cols[i]['lr'],cj['r']))
+        M=cols[i]['mm']*cj['mp']+cols[i]['mp']*cj['mm']
+        num=E*E*rowv+S*M; Q=4*S*L*L*E*E*D*D
+        aij=(num*2**41//Q+1)//2
+        g=dotL(cj['p'],cols[i]['gm'])
+        assert abs(num*2**40-aij*Q)<=2**10*Q, (i,j); GM.append(abs(g)/(L*D*D)); assert abs(g)<=2*L*D*D
+        a.append(aij)
+    rows.append(dict(h1=h1,h2=h2,ch2=ch2,k1=k1,k2=k2,ck2=ck2,A=A,w=w,a=a))
+Am=[[rows[i]['a'][j]/2**40 for j in range(16)] for i in range(16)]
+import os, pickle
+if os.path.exists('/home/claude/work/trial/brute.pkl'):   # optional cross-check against an earlier independent evaluation
+    _,_,_,Ap,_,_=pickle.load(open('/home/claude/work/trial/brute.pkl','rb'))
+    print('max |certified centre - earlier exact value|',max(abs(Am[i][j]-float(Ap[i][j])) for i in range(16) for j in range(16)))
+M=[[Am[i][j]-(0.01 if i==j else 0) for j in range(16)] for i in range(16)]
+piv=[]
+for k in range(16):
+    piv.append(M[k][k])
+    for i in range(k+1,16):
+        for j in range(k+1,16): M[i][j]-=M[i][k]*M[k][j]/M[k][k]
+print('min pivot of centres - I/100:',min(piv),'digits S',len(str(S)),'L',len(str(L)))
+def lit(x): return str(x) if x>=0 else f'({x})'
+def lst(xs): return '['+', '.join(map(lit,xs))+']'
+def ml(xss): return '['+',\n  '.join(map(lst,xss))+']'
+NS='WeilDefect.MasterRecon.'
+def module(name,imports,doc,body,thms):
+    s=''.join(f'import {NS}{m}\n' for m in imports)+f'\n/-! {doc} -/\n'
+    s+='set_option maxRecDepth 100000\nset_option maxHeartbeats 0\n'
+    s+=f'namespace {NS}{name}\n'+body+f'\nend {NS}{name}\n\n'
+    s+=''.join(f'#print axioms {NS}{name}.{t}\n' for t in thms)
+    open(root+name+'.lean','w').write(s); return len(s)
+def dl(n,v): return f'def {n} : List ℤ := {lst(v)}\n'
+def di(n,v): return f'def {n} : ℤ := {lit(v)}\n'
+GEN='Generated by verification/master_recon/v10b97_gen.py. '
+# data
+body='open V10B96a (Tables)\n'
+body+=di('S',S)+di('L',L)+di('sc',sc)+dl('sh',sh)+f'def T : List (List ℤ) := {ml(T)}\n'+dl('mom1',mom1)+dl('mom2',mom2)
+body+=dl('eP',eP)+dl('eM',eM)
+body+='def t : Tables := ⟨S, L, sc, sh, T, mom1, mom2⟩\n'
+size=module('V10B97d',['V10B96a'],GEN+'Shared integer tables. Data only.',body,[])
+print('V10B97d bytes',size)
+for j in range(16):
+    c=cols[j]
+    body=''.join(dl(f'{k}',c[k]) for k in ['p','r','lw','lr','gm'])+di('mp',c['mp'])+di('mm',c['mm'])
+    module(f'V10B97v{j:02d}',['V10B97d'],GEN+f'Literal data of pilot column {j}. Data only.',body,[])
+module('V10B97t',['V10B97d'],GEN+'Kernel check of the shared tables.','''open V10B95a (contractL)
+open V10B96a (tablesOK expPlus expMinus)
+open V10B97d
+
+theorem tables_ok : tablesOK t = true := by decide +kernel
+''',['tables_ok'])
+for j in range(16):
+    v=f'V10B97v{j:02d}'
+    body=f'''open V10B95a (contractL dotL)
+open V10B96a (columnOK expPlus expMinus)
+open V10B97d
+open {v}
+
+theorem column_ok : columnOK {j} p r = true := by decide +kernel
+theorem lw_eq : contractL p mom2 160 = lw := by decide +kernel
+theorem lr_eq : contractL r mom2 160 = lr := by decide +kernel
+theorem gm_eq : contractL p mom1 160 = gm := by decide +kernel
+theorem mp_eq : dotL p (contractL expPlus mom1 160) = mp := by
+  have h : contractL expPlus mom1 160 = eP := by decide +kernel
+  rw [h]
+  decide +kernel
+theorem mm_eq : dotL p (contractL expMinus mom1 160) = mm := by
+  have h : contractL expMinus mom1 160 = eM := by decide +kernel
+  rw [h]
+  decide +kernel
+'''
+    module(f'V10B97c{j:02d}',[v],GEN+f'Kernel checks of the data of pilot column {j}.',body,
+           ['column_ok','lw_eq','lr_eq','gm_eq','mp_eq','mm_eq'])
+cn=lambda j:f'V10B97v{j:02d}'
+for i in range(16):
+    rw=rows[i]; me=cn(i)
+    body='''open V10B95a (addL negL smulL mulL dotL compL kernL contractL)
+open V10B96a (actionL rowW entryL closeOK expScale)
+open V10B97d
+'''
+    body+=''.join(dl(k,rw[k]) for k in ['h1','h2','ch2','k1','k2','ck2','A','w'])+dl('a',rw['a'])
+    body+=f'''
+theorem h1_eq : mulL sh {me}.p = h1 := by decide +kernel
+theorem h2_eq : mulL sh {me}.r = h2 := by decide +kernel
+theorem ch2_eq : compL h2 = ch2 := by decide +kernel
+theorem k1_eq : kernL T {me}.p = k1 := by decide +kernel
+theorem k2_eq : kernL T {me}.r = k2 := by decide +kernel
+theorem ck2_eq : compL k2 = ck2 := by decide +kernel
+theorem A_eq : addL (smulL sc {me}.p) (addL h1 (addL ch2 (negL (addL k1 ck2)))) = A := by
+  decide +kernel
+theorem w_eq : contractL A mom1 160 = w := by decide +kernel
+theorem rowW_eq : rowW sc sh T mom1 {me}.p {me}.r = w := by
+  unfold rowW actionL
+  rw [h1_eq, h2_eq, ch2_eq, k1_eq, k2_eq, ck2_eq, A_eq, w_eq]
+'''
+    thms=['h1_eq','h2_eq','ch2_eq','k1_eq','k2_eq','ck2_eq','A_eq','w_eq','rowW_eq']
+    for j in range(16):
+        o=cn(j)
+        body+=f'''theorem close{j:02d} : closeOK {lit(rw['a'][j])} expScale S L (V10B45a.denom : ℤ)
+    (entryL S L w {me}.lw {me}.lr {o}.p {o}.r)
+    {me}.mm {o}.mp {me}.mp {o}.mm (dotL {o}.p {me}.gm) = true := by decide +kernel
+'''
+        thms.append(f'close{j:02d}')
+    module(f'V10B97r{i:02d}',[cn(j) for j in range(16)],GEN+f'Kernel computation of pilot matrix row {i}.',body,thms)
+import shutil; shutil.copy(__file__,'/home/claude/work/wl-recon/verification/master_recon/v10b97_gen.py')
+json.dump(dict(denominator=2**40,centres=[r['a'] for r in rows]),open('/home/claude/work/p97/centres.json','w'))
