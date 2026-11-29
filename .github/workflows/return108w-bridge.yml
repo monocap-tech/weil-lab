@@ -1,4 +1,4 @@
-name: RETURN109-J strict continuation
+name: RETURN109-K signed radical
 on:
   push:
     branches: [research/return108s-kernel-core]
@@ -19,8 +19,8 @@ jobs:
           set -euo pipefail
           test "$(git hash-object research/return109f/transport.py)" = a15351f3878a1a46600b8b22e8985f56f70420ac
           cp -r research/return109f "$RUNNER_TEMP/return109f"
-          cp -r research/return109j "$RUNNER_TEMP/return109j"
-          test "$(git hash-object "$RUNNER_TEMP/return109j/audit_j.py")" = bfd47e6cc78998c88d3f0097e0c929d5b4a881ef
+          cp -r research/return109k "$RUNNER_TEMP/return109k"
+          test "$(git hash-object "$RUNNER_TEMP/return109k/audit_k.py")" = fb54db5e0b935e7a5e5a95503647227225321321
           F="$RUNNER_TEMP/return109f"
           python3 "$F/transport.py" research/return108w/assemble_closure.py "$F/assembled.py" "$F/plan.json" 2>&1 | tee "$F/transport.log"
           python3 "$F/test_f6r.py" 2>&1 | tee "$F/fixture.log"
@@ -57,16 +57,16 @@ jobs:
         run: |
           set -euo pipefail
           lake build WeilDefect.MasterReturn.LogCarrierBoundedAnalysis 2>&1 | tee return109f-E-rebuild.log
-      - name: J strict continuation named audit
+      - name: K signed radical named audit
         shell: bash
         run: |
           set -euo pipefail
-          python3 "$RUNNER_TEMP/return109j/audit_j.py" "$RUNNER_TEMP/return109j" return109j-evidence 2>&1 | tee return109j-audit.log
+          python3 "$RUNNER_TEMP/return109k/audit_k.py" "$RUNNER_TEMP/return109k" return109k-evidence 2>&1 | tee return109k-audit.log
       - name: Preserve verification evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: return109j-strict-continuation
+          name: return109k-signed-radical
           path: |
             ${{ runner.temp }}/return109f/transport.log
             ${{ runner.temp }}/return109f/fixture.log
@@ -76,6 +76,6 @@ jobs:
             return109f-closure.json
             return109f-assembly.log
             return109f-E-rebuild.log
-            return109j-audit.log
-            return109j-evidence/
+            return109k-audit.log
+            return109k-evidence/
             lake-manifest.json
