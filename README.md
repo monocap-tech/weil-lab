@@ -1,2 +1,2 @@
-# NF618 W02 Batch33 independent replay
-Authenticate Batch33 native evidence, replay source generation from frozen inputs, verify exact 120 tables, 516 rows, 166 modules, 128 guard pi files and 1213 audit targets. No ledger promotion; universal dispatch held.
+# NF618 W02 Batch34 independent replay
+Authenticate native evidence and regenerate 168 modules and 128 guard pi files from frozen inputs. Verify 122 tables, 574 rows, 1289 audit targets. No ledger promotion; universal dispatch held.
