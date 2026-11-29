@@ -1,0 +1,32 @@
+{
+  "source": "978b7cec20866306b7ee74769c6556f3e726de0d",
+  "run": 46208459612,
+  "job": 141176463641,
+  "blob": "b7a55616663fdb0eabcd8e1695d0bd73cccc7637",
+  "names": [
+    "WeilDefect.MasterRecon.V10B85a.divisor_cast",
+    "WeilDefect.MasterRecon.V10B85a.eval_trial",
+    "WeilDefect.MasterRecon.V10B85a.arch_load_ae",
+    "WeilDefect.MasterRecon.V10B85a.pole_load_ae",
+    "WeilDefect.MasterRecon.V10B85a.load_ae",
+    "WeilDefect.MasterRecon.V10B85a.support_window",
+    "WeilDefect.MasterRecon.V10B85a.entry_integral"
+  ],
+  "output": [
+    "2026-11-29T00:58:44.7897275Z 'WeilDefect.MasterRecon.V10B85a.divisor_cast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:58:44.7898609Z 'WeilDefect.MasterRecon.V10B85a.eval_trial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:58:44.7899669Z 'WeilDefect.MasterRecon.V10B85a.arch_load_ae' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:58:44.7900707Z 'WeilDefect.MasterRecon.V10B85a.pole_load_ae' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:58:44.7901750Z 'WeilDefect.MasterRecon.V10B85a.load_ae' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:58:44.7902784Z 'WeilDefect.MasterRecon.V10B85a.support_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:58:44.7903858Z 'WeilDefect.MasterRecon.V10B85a.entry_integral' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "pass": "2026-11-29T00:58:45.0681942Z V10B85a: strict axiom audit PASS (7 declarations)",
+  "artifacts": [
+    {
+      "digest": "sha256:5bf716d220a54aee2a87999d9b2235d5edc9b0d90006af35592241a669b9faa6",
+      "id": 15288549574,
+      "size": 13893
+    }
+  ]
+}
