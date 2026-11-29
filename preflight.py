@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Independent W02 Batch34 admission preflight. Does NOT promote the ledger.
+"""Independent W02 Batch35 admission preflight. Does NOT promote the ledger.
 
 Inputs: immutable producer evidence ZIP, original NF690 payload ZIP, pinned
-Batch33 ledger, frozen Batch34 plan, release, GitHub run/jobs/metadata JSON
+Batch34 ledger, frozen Batch35 plan, release, GitHub run/jobs/metadata JSON
 retrieved independently, and exact pinned generator bytes. A successful
 producer plus this check is necessary; durable source/environment replay
 and explicit verified ledger commit remain separate.
@@ -42,37 +42,37 @@ def main():
     for k in ('evidence','payload','ledger','plan','release','run','jobs','metadata','generator','out'):
         p.add_argument('--'+k,type=Path,required=True)
     a=p.parse_args()
-    parent=read(a.ledger,'341a9453adf78b95ada00c5fc9a364feadc72e4a36b5f66e18e9e97ffc941d3c')
-    l=json.loads(parent);need(census(l)==[7131,34487,704,3507],'parent standing')
-    plan=read(a.plan,'13779bc42890a26753671b22422167879b75e482',True)
-    release=json.loads(read(a.release,'bc8eaa60817da0d62a68f866b3cd9f0bab4a0237',True))
+    parent=read(a.ledger,'5b2786d4e784e4085ac8fb235653dd223b302bcd52af2e0e2d679faed568eee6')
+    l=json.loads(parent);need(census(l)==[7253,35061,582,2933],'parent standing')
+    plan=read(a.plan,'5545a73f50560aa469265a7c66691d117d6f45b7',True)
+    release=json.loads(read(a.release,'0522fa2a23e90b96982806f222605e145f05d44e',True))
     need(release['allow_native_batches_25_39'] and not release['allow_dependent_universal_dispatch'],'scope')
     need(release['current_ledger']['sha256']==H(parent),'released parent ledger')
-    plan=json.loads(plan);need(plan['batch']==34,'batch identity');ids=sorted(i for g in plan['groups'] for i,_ in g['slots'])
-    need(len(ids)==len(set(ids))==122 and plan['rows']==574,'frozen demand')
-    need(ids==[s['index'] for s in l['slots'] if s['scheduled_batch']==34 and s['certified_group'] is None],'parent slot partition')
+    plan=json.loads(plan);need(plan['batch']==35,'batch identity');ids=sorted(i for g in plan['groups'] for i,_ in g['slots'])
+    need(len(ids)==len(set(ids))==121 and plan['rows']==572,'frozen demand')
+    need(ids==[s['index'] for s in l['slots'] if s['scheduled_batch']==35 and s['certified_group'] is None],'parent slot partition')
     run=json.loads(a.run.read_bytes());jobs=json.loads(a.jobs.read_bytes());md=json.loads(a.metadata.read_bytes())
-    need(run['id']==46204631858 and run['head_sha']=='02f5271b9ae0ba97ffec8faa49db51fd80805f05' and run['status']=='completed' and run['conclusion']=='success','producer result')
-    need(run['head_branch']=='formalization/nf618-w02-batch34','producer branch')
+    need(run['id']==46217370728 and run['head_sha']=='b64b9c42a0d09a21013457f4eaa8433c568ef15a' and run['status']=='completed' and run['conclusion']=='success','producer result')
+    need(run['head_branch']=='formalization/nf618-w02-batch35','producer branch')
     need({j['name']:j['conclusion'] for j in jobs['jobs']}=={'replay':'success','custody':'success'},'producer and custody jobs')
-    need(md['workflow_run']['id']==run['id'] and md['workflow_run']['head_sha']==run['head_sha'] and md['name']=='nf618-w02-batch34','artifact association')
+    need(md['workflow_run']['id']==run['id'] and md['workflow_run']['head_sha']==run['head_sha'] and md['name']=='nf618-w02-batch35','artifact association')
     ed=md['digest'].removeprefix('sha256:');need(len(ed)==64,'artifact digest')
     need(a.evidence.stat().st_size==md['size_in_bytes'],'artifact size')
-    gen=read(a.generator,'9ad96e406ed46f1a9e56e081c9775b4536f7364b',True)
+    gen=read(a.generator,'c8fe505b7864ca4f2e12a8614ed09ad5b3e28888',True)
     with opened(a.evidence,ed) as e,opened(a.payload,'2327fbf952d4894c9f28f81cad9e94d226c93131d9ef2fafa14c35f482211b70') as z:
         need(e.read('generate.py')==gen,'producer generator binding')
         raw=z.read('manifest.json');need(H(raw)=='8d064584205c62907a397ebc854630a5481a675923648dcdcb7c4051af218bf7','original manifest')
         bank=json.loads(raw);chashes={f['file']:f['sha256'] for f in bank['files']}
-        raw=e.read('manifest.json');m=json.loads(raw);audit=json.loads(e.read('batch34-audit.json'))
-        need(m['plan_blob']=='13779bc42890a26753671b22422167879b75e482','new manifest demand binding')
+        raw=e.read('manifest.json');m=json.loads(raw);audit=json.loads(e.read('batch35-audit.json'))
+        need(m['plan_blob']=='5545a73f50560aa469265a7c66691d117d6f45b7','new manifest demand binding')
         need(sorted(t['slot'] for t in m['tables'])==ids,'exact new slot set')
-        files=m['files'];need(len(files)==168 and all(H(e.read(n))==v for n,v in files.items()),'new source inventory')
+        files=m['files'];need(len(files)==170 and all(H(e.read(n))==v for n,v in files.items()),'new source inventory')
         fp=H('\n'.join(f'{n}:{h}' for n,h in sorted(files.items())).encode())
         need(fp==m['source_fingerprint'] and fp!=plan['reflexive_fingerprint'],'new fingerprint, not historical')
-        targets=set(m['theorems']);need(len(targets)==len(m['theorems'])==1289,'strict targets')
-        need(audit['manifest_sha256']==H(raw) and set(audit['theorems'])==targets and (audit['tables'],audit['rows'])==(122,574),'audit binding')
+        targets=set(m['theorems']);need(len(targets)==len(m['theorems'])==1282,'strict targets')
+        need(audit['manifest_sha256']==H(raw) and set(audit['theorems'])==targets and (audit['tables'],audit['rows'])==(121,572),'audit binding')
         found={}
-        log=e.read('batch34-axioms.log').decode()
+        log=e.read('batch35-axioms.log').decode()
         for n,ax in re.findall(r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]",log):
             if n in targets:
                 need(n not in found,'duplicate audit');found[n]=[x.strip() for x in ax.split(',') if x.strip()]
@@ -89,7 +89,7 @@ def main():
             need(H(b)==chashes[name]==t['chunk_sha256'],'original chunk hash')
             literal=re.findall(r'#\[\n    (.*?)\n  \]',b.decode(),re.S)[s['offset']]
             need(H(literal.encode())==t['source_row_sha256'],'actual frozen row hash')
-            n=f'nf618B34Slot{i:05d}';need(t['module']==f'Slot{i:05d}.lean' and t['concrete']==n+'Concrete','exact theorem mapping')
+            n=f'nf618B35Slot{i:05d}';need(t['module']==f'Slot{i:05d}.lean' and t['concrete']==n+'Concrete','exact theorem mapping')
             src=e.read(t['module']).decode();h,f=map(Fraction,s['key'])
             table=f'def {n}Table : NF624KeyTable := ⟨⟨({h.numerator}/{h.denominator}:ℚ),({f.numerator}/{f.denominator}:ℚ)⟩, (nf690{s["chunk"]}[{s["offset"]}]?).getD #[]⟩'
             concrete=f'theorem {n}Concrete : neutralNF690TableSound (neutralNF624BankRead nf690OriginalBank {i}) := by'
@@ -97,8 +97,8 @@ def main():
             wanted={n+x for x in ('CacheEq','CacheSound','RowsCheck','Sound','Concrete')}|{n+f'Row{j}' for j in range(t['rows'])}
             need(set(t['targets'])==wanted and wanted<=targets and not actual&wanted,'per-slot named audit')
             actual|=wanted
-        need(len(actual)==1184,'slot audit coverage')
-        need(sum(t['rows'] for t in m['tables'])==574,'row census')
+        need(len(actual)==1177,'slot audit coverage')
+        need(sum(t['rows'] for t in m['tables'])==572,'row census')
         # Check preserved original compiled-bank binding and source equality,
         # including canonical fingerprint and the exact independently recomputed bytes.
         pb=e.read('producer-bank-binding.json');rb=e.read('recomputed-bank-binding.json')
@@ -115,7 +115,7 @@ def main():
         need((hist['keys'],hist['rows'],hist['chunks'])==(7835,37994,490) and len(hist['theorems'])==14 and {'nf691OriginalCoverage','nf691OriginalLookup_eq'}<=set(hist['theorems']) and all(set(v)<={'propext','Classical.choice','Quot.sound'} for v in hist['theorems'].values()),'historical bank audit')
         need(e.read('lean-toolchain').strip()==b'leanprover/lean4:v4.34.0','toolchain')
         manifest_sha=H(raw)
-    result={'scope':'independent evidence/identity preflight; no ledger promotion; fresh replay of source/environment required before admission','batch':34,'producer_run':run['id'],'producer_head':run['head_sha'],'parent_sha256':H(parent),'tables':122,'rows':574,'slots':ids,'audit_targets':len(targets),'source_modules':len(files),'source_fingerprint':fp,'manifest_sha256':manifest_sha,'evidence_sha256':ed,'base_fingerprint':ff,'source_audit_gate':'PASS','new_admissions':0}
+    result={'scope':'independent evidence/identity preflight; no ledger promotion; fresh replay of source/environment required before admission','batch':35,'producer_run':run['id'],'producer_head':run['head_sha'],'parent_sha256':H(parent),'tables':121,'rows':572,'slots':ids,'audit_targets':len(targets),'source_modules':len(files),'source_fingerprint':fp,'manifest_sha256':manifest_sha,'evidence_sha256':ed,'base_fingerprint':ff,'source_audit_gate':'PASS','new_admissions':0}
     a.out.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))
 if __name__=='__main__':main()
