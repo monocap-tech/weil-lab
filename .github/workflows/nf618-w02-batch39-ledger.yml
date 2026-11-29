@@ -1,0 +1,34 @@
+name: NF618 W02 Batch39 cumulative ledger audit
+on:
+  push:
+    branches: [research/nf618-admission-b24]
+    paths: ['.github/workflows/nf618-w02-batch39-ledger.yml']
+permissions:
+  contents: read
+jobs:
+  replay-ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay prior Batch38 ledger mutation
+        run: python3 scripts/local_replay/NF618W02AdvanceBatch38.py
+      - name: Replay exact Batch39 cumulative ledger mutation
+        run: python3 scripts/local_replay/NF618W02AdvanceBatch39.py
+      - name: Verify custody remains held
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('notes/provisional')
+          h=json.loads((p/'NF618CustodyHold.json').read_text())
+          a=json.loads((p/'NF618W02Batch39Admission.json').read_text())
+          assert h['current_ledger']['sha256']==a['result']['sha256']
+          assert h['reported_certified']=={'tables':7835,'rows':37994}
+          l=json.loads((p/'NF618CertifiedSlotLedgerBatch39.json').read_text())
+          assert (l['residual_tables'],l['residual_rows'])==(0,0)
+          assert all(s['certified_group'] is not None for s in l['slots'])
+          assert not h['allow_dependent_universal_dispatch']
+          assert a['universal_dispatch']=='HELD'
+          print('PASS Batch39 custody and universal dispatch hold')
+          PY
