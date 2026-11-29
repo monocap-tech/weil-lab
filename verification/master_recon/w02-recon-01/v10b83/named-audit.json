@@ -1,0 +1,54 @@
+{
+  "source": "2dda3b40e8b2d511d3857aa94689f063c738824f",
+  "run": 46205505208,
+  "job": 141167144699,
+  "blob": "9e1d0e65016f5b449328f6b1584a370befa2ec1d",
+  "names": [
+    "WeilDefect.MasterRecon.V10B83a.wt_tail_le",
+    "WeilDefect.MasterRecon.V10B83a.kernel_mul_le",
+    "WeilDefect.MasterRecon.V10B83a.lip_below",
+    "WeilDefect.MasterRecon.V10B83a.lip_above",
+    "WeilDefect.MasterRecon.V10B83a.half_abs_le",
+    "WeilDefect.MasterRecon.V10B83a.full_abs_le",
+    "WeilDefect.MasterRecon.V10B83a.edge_memLp",
+    "WeilDefect.MasterRecon.V10B83a.bound_memLp",
+    "WeilDefect.MasterRecon.V10B83a.indicator_cast",
+    "WeilDefect.MasterRecon.V10B83a.pair_integrable",
+    "WeilDefect.MasterRecon.V10B83a.pair_value",
+    "WeilDefect.MasterRecon.V10B83a.weak_pointwise",
+    "WeilDefect.MasterRecon.V10B83a.full_measurable",
+    "WeilDefect.MasterRecon.V10B83a.kernel_integrable",
+    "WeilDefect.MasterRecon.V10B83a.restricted_formula",
+    "WeilDefect.MasterRecon.V10B83a.polynomial_bounds",
+    "WeilDefect.MasterRecon.V10B83a.trial_physical",
+    "WeilDefect.MasterRecon.V10B83a.trial_restricted_formula"
+  ],
+  "output": [
+    "2026-11-29T00:21:05.1235104Z 'WeilDefect.MasterRecon.V10B83a.wt_tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1236444Z 'WeilDefect.MasterRecon.V10B83a.kernel_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1237480Z 'WeilDefect.MasterRecon.V10B83a.lip_below' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1238478Z 'WeilDefect.MasterRecon.V10B83a.lip_above' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1239533Z 'WeilDefect.MasterRecon.V10B83a.half_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1240542Z 'WeilDefect.MasterRecon.V10B83a.full_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1241609Z 'WeilDefect.MasterRecon.V10B83a.edge_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1242567Z 'WeilDefect.MasterRecon.V10B83a.bound_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1243586Z 'WeilDefect.MasterRecon.V10B83a.indicator_cast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1244559Z 'WeilDefect.MasterRecon.V10B83a.pair_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1245461Z 'WeilDefect.MasterRecon.V10B83a.pair_value' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1246532Z 'WeilDefect.MasterRecon.V10B83a.weak_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1247481Z 'WeilDefect.MasterRecon.V10B83a.full_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1248507Z 'WeilDefect.MasterRecon.V10B83a.kernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1249534Z 'WeilDefect.MasterRecon.V10B83a.restricted_formula' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1250504Z 'WeilDefect.MasterRecon.V10B83a.polynomial_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1251478Z 'WeilDefect.MasterRecon.V10B83a.trial_physical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:21:05.1252449Z 'WeilDefect.MasterRecon.V10B83a.trial_restricted_formula' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "pass": "2026-11-29T00:21:05.3316620Z V10B83a: strict axiom audit PASS (18 declarations)",
+  "artifacts": [
+    {
+      "digest": "sha256:dd8c23d068c23fb2e7fcd46a7ad39bc85c629f29bd44c5d722c70ea3f65fd34d",
+      "id": 15287651942,
+      "size": 13815
+    }
+  ]
+}
