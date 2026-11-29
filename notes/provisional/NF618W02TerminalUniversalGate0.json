@@ -1,0 +1,67 @@
+{
+  "schema": "NF618-W02-terminal-universal-gate0-v1",
+  "scope": "Read-only routing reconciliation and prospective Gate 0; no universal proof generation, dispatch, hold release or mathematical promotion.",
+  "parent": "c13dbf732ae025c25da3e25f7359b066d1617cc6",
+  "authority": {
+    "amendment": "monocap-tech/canonical-return@d4e482f2f616112dca11f6d8fd803a3dffb5a80c:research/regroup-001/W02_CONTINUATION_AMENDMENT.md",
+    "release_blob": "96419ef84f626700d708524f24a65aad4b8e824b",
+    "named_hold": "Dependent universal dispatch remains prohibited until separately authorized.",
+    "owner_instruction": "next",
+    "interpretation": "Ordinary continuation permits metadata preflight; does not lift named hold."
+  },
+  "input": {
+    "ledger": {
+      "blob": "a49e92b7c7b4b0e5189899e3dc9409e55875d3de",
+      "sha256": "71e4794cc9c98f331bf7e05237d84f381666b7ac5e575fa1548181693f317f0c",
+      "ci_run": 46268874063,
+      "census": [
+        7835,
+        37994,
+        0,
+        0
+      ]
+    },
+    "routing_blob": "93b0b35551d4de63d0018916a134b4dcb560759b",
+    "deployment_blob": "7104217aa045d5e9f7008745fb83c5c5452f23af",
+    "frequency_decomposition_blob": "1558a62fe99f3a10e34eb75106cab6028b3997ad",
+    "shaped_bank_source_blob": "ca7406a4190ee15fcd6786e126fc490ef71ede79",
+    "physical_receiver_source_blob": "da8eff0a920873df6fe81d21e76d96426edef44e"
+  },
+  "observed": {
+    "slot_route_matches": 7835,
+    "slot_route_mismatches": 0,
+    "group_census_matches": 43,
+    "group_census_mismatches": 0,
+    "rows": 37994,
+    "residual_tables": 0,
+    "residual_rows": 0,
+    "routing_scope": "metadata only; historical standing labels and deployment audit counts are not current executable receipts"
+  },
+  "gate0": {
+    "route": "Direct B after explicit hold release; current pass metadata only",
+    "target": "∀ i < nf690OriginalBank.size, neutralNF690TableSound (neutralNF624BankRead nf690OriginalBank i)",
+    "return": "Apply neutralNF690AllMoments_of_tables with neutralNF624Index_coverage and exact nf690OriginalCoverage to obtain neutralNF624AllMomentsSound (neutralNF624Lookup nf690OriginalBank (neutralNF624Index nf690OriginalBank)).",
+    "relational_position": "exact original bank read → per-slot native theorem → exhaustive bounded-index dispatch → actual all-moments soundness; physical solve remains distinct.",
+    "terminal_classes": {
+      "PASS": "Native exact universal table theorem and actual all-moments receiver compile with strict named audit and durable source/evidence binding.",
+      "LOCALIZED": "Named missing source, collision, incompatible environment, incorrect theorem type or resource boundary; retain finite admission.",
+      "FAIL": "Exact coverage or type contradiction; quarantine affected assembly, no general mathematical negation.",
+      "HELD": "Owner has not explicitly released universal dispatch."
+    },
+    "minimal_separating_evidence": [
+      "Resolve actual emitted declaration/module for each of 7835 slots across all 43 groups; combined group membership receipt, historical concrete receipts and W02 source-replayed concrete receipts. Do not infer names from conventions.",
+      "Authenticate common source and exact bank/environment; verify collision-free imports and declaration namespaces, shared modules only if identical; no use of stale audit targets as actual manifests.",
+      "Construct kernel-checked exhaustive bounded-index dispatch (partition into bounded groups if needed); check original bank identity and coverage; compile exact receiver; audit named declarations for only propext, Classical.choice, Quot.sound; preserve executable evidence."
+    ],
+    "stop": "First unresolved load-bearing edge or exact native PASS. No downstream physical solve dispatch in this pass.",
+    "forbidden_inference": "Ledger completeness, hash equality, or separate producer success alone do not establish universal Lean theorem, union importability, frozen box, global Weil positivity, or RH."
+  },
+  "standing": {
+    "mathematical_head": "Batch39",
+    "finite_admission": "COMPLETE",
+    "universal_dispatch": "HELD",
+    "gate0": "PROJECTED_PENDING_OWNER_RELEASE",
+    "new_admissions": 0,
+    "new_native_executions": 0
+  }
+}
