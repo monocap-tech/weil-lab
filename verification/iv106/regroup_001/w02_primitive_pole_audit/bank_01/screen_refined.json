@@ -1,0 +1,100 @@
+{
+  "status": "FLOATING_FINITE_BAND_SCREEN_ONLY",
+  "N": 665,
+  "h": 0.0033082706766917294,
+  "exteriorCellsPerSide": 1024,
+  "results": [
+    {
+      "Q": 8192,
+      "K": 32,
+      "probes": [
+        {
+          "name": "constant",
+          "finiteBandMass": 0.9999953119174458,
+          "E": 0.040200070382242714,
+          "raw": 25.455694691526368,
+          "optimisticResidual": 0.0005465666868005311,
+          "finiteExteriorResidual": 0.05213866104458817,
+          "margin17": -0.8461571673757562,
+          "imaginaryCoefficientMax": 1.8785152257655314e-16
+        },
+        {
+          "name": "cosine",
+          "finiteBandMass": 0.9999999652646532,
+          "E": 0.00043139220151289237,
+          "raw": 23.013421133586657,
+          "optimisticResidual": 0.000014558616359762965,
+          "finiteExteriorResidual": 0.040080873981836525,
+          "margin17": -0.6809434654897081,
+          "imaginaryCoefficientMax": 1.089453586570741e-16
+        },
+        {
+          "name": "odd_sine",
+          "finiteBandMass": 0.9999998610644495,
+          "E": 0.0006004052474208876,
+          "raw": 4.487559676802277,
+          "optimisticResidual": 0.000056198511928524406,
+          "finiteExteriorResidual": 0.003014331933898718,
+          "margin17": -0.05064323762885732,
+          "imaginaryCoefficientMax": 2.8065452860826618e-15
+        },
+        {
+          "name": "alternating",
+          "finiteBandMass": 0.9937685619105174,
+          "E": 4.858840540954509,
+          "raw": 5.4174664521371385,
+          "optimisticResidual": 0.8414241028944862,
+          "finiteExteriorResidual": 0.8414242438240892,
+          "margin17": -9.445371604055008,
+          "imaginaryCoefficientMax": 1.0431548569551529e-16
+        }
+      ]
+    },
+    {
+      "Q": 16384,
+      "K": 64,
+      "probes": [
+        {
+          "name": "constant",
+          "finiteBandMass": 0.9999976377879141,
+          "E": 0.04022848545091051,
+          "raw": 25.447125790791354,
+          "optimisticResidual": 0.0005551211125507079,
+          "finiteExteriorResidual": 0.05198886378254896,
+          "margin17": -0.8435821988524218,
+          "imaginaryCoefficientMax": 1.5514193473286077e-16
+        },
+        {
+          "name": "cosine",
+          "finiteBandMass": 0.999999982488943,
+          "E": 0.0004364760449782068,
+          "raw": 23.00627947857761,
+          "optimisticResidual": 0.000014736735316942798,
+          "finiteExteriorResidual": 0.039958070229621466,
+          "margin17": -0.6788507178585867,
+          "imaginaryCoefficientMax": 1.2418256769188143e-16
+        },
+        {
+          "name": "odd_sine",
+          "finiteBandMass": 0.9999999299869781,
+          "E": 0.00060069846912153,
+          "raw": 4.48762133251999,
+          "optimisticResidual": 0.000056899739482464214,
+          "finiteExteriorResidual": 0.003022530916995301,
+          "margin17": -0.05078232711979859,
+          "imaginaryCoefficientMax": 2.3714596970169605e-16
+        },
+        {
+          "name": "alternating",
+          "finiteBandMass": 0.9968604951551256,
+          "E": 4.887852928240018,
+          "raw": 5.447530315119181,
+          "optimisticResidual": 0.8500687417000021,
+          "finiteExteriorResidual": 0.8500688821843666,
+          "margin17": -9.563318068894215,
+          "imaginaryCoefficientMax": 9.426714550786972e-17
+        }
+      ]
+    }
+  ]
+}
