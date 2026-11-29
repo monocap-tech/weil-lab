@@ -99,7 +99,9 @@ theorem coeff_P (a : List ℤ) (k : ℕ) : (P a).coeff k = ((a.getD k 0 : ℤ) :
   | cons c cs ih =>
     cases k with
     | zero => simp [P]
-    | succ k => simp [P, coeff_C, ih]
+    | succ k =>
+      rw [P, coeff_add, coeff_C, if_neg (Nat.succ_ne_zero k), zero_add,
+        coeff_X_mul, ih, List.getD_cons_succ]
 
 theorem coeff_listPoly (l : List ℝ) (k : ℕ) : (listPoly l).coeff k = l.getD k 0 := by
   induction l generalizing k with
