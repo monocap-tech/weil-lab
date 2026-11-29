@@ -1,0 +1,1390 @@
+﻿2026-11-29T12:25:31.3944961Z Current runner version: '2.338.2'
+2026-11-29T12:25:31.3960993Z ##[group]Runner Image Provisioner
+2026-11-29T12:25:31.3961471Z Hosted Compute Agent
+2026-11-29T12:25:31.3961882Z Version: 20261111.635
+2026-11-29T12:25:31.3962238Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T12:25:31.3962703Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T12:25:31.3963098Z Worker ID: {6d084b5b-b36c-4de7-ac0c-8814901dd0e5}
+2026-11-29T12:25:31.3963492Z Region: eastus2
+2026-11-29T12:25:31.3963840Z Cloud: Azure
+2026-11-29T12:25:31.3964146Z ##[endgroup]
+2026-11-29T12:25:31.3964993Z ##[group]Operating System
+2026-11-29T12:25:31.3965344Z Ubuntu
+2026-11-29T12:25:31.3965642Z 26.04.1
+2026-11-29T12:25:31.3965968Z LTS
+2026-11-29T12:25:31.3966265Z ##[endgroup]
+2026-11-29T12:25:31.3966597Z ##[group]Runner Image
+2026-11-29T12:25:31.3967003Z Image: ubuntu-26.04
+2026-11-29T12:25:31.3967322Z Version: 20261122.9.1
+2026-11-29T12:25:31.3968356Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-29T12:25:31.3969665Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-29T12:25:31.3970715Z ##[endgroup]
+2026-11-29T12:25:31.3971644Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T12:25:31.3973346Z Contents: read
+2026-11-29T12:25:31.3973871Z Metadata: read
+2026-11-29T12:25:31.3974465Z ##[endgroup]
+2026-11-29T12:25:31.3975905Z Secret source: Actions
+2026-11-29T12:25:31.3976751Z Cache mode: write
+2026-11-29T12:25:31.3977418Z Prepare workflow directory
+2026-11-29T12:25:31.4224410Z Prepare all required actions
+2026-11-29T12:25:31.4266672Z Getting action download info
+2026-11-29T12:25:31.6371548Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-29T12:25:31.7124021Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-29T12:25:31.8866180Z Complete job name: integration
+2026-11-29T12:25:31.9354360Z ##[group]Run actions/checkout@v4
+2026-11-29T12:25:31.9354765Z with:
+2026-11-29T12:25:31.9355002Z   repository: monocap-tech/weil-lab
+2026-11-29T12:25:31.9356930Z   token: ***
+2026-11-29T12:25:31.9357154Z   ssh-strict: true
+2026-11-29T12:25:31.9357385Z   ssh-user: git
+2026-11-29T12:25:31.9357619Z   persist-credentials: true
+2026-11-29T12:25:31.9357874Z   clean: true
+2026-11-29T12:25:31.9358115Z   sparse-checkout-cone-mode: true
+2026-11-29T12:25:31.9358386Z   fetch-depth: 1
+2026-11-29T12:25:31.9358615Z   fetch-tags: false
+2026-11-29T12:25:31.9358851Z   show-progress: true
+2026-11-29T12:25:31.9359089Z   lfs: false
+2026-11-29T12:25:31.9359307Z   submodules: false
+2026-11-29T12:25:31.9359544Z   set-safe-directory: true
+2026-11-29T12:25:31.9359817Z   allow-unsafe-pr-checkout: false
+2026-11-29T12:25:31.9360149Z ##[endgroup]
+2026-11-29T12:25:32.1016456Z Syncing repository: monocap-tech/weil-lab
+2026-11-29T12:25:32.1017494Z ##[group]Getting Git version info
+2026-11-29T12:25:32.1017942Z Working directory is '/home/runner/work/weil-lab/weil-lab'
+2026-11-29T12:25:32.1018787Z [command]/usr/bin/git version
+2026-11-29T12:25:32.1019192Z git version 2.56.1
+2026-11-29T12:25:32.1037139Z ##[endgroup]
+2026-11-29T12:25:32.1041809Z Temporarily overriding HOME='/home/runner/work/_temp/cc291150-414c-4342-bae4-a3b80fb2d27e' before making global git config changes
+2026-11-29T12:25:32.1045615Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T12:25:32.1046551Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/weil-lab/weil-lab
+2026-11-29T12:25:32.1091054Z Deleting the contents of '/home/runner/work/weil-lab/weil-lab'
+2026-11-29T12:25:32.1093357Z ##[group]Initializing the repository
+2026-11-29T12:25:32.1097414Z [command]/usr/bin/git init /home/runner/work/weil-lab/weil-lab
+2026-11-29T12:25:32.1171369Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T12:25:32.1172377Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T12:25:32.1174313Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T12:25:32.1175282Z hint: call:
+2026-11-29T12:25:32.1175739Z hint:
+2026-11-29T12:25:32.1176281Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T12:25:32.1176915Z hint:
+2026-11-29T12:25:32.1177513Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T12:25:32.1178416Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T12:25:32.1179156Z hint:
+2026-11-29T12:25:32.1179618Z hint: 	git branch -m <name>
+2026-11-29T12:25:32.1180127Z hint:
+2026-11-29T12:25:32.1180871Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T12:25:32.1181834Z Initialized empty Git repository in /home/runner/work/weil-lab/weil-lab/.git/
+2026-11-29T12:25:32.1185215Z [command]/usr/bin/git remote add origin https://github.com/monocap-tech/weil-lab
+2026-11-29T12:25:32.1232475Z ##[endgroup]
+2026-11-29T12:25:32.1233115Z ##[group]Disabling automatic garbage collection
+2026-11-29T12:25:32.1233719Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T12:25:32.1257446Z ##[endgroup]
+2026-11-29T12:25:32.1258049Z ##[group]Setting up auth
+2026-11-29T12:25:32.1262213Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T12:25:32.1287255Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T12:25:32.1616603Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T12:25:32.1642980Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T12:25:32.1844902Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T12:25:32.1869429Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T12:25:32.2068773Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T12:25:32.2130048Z ##[endgroup]
+2026-11-29T12:25:32.2130701Z ##[group]Fetching the repository
+2026-11-29T12:25:32.2135654Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +93232f97e5f0e02b15c6070afe2d9333e12085a0:refs/remotes/origin/master-recon-v10b20-staging
+2026-11-29T12:25:32.6201229Z From https://github.com/monocap-tech/weil-lab
+2026-11-29T12:25:32.6202490Z  * [new ref]         93232f97e5f0e02b15c6070afe2d9333e12085a0 -> origin/master-recon-v10b20-staging
+2026-11-29T12:25:32.6204603Z ##[endgroup]
+2026-11-29T12:25:32.6205161Z ##[group]Determining the checkout info
+2026-11-29T12:25:32.6205827Z ##[endgroup]
+2026-11-29T12:25:32.6206224Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T12:25:32.6246851Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T12:25:32.6269583Z ##[group]Checking out the ref
+2026-11-29T12:25:32.6272530Z [command]/usr/bin/git checkout --progress --force -B master-recon-v10b20-staging refs/remotes/origin/master-recon-v10b20-staging
+2026-11-29T12:25:32.6877633Z Switched to a new branch 'master-recon-v10b20-staging'
+2026-11-29T12:25:32.6881400Z branch 'master-recon-v10b20-staging' set up to track 'origin/master-recon-v10b20-staging'.
+2026-11-29T12:25:32.6889912Z ##[endgroup]
+2026-11-29T12:25:32.6924190Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T12:25:32.6943871Z 93232f97e5f0e02b15c6070afe2d9333e12085a0
+2026-11-29T12:25:32.7124218Z ##[group]Run curl --retry 3 --retry-delay 2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+2026-11-29T12:25:32.7126066Z [36;1mcurl --retry 3 --retry-delay 2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y[0m
+2026-11-29T12:25:32.7127391Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-11-29T12:25:32.7156193Z shell: /usr/bin/bash -e {0}
+2026-11-29T12:25:32.7156564Z ##[endgroup]
+2026-11-29T12:25:32.7693452Z info: downloading installer
+2026-11-29T12:25:33.3220784Z info: default toolchain set to 'stable'
+2026-11-29T12:25:33.3328694Z ##[group]Run lake update
+2026-11-29T12:25:33.3328934Z [36;1mlake update[0m
+2026-11-29T12:25:33.3357954Z shell: /usr/bin/bash -e {0}
+2026-11-29T12:25:33.3358166Z ##[endgroup]
+2026-11-29T12:25:33.5790408Z info: downloading https://releases.lean-lang.org/lean4/v4.34.0/lean-4.34.0-linux.tar.zst
+2026-11-29T12:25:38.7230983Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.34.0
+2026-11-29T12:25:45.2843209Z info: weil_defect: no previous manifest, creating one from scratch
+2026-11-29T12:25:45.2843937Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4.git
+2026-11-29T12:26:06.7234177Z info: mathlib: checking out revision '5ed2965256430c3649e86755f9576b54eca72435'
+2026-11-29T12:26:07.6539559Z info: toolchain not updated; already up-to-date
+2026-11-29T12:26:08.2720111Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-11-29T12:26:08.5100880Z info: plausible: checking out revision '118aa17ee84656b8bd727fef7c458ee8c833385c'
+2026-11-29T12:26:08.5202086Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-11-29T12:26:08.6750304Z info: LeanSearchClient: checking out revision 'ddf04cf3949fa556442341e87d47f9f6e6074707'
+2026-11-29T12:26:08.6843722Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-11-29T12:26:09.0467671Z info: importGraph: checking out revision 'e928b72544873815af278d38681b31c0293588e3'
+2026-11-29T12:26:09.0621881Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-11-29T12:26:09.3772191Z info: proofwidgets: checking out revision '106ff4fafc74ef4ac99d81dbf3ab399118f497a5'
+2026-11-29T12:26:09.7238583Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-11-29T12:26:10.0539108Z info: aesop: checking out revision '355695d523e41d0554926416cba2a2b3544fbbc9'
+2026-11-29T12:26:10.0683172Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-11-29T12:26:10.2755934Z info: Qq: checking out revision '6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259'
+2026-11-29T12:26:10.2854730Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-11-29T12:26:12.5323560Z info: batteries: checking out revision 'f2effa3d803fda822b1f97b806c47cf2adfbcbc2'
+2026-11-29T12:26:12.5594280Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-11-29T12:26:12.7319251Z info: Cli: checking out revision 'e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204'
+2026-11-29T12:26:12.7417758Z info: mathlib: running post-update hooks
+2026-11-29T12:26:13.0426407Z ✔ [1/5] Built Cache.Cli (233ms)
+2026-11-29T12:26:13.0426661Z ✔ [2/5] Built Cache.Lean (284ms)
+2026-11-29T12:26:14.5448785Z ✔ [7/42] Built Cache.Cli:c.o (106ms)
+2026-11-29T12:26:14.6463607Z ✔ [9/42] Built Cache.Lean:c.o (137ms)
+2026-11-29T12:26:14.7463713Z ✔ [10/42] Built Cache.Env (290ms)
+2026-11-29T12:26:14.8464900Z ✔ [11/42] Built Cache.Env:c.o (123ms)
+2026-11-29T12:26:15.0479142Z ✔ [12/42] Built Cache.Infra (332ms)
+2026-11-29T12:26:15.2512190Z ✔ [13/42] Built Cache.Infra:c.o (138ms)
+2026-11-29T12:26:15.4483620Z ✔ [14/42] Built Cache.IO (962ms)
+2026-11-29T12:26:15.9493051Z ✔ [15/42] Built Cache.Hashing (524ms)
+2026-11-29T12:26:16.2494132Z ✔ [16/42] Built Cache.Hashing:c.o (324ms)
+2026-11-29T12:26:16.3495310Z ✔ [17/42] Built Cache.IO:c.o (884ms)
+2026-11-29T12:26:17.0501729Z ✔ [18/42] Built Cache.Requests (1.1s)
+2026-11-29T12:26:17.4612010Z ✔ [19/42] Built Cache.Marker (400ms)
+2026-11-29T12:26:17.5566504Z ✔ [20/42] Built Cache.Marker:c.o (105ms)
+2026-11-29T12:26:17.9581984Z ✔ [21/42] Built Cache.Upload.Dest (501ms)
+2026-11-29T12:26:18.1594655Z ✔ [22/42] Built Cache.Upload.Dest:c.o (133ms)
+2026-11-29T12:26:18.2602068Z ✔ [23/42] Built Cache.Query (775ms)
+2026-11-29T12:26:18.4637689Z ✔ [24/42] Built Cache.Query:c.o (240ms)
+2026-11-29T12:26:18.7661949Z ✔ [25/42] Built Cache.Upload.Curl (661ms)
+2026-11-29T12:26:18.7662352Z ✔ [26/42] Built Cache.Upload.Rclone (748ms)
+2026-11-29T12:26:18.8671749Z ✔ [27/42] Built Cache.Upload.Rclone:c.o (144ms)
+2026-11-29T12:26:18.9662663Z ✔ [28/42] Built Cache.Upload.Curl:c.o (189ms)
+2026-11-29T12:26:19.0651806Z ✔ [29/42] Built Cache.Requests:c.o (2.0s)
+2026-11-29T12:26:19.1649644Z ✔ [30/42] Built Cache.Warning (682ms)
+2026-11-29T12:26:19.3652458Z ✔ [31/42] Built Cache.Warning:c.o (204ms)
+2026-11-29T12:26:19.4654271Z ✔ [32/42] Built Cache.Upload.Azure (574ms)
+2026-11-29T12:26:19.5682337Z ✔ [33/42] Built Cache.Upload.S3 (623ms)
+2026-11-29T12:26:19.5711466Z ✔ [34/42] Built Cache.Upload.Azure:c.o (97ms)
+2026-11-29T12:26:19.7657367Z ✔ [35/42] Built Cache.Upload.S3:c.o (193ms)
+2026-11-29T12:26:19.9669633Z ✔ [36/42] Built Cache.Upload.Defs (423ms)
+2026-11-29T12:26:20.0669814Z ✔ [37/42] Built Cache.Upload.Defs:c.o (89ms)
+2026-11-29T12:26:20.3673097Z ✔ [38/42] Built Cache.Upload (392ms)
+2026-11-29T12:26:20.4673415Z ✔ [39/42] Built Cache.Upload:c.o (76ms)
+2026-11-29T12:26:21.0678958Z ✔ [40/42] Built Cache.Main (684ms)
+2026-11-29T12:26:21.5717643Z ✔ [41/42] Built Cache.Main:c.o (528ms)
+2026-11-29T12:26:22.1723604Z ✔ [42/42] Built cache:exe (558ms)
+2026-11-29T12:26:23.9965141Z Current branch: HEAD
+2026-11-29T12:26:23.9965483Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-11-29T12:26:23.9965898Z Attempting to download 8908 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+2026-11-29T12:26:24.2700445Z 
+2026-11-29T12:26:24.3879405Z Downloaded: 1 file(s) [attempted 1/8908 = 0%, 246 KB/s], Decompressed: 0
+2026-11-29T12:26:24.4853421Z Downloaded: 167 file(s) [attempted 167/8908 = 1%, 445 KB/s], Decompressed: 1
+2026-11-29T12:26:24.5853908Z Downloaded: 364 file(s) [attempted 364/8908 = 4%, 208 KB/s], Decompressed: 51
+2026-11-29T12:26:24.7032216Z Downloaded: 553 file(s) [attempted 553/8908 = 6%, 1853 KB/s], Decompressed: 51
+2026-11-29T12:26:24.8021883Z Downloaded: 692 file(s) [attempted 692/8908 = 7%, 8852 KB/s], Decompressed: 51
+2026-11-29T12:26:24.9136661Z Downloaded: 795 file(s) [attempted 795/8908 = 8%, 363 KB/s], Decompressed: 51
+2026-11-29T12:26:25.0140049Z Downloaded: 916 file(s) [attempted 916/8908 = 10%, 2749 KB/s], Decompressed: 51
+2026-11-29T12:26:25.1147216Z Downloaded: 1102 file(s) [attempted 1102/8908 = 12%, 597 KB/s], Decompressed: 51
+2026-11-29T12:26:25.2161565Z Downloaded: 1312 file(s) [attempted 1312/8908 = 14%, 473 KB/s], Decompressed: 277
+2026-11-29T12:26:25.3398078Z Downloaded: 1527 file(s) [attempted 1527/8908 = 17%, 1091 KB/s], Decompressed: 277
+2026-11-29T12:26:25.4461610Z Downloaded: 1747 file(s) [attempted 1747/8908 = 19%, 2278 KB/s], Decompressed: 277
+2026-11-29T12:26:25.5511934Z Downloaded: 1911 file(s) [attempted 1911/8908 = 21%, 3694 KB/s], Decompressed: 277
+2026-11-29T12:26:25.6564374Z Downloaded: 2065 file(s) [attempted 2065/8908 = 23%, 491 KB/s], Decompressed: 277
+2026-11-29T12:26:25.7569325Z Downloaded: 2252 file(s) [attempted 2252/8908 = 25%, 10913 KB/s], Decompressed: 277
+2026-11-29T12:26:25.9143861Z Downloaded: 2406 file(s) [attempted 2406/8908 = 27%, 7681 KB/s], Decompressed: 277
+2026-11-29T12:26:26.0176231Z Downloaded: 2554 file(s) [attempted 2554/8908 = 28%, 2829 KB/s], Decompressed: 277
+2026-11-29T12:26:26.1176891Z Downloaded: 2719 file(s) [attempted 2719/8908 = 30%, 1150 KB/s], Decompressed: 277
+2026-11-29T12:26:26.2211846Z Downloaded: 2941 file(s) [attempted 2941/8908 = 33%, 3951 KB/s], Decompressed: 277
+2026-11-29T12:26:26.3230772Z Downloaded: 3110 file(s) [attempted 3110/8908 = 34%, 3277 KB/s], Decompressed: 277
+2026-11-29T12:26:26.4231955Z Downloaded: 3273 file(s) [attempted 3273/8908 = 36%, 2001 KB/s], Decompressed: 277
+2026-11-29T12:26:26.5257756Z Downloaded: 3432 file(s) [attempted 3432/8908 = 38%, 2557 KB/s], Decompressed: 277
+2026-11-29T12:26:26.6309414Z Downloaded: 3586 file(s) [attempted 3586/8908 = 40%, 2851 KB/s], Decompressed: 277
+2026-11-29T12:26:26.7558325Z Downloaded: 3803 file(s) [attempted 3803/8908 = 42%, 7619 KB/s], Decompressed: 277
+2026-11-29T12:26:26.8675361Z Downloaded: 3970 file(s) [attempted 3970/8908 = 44%, 590 KB/s], Decompressed: 277
+2026-11-29T12:26:26.9690666Z Downloaded: 4176 file(s) [attempted 4176/8908 = 46%, 1428 KB/s], Decompressed: 277
+2026-11-29T12:26:27.0687418Z Downloaded: 4288 file(s) [attempted 4288/8908 = 48%, 1380 KB/s], Decompressed: 277
+2026-11-29T12:26:27.1726254Z Downloaded: 4428 file(s) [attempted 4428/8908 = 49%, 5105 KB/s], Decompressed: 277
+2026-11-29T12:26:27.2828298Z Downloaded: 4634 file(s) [attempted 4634/8908 = 52%, 636 KB/s], Decompressed: 1127
+2026-11-29T12:26:27.4716450Z Downloaded: 4812 file(s) [attempted 4812/8908 = 54%, 227 KB/s], Decompressed: 1127
+2026-11-29T12:26:27.5713001Z Downloaded: 4908 file(s) [attempted 4908/8908 = 55%, 4272 KB/s], Decompressed: 1127
+2026-11-29T12:26:27.6714455Z Downloaded: 5118 file(s) [attempted 5118/8908 = 57%, 722 KB/s], Decompressed: 1127
+2026-11-29T12:26:27.7725374Z Downloaded: 5300 file(s) [attempted 5300/8908 = 59%, 699 KB/s], Decompressed: 1127
+2026-11-29T12:26:27.8731573Z Downloaded: 5432 file(s) [attempted 5432/8908 = 60%, 53 KB/s], Decompressed: 1127
+2026-11-29T12:26:27.9722347Z Downloaded: 5615 file(s) [attempted 5615/8908 = 63%, 1296 KB/s], Decompressed: 1127
+2026-11-29T12:26:28.0722023Z Downloaded: 5822 file(s) [attempted 5822/8908 = 65%, 583 KB/s], Decompressed: 1127
+2026-11-29T12:26:28.1726413Z Downloaded: 6017 file(s) [attempted 6017/8908 = 67%, 1082 KB/s], Decompressed: 1127
+2026-11-29T12:26:28.2765865Z Downloaded: 6246 file(s) [attempted 6246/8908 = 70%, 1457 KB/s], Decompressed: 1127
+2026-11-29T12:26:28.3766330Z Downloaded: 6432 file(s) [attempted 6432/8908 = 72%, 1021 KB/s], Decompressed: 1127
+2026-11-29T12:26:28.4791564Z Downloaded: 6537 file(s) [attempted 6537/8908 = 73%, 701 KB/s], Decompressed: 1127
+2026-11-29T12:26:28.5791840Z Downloaded: 6722 file(s) [attempted 6722/8908 = 75%, 3040 KB/s], Decompressed: 1127
+2026-11-29T12:26:28.6801817Z Downloaded: 6871 file(s) [attempted 6871/8908 = 77%, 593 KB/s], Decompressed: 1127
+2026-11-29T12:26:28.7822514Z Downloaded: 7104 file(s) [attempted 7104/8908 = 79%, 473 KB/s], Decompressed: 1127
+2026-11-29T12:26:28.8812670Z Downloaded: 7248 file(s) [attempted 7248/8908 = 81%, 9962 KB/s], Decompressed: 1127
+2026-11-29T12:26:28.9803371Z Downloaded: 7448 file(s) [attempted 7448/8908 = 83%, 724 KB/s], Decompressed: 1127
+2026-11-29T12:26:29.0835453Z Downloaded: 7630 file(s) [attempted 7630/8908 = 85%, 3649 KB/s], Decompressed: 1127
+2026-11-29T12:26:29.1840242Z Downloaded: 7779 file(s) [attempted 7779/8908 = 87%, 500 KB/s], Decompressed: 1127
+2026-11-29T12:26:29.2879564Z Downloaded: 7964 file(s) [attempted 7964/8908 = 89%, 883 KB/s], Decompressed: 1127
+2026-11-29T12:26:29.3852666Z Downloaded: 8166 file(s) [attempted 8166/8908 = 91%, 1326 KB/s], Decompressed: 1127
+2026-11-29T12:26:29.4867016Z Downloaded: 8354 file(s) [attempted 8354/8908 = 93%, 2177 KB/s], Decompressed: 1127
+2026-11-29T12:26:29.6401640Z Downloaded: 8527 file(s) [attempted 8527/8908 = 95%, 275 KB/s], Decompressed: 1127
+2026-11-29T12:26:29.7368666Z Downloaded: 8710 file(s) [attempted 8710/8908 = 97%, 1496 KB/s], Decompressed: 1127
+2026-11-29T12:26:29.7636890Z Downloaded: 8856 file(s) [attempted 8856/8908 = 99%, 653 KB/s], Decompressed: 1127
+2026-11-29T12:26:29.7658604Z Downloaded: 8908 file(s) [attempted 8908/8908 = 100%, 653 KB/s], Decompressed: 1127
+2026-11-29T12:27:02.1541894Z Decompressed 8908 file(s)
+2026-11-29T12:27:02.1542168Z Already decompressed 8908 file(s)
+2026-11-29T12:27:02.2964689Z ##[group]Run lake exe cache get
+2026-11-29T12:27:02.2964883Z [36;1mlake exe cache get[0m
+2026-11-29T12:27:02.2990337Z shell: /usr/bin/bash -e {0}
+2026-11-29T12:27:02.2990486Z ##[endgroup]
+2026-11-29T12:27:05.6735092Z Current branch: HEAD
+2026-11-29T12:27:05.6735354Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-11-29T12:27:05.6735560Z No files to download
+2026-11-29T12:27:05.6735695Z Already decompressed 8908 file(s)
+2026-11-29T12:27:05.7451148Z ##[group]Run set -euo pipefail
+2026-11-29T12:27:05.7451396Z [36;1mset -euo pipefail[0m
+2026-11-29T12:27:05.7451545Z [36;1mmkdir -p recon-v10b48-evidence[0m
+2026-11-29T12:27:05.7451740Z [36;1mgit rev-parse HEAD | tee recon-v10b48-evidence/head.txt[0m
+2026-11-29T12:27:05.7452691Z [36;1msha256sum WeilDefect/MasterRecon/V10B{94a,8d,78a,93a,81a,92a,16c,16a,15b,13b,12a,13a,17Defs,91a,90a,89a,88a,87a,33a,37b,45a,47c,47a,86a,27a,26c,26a,25b,24b,24a,85a,84a,83a,82a,81a,80a,79a,78a,77a,77b,77c,76a,76b,75a,75b,74a,74b,69a,15a,8f,8e,8d}.lean WeilDefect/MasterRecon/V08{H,I}.lean Zeta23/Defs.lean Zeta23/GammaFacts.lean Zeta23/GammaFacts/{Series,Mu,StirlingVert}.lean Zeta23/Analytic/Stirling.lean Zeta23/LICENSE lean-toolchain lakefile.toml lake-manifest.json | tee recon-v10b48-evidence/source.sha256[0m
+2026-11-29T12:27:05.7453654Z [36;1mcat lake-manifest.json | tee recon-v10b48-evidence/lake-manifest.json[0m
+2026-11-29T12:27:05.7453950Z [36;1mlake env lean --version | tee recon-v10b48-evidence/lean-version.txt[0m
+2026-11-29T12:27:05.7454160Z [36;1maudit() {[0m
+2026-11-29T12:27:05.7454280Z [36;1m  local mod="$1"[0m
+2026-11-29T12:27:05.7454426Z [36;1m  file="WeilDefect/MasterRecon/${mod}.lean"[0m
+2026-11-29T12:27:05.7454711Z [36;1m  lake build "WeilDefect.MasterRecon.${mod}" 2>&1 | tee "recon-v10b48-evidence/${mod}-build.log" || return 1[0m
+2026-11-29T12:27:05.7455049Z [36;1m  lake env lean "$file" 2>&1 | tee "recon-v10b48-evidence/${mod}-lean.log" || return 1[0m
+2026-11-29T12:27:05.7455293Z [36;1m  python3 - "$mod" <<'PY' || return 1[0m
+2026-11-29T12:27:05.7455445Z [36;1mimport re[0m
+2026-11-29T12:27:05.7455564Z [36;1mimport sys[0m
+2026-11-29T12:27:05.7455686Z [36;1mfrom pathlib import Path[0m
+2026-11-29T12:27:05.7455830Z [36;1mmod = sys.argv[1][0m
+2026-11-29T12:27:05.7456005Z [36;1msrc = Path(f"WeilDefect/MasterRecon/{mod}.lean").read_text()[0m
+2026-11-29T12:27:05.7456236Z [36;1mlog = Path(f"recon-v10b48-evidence/{mod}-lean.log").read_text()[0m
+2026-11-29T12:27:05.7456478Z [36;1mexpected = re.findall(r"^#print axioms (\S+)", src, re.M)[0m
+2026-11-29T12:27:05.7456693Z [36;1mdeclared = re.findall(r"^theorem (\w+)", src, re.M)[0m
+2026-11-29T12:27:05.7456907Z [36;1massert expected and len(expected) == len(set(expected))[0m
+2026-11-29T12:27:05.7457174Z [36;1massert set(expected) == {f"WeilDefect.MasterRecon.{mod}.{name}" for name in declared}[0m
+2026-11-29T12:27:05.7457436Z [36;1mallowed = {"propext", "Classical.choice", "Quot.sound"}[0m
+2026-11-29T12:27:05.7457621Z [36;1mfor name in expected:[0m
+2026-11-29T12:27:05.7457825Z [36;1m    m = re.search(re.escape("'" + name + "' depends on axioms: [") + r"([^\]]*)\]", log)[0m
+2026-11-29T12:27:05.7458034Z [36;1m    if m is None:[0m
+2026-11-29T12:27:05.7458210Z [36;1m        assert "'" + name + "' does not depend on any axioms" in log, name[0m
+2026-11-29T12:27:05.7458401Z [36;1m    else:[0m
+2026-11-29T12:27:05.7458591Z [36;1m        assert {v.strip() for v in m.group(1).split(",") if v.strip()} <= allowed, name[0m
+2026-11-29T12:27:05.7458874Z [36;1mprint(f"{mod}: strict axiom audit PASS ({len(expected)} declarations)")[0m
+2026-11-29T12:27:05.7459173Z [36;1mPath(f"recon-v10b48-evidence/{mod}-audit.txt").write_text(f"{mod}: PASS {len(expected)}\n")[0m
+2026-11-29T12:27:05.7459407Z [36;1mPY[0m
+2026-11-29T12:27:05.7459515Z [36;1m}[0m
+2026-11-29T12:27:05.7459618Z [36;1mfailed=0[0m
+2026-11-29T12:27:05.7459759Z [36;1mdeclare -A pass[0m
+2026-11-29T12:27:05.7459883Z [36;1mgate() {[0m
+2026-11-29T12:27:05.7459999Z [36;1m  local mod="$1"; shift[0m
+2026-11-29T12:27:05.7460131Z [36;1m  local dep[0m
+2026-11-29T12:27:05.7460256Z [36;1m  for dep in "$@"; do[0m
+2026-11-29T12:27:05.7460406Z [36;1m    if [[ "${pass[$dep]:-0}" != 1 ]]; then[0m
+2026-11-29T12:27:05.7460714Z [36;1m      echo "$mod: BLOCKED by $dep" | tee "recon-v10b48-evidence/$mod-blocked.txt"[0m
+2026-11-29T12:27:05.7460927Z [36;1m      pass[$mod]=0[0m
+2026-11-29T12:27:05.7461058Z [36;1m      failed=1[0m
+2026-11-29T12:27:05.7461411Z [36;1m      return 0[0m
+2026-11-29T12:27:05.7461528Z [36;1m    fi[0m
+2026-11-29T12:27:05.7461637Z [36;1m  done[0m
+2026-11-29T12:27:05.7461798Z [36;1m  if audit "$mod"; then pass[$mod]=1; else pass[$mod]=0; failed=1; fi[0m
+2026-11-29T12:27:05.7461993Z [36;1m}[0m
+2026-11-29T12:27:05.7462100Z [36;1mgate V10B94a[0m
+2026-11-29T12:27:05.7462219Z [36;1mexit "$failed"[0m
+2026-11-29T12:27:05.7490420Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T12:27:05.7490723Z ##[endgroup]
+2026-11-29T12:27:05.7609346Z 93232f97e5f0e02b15c6070afe2d9333e12085a0
+2026-11-29T12:27:05.7631492Z 09633a2fefecf16a6ff2baee11e91f6bbb6ca7cf41603b1048e795c7e8d8c49c  WeilDefect/MasterRecon/V10B94a.lean
+2026-11-29T12:27:05.7632100Z f0abd0008b86fd3e4ea37ffcfe07bf29bf06611e71ff6e871ec6af9a42a1f666  WeilDefect/MasterRecon/V10B8d.lean
+2026-11-29T12:27:05.7632708Z bfabc04f997870b042e9de547bfd4954e3960d5162d22f5593f3d31865e9b609  WeilDefect/MasterRecon/V10B78a.lean
+2026-11-29T12:27:05.7633421Z 4d9c64883c80fa507a45b48dd1e46fd8e4fb6bb7f98a273e79e5225cfb0660d8  WeilDefect/MasterRecon/V10B93a.lean
+2026-11-29T12:27:05.7634012Z 7d282ececa2663ccb9b2ce5b9de3b82b5fe76417d30d417b4010a9dc83c2e829  WeilDefect/MasterRecon/V10B81a.lean
+2026-11-29T12:27:05.7634671Z 935daeab4808a2d256ffbcab87ebf4be7c65c4e2a1ac5cffd8e12ea5fb262359  WeilDefect/MasterRecon/V10B92a.lean
+2026-11-29T12:27:05.7635372Z 6f31be8054d8ebe0de0ad49e84d730f2fea47923dbb658d93629c427544c830a  WeilDefect/MasterRecon/V10B16c.lean
+2026-11-29T12:27:05.7635925Z bc598df1b802260997e29e0ad841babef84f986da202b8b32cac76b5d4ef65e8  WeilDefect/MasterRecon/V10B16a.lean
+2026-11-29T12:27:05.7636626Z fa2b7256cb5d964606cddd1eee84232b3300dd45f92f60c594ee72624ae5298d  WeilDefect/MasterRecon/V10B15b.lean
+2026-11-29T12:27:05.7637288Z e81029bd75c3231f37dad138788beefaeca32dc50d7387e5916472cf8819f2f6  WeilDefect/MasterRecon/V10B13b.lean
+2026-11-29T12:27:05.7637927Z 48e19fa8e5f43bd647aeca519f661cbd250005f9bf79fd002adcdc8511dd0a5e  WeilDefect/MasterRecon/V10B12a.lean
+2026-11-29T12:27:05.7638565Z cf467f2dfa2fdc45fe7e475b8210e3b48d29d9829b3a3342883b82bf748bd464  WeilDefect/MasterRecon/V10B13a.lean
+2026-11-29T12:27:05.7639132Z 883b474177f035c6f96befd1d7e05181e7cf907dfe21ded2df79e9722311ca80  WeilDefect/MasterRecon/V10B17Defs.lean
+2026-11-29T12:27:05.7639642Z 70a002bcc634c8e4af56b857427a6b27ffa035cc80fa2fd619548338793b9a03  WeilDefect/MasterRecon/V10B91a.lean
+2026-11-29T12:27:05.7640265Z e53afb067780a7ba234a8bf3b5a635acb18dbe653cd41816baa08e467af209a4  WeilDefect/MasterRecon/V10B90a.lean
+2026-11-29T12:27:05.7640822Z 099763affd4c27e31d7caf7e096c555f3d566f010c60af094067727a518d823d  WeilDefect/MasterRecon/V10B89a.lean
+2026-11-29T12:27:05.7641489Z e178b4f4dfd6e43e8e57db0521643ecce93e1aa875e09e184564257ad470578f  WeilDefect/MasterRecon/V10B88a.lean
+2026-11-29T12:27:05.7642011Z 4f4ebf1da5f4dfe7fb6ec653c7cd79810bfd02cf69c9914da6d2770a0c4cc515  WeilDefect/MasterRecon/V10B87a.lean
+2026-11-29T12:27:05.7642366Z fdbe53938ddbe894a1ac10cc439c1623e99a9ff65c43ba5cdf5414a9d40a5c86  WeilDefect/MasterRecon/V10B33a.lean
+2026-11-29T12:27:05.7642728Z 1ec601446827e9a481660d6bff8752b7e1ea83ed1c5c037e8bad8f382ef5c87d  WeilDefect/MasterRecon/V10B37b.lean
+2026-11-29T12:27:05.7643069Z b7c61406705529d0af2a3a18678bb8ac64e1bc4d370b97b941f8f7bb482dfd67  WeilDefect/MasterRecon/V10B45a.lean
+2026-11-29T12:27:05.7643591Z 3420d2ee7cefa665c516792eaf71b785c626abb763163d057cfc086b1c773ecf  WeilDefect/MasterRecon/V10B47c.lean
+2026-11-29T12:27:05.7644161Z ceafa6d863bd4b4ea613368404726b0db552426a0faf87556f9d9c3b10f927f4  WeilDefect/MasterRecon/V10B47a.lean
+2026-11-29T12:27:05.7644707Z 69b82103521aa184f12d0d962ab9794f30c8a7a6b02c31c46edd321ab451b459  WeilDefect/MasterRecon/V10B86a.lean
+2026-11-29T12:27:05.7645259Z 3008fb8ea0e00ed58b319ae4b749688b7aeb5b229d1bb9131fd9891b3145359d  WeilDefect/MasterRecon/V10B27a.lean
+2026-11-29T12:27:05.7645816Z 319215d4aa62f039bf7bb79a4ef4f2b5432feeb9bccfe2b7655eaab60d79dab1  WeilDefect/MasterRecon/V10B26c.lean
+2026-11-29T12:27:05.7646518Z 33e6cce1a6caa6a0d3d15d089aefc87e3d16931bc9b6ca307954353fb2d6cc0d  WeilDefect/MasterRecon/V10B26a.lean
+2026-11-29T12:27:05.7647189Z e60af8b549e352f79359b3749081f77d36d77f675b8e1b817d0299fdd3ac5afe  WeilDefect/MasterRecon/V10B25b.lean
+2026-11-29T12:27:05.7647592Z b316fd425832dc73acaface049c46c4745cc3ba9b33a9526b9de9450fef9050b  WeilDefect/MasterRecon/V10B24b.lean
+2026-11-29T12:27:05.7647950Z a2afefba609aef542f7b4880db3c5f06f0ac9793becb9970743e2d689c5ccb59  WeilDefect/MasterRecon/V10B24a.lean
+2026-11-29T12:27:05.7648356Z 972fe8e0218dccf5fe7a799483b4cccea85b483e7709f42013612875163f3f1a  WeilDefect/MasterRecon/V10B85a.lean
+2026-11-29T12:27:05.7648794Z 9de2f9e2ebf58a56fd7e7be281b65336e186cc057e73096c422e2fc44941168f  WeilDefect/MasterRecon/V10B84a.lean
+2026-11-29T12:27:05.7649145Z a78a929312efdd84e7ec1c47beec2ae4674dd9356f0a3ac428be9c3a4ec9129c  WeilDefect/MasterRecon/V10B83a.lean
+2026-11-29T12:27:05.7649616Z 049723b7b27df53ebc6e01497d3cde86763b0c4364678614dfaa31a31b87a48d  WeilDefect/MasterRecon/V10B82a.lean
+2026-11-29T12:27:05.7650281Z 7d282ececa2663ccb9b2ce5b9de3b82b5fe76417d30d417b4010a9dc83c2e829  WeilDefect/MasterRecon/V10B81a.lean
+2026-11-29T12:27:05.7650967Z 14154d14c1f7aa034b8e06ef07f35b6ac6da380d91546abd8ba1b1b6bf6ba4c8  WeilDefect/MasterRecon/V10B80a.lean
+2026-11-29T12:27:05.7651532Z 03ea41b80d68347bfa2b2c31707bc1fb29ec0d5434834685da08add6e8c7a9cf  WeilDefect/MasterRecon/V10B79a.lean
+2026-11-29T12:27:05.7652085Z bfabc04f997870b042e9de547bfd4954e3960d5162d22f5593f3d31865e9b609  WeilDefect/MasterRecon/V10B78a.lean
+2026-11-29T12:27:05.7652639Z 362367cea81cc43c714ff63cf077918649bd0a12e0174eab10dd73e584646c5b  WeilDefect/MasterRecon/V10B77a.lean
+2026-11-29T12:27:05.7653254Z 9570318999a821ccccc8367fef055e31f7caebb99fb1ce9092619b29e200c73f  WeilDefect/MasterRecon/V10B77b.lean
+2026-11-29T12:27:05.7653958Z 6f1512fd19ff6b1a796fc2d492b24d15792ea26692436f6d2fbcd365ca96cdd5  WeilDefect/MasterRecon/V10B77c.lean
+2026-11-29T12:27:05.7654532Z 1a8f044e59d37fe95aba8400c3ed73442586b40aa3d4ff0d00e3fbd50a356b0a  WeilDefect/MasterRecon/V10B76a.lean
+2026-11-29T12:27:05.7655104Z 07650d955c4548784a6cbed844e0481f523d809c8108c92db3ebc6d70e76ab60  WeilDefect/MasterRecon/V10B76b.lean
+2026-11-29T12:27:05.7655687Z 2b4b79ff8083b4fbfb02a20b253002dd2b82c4bbbe03dfc05eb3d361a5353cbd  WeilDefect/MasterRecon/V10B75a.lean
+2026-11-29T12:27:05.7656259Z 03891632ecea3ff7a97932dbae255362b421bed60e4e95f3186b04b80fb253c1  WeilDefect/MasterRecon/V10B75b.lean
+2026-11-29T12:27:05.7656828Z 75ab4cea5109353058b2b26799337e16559fcd572ae688055f62ce887493d55e  WeilDefect/MasterRecon/V10B74a.lean
+2026-11-29T12:27:05.7657422Z 315038dbeb68d51fbfaf34512770d646ce5d7398c66ea3ebbf7ae9fffc10eb67  WeilDefect/MasterRecon/V10B74b.lean
+2026-11-29T12:27:05.7658002Z 372d0976ee17dcf1ce7a920c47210accb6c0240fb6a920ad68ac900da98a6ad7  WeilDefect/MasterRecon/V10B69a.lean
+2026-11-29T12:27:05.7658571Z 48cf45b23ad8f6eac262da376219d1e8d1c11d5760f2a60002ad7f3c42b19fbd  WeilDefect/MasterRecon/V10B15a.lean
+2026-11-29T12:27:05.7659156Z 977bcb86dd7d9f5e02e93becdb6efebf45cb11f9df1de3f2de0c5961b9ea98ea  WeilDefect/MasterRecon/V10B8f.lean
+2026-11-29T12:27:05.7659747Z e32b2f61957e4fc2400a2dfab28de92202f622389d64816ea8c0da3d459257af  WeilDefect/MasterRecon/V10B8e.lean
+2026-11-29T12:27:05.7660331Z f0abd0008b86fd3e4ea37ffcfe07bf29bf06611e71ff6e871ec6af9a42a1f666  WeilDefect/MasterRecon/V10B8d.lean
+2026-11-29T12:27:05.7661022Z e25fadda405109f95cb7a60e7a71649157d156cd7eddd8edc386fffae593da4d  WeilDefect/MasterRecon/V08H.lean
+2026-11-29T12:27:05.7661590Z 73c630abc468d5bca3cd3fc530fdc5a784e6104635fa64372495325adc167458  WeilDefect/MasterRecon/V08I.lean
+2026-11-29T12:27:05.7662119Z 216b34de76394522aea610c57d342f3dfe8aa1c3d9d6b2ec11509de92f1c6bb0  Zeta23/Defs.lean
+2026-11-29T12:27:05.7662627Z a93c29cf24e253f6f3b7af0fadf18cbc5fe9fe1a67c6e060322f425d2d677674  Zeta23/GammaFacts.lean
+2026-11-29T12:27:05.7663149Z 15a7ed9d63288e9630300898f9a1ed78fee3bf32c889f81cb5081d17d76a4f59  Zeta23/GammaFacts/Series.lean
+2026-11-29T12:27:05.7663716Z 71e4d99a73604b9e09009d897a0bbbaf5d3a950a470758f07738ccc67a171c97  Zeta23/GammaFacts/Mu.lean
+2026-11-29T12:27:05.7664381Z c982dc94e4193d2b3c69fd1f939b9055b6368332fd24d38bdf5bad37c487b661  Zeta23/GammaFacts/StirlingVert.lean
+2026-11-29T12:27:05.7665026Z db1638101a09faf22aac70ae379c3f37df5b7767e123bf4f6b6f2892d75d999d  Zeta23/Analytic/Stirling.lean
+2026-11-29T12:27:05.7665511Z c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  Zeta23/LICENSE
+2026-11-29T12:27:05.7665952Z 3f9803cfd3bce5e50120efa5412d1c92f58adbe802154353d29ac98e5722269e  lean-toolchain
+2026-11-29T12:27:05.7666401Z fcaf71402a9ba058a1ce573c78a38c8ed92bccd37c3b9fb87098e633915f2370  lakefile.toml
+2026-11-29T12:27:05.7666895Z ee1f46bbaccddd653470cc9659d27375ed2d8a50ac0f4aee632820ab42d15bf2  lake-manifest.json
+2026-11-29T12:27:05.7669290Z {"version": "1.2.0",
+2026-11-29T12:27:05.7669528Z  "packagesDir": ".lake/packages",
+2026-11-29T12:27:05.7669740Z  "packages":
+2026-11-29T12:27:05.7669991Z  [{"url": "https://github.com/leanprover-community/mathlib4.git",
+2026-11-29T12:27:05.7670272Z    "type": "git",
+2026-11-29T12:27:05.7670438Z    "subDir": null,
+2026-11-29T12:27:05.7670780Z    "scope": "",
+2026-11-29T12:27:05.7670987Z    "rev": "5ed2965256430c3649e86755f9576b54eca72435",
+2026-11-29T12:27:05.7671234Z    "name": "mathlib",
+2026-11-29T12:27:05.7671431Z    "manifestFile": "lake-manifest.json",
+2026-11-29T12:27:05.7671656Z    "inputRev": "v4.34.0",
+2026-11-29T12:27:05.7671849Z    "inherited": false,
+2026-11-29T12:27:05.7672043Z    "configFile": "lakefile.lean"},
+2026-11-29T12:27:05.7672317Z   {"url": "https://github.com/leanprover-community/plausible",
+2026-11-29T12:27:05.7672586Z    "type": "git",
+2026-11-29T12:27:05.7672753Z    "subDir": null,
+2026-11-29T12:27:05.7672943Z    "scope": "leanprover-community",
+2026-11-29T12:27:05.7673130Z    "rev": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+2026-11-29T12:27:05.7673293Z    "name": "plausible",
+2026-11-29T12:27:05.7673424Z    "manifestFile": "lake-manifest.json",
+2026-11-29T12:27:05.7673566Z    "inputRev": "main",
+2026-11-29T12:27:05.7673684Z    "inherited": true,
+2026-11-29T12:27:05.7673826Z    "configFile": "lakefile.toml"},
+2026-11-29T12:27:05.7674058Z   {"url": "https://github.com/leanprover-community/LeanSearchClient",
+2026-11-29T12:27:05.7674303Z    "type": "git",
+2026-11-29T12:27:05.7674436Z    "subDir": null,
+2026-11-29T12:27:05.7674556Z    "scope": "leanprover-community",
+2026-11-29T12:27:05.7674714Z    "rev": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+2026-11-29T12:27:05.7674876Z    "name": "LeanSearchClient",
+2026-11-29T12:27:05.7675121Z    "manifestFile": "lake-manifest.json",
+2026-11-29T12:27:05.7675433Z    "inputRev": "main",
+2026-11-29T12:27:05.7675627Z    "inherited": true,
+2026-11-29T12:27:05.7675810Z    "configFile": "lakefile.toml"},
+2026-11-29T12:27:05.7676081Z   {"url": "https://github.com/leanprover-community/import-graph",
+2026-11-29T12:27:05.7676357Z    "type": "git",
+2026-11-29T12:27:05.7676523Z    "subDir": null,
+2026-11-29T12:27:05.7676706Z    "scope": "leanprover-community",
+2026-11-29T12:27:05.7676961Z    "rev": "e928b72544873815af278d38681b31c0293588e3",
+2026-11-29T12:27:05.7677202Z    "name": "importGraph",
+2026-11-29T12:27:05.7677416Z    "manifestFile": "lake-manifest.json",
+2026-11-29T12:27:05.7677641Z    "inputRev": "main",
+2026-11-29T12:27:05.7677820Z    "inherited": true,
+2026-11-29T12:27:05.7678006Z    "configFile": "lakefile.toml"},
+2026-11-29T12:27:05.7678280Z   {"url": "https://github.com/leanprover-community/ProofWidgets4",
+2026-11-29T12:27:05.7678563Z    "type": "git",
+2026-11-29T12:27:05.7678734Z    "subDir": null,
+2026-11-29T12:27:05.7679027Z    "scope": "leanprover-community",
+2026-11-29T12:27:05.7679305Z    "rev": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+2026-11-29T12:27:05.7679559Z    "name": "proofwidgets",
+2026-11-29T12:27:05.7679774Z    "manifestFile": "lake-manifest.json",
+2026-11-29T12:27:05.7680005Z    "inputRev": "main",
+2026-11-29T12:27:05.7680187Z    "inherited": true,
+2026-11-29T12:27:05.7680375Z    "configFile": "lakefile.lean"},
+2026-11-29T12:27:05.7680745Z   {"url": "https://github.com/leanprover-community/aesop",
+2026-11-29T12:27:05.7681007Z    "type": "git",
+2026-11-29T12:27:05.7681175Z    "subDir": null,
+2026-11-29T12:27:05.7681597Z    "scope": "leanprover-community",
+2026-11-29T12:27:05.7681840Z    "rev": "355695d523e41d0554926416cba2a2b3544fbbc9",
+2026-11-29T12:27:05.7682075Z    "name": "aesop",
+2026-11-29T12:27:05.7682266Z    "manifestFile": "lake-manifest.json",
+2026-11-29T12:27:05.7682492Z    "inputRev": "master",
+2026-11-29T12:27:05.7682688Z    "inherited": true,
+2026-11-29T12:27:05.7682883Z    "configFile": "lakefile.toml"},
+2026-11-29T12:27:05.7683148Z   {"url": "https://github.com/leanprover-community/quote4",
+2026-11-29T12:27:05.7683416Z    "type": "git",
+2026-11-29T12:27:05.7683583Z    "subDir": null,
+2026-11-29T12:27:05.7683767Z    "scope": "leanprover-community",
+2026-11-29T12:27:05.7684012Z    "rev": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+2026-11-29T12:27:05.7684252Z    "name": "Qq",
+2026-11-29T12:27:05.7684436Z    "manifestFile": "lake-manifest.json",
+2026-11-29T12:27:05.7684660Z    "inputRev": "master",
+2026-11-29T12:27:05.7684871Z    "inherited": true,
+2026-11-29T12:27:05.7685067Z    "configFile": "lakefile.toml"},
+2026-11-29T12:27:05.7685329Z   {"url": "https://github.com/leanprover-community/batteries",
+2026-11-29T12:27:05.7685594Z    "type": "git",
+2026-11-29T12:27:05.7685760Z    "subDir": null,
+2026-11-29T12:27:05.7685943Z    "scope": "leanprover-community",
+2026-11-29T12:27:05.7686194Z    "rev": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+2026-11-29T12:27:05.7686437Z    "name": "batteries",
+2026-11-29T12:27:05.7686633Z    "manifestFile": "lake-manifest.json",
+2026-11-29T12:27:05.7686858Z    "inputRev": "main",
+2026-11-29T12:27:05.7687042Z    "inherited": true,
+2026-11-29T12:27:05.7687228Z    "configFile": "lakefile.toml"},
+2026-11-29T12:27:05.7687475Z   {"url": "https://github.com/leanprover/lean4-cli",
+2026-11-29T12:27:05.7687720Z    "type": "git",
+2026-11-29T12:27:05.7687883Z    "subDir": null,
+2026-11-29T12:27:05.7688061Z    "scope": "leanprover",
+2026-11-29T12:27:05.7688287Z    "rev": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
+2026-11-29T12:27:05.7688544Z    "name": "Cli",
+2026-11-29T12:27:05.7688744Z    "manifestFile": "lake-manifest.json",
+2026-11-29T12:27:05.7688965Z    "inputRev": "v4.34.0",
+2026-11-29T12:27:05.7689150Z    "inherited": true,
+2026-11-29T12:27:05.7689338Z    "configFile": "lakefile.toml"}],
+2026-11-29T12:27:05.7689594Z  "name": "weil_defect",
+2026-11-29T12:27:05.7689776Z  "lakeDir": ".lake",
+2026-11-29T12:27:05.7689960Z  "fixedToolchain": false}
+2026-11-29T12:27:06.4020071Z Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+2026-11-29T12:27:09.9362111Z ⚠ [3475/3492] Built WeilDefect.MasterRecon.V10B33b (2.1s)
+2026-11-29T12:27:09.9381777Z warning: WeilDefect/MasterRecon/V10B33b.lean:79:0: automatically included section variable(s) unused in theorem `WeilDefect.MasterRecon.V10B33b.constraint_section`:
+2026-11-29T12:27:09.9410904Z   [DecidableEq ι]
+2026-11-29T12:27:09.9411513Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-11-29T12:27:09.9441099Z   omit [DecidableEq ι] in theorem ...
+2026-11-29T12:27:09.9470803Z 
+2026-11-29T12:27:09.9480993Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-11-29T12:27:09.9501280Z info: WeilDefect/MasterRecon/V10B33b.lean:99:0: 'WeilDefect.MasterRecon.V10B33b.dominant_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:09.9521259Z info: WeilDefect/MasterRecon/V10B33b.lean:100:0: 'WeilDefect.MasterRecon.V10B33b.dominant_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:09.9561288Z info: WeilDefect/MasterRecon/V10B33b.lean:101:0: 'WeilDefect.MasterRecon.V10B33b.dominance_from_reserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:09.9575435Z info: WeilDefect/MasterRecon/V10B33b.lean:102:0: 'WeilDefect.MasterRecon.V10B33b.constraint_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:10.0352193Z ⚠ [3476/3696] Built WeilDefect.MasterRecon.V10B39b (2.2s)
+2026-11-29T12:27:10.0381190Z warning: WeilDefect/MasterRecon/V10B39b.lean:14:34: Variable name `hd` is not explicitly referenced.
+2026-11-29T12:27:10.0410683Z 
+2026-11-29T12:27:10.0441295Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-11-29T12:27:10.0441845Z   [apply] _hd
+2026-11-29T12:27:10.0441983Z 
+2026-11-29T12:27:10.0442179Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-11-29T12:27:10.0442856Z info: WeilDefect/MasterRecon/V10B39b.lean:109:0: 'WeilDefect.MasterRecon.V10B39b.finite_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:10.0443737Z info: WeilDefect/MasterRecon/V10B39b.lean:110:0: 'WeilDefect.MasterRecon.V10B39b.project_reproduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:10.0444635Z info: WeilDefect/MasterRecon/V10B39b.lean:111:0: 'WeilDefect.MasterRecon.V10B39b.project_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:10.0445507Z info: WeilDefect/MasterRecon/V10B39b.lean:112:0: 'WeilDefect.MasterRecon.V10B39b.project_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:10.2342038Z ⚠ [3884/4015] Built WeilDefect.MasterRecon.V10B33a (2.6s)
+2026-11-29T12:27:10.2371176Z warning: WeilDefect/MasterRecon/V10B33a.lean:68:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-29T12:27:10.2401133Z 
+2026-11-29T12:27:10.2461044Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-29T12:27:10.2491211Z info: WeilDefect/MasterRecon/V10B33a.lean:80:0: 'WeilDefect.MasterRecon.V10B33a.legendre_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:10.2521323Z info: WeilDefect/MasterRecon/V10B33a.lean:81:0: 'WeilDefect.MasterRecon.V10B33a.rodrigues_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:10.2522402Z info: WeilDefect/MasterRecon/V10B33a.lean:82:0: 'WeilDefect.MasterRecon.V10B33a.repeated_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:10.2551311Z info: WeilDefect/MasterRecon/V10B33a.lean:83:0: 'WeilDefect.MasterRecon.V10B33a.exp_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:12.6412439Z ℹ [3999/4020] Built WeilDefect.MasterRecon.V10B39c (2.6s)
+2026-11-29T12:27:12.6431707Z info: WeilDefect/MasterRecon/V10B39c.lean:57:0: 'WeilDefect.MasterRecon.V10B39c.finite_projection_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:12.6451476Z info: WeilDefect/MasterRecon/V10B39c.lean:58:0: 'WeilDefect.MasterRecon.V10B39c.reflected_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:12.6481636Z info: WeilDefect/MasterRecon/V10B39c.lean:59:0: 'WeilDefect.MasterRecon.V10B39c.normalized_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:12.9461947Z ℹ [4001/4021] Built WeilDefect.MasterRecon.V10B34a (2.7s)
+2026-11-29T12:27:12.9521343Z info: WeilDefect/MasterRecon/V10B34a.lean:94:0: 'WeilDefect.MasterRecon.V10B34a.power_root_iterate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:12.9522313Z info: WeilDefect/MasterRecon/V10B34a.lean:95:0: 'WeilDefect.MasterRecon.V10B34a.rodrigues_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:12.9561547Z info: WeilDefect/MasterRecon/V10B34a.lean:96:0: 'WeilDefect.MasterRecon.V10B34a.exp_projection_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:12.9581298Z info: WeilDefect/MasterRecon/V10B34a.lean:97:0: 'WeilDefect.MasterRecon.V10B34a.exp_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:12.9591124Z info: WeilDefect/MasterRecon/V10B34a.lean:98:0: 'WeilDefect.MasterRecon.V10B34a.exp_projection_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:13.2452632Z ⚠ [4004/4021] Built WeilDefect.MasterRecon.V10B39a (2.9s)
+2026-11-29T12:27:13.2474876Z warning: WeilDefect/MasterRecon/V10B39a.lean:29:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-29T12:27:13.2500927Z 
+2026-11-29T12:27:13.2531061Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-29T12:27:13.2541103Z warning: WeilDefect/MasterRecon/V10B39a.lean:64:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-11-29T12:27:13.2571110Z info: WeilDefect/MasterRecon/V10B39a.lean:85:0: 'WeilDefect.MasterRecon.V10B39a.graded_top_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:13.2591315Z info: WeilDefect/MasterRecon/V10B39a.lean:86:0: 'WeilDefect.MasterRecon.V10B39a.graded_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:13.2601068Z info: WeilDefect/MasterRecon/V10B39a.lean:87:0: 'WeilDefect.MasterRecon.V10B39a.graded_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:13.2631132Z info: WeilDefect/MasterRecon/V10B39a.lean:88:0: 'WeilDefect.MasterRecon.V10B39a.shiftedReal_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:13.2651395Z info: WeilDefect/MasterRecon/V10B39a.lean:89:0: 'WeilDefect.MasterRecon.V10B39a.shiftedReal_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:15.0504151Z ⚠ [4005/4022] Built WeilDefect.MasterRecon.V10B40a (2.4s)
+2026-11-29T12:27:15.0561794Z warning: WeilDefect/MasterRecon/V10B40a.lean:58:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-29T12:27:15.0583611Z 
+2026-11-29T12:27:15.0625129Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-29T12:27:15.0663414Z info: WeilDefect/MasterRecon/V10B40a.lean:82:0: 'WeilDefect.MasterRecon.V10B40a.oddPart_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:15.0721493Z info: WeilDefect/MasterRecon/V10B40a.lean:83:0: 'WeilDefect.MasterRecon.V10B40a.deflation_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:15.0751512Z info: WeilDefect/MasterRecon/V10B40a.lean:84:0: 'WeilDefect.MasterRecon.V10B40a.denominator_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:15.0791272Z info: WeilDefect/MasterRecon/V10B40a.lean:85:0: 'WeilDefect.MasterRecon.V10B40a.coefficient_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:15.3521829Z ℹ [4008/4022] Built WeilDefect.MasterRecon.V10B46a (2.4s)
+2026-11-29T12:27:15.3551395Z info: WeilDefect/MasterRecon/V10B46a.lean:104:0: 'WeilDefect.MasterRecon.V10B46a.w_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:15.3552513Z info: WeilDefect/MasterRecon/V10B46a.lean:105:0: 'WeilDefect.MasterRecon.V10B46a.J_add_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:15.3581441Z info: WeilDefect/MasterRecon/V10B46a.lean:106:0: 'WeilDefect.MasterRecon.V10B46a.I_rodrigues' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:15.3611171Z info: WeilDefect/MasterRecon/V10B46a.lean:107:0: 'WeilDefect.MasterRecon.V10B46a.I_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:15.3641316Z info: WeilDefect/MasterRecon/V10B46a.lean:108:0: 'WeilDefect.MasterRecon.V10B46a.J_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:15.3642566Z info: WeilDefect/MasterRecon/V10B46a.lean:109:0: 'WeilDefect.MasterRecon.V10B46a.I_add_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:15.3666402Z info: WeilDefect/MasterRecon/V10B46a.lean:110:0: 'WeilDefect.MasterRecon.V10B46a.small_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:15.3691328Z info: WeilDefect/MasterRecon/V10B46a.lean:111:0: 'WeilDefect.MasterRecon.V10B46a.high_pair_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:15.8532501Z ⚠ [4009/4022] Built WeilDefect.MasterRecon.V10B47a (2.7s)
+2026-11-29T12:27:15.8561229Z warning: WeilDefect/MasterRecon/V10B47a.lean:16:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-29T12:27:15.8590721Z 
+2026-11-29T12:27:15.8591091Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-29T12:27:15.8591592Z warning: WeilDefect/MasterRecon/V10B47a.lean:26:50: This simp argument is unused:
+2026-11-29T12:27:15.8591931Z   u
+2026-11-29T12:27:15.8592026Z 
+2026-11-29T12:27:15.8592123Z Hint: Omit it from the simp argument list.
+2026-11-29T12:27:15.8592380Z   [apply] simp [du]
+2026-11-29T12:27:15.8592489Z 
+2026-11-29T12:27:15.8592683Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-11-29T12:27:15.8593206Z warning: WeilDefect/MasterRecon/V10B47a.lean:26:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-29T12:27:15.8593544Z 
+2026-11-29T12:27:15.8593750Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-29T12:27:15.8613440Z warning: WeilDefect/MasterRecon/V10B47a.lean:58:24: this tactic is never executed
+2026-11-29T12:27:15.8613778Z 
+2026-11-29T12:27:15.8613998Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-11-29T12:27:15.8614517Z warning: WeilDefect/MasterRecon/V10B47a.lean:58:24: Unused tactic linter: `ring` does nothing
+2026-11-29T12:27:15.8614831Z 
+2026-11-29T12:27:15.8615013Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-11-29T12:27:15.8615684Z info: WeilDefect/MasterRecon/V10B47a.lean:75:0: 'WeilDefect.MasterRecon.V10B47a.beta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:15.8616555Z info: WeilDefect/MasterRecon/V10B47a.lean:76:0: 'WeilDefect.MasterRecon.V10B47a.beta_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:15.8617427Z info: WeilDefect/MasterRecon/V10B47a.lean:77:0: 'WeilDefect.MasterRecon.V10B47a.beta_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:17.3601803Z ℹ [4012/4168] Built WeilDefect.MasterRecon.V10B52a (2.3s)
+2026-11-29T12:27:17.3602539Z info: WeilDefect/MasterRecon/V10B52a.lean:64:0: 'WeilDefect.MasterRecon.V10B52a.affine_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:17.3603447Z info: WeilDefect/MasterRecon/V10B52a.lean:65:0: 'WeilDefect.MasterRecon.V10B52a.physicalRow_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:17.3604372Z info: WeilDefect/MasterRecon/V10B52a.lean:66:0: 'WeilDefect.MasterRecon.V10B52a.physicalRow_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:17.3605306Z info: WeilDefect/MasterRecon/V10B52a.lean:67:0: 'WeilDefect.MasterRecon.V10B52a.functional_zero_of_graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:17.3606300Z info: WeilDefect/MasterRecon/V10B52a.lean:68:0: 'WeilDefect.MasterRecon.V10B52a.physical_moment_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:17.9640734Z ⚠ [5210/5441] Built WeilDefect.MasterRecon.V10B43a (2.5s)
+2026-11-29T12:27:17.9701412Z warning: WeilDefect/MasterRecon/V10B43a.lean:21:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-11-29T12:27:17.9761411Z warning: WeilDefect/MasterRecon/V10B43a.lean:24:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-11-29T12:27:17.9787363Z warning: WeilDefect/MasterRecon/V10B43a.lean:38:49: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-11-29T12:27:17.9787911Z warning: WeilDefect/MasterRecon/V10B43a.lean:48:4: try 'simp' instead of 'simpa'
+2026-11-29T12:27:17.9788195Z 
+2026-11-29T12:27:17.9788383Z Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-11-29T12:27:17.9788895Z warning: WeilDefect/MasterRecon/V10B43a.lean:96:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-11-29T12:27:17.9798987Z warning: WeilDefect/MasterRecon/V10B43a.lean:96:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-11-29T12:27:17.9799995Z info: WeilDefect/MasterRecon/V10B43a.lean:139:0: 'WeilDefect.MasterRecon.V10B43a.projection_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:17.9801051Z info: WeilDefect/MasterRecon/V10B43a.lean:140:0: 'WeilDefect.MasterRecon.V10B43a.odd_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:17.9801904Z info: WeilDefect/MasterRecon/V10B43a.lean:141:0: 'WeilDefect.MasterRecon.V10B43a.deflated_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:17.9802784Z info: WeilDefect/MasterRecon/V10B43a.lean:142:0: 'WeilDefect.MasterRecon.V10B43a.normalized_pairings' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:18.7656103Z ⚠ [6941/7181] Built WeilDefect.MasterRecon.V10B47b (2.9s)
+2026-11-29T12:27:18.7656723Z warning: WeilDefect/MasterRecon/V10B47b.lean:90:8: This simp argument is unused:
+2026-11-29T12:27:18.7657107Z   nsmul_eq_mul
+2026-11-29T12:27:18.7662679Z 
+2026-11-29T12:27:18.7667793Z Hint: Omit it from the simp argument list.
+2026-11-29T12:27:18.7668385Z   [apply] simp
+2026-11-29T12:27:18.7669118Z 
+2026-11-29T12:27:18.7669472Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-11-29T12:27:18.7670140Z warning: WeilDefect/MasterRecon/V10B47b.lean:90:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-29T12:27:18.7670664Z 
+2026-11-29T12:27:18.7670959Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-29T12:27:18.7675003Z warning: WeilDefect/MasterRecon/V10B47b.lean:129:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-29T12:27:18.7675445Z 
+2026-11-29T12:27:18.7675719Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-29T12:27:18.7676582Z info: WeilDefect/MasterRecon/V10B47b.lean:133:0: 'WeilDefect.MasterRecon.V10B47b.polynomial_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:18.7677638Z info: WeilDefect/MasterRecon/V10B47b.lean:134:0: 'WeilDefect.MasterRecon.V10B47b.lower_degree_pairing_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:18.7678661Z info: WeilDefect/MasterRecon/V10B47b.lean:135:0: 'WeilDefect.MasterRecon.V10B47b.legendre_orthogonal_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:18.7679655Z info: WeilDefect/MasterRecon/V10B47b.lean:136:0: 'WeilDefect.MasterRecon.V10B47b.legendre_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:18.7681531Z info: WeilDefect/MasterRecon/V10B47b.lean:137:0: 'WeilDefect.MasterRecon.V10B47b.top_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:18.7682981Z info: WeilDefect/MasterRecon/V10B47b.lean:138:0: 'WeilDefect.MasterRecon.V10B47b.legendre_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:21.3742047Z ℹ [8936/8998] Built WeilDefect.MasterRecon.V10B45a (13s)
+2026-11-29T12:27:21.3771347Z info: WeilDefect/MasterRecon/V10B45a.lean:62:0: 'WeilDefect.MasterRecon.V10B45a.bank_shape' does not depend on any axioms
+2026-11-29T12:27:21.3772311Z info: WeilDefect/MasterRecon/V10B45a.lean:63:0: 'WeilDefect.MasterRecon.V10B45a.denom_pos' depends on axioms: [propext]
+2026-11-29T12:27:21.3801251Z info: WeilDefect/MasterRecon/V10B45a.lean:64:0: 'WeilDefect.MasterRecon.V10B45a.leading_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:21.3802334Z info: WeilDefect/MasterRecon/V10B45a.lean:65:0: 'WeilDefect.MasterRecon.V10B45a.high_leading_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:21.3803395Z info: WeilDefect/MasterRecon/V10B45a.lean:66:0: 'WeilDefect.MasterRecon.V10B45a.high_mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:21.7716349Z ✔ [8937/8998] Built Zeta23.Defs (2.4s)
+2026-11-29T12:27:23.2795116Z ℹ [8938/8998] Built WeilDefect.MasterRecon.V10B46b (1.9s)
+2026-11-29T12:27:23.2821662Z info: WeilDefect/MasterRecon/V10B46b.lean:82:0: 'WeilDefect.MasterRecon.V10B46b.base_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:23.2862775Z info: WeilDefect/MasterRecon/V10B46b.lean:83:0: 'WeilDefect.MasterRecon.V10B46b.base_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:23.2871221Z info: WeilDefect/MasterRecon/V10B46b.lean:84:0: 'WeilDefect.MasterRecon.V10B46b.reserve_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:23.2911261Z info: WeilDefect/MasterRecon/V10B46b.lean:85:0: 'WeilDefect.MasterRecon.V10B46b.total_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:23.2912407Z info: WeilDefect/MasterRecon/V10B46b.lean:86:0: 'WeilDefect.MasterRecon.V10B46b.optimized_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:23.2941333Z info: WeilDefect/MasterRecon/V10B46b.lean:87:0: 'WeilDefect.MasterRecon.V10B46b.higher_mode_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:24.1851740Z ✔ [8939/8998] Built Zeta23.GammaFacts (2.4s)
+2026-11-29T12:27:25.3885479Z ⚠ [8940/8998] Built WeilDefect.MasterRecon.V04 (5.4s)
+2026-11-29T12:27:25.3886720Z warning: WeilDefect/MasterRecon/V04.lean:16:0: automatically included section variable(s) unused in theorem `WeilDefect.MasterRecon.V04.shifted_energy_lower`:
+2026-11-29T12:27:25.3887493Z   [CompleteSpace H]
+2026-11-29T12:27:25.3888014Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-11-29T12:27:25.3888615Z   omit [CompleteSpace H] in theorem ...
+2026-11-29T12:27:25.3888906Z 
+2026-11-29T12:27:25.3889224Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-11-29T12:27:25.3889985Z info: WeilDefect/MasterRecon/V04.lean:107:0: 'WeilDefect.MasterRecon.V04.shifted_energy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:25.3891129Z info: WeilDefect/MasterRecon/V04.lean:108:0: 'WeilDefect.MasterRecon.V04.positive_shift_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:25.3892094Z info: WeilDefect/MasterRecon/V04.lean:109:0: 'WeilDefect.MasterRecon.V04.scaled_inverse_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:25.3893066Z info: WeilDefect/MasterRecon/V04.lean:110:0: 'WeilDefect.MasterRecon.V04.gram_range_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:25.3894028Z info: WeilDefect/MasterRecon/V04.lean:112:0: 'WeilDefect.MasterRecon.V04.positive_shift_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:25.3894997Z info: WeilDefect/MasterRecon/V04.lean:113:0: 'WeilDefect.MasterRecon.V04.gram_range_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:25.4889664Z ⚠ [8941/8998] Built WeilDefect.MasterRecon.V10B46c (2.3s)
+2026-11-29T12:27:25.4900777Z warning: WeilDefect/MasterRecon/V10B46c.lean:34:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-11-29T12:27:25.4901553Z warning: WeilDefect/MasterRecon/V10B46c.lean:36:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-11-29T12:27:25.4902548Z info: WeilDefect/MasterRecon/V10B46c.lean:50:0: 'WeilDefect.MasterRecon.V10B46c.highCorrection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:25.4903658Z info: WeilDefect/MasterRecon/V10B46c.lean:51:0: 'WeilDefect.MasterRecon.V10B46c.row_identity_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:25.4904752Z info: WeilDefect/MasterRecon/V10B46c.lean:52:0: 'WeilDefect.MasterRecon.V10B46c.optimized_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:27.4987517Z ✔ [8942/8998] Built Zeta23.GammaFacts.Series (3.4s)
+2026-11-29T12:27:28.2092177Z ⚠ [8943/8998] Built WeilDefect.MasterRecon.V10B47c (2.7s)
+2026-11-29T12:27:28.2093310Z warning: WeilDefect/MasterRecon/V10B47c.lean:37:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-11-29T12:27:28.2094038Z warning: WeilDefect/MasterRecon/V10B47c.lean:63:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-11-29T12:27:28.2094742Z warning: WeilDefect/MasterRecon/V10B47c.lean:63:15: This simp argument is unused:
+2026-11-29T12:27:28.2095187Z   if_pos rfl
+2026-11-29T12:27:28.2095405Z 
+2026-11-29T12:27:28.2095625Z Hint: Omit it from the simp argument list.
+2026-11-29T12:27:28.2095978Z   [apply] simp only [ite_true]
+2026-11-29T12:27:28.2096229Z 
+2026-11-29T12:27:28.2096521Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-11-29T12:27:28.2097051Z warning: WeilDefect/MasterRecon/V10B47c.lean:65:24: this tactic is never executed
+2026-11-29T12:27:28.2097447Z 
+2026-11-29T12:27:28.2097807Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-11-29T12:27:28.2098477Z warning: WeilDefect/MasterRecon/V10B47c.lean:65:24: Unused tactic linter: `ring` does nothing
+2026-11-29T12:27:28.2098884Z 
+2026-11-29T12:27:28.2099170Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-11-29T12:27:28.2099739Z warning: WeilDefect/MasterRecon/V10B47c.lean:93:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-29T12:27:28.2100162Z 
+2026-11-29T12:27:28.2100459Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-29T12:27:28.2101272Z warning: WeilDefect/MasterRecon/V10B47c.lean:108:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-11-29T12:27:28.2101940Z warning: WeilDefect/MasterRecon/V10B47c.lean:114:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-11-29T12:27:28.2102585Z warning: WeilDefect/MasterRecon/V10B47c.lean:180:18: `if_true` has been deprecated: Use `ite_true` instead
+2026-11-29T12:27:28.2103230Z warning: WeilDefect/MasterRecon/V10B47c.lean:182:18: `if_false` has been deprecated: Use `ite_false` instead
+2026-11-29T12:27:28.2103883Z warning: WeilDefect/MasterRecon/V10B47c.lean:181:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-29T12:27:28.2104301Z 
+2026-11-29T12:27:28.2104605Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-29T12:27:28.2105195Z warning: WeilDefect/MasterRecon/V10B47c.lean:183:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-29T12:27:28.2105618Z 
+2026-11-29T12:27:28.2105919Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-29T12:27:28.2106510Z warning: WeilDefect/MasterRecon/V10B47c.lean:183:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-29T12:27:28.2106935Z 
+2026-11-29T12:27:28.2107239Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-29T12:27:28.2107988Z info: WeilDefect/MasterRecon/V10B47c.lean:187:0: 'WeilDefect.MasterRecon.V10B47c.legendre_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:28.2108889Z info: WeilDefect/MasterRecon/V10B47c.lean:188:0: 'WeilDefect.MasterRecon.V10B47c.orth_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:28.2109772Z info: WeilDefect/MasterRecon/V10B47c.lean:189:0: 'WeilDefect.MasterRecon.V10B47c.trial_pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:28.2110745Z info: WeilDefect/MasterRecon/V10B47c.lean:190:0: 'WeilDefect.MasterRecon.V10B47c.low_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:28.2111632Z info: WeilDefect/MasterRecon/V10B47c.lean:191:0: 'WeilDefect.MasterRecon.V10B47c.load_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:28.2112507Z info: WeilDefect/MasterRecon/V10B47c.lean:192:0: 'WeilDefect.MasterRecon.V10B47c.load_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:28.2113582Z info: WeilDefect/MasterRecon/V10B47c.lean:193:0: 'WeilDefect.MasterRecon.V10B47c.load_pair_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:28.2114587Z info: WeilDefect/MasterRecon/V10B47c.lean:194:0: 'WeilDefect.MasterRecon.V10B47c.load_pair_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:28.2115484Z info: WeilDefect/MasterRecon/V10B47c.lean:195:0: 'WeilDefect.MasterRecon.V10B47c.load_pair_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:28.2116412Z info: WeilDefect/MasterRecon/V10B47c.lean:196:0: 'WeilDefect.MasterRecon.V10B47c.paired_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:28.2117304Z info: WeilDefect/MasterRecon/V10B47c.lean:197:0: 'WeilDefect.MasterRecon.V10B47c.high_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:28.2118217Z info: WeilDefect/MasterRecon/V10B47c.lean:198:0: 'WeilDefect.MasterRecon.V10B47c.unitMatrix_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:30.6128549Z ⚠ [8944/8998] Built WeilDefect.MasterRecon.V10B66a (2.5s)
+2026-11-29T12:27:30.6129325Z warning: WeilDefect/MasterRecon/V10B66a.lean:29:38: Variable name `hp` is not explicitly referenced.
+2026-11-29T12:27:30.6130039Z 
+2026-11-29T12:27:30.6130842Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-11-29T12:27:30.6131391Z   [apply] _hp
+2026-11-29T12:27:30.6131503Z 
+2026-11-29T12:27:30.6131709Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-11-29T12:27:30.6132362Z info: WeilDefect/MasterRecon/V10B66a.lean:93:0: 'WeilDefect.MasterRecon.V10B66a.phase_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:30.6133206Z info: WeilDefect/MasterRecon/V10B66a.lean:94:0: 'WeilDefect.MasterRecon.V10B66a.phase_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:30.6134070Z info: WeilDefect/MasterRecon/V10B66a.lean:95:0: 'WeilDefect.MasterRecon.V10B66a.fourier_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:30.6134962Z info: WeilDefect/MasterRecon/V10B66a.lean:96:0: 'WeilDefect.MasterRecon.V10B66a.fourier_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:30.6135841Z info: WeilDefect/MasterRecon/V10B66a.lean:97:0: 'WeilDefect.MasterRecon.V10B66a.trialPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:30.6136735Z info: WeilDefect/MasterRecon/V10B66a.lean:98:0: 'WeilDefect.MasterRecon.V10B66a.trial_fourier_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:30.9131719Z ℹ [8945/8998] Built WeilDefect.MasterRecon.V06A (5.5s)
+2026-11-29T12:27:30.9132472Z info: WeilDefect/MasterRecon/V06A.lean:101:0: 'WeilDefect.MasterRecon.V06A.translatedBlock_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:30.9133433Z info: WeilDefect/MasterRecon/V06A.lean:102:0: 'WeilDefect.MasterRecon.V06A.translatedForm_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:30.9134538Z info: WeilDefect/MasterRecon/V06A.lean:103:0: 'WeilDefect.MasterRecon.V06A.translatedForm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:30.9135425Z info: WeilDefect/MasterRecon/V06A.lean:104:0: 'WeilDefect.MasterRecon.V06A.local_analytic_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:30.9136340Z info: WeilDefect/MasterRecon/V06A.lean:105:0: 'WeilDefect.MasterRecon.V06A.coercive_translated_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:31.6139488Z ✔ [8946/8998] Built Zeta23.Analytic.Stirling (4.1s)
+2026-11-29T12:27:35.3215150Z ℹ [8947/8998] Built WeilDefect.MasterRecon.V06B (4.5s)
+2026-11-29T12:27:35.3215814Z info: WeilDefect/MasterRecon/V06B.lean:105:0: 'WeilDefect.MasterRecon.V06B.analytic_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:35.3217172Z info: WeilDefect/MasterRecon/V06B.lean:106:0: 'WeilDefect.MasterRecon.V06B.selectedForcing_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:35.3218018Z info: WeilDefect/MasterRecon/V06B.lean:107:0: 'WeilDefect.MasterRecon.V06B.selectedForcing_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:35.3218845Z info: WeilDefect/MasterRecon/V06B.lean:108:0: 'WeilDefect.MasterRecon.V06B.analytic_solution_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:35.3219688Z info: WeilDefect/MasterRecon/V06B.lean:109:0: 'WeilDefect.MasterRecon.V06B.coercive_selected_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:36.1224676Z ℹ [8948/8998] Built Zeta23.GammaFacts.Mu (4.4s)
+2026-11-29T12:27:36.1225176Z info: Zeta23/GammaFacts/Mu.lean:137:2: Try this:
+2026-11-29T12:27:36.1225606Z   [apply] ring_nf
+2026-11-29T12:27:36.1225989Z   
+2026-11-29T12:27:36.1226361Z   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+2026-11-29T12:27:36.1226731Z     
+2026-11-29T12:27:36.1227292Z   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+2026-11-29T12:27:39.1283877Z ℹ [8949/8998] Built WeilDefect.MasterRecon.V06C (3.8s)
+2026-11-29T12:27:39.1284610Z info: WeilDefect/MasterRecon/V06C.lean:73:0: 'WeilDefect.MasterRecon.V06C.negative_radius_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:39.1285547Z info: WeilDefect/MasterRecon/V06C.lean:74:0: 'WeilDefect.MasterRecon.V06C.observed_orbit_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:39.1286478Z info: WeilDefect/MasterRecon/V06C.lean:75:0: 'WeilDefect.MasterRecon.V06C.positive_radius_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:40.5326720Z ℹ [8950/8998] Built Zeta23.GammaFacts.StirlingVert (4.4s)
+2026-11-29T12:27:40.5327058Z info: Zeta23/GammaFacts/StirlingVert.lean:452:6: Try this:
+2026-11-29T12:27:40.5327240Z   [apply] ring_nf
+2026-11-29T12:27:40.5327359Z   
+2026-11-29T12:27:40.5327538Z   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+2026-11-29T12:27:40.5327751Z     
+2026-11-29T12:27:40.5328093Z   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+2026-11-29T12:27:43.1352711Z ℹ [8951/8998] Built WeilDefect.MasterRecon.V06D (4.0s)
+2026-11-29T12:27:43.1353407Z info: WeilDefect/MasterRecon/V06D.lean:142:0: 'WeilDefect.MasterRecon.V06D.realTailRestriction_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:43.1354258Z info: WeilDefect/MasterRecon/V06D.lean:143:0: 'WeilDefect.MasterRecon.V06D.tailRestriction_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:43.1355149Z info: WeilDefect/MasterRecon/V06D.lean:144:0: 'WeilDefect.MasterRecon.V06D.tailRestriction_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:43.1355982Z info: WeilDefect/MasterRecon/V06D.lean:145:0: 'WeilDefect.MasterRecon.V06D.ae_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:43.1356776Z info: WeilDefect/MasterRecon/V06D.lean:146:0: 'WeilDefect.MasterRecon.V06D.analytic_tail_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:43.1357582Z info: WeilDefect/MasterRecon/V06D.lean:147:0: 'WeilDefect.MasterRecon.V06D.analytic_translation_right_tail_rigidity' depends on axioms: [propext,
+2026-11-29T12:27:43.1358097Z  Classical.choice,
+2026-11-29T12:27:43.1358273Z  Quot.sound]
+2026-11-29T12:27:45.9387528Z ℹ [8952/8998] Built WeilDefect.MasterRecon.V07A (2.8s)
+2026-11-29T12:27:45.9388489Z info: WeilDefect/MasterRecon/V07A.lean:111:0: 'WeilDefect.MasterRecon.V07A.mellin_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:45.9389479Z info: WeilDefect/MasterRecon/V07A.lean:112:0: 'WeilDefect.MasterRecon.V07A.reflected_pair_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:45.9390342Z info: WeilDefect/MasterRecon/V07A.lean:113:0: 'WeilDefect.MasterRecon.V07A.weighted_mellin_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:45.9391357Z info: WeilDefect/MasterRecon/V07A.lean:114:0: 'WeilDefect.MasterRecon.V07A.reflected_exponential_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:45.9392255Z info: WeilDefect/MasterRecon/V07A.lean:115:0: 'WeilDefect.MasterRecon.V07A.reflected_mellin_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.4437099Z ℹ [8953/8998] Built WeilDefect.MasterRecon.V10B8a (3.5s)
+2026-11-29T12:27:49.4437833Z info: WeilDefect/MasterRecon/V10B8a.lean:165:0: 'WeilDefect.MasterRecon.V10B8a.cintegral_const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.4438705Z info: WeilDefect/MasterRecon/V10B8a.lean:166:0: 'WeilDefect.MasterRecon.V10B8a.cintegral_mul_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.4439318Z info: WeilDefect/MasterRecon/V10B8a.lean:167:0: 'WeilDefect.MasterRecon.V10B8a.cintegral_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.4439838Z info: WeilDefect/MasterRecon/V10B8a.lean:168:0: 'WeilDefect.MasterRecon.V10B8a.continuous_tilde' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.4440390Z info: WeilDefect/MasterRecon/V10B8a.lean:169:0: 'WeilDefect.MasterRecon.V10B8a.hasCompactSupport_tilde' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.4441110Z info: WeilDefect/MasterRecon/V10B8a.lean:170:0: 'WeilDefect.MasterRecon.V10B8a.support_tilde_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.4441652Z info: WeilDefect/MasterRecon/V10B8a.lean:171:0: 'WeilDefect.MasterRecon.V10B8a.tsupport_tilde_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.4442198Z info: WeilDefect/MasterRecon/V10B8a.lean:172:0: 'WeilDefect.MasterRecon.V10B8a.paperFT_tilde' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.4442716Z info: WeilDefect/MasterRecon/V10B8a.lean:173:0: 'WeilDefect.MasterRecon.V10B8a.paperFT_weilTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.4443238Z info: WeilDefect/MasterRecon/V10B8a.lean:174:0: 'WeilDefect.MasterRecon.V10B8a.weilTest_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.4443781Z info: WeilDefect/MasterRecon/V10B8a.lean:175:0: 'WeilDefect.MasterRecon.V10B8a.weilTest_hasCompactSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.4444341Z info: WeilDefect/MasterRecon/V10B8a.lean:176:0: 'WeilDefect.MasterRecon.V10B8a.tsupport_weilTest_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.4444875Z info: WeilDefect/MasterRecon/V10B8a.lean:177:0: 'WeilDefect.MasterRecon.V10B8a.paperFT_mellin' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.4445390Z info: WeilDefect/MasterRecon/V10B8a.lean:178:0: 'WeilDefect.MasterRecon.V10B8a.mellin_congr_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.4445901Z info: WeilDefect/MasterRecon/V10B8a.lean:179:0: 'WeilDefect.MasterRecon.V10B8a.autocorr_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.6439160Z ℹ [8954/8998] Built WeilDefect.MasterRecon.V07B (3.6s)
+2026-11-29T12:27:49.6439802Z info: WeilDefect/MasterRecon/V07B.lean:115:0: 'WeilDefect.MasterRecon.V07B.block_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.6440777Z info: WeilDefect/MasterRecon/V07B.lean:116:0: 'WeilDefect.MasterRecon.V07B.blockLift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.6444054Z info: WeilDefect/MasterRecon/V07B.lean:117:0: 'WeilDefect.MasterRecon.V07B.blockLift_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.6444846Z info: WeilDefect/MasterRecon/V07B.lean:118:0: 'WeilDefect.MasterRecon.V07B.block_pairing_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:49.6445650Z info: WeilDefect/MasterRecon/V07B.lean:119:0: 'WeilDefect.MasterRecon.V07B.blockLift_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:52.9451864Z ⚠ [8955/8998] Built WeilDefect.MasterRecon.V07C (3.3s)
+2026-11-29T12:27:52.9452189Z warning: WeilDefect/MasterRecon/V07C.lean:37:55: This simp argument is unused:
+2026-11-29T12:27:52.9452419Z   WithLp.ofLp_toLp
+2026-11-29T12:27:52.9452492Z 
+2026-11-29T12:27:52.9452558Z Hint: Omit it from the simp argument list.
+2026-11-29T12:27:52.9452753Z   [apply] simp only [swapBlock_apply, WithLp.prod_inner_apply]
+2026-11-29T12:27:52.9452894Z 
+2026-11-29T12:27:52.9453060Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-11-29T12:27:52.9453366Z warning: WeilDefect/MasterRecon/V07C.lean:109:9: Variable name `i` is not explicitly referenced.
+2026-11-29T12:27:52.9453556Z 
+2026-11-29T12:27:52.9453770Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-11-29T12:27:52.9454067Z   [apply] _i
+2026-11-29T12:27:52.9454132Z 
+2026-11-29T12:27:52.9454251Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-11-29T12:27:52.9454648Z info: WeilDefect/MasterRecon/V07C.lean:121:0: 'WeilDefect.MasterRecon.V07C.swapBlock_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:52.9455149Z info: WeilDefect/MasterRecon/V07C.lean:122:0: 'WeilDefect.MasterRecon.V07C.swapBlock_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:52.9455656Z info: WeilDefect/MasterRecon/V07C.lean:123:0: 'WeilDefect.MasterRecon.V07C.swapBlock_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:52.9456193Z info: WeilDefect/MasterRecon/V07C.lean:124:0: 'WeilDefect.MasterRecon.V07C.displacementBlock_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:52.9456739Z info: WeilDefect/MasterRecon/V07C.lean:125:0: 'WeilDefect.MasterRecon.V07C.displacementBlock_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:52.9457269Z info: WeilDefect/MasterRecon/V07C.lean:126:0: 'WeilDefect.MasterRecon.V07C.displacement_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:52.9457781Z info: WeilDefect/MasterRecon/V07C.lean:127:0: 'WeilDefect.MasterRecon.V07C.displacement_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:52.9458309Z info: WeilDefect/MasterRecon/V07C.lean:128:0: 'WeilDefect.MasterRecon.V07C.displacement_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:52.9458832Z info: WeilDefect/MasterRecon/V07C.lean:129:0: 'WeilDefect.MasterRecon.V07C.ordinatePhase_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:52.9459348Z info: WeilDefect/MasterRecon/V07C.lean:130:0: 'WeilDefect.MasterRecon.V07C.phaseBlock_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:52.9459862Z info: WeilDefect/MasterRecon/V07C.lean:131:0: 'WeilDefect.MasterRecon.V07C.phaseBlock_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:52.9460372Z info: WeilDefect/MasterRecon/V07C.lean:132:0: 'WeilDefect.MasterRecon.V07C.phaseBlock_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:52.9461028Z info: WeilDefect/MasterRecon/V07C.lean:133:0: 'WeilDefect.MasterRecon.V07C.phase_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:57.4511091Z ⚠ [8956/8998] Built WeilDefect.MasterRecon.V07D (4.5s)
+2026-11-29T12:27:57.4511939Z warning: WeilDefect/MasterRecon/V07D.lean:17:0: automatically included section variable(s) unused in theorem `WeilDefect.MasterRecon.V07D.power_intertwine`:
+2026-11-29T12:27:57.4512484Z   [CompleteSpace H]
+2026-11-29T12:27:57.4512664Z   [CompleteSpace K]
+2026-11-29T12:27:57.4513046Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-11-29T12:27:57.4513516Z   omit [CompleteSpace H] [CompleteSpace K] in theorem ...
+2026-11-29T12:27:57.4513712Z 
+2026-11-29T12:27:57.4513901Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-11-29T12:27:57.4514528Z info: WeilDefect/MasterRecon/V07D.lean:129:0: 'WeilDefect.MasterRecon.V07D.power_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:57.4515338Z info: WeilDefect/MasterRecon/V07D.lean:130:0: 'WeilDefect.MasterRecon.V07D.exp_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:57.4516161Z info: WeilDefect/MasterRecon/V07D.lean:131:0: 'WeilDefect.MasterRecon.V07D.global_exp_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:57.4516976Z info: WeilDefect/MasterRecon/V07D.lean:132:0: 'WeilDefect.MasterRecon.V07D.scalar_exp_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:57.4517762Z info: WeilDefect/MasterRecon/V07D.lean:133:0: 'WeilDefect.MasterRecon.V07D.local_exp_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:57.4518536Z info: WeilDefect/MasterRecon/V07D.lean:134:0: 'WeilDefect.MasterRecon.V07D.local_exp_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:57.4519306Z info: WeilDefect/MasterRecon/V07D.lean:135:0: 'WeilDefect.MasterRecon.V07D.local_exp_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:27:57.4520085Z info: WeilDefect/MasterRecon/V07D.lean:136:0: 'WeilDefect.MasterRecon.V07D.global_exp_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:01.9556232Z ℹ [8957/8998] Built WeilDefect.MasterRecon.V07E (4.5s)
+2026-11-29T12:28:01.9556847Z info: WeilDefect/MasterRecon/V07E.lean:102:0: 'WeilDefect.MasterRecon.V07E.phase_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:01.9557653Z info: WeilDefect/MasterRecon/V07E.lean:103:0: 'WeilDefect.MasterRecon.V07E.samplePair_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:01.9558465Z info: WeilDefect/MasterRecon/V07E.lean:104:0: 'WeilDefect.MasterRecon.V07E.sampled_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:01.9559271Z info: WeilDefect/MasterRecon/V07E.lean:105:0: 'WeilDefect.MasterRecon.V07E.real_exp_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:01.9560103Z info: WeilDefect/MasterRecon/V07E.lean:106:0: 'WeilDefect.MasterRecon.V07E.translated_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:01.9561054Z info: WeilDefect/MasterRecon/V07E.lean:107:0: 'WeilDefect.MasterRecon.V07E.translated_form_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:06.4596106Z ⚠ [8958/8998] Built WeilDefect.MasterRecon.V07F (4.5s)
+2026-11-29T12:28:06.4596576Z warning: WeilDefect/MasterRecon/V07F.lean:19:0: automatically included section variable(s) unused in theorem `WeilDefect.MasterRecon.V07F.packetBound_nonneg`:
+2026-11-29T12:28:06.4596937Z   [DecidableEq ι]
+2026-11-29T12:28:06.4597187Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-11-29T12:28:06.4597493Z   omit [DecidableEq ι] in theorem ...
+2026-11-29T12:28:06.4597593Z 
+2026-11-29T12:28:06.4597716Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-11-29T12:28:06.4598359Z warning: WeilDefect/MasterRecon/V07F.lean:27:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-11-29T12:28:06.4598824Z warning: WeilDefect/MasterRecon/V07F.lean:29:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-11-29T12:28:06.4599161Z warning: WeilDefect/MasterRecon/V07F.lean:86:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-11-29T12:28:06.4599596Z warning: WeilDefect/MasterRecon/V07F.lean:93:0: automatically included section variable(s) unused in theorem `WeilDefect.MasterRecon.V07F.phase_adjoint_pairing`:
+2026-11-29T12:28:06.4599952Z   [DecidableEq ι]
+2026-11-29T12:28:06.4600198Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-11-29T12:28:06.4600490Z   omit [DecidableEq ι] in theorem ...
+2026-11-29T12:28:06.4600753Z 
+2026-11-29T12:28:06.4600874Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-11-29T12:28:06.4601292Z info: WeilDefect/MasterRecon/V07F.lean:133:0: 'WeilDefect.MasterRecon.V07F.packetBound_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:06.4601803Z info: WeilDefect/MasterRecon/V07F.lean:134:0: 'WeilDefect.MasterRecon.V07F.clipped_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:06.4602305Z info: WeilDefect/MasterRecon/V07F.lean:135:0: 'WeilDefect.MasterRecon.V07F.scalarBlock_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:06.4602819Z info: WeilDefect/MasterRecon/V07F.lean:136:0: 'WeilDefect.MasterRecon.V07F.selectedGenerator_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:06.4603350Z info: WeilDefect/MasterRecon/V07F.lean:137:0: 'WeilDefect.MasterRecon.V07F.selectedGenerator_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:06.4603863Z info: WeilDefect/MasterRecon/V07F.lean:138:0: 'WeilDefect.MasterRecon.V07F.pair_scalar_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:06.4604380Z info: WeilDefect/MasterRecon/V07F.lean:139:0: 'WeilDefect.MasterRecon.V07F.selected_exp_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:06.4604896Z info: WeilDefect/MasterRecon/V07F.lean:140:0: 'WeilDefect.MasterRecon.V07F.selected_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:06.4605404Z info: WeilDefect/MasterRecon/V07F.lean:141:0: 'WeilDefect.MasterRecon.V07F.phase_adjoint_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:06.4605924Z info: WeilDefect/MasterRecon/V07F.lean:142:0: 'WeilDefect.MasterRecon.V07F.selected_forcing_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:10.4622994Z ℹ [8959/8998] Built WeilDefect.MasterRecon.V08A (3.0s)
+2026-11-29T12:28:10.4623453Z info: WeilDefect/MasterRecon/V08A.lean:118:0: 'WeilDefect.MasterRecon.V08A.mellin_congr_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:10.4624015Z info: WeilDefect/MasterRecon/V08A.lean:119:0: 'WeilDefect.MasterRecon.V08A.samplePair_congr_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:10.4624574Z info: WeilDefect/MasterRecon/V08A.lean:120:0: 'WeilDefect.MasterRecon.V08A.conditional_neutral_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:13.8661411Z ⚠ [8960/8998] Built WeilDefect.MasterRecon.V08B (3.4s)
+2026-11-29T12:28:13.8662198Z warning: WeilDefect/MasterRecon/V08B.lean:19:0: automatically included section variable(s) unused in theorem `WeilDefect.MasterRecon.V08B.compact_defect_linear`:
+2026-11-29T12:28:13.8662810Z   [CompleteSpace H]
+2026-11-29T12:28:13.8663248Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-11-29T12:28:13.8663732Z   omit [CompleteSpace H] in theorem ...
+2026-11-29T12:28:13.8663905Z 
+2026-11-29T12:28:13.8664108Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-11-29T12:28:13.8665142Z info: WeilDefect/MasterRecon/V08B.lean:127:0: 'WeilDefect.MasterRecon.V08B.compact_defect_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:13.8666232Z info: WeilDefect/MasterRecon/V08B.lean:128:0: 'WeilDefect.MasterRecon.V08B.compact_defect_unit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:13.8667197Z info: WeilDefect/MasterRecon/V08B.lean:129:0: 'WeilDefect.MasterRecon.V08B.compact_defect_coercivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:16.9668420Z ℹ [8961/8998] Built WeilDefect.MasterRecon.V08C (3.2s)
+2026-11-29T12:28:16.9668875Z info: WeilDefect/MasterRecon/V08C.lean:120:0: 'WeilDefect.MasterRecon.V08C.log_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:16.9669388Z info: WeilDefect/MasterRecon/V08C.lean:121:0: 'WeilDefect.MasterRecon.V08C.exp_cutoff_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:16.9669956Z info: WeilDefect/MasterRecon/V08C.lean:122:0: 'WeilDefect.MasterRecon.V08C.compact_of_squared_cutoff_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:16.9670489Z info: WeilDefect/MasterRecon/V08C.lean:123:0: 'WeilDefect.MasterRecon.V08C.compact_of_log_frequency_cutoffs' depends on axioms: [propext,
+2026-11-29T12:28:16.9670964Z  Classical.choice,
+2026-11-29T12:28:16.9671085Z  Quot.sound]
+2026-11-29T12:28:20.6712212Z ⚠ [8962/8998] Built WeilDefect.MasterRecon.V08D (3.7s)
+2026-11-29T12:28:20.6712610Z warning: WeilDefect/MasterRecon/V08D.lean:40:15: This simp argument is unused:
+2026-11-29T12:28:20.6712835Z   norm_mul
+2026-11-29T12:28:20.6712899Z 
+2026-11-29T12:28:20.6712965Z Hint: Omit it from the simp argument list.
+2026-11-29T12:28:20.6713148Z   [apply] simp [z, Complex.norm_real, Real.norm_eq_abs]
+2026-11-29T12:28:20.6713274Z 
+2026-11-29T12:28:20.6713389Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-11-29T12:28:20.6713841Z warning: WeilDefect/MasterRecon/V08D.lean:58:0: automatically included section variable(s) unused in theorem `WeilDefect.MasterRecon.V08D.moment_rank_one_compact`:
+2026-11-29T12:28:20.6714202Z   [CompleteSpace L]
+2026-11-29T12:28:20.6714454Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-11-29T12:28:20.6714737Z   omit [CompleteSpace L] in theorem ...
+2026-11-29T12:28:20.6714837Z 
+2026-11-29T12:28:20.6714960Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-11-29T12:28:20.6715366Z warning: WeilDefect/MasterRecon/V08D.lean:68:0: automatically included section variable(s) unused in theorem `WeilDefect.MasterRecon.V08D.moment_rank_one_norm`:
+2026-11-29T12:28:20.6715700Z   [CompleteSpace L]
+2026-11-29T12:28:20.6715938Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-11-29T12:28:20.6716204Z   omit [CompleteSpace L] in theorem ...
+2026-11-29T12:28:20.6716306Z 
+2026-11-29T12:28:20.6716425Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-11-29T12:28:20.6716737Z warning: WeilDefect/MasterRecon/V08D.lean:105:5: Variable name `hB` is not explicitly referenced.
+2026-11-29T12:28:20.6716925Z 
+2026-11-29T12:28:20.6717139Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-11-29T12:28:20.6717439Z   [apply] _hB
+2026-11-29T12:28:20.6717507Z 
+2026-11-29T12:28:20.6717622Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-11-29T12:28:20.6718035Z info: WeilDefect/MasterRecon/V08D.lean:123:0: 'WeilDefect.MasterRecon.V08D.kernelPolynomial_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:20.6718565Z info: WeilDefect/MasterRecon/V08D.lean:124:0: 'WeilDefect.MasterRecon.V08D.kernel_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:20.6719243Z info: WeilDefect/MasterRecon/V08D.lean:125:0: 'WeilDefect.MasterRecon.V08D.moment_rank_one_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:20.6719866Z info: WeilDefect/MasterRecon/V08D.lean:126:0: 'WeilDefect.MasterRecon.V08D.moment_rank_one_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:20.6720384Z info: WeilDefect/MasterRecon/V08D.lean:127:0: 'WeilDefect.MasterRecon.V08D.moment_partial_sum_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:20.6721062Z info: WeilDefect/MasterRecon/V08D.lean:128:0: 'WeilDefect.MasterRecon.V08D.moment_series_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:20.6721596Z info: WeilDefect/MasterRecon/V08D.lean:129:0: 'WeilDefect.MasterRecon.V08D.factorial_moment_series_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:24.6754608Z ⚠ [8963/8998] Built WeilDefect.MasterRecon.V08E (3.0s)
+2026-11-29T12:28:24.6755171Z warning: WeilDefect/MasterRecon/V08E.lean:41:50: Variable name `ht0` is not explicitly referenced.
+2026-11-29T12:28:24.6755501Z 
+2026-11-29T12:28:24.6755843Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-11-29T12:28:24.6756322Z   [apply] _ht0
+2026-11-29T12:28:24.6756429Z 
+2026-11-29T12:28:24.6756610Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-11-29T12:28:24.6757235Z warning: WeilDefect/MasterRecon/V08E.lean:51:10: Unused tactic linter: `change (x : ℂ) ^ j * (f + g) x = _` does nothing
+2026-11-29T12:28:24.6757588Z 
+2026-11-29T12:28:24.6757760Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-11-29T12:28:24.6758385Z info: WeilDefect/MasterRecon/V08E.lean:185:0: 'WeilDefect.MasterRecon.V08E.moment_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:24.6759228Z info: WeilDefect/MasterRecon/V08E.lean:186:0: 'WeilDefect.MasterRecon.V08E.moment_integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:24.6760030Z info: WeilDefect/MasterRecon/V08E.lean:187:0: 'WeilDefect.MasterRecon.V08E.moment_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:24.6760948Z info: WeilDefect/MasterRecon/V08E.lean:188:0: 'WeilDefect.MasterRecon.V08E.moment_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:24.6761764Z info: WeilDefect/MasterRecon/V08E.lean:189:0: 'WeilDefect.MasterRecon.V08E.frequencyMonomial_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:24.6762611Z info: WeilDefect/MasterRecon/V08E.lean:190:0: 'WeilDefect.MasterRecon.V08E.moment_series_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:24.6763437Z info: WeilDefect/MasterRecon/V08E.lean:191:0: 'WeilDefect.MasterRecon.V08E.boundedFourier_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:24.6764299Z info: WeilDefect/MasterRecon/V08E.lean:192:0: 'WeilDefect.MasterRecon.V08E.boundedFourier_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:28.1778111Z ℹ [8964/8998] Built WeilDefect.MasterRecon.V08F (3.5s)
+2026-11-29T12:28:28.1779164Z info: WeilDefect/MasterRecon/V08F.lean:125:0: 'WeilDefect.MasterRecon.V08F.physicalL1_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:28.1780370Z info: WeilDefect/MasterRecon/V08F.lean:126:0: 'WeilDefect.MasterRecon.V08F.physicalL1Value_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:28.1781598Z info: WeilDefect/MasterRecon/V08F.lean:127:0: 'WeilDefect.MasterRecon.V08F.physicalL1Value_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:28.1782711Z info: WeilDefect/MasterRecon/V08F.lean:128:0: 'WeilDefect.MasterRecon.V08F.physicalL1Inclusion_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:28.1784186Z info: WeilDefect/MasterRecon/V08F.lean:129:0: 'WeilDefect.MasterRecon.V08F.physicalL1Inclusion_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:28.1785440Z info: WeilDefect/MasterRecon/V08F.lean:130:0: 'WeilDefect.MasterRecon.V08F.bandFourierL2_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:28.1786516Z info: WeilDefect/MasterRecon/V08F.lean:131:0: 'WeilDefect.MasterRecon.V08F.bandFourierL2_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:31.6808965Z ⚠ [8965/8998] Built WeilDefect.MasterRecon.V08G (3.6s)
+2026-11-29T12:28:31.6809372Z warning: WeilDefect/MasterRecon/V08G.lean:38:2: Try this: 
+2026-11-29T12:28:31.6809688Z   letI̵
+2026-11-29T12:28:31.6809780Z 
+2026-11-29T12:28:31.6809935Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-11-29T12:28:31.6810306Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-11-29T12:28:31.6810840Z But this is not relevant for proofs because of proof irrelevance.
+2026-11-29T12:28:31.6811029Z 
+2026-11-29T12:28:31.6811147Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-11-29T12:28:31.6811432Z warning: WeilDefect/MasterRecon/V08G.lean:75:27: This simp argument is unused:
+2026-11-29T12:28:31.6811646Z   Real.norm_eq_abs
+2026-11-29T12:28:31.6811717Z 
+2026-11-29T12:28:31.6811782Z Hint: Omit it from the simp argument list.
+2026-11-29T12:28:31.6811987Z   [apply] simp [Complex.norm_real, abs_of_nonneg (norm_nonneg g), mul_comm]
+2026-11-29T12:28:31.6812139Z 
+2026-11-29T12:28:31.6812251Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-11-29T12:28:31.6812519Z warning: WeilDefect/MasterRecon/V08G.lean:75:45: This simp argument is unused:
+2026-11-29T12:28:31.6812733Z   abs_of_nonneg (norm_nonneg g)
+2026-11-29T12:28:31.6812824Z 
+2026-11-29T12:28:31.6812885Z Hint: Omit it from the simp argument list.
+2026-11-29T12:28:31.6813079Z   [apply] simp [Complex.norm_real, Real.norm_eq_abs, mul_comm]
+2026-11-29T12:28:31.6813210Z 
+2026-11-29T12:28:31.6813323Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-11-29T12:28:31.6813668Z warning: WeilDefect/MasterRecon/V08G.lean:139:4: Unused tactic linter: `change V08D.fourierKernel u x * g x = _` does nothing
+2026-11-29T12:28:31.6813904Z 
+2026-11-29T12:28:31.6814013Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-11-29T12:28:31.6814389Z warning: WeilDefect/MasterRecon/V08G.lean:159:2: Unused tactic linter: `change ‖(a - b) u‖ ^ 2 = _` does nothing
+2026-11-29T12:28:31.6814605Z 
+2026-11-29T12:28:31.6814713Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-11-29T12:28:31.6815122Z info: WeilDefect/MasterRecon/V08G.lean:172:0: 'WeilDefect.MasterRecon.V08G.clampBand_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:31.6815645Z info: WeilDefect/MasterRecon/V08G.lean:173:0: 'WeilDefect.MasterRecon.V08G.clampBand_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:31.6816139Z info: WeilDefect/MasterRecon/V08G.lean:174:0: 'WeilDefect.MasterRecon.V08G.zeroBand_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:31.6816636Z info: WeilDefect/MasterRecon/V08G.lean:175:0: 'WeilDefect.MasterRecon.V08G.zeroBandValue_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:31.6817148Z info: WeilDefect/MasterRecon/V08G.lean:176:0: 'WeilDefect.MasterRecon.V08G.zeroBandValue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:31.6817675Z info: WeilDefect/MasterRecon/V08G.lean:177:0: 'WeilDefect.MasterRecon.V08G.fullBandFourier_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:31.6818201Z info: WeilDefect/MasterRecon/V08G.lean:178:0: 'WeilDefect.MasterRecon.V08G.fullBandFourier_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:31.6818876Z info: WeilDefect/MasterRecon/V08G.lean:179:0: 'WeilDefect.MasterRecon.V08G.l2_norm_sq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:31.6819491Z info: WeilDefect/MasterRecon/V08G.lean:180:0: 'WeilDefect.MasterRecon.V08G.spectral_tail_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:34.6858340Z ℹ [8966/8998] Built WeilDefect.MasterRecon.V08H (3.0s)
+2026-11-29T12:28:34.6858718Z info: WeilDefect/MasterRecon/V08H.lean:77:2: Try this:
+2026-11-29T12:28:34.6858978Z   [apply] ring_nf
+2026-11-29T12:28:34.6859157Z   
+2026-11-29T12:28:34.6859423Z   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+2026-11-29T12:28:34.6859747Z     
+2026-11-29T12:28:34.6860262Z   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+2026-11-29T12:28:34.6861018Z info: WeilDefect/MasterRecon/V08H.lean:98:0: 'WeilDefect.MasterRecon.V08H.classical_fourier_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:34.6861586Z info: WeilDefect/MasterRecon/V08H.lean:99:0: 'WeilDefect.MasterRecon.V08H.classical_fourier_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:34.6862113Z info: WeilDefect/MasterRecon/V08H.lean:100:0: 'WeilDefect.MasterRecon.V08H.l2_fourier_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:34.6862627Z info: WeilDefect/MasterRecon/V08H.lean:101:0: 'WeilDefect.MasterRecon.V08H.l2_fourier_integral_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:34.6863161Z info: WeilDefect/MasterRecon/V08H.lean:102:0: 'WeilDefect.MasterRecon.V08H.angularFourier_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:34.6863692Z info: WeilDefect/MasterRecon/V08H.lean:103:0: 'WeilDefect.MasterRecon.V08H.angularFourier_plancherel' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3894822Z ℹ [8967/8998] Built WeilDefect.MasterRecon.V08I (3.7s)
+2026-11-29T12:28:38.3895283Z info: WeilDefect/MasterRecon/V08I.lean:185:0: 'WeilDefect.MasterRecon.V08I.multiplier_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3895799Z info: WeilDefect/MasterRecon/V08I.lean:186:0: 'WeilDefect.MasterRecon.V08I.mulValue_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3896290Z info: WeilDefect/MasterRecon/V08I.lean:187:0: 'WeilDefect.MasterRecon.V08I.mulValue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3896787Z info: WeilDefect/MasterRecon/V08I.lean:188:0: 'WeilDefect.MasterRecon.V08I.multiplier_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3897289Z info: WeilDefect/MasterRecon/V08I.lean:189:0: 'WeilDefect.MasterRecon.V08I.logWeight_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3897796Z info: WeilDefect/MasterRecon/V08I.lean:190:0: 'WeilDefect.MasterRecon.V08I.logWeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3898316Z info: WeilDefect/MasterRecon/V08I.lean:191:0: 'WeilDefect.MasterRecon.V08I.logWeight_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3898844Z info: WeilDefect/MasterRecon/V08I.lean:192:0: 'WeilDefect.MasterRecon.V08I.inverseWeight_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3899368Z info: WeilDefect/MasterRecon/V08I.lean:193:0: 'WeilDefect.MasterRecon.V08I.inverseWeight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3899881Z info: WeilDefect/MasterRecon/V08I.lean:194:0: 'WeilDefect.MasterRecon.V08I.outsideMask_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3900755Z info: WeilDefect/MasterRecon/V08I.lean:195:0: 'WeilDefect.MasterRecon.V08I.outsideMask_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3901454Z info: WeilDefect/MasterRecon/V08I.lean:196:0: 'WeilDefect.MasterRecon.V08I.logCarrier_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3901967Z info: WeilDefect/MasterRecon/V08I.lean:197:0: 'WeilDefect.MasterRecon.V08I.logCarrier_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3902492Z info: WeilDefect/MasterRecon/V08I.lean:198:0: 'WeilDefect.MasterRecon.V08I.physicalInclusion_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3903039Z info: WeilDefect/MasterRecon/V08I.lean:199:0: 'WeilDefect.MasterRecon.V08I.physicalInclusion_fourier_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3903570Z info: WeilDefect/MasterRecon/V08I.lean:200:0: 'WeilDefect.MasterRecon.V08I.logCarrier_energy_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3904081Z info: WeilDefect/MasterRecon/V08I.lean:201:0: 'WeilDefect.MasterRecon.V08I.logCarrier_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:38.3904610Z info: WeilDefect/MasterRecon/V08I.lean:202:0: 'WeilDefect.MasterRecon.V08I.logCarrier_energy_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:42.0929844Z ⚠ [8968/8998] Built WeilDefect.MasterRecon.V08J (3.7s)
+2026-11-29T12:28:42.0930180Z warning: WeilDefect/MasterRecon/V08J.lean:39:10: This simp argument is unused:
+2026-11-29T12:28:42.0930400Z   hu
+2026-11-29T12:28:42.0930465Z 
+2026-11-29T12:28:42.0930683Z Hint: Omit it from the simp argument list.
+2026-11-29T12:28:42.0930842Z   [apply] simp
+2026-11-29T12:28:42.0930907Z 
+2026-11-29T12:28:42.0931028Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-11-29T12:28:42.0931390Z warning: WeilDefect/MasterRecon/V08J.lean:75:2: Unused tactic linter: `change unweight (weightedSpectrum f hf) u = _` does nothing
+2026-11-29T12:28:42.0931634Z 
+2026-11-29T12:28:42.0931800Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-11-29T12:28:42.0932207Z info: WeilDefect/MasterRecon/V08J.lean:129:0: 'WeilDefect.MasterRecon.V08J.weightRoot_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:42.0932753Z info: WeilDefect/MasterRecon/V08J.lean:130:0: 'WeilDefect.MasterRecon.V08J.inverseWeight_weightRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:42.0933302Z info: WeilDefect/MasterRecon/V08J.lean:131:0: 'WeilDefect.MasterRecon.V08J.physicalInclusion_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:42.0933847Z info: WeilDefect/MasterRecon/V08J.lean:132:0: 'WeilDefect.MasterRecon.V08J.weightedSpectrum_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:42.0934375Z info: WeilDefect/MasterRecon/V08J.lean:133:0: 'WeilDefect.MasterRecon.V08J.weightedSpectrum_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:42.0934903Z info: WeilDefect/MasterRecon/V08J.lean:134:0: 'WeilDefect.MasterRecon.V08J.unweight_weightedSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:42.0935445Z info: WeilDefect/MasterRecon/V08J.lean:135:0: 'WeilDefect.MasterRecon.V08J.physicalMap_weightedSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:42.0935987Z info: WeilDefect/MasterRecon/V08J.lean:136:0: 'WeilDefect.MasterRecon.V08J.weightedSpectrum_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:42.0936543Z info: WeilDefect/MasterRecon/V08J.lean:137:0: 'WeilDefect.MasterRecon.V08J.physicalInclusion_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:42.0937078Z info: WeilDefect/MasterRecon/V08J.lean:138:0: 'WeilDefect.MasterRecon.V08J.physicalInclusion_range_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:45.8002346Z ℹ [8969/8998] Built WeilDefect.MasterRecon.V08K (3.8s)
+2026-11-29T12:28:45.8021279Z info: WeilDefect/MasterRecon/V08K.lean:190:0: 'WeilDefect.MasterRecon.V08K.supportMeasure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:45.8051156Z info: WeilDefect/MasterRecon/V08K.lean:191:0: 'WeilDefect.MasterRecon.V08K.restrictPhysical_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:45.8081092Z info: WeilDefect/MasterRecon/V08K.lean:192:0: 'WeilDefect.MasterRecon.V08K.supported_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:45.8081967Z info: WeilDefect/MasterRecon/V08K.lean:193:0: 'WeilDefect.MasterRecon.V08K.restricted_angular_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:45.8082825Z info: WeilDefect/MasterRecon/V08K.lean:194:0: 'WeilDefect.MasterRecon.V08K.spectralCutoff_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:45.8083677Z info: WeilDefect/MasterRecon/V08K.lean:195:0: 'WeilDefect.MasterRecon.V08K.spectralCutoff_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:45.8084523Z info: WeilDefect/MasterRecon/V08K.lean:196:0: 'WeilDefect.MasterRecon.V08K.physicalCutoff_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:45.8085361Z info: WeilDefect/MasterRecon/V08K.lean:197:0: 'WeilDefect.MasterRecon.V08K.physicalCutoff_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:45.8086191Z info: WeilDefect/MasterRecon/V08K.lean:198:0: 'WeilDefect.MasterRecon.V08K.logWeight_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:45.8087034Z info: WeilDefect/MasterRecon/V08K.lean:199:0: 'WeilDefect.MasterRecon.V08K.physicalInclusion_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:51.1141804Z ⚠ [8970/8998] Built WeilDefect.MasterRecon.V09A (5.3s)
+2026-11-29T12:28:51.1171268Z warning: WeilDefect/MasterRecon/V09A.lean:95:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-29T12:28:51.1230797Z 
+2026-11-29T12:28:51.1261272Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-29T12:28:51.1321404Z info: WeilDefect/MasterRecon/V09A.lean:118:0: 'WeilDefect.MasterRecon.V09A.divisor_one_le_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:51.1351426Z info: WeilDefect/MasterRecon/V09A.lean:119:0: 'WeilDefect.MasterRecon.V09A.distinct_zeros_le_divisor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:51.1381313Z info: WeilDefect/MasterRecon/V09A.lean:120:0: 'WeilDefect.MasterRecon.V09A.distinct_zeros_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:51.1441245Z info: WeilDefect/MasterRecon/V09A.lean:121:0: 'WeilDefect.MasterRecon.V09A.exponential_type_linear_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:51.1471112Z info: WeilDefect/MasterRecon/V09A.lean:122:0: 'WeilDefect.MasterRecon.V09A.exponential_type_unique_of_superlinear_zeros' depends on axioms: [propext,
+2026-11-29T12:28:51.1500908Z  Classical.choice,
+2026-11-29T12:28:51.1530728Z  Quot.sound]
+2026-11-29T12:28:51.3121924Z ⚠ [8971/8998] Built WeilDefect.MasterRecon.V10B67a (5.5s)
+2026-11-29T12:28:51.3131118Z warning: WeilDefect/MasterRecon/V10B67a.lean:41:13: Variable name `hC` is not explicitly referenced.
+2026-11-29T12:28:51.3131449Z 
+2026-11-29T12:28:51.3131776Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-11-29T12:28:51.3132236Z   [apply] _hC
+2026-11-29T12:28:51.3132340Z 
+2026-11-29T12:28:51.3132516Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-11-29T12:28:51.3132996Z warning: WeilDefect/MasterRecon/V10B67a.lean:65:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-29T12:28:51.3133307Z 
+2026-11-29T12:28:51.3133942Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-29T12:28:51.3134921Z warning: WeilDefect/MasterRecon/V10B67a.lean:57:2: Unused tactic linter: `change logWeight u * ‖F u‖ ^ 2 ≤ 6 * C ^ 2 * r ^ (-(3 / 2) : ℝ)` does nothing
+2026-11-29T12:28:51.3135336Z 
+2026-11-29T12:28:51.3135505Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-11-29T12:28:51.3135859Z info: WeilDefect/MasterRecon/V10B67a.lean:122:8: Try this:
+2026-11-29T12:28:51.3136119Z   [apply] ring_nf
+2026-11-29T12:28:51.3136282Z   
+2026-11-29T12:28:51.3136572Z   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+2026-11-29T12:28:51.3136883Z     
+2026-11-29T12:28:51.3152250Z   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+2026-11-29T12:28:51.3153151Z info: WeilDefect/MasterRecon/V10B67a.lean:176:0: 'WeilDefect.MasterRecon.V10B67a.weight_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:51.3153984Z info: WeilDefect/MasterRecon/V10B67a.lean:177:0: 'WeilDefect.MasterRecon.V10B67a.weighted_of_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:51.3154800Z info: WeilDefect/MasterRecon/V10B67a.lean:178:0: 'WeilDefect.MasterRecon.V10B67a.supported_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:51.3155599Z info: WeilDefect/MasterRecon/V10B67a.lean:179:0: 'WeilDefect.MasterRecon.V10B67a.trialL2_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:51.3156410Z info: WeilDefect/MasterRecon/V10B67a.lean:180:0: 'WeilDefect.MasterRecon.V10B67a.trialL2_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:51.3157237Z info: WeilDefect/MasterRecon/V10B67a.lean:181:0: 'WeilDefect.MasterRecon.V10B67a.trial_fourier_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:51.3158066Z info: WeilDefect/MasterRecon/V10B67a.lean:182:0: 'WeilDefect.MasterRecon.V10B67a.trial_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:51.3158899Z info: WeilDefect/MasterRecon/V10B67a.lean:183:0: 'WeilDefect.MasterRecon.V10B67a.carrierTrial_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:51.3159735Z info: WeilDefect/MasterRecon/V10B67a.lean:184:0: 'WeilDefect.MasterRecon.V10B67a.carrierTrial_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:54.7164029Z ⚠ [8972/8998] Built WeilDefect.MasterRecon.V10B13a (8.9s)
+2026-11-29T12:28:54.7181478Z warning: WeilDefect/MasterRecon/V10B13a.lean:41:37: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+2026-11-29T12:28:54.7181990Z 
+2026-11-29T12:28:54.7182451Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+2026-11-29T12:28:54.7183314Z warning: WeilDefect/MasterRecon/V10B13a.lean:67:15: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+2026-11-29T12:28:54.7183843Z 
+2026-11-29T12:28:54.7184270Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+2026-11-29T12:28:54.7185168Z warning: WeilDefect/MasterRecon/V10B13a.lean:75:8: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+2026-11-29T12:28:54.7186143Z warning: WeilDefect/MasterRecon/V10B13a.lean:96:10: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+2026-11-29T12:28:54.7187048Z warning: WeilDefect/MasterRecon/V10B13a.lean:142:63: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+2026-11-29T12:28:54.7187560Z 
+2026-11-29T12:28:54.7188418Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+2026-11-29T12:28:54.7189495Z info: WeilDefect/MasterRecon/V10B13a.lean:159:0: 'WeilDefect.MasterRecon.V10B13a.approximation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:54.7190466Z info: WeilDefect/MasterRecon/V10B13a.lean:160:0: 'WeilDefect.MasterRecon.V10B13a.band_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:54.7191529Z info: WeilDefect/MasterRecon/V10B13a.lean:161:0: 'WeilDefect.MasterRecon.V10B13a.cutoff_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:54.7192534Z info: WeilDefect/MasterRecon/V10B13a.lean:162:0: 'WeilDefect.MasterRecon.V10B13a.approximation_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:56.4182847Z ⚠ [8973/8998] Built WeilDefect.MasterRecon.V10B8d (10s)
+2026-11-29T12:28:56.4183249Z warning: WeilDefect/MasterRecon/V10B8d.lean:31:2: Unused tactic linter: `change shift (-a) (shift a f) x = f x` does nothing
+2026-11-29T12:28:56.4183532Z 
+2026-11-29T12:28:56.4183674Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-11-29T12:28:56.4184049Z warning: WeilDefect/MasterRecon/V10B8d.lean:38:47: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+2026-11-29T12:28:56.4184300Z 
+2026-11-29T12:28:56.4184519Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+2026-11-29T12:28:56.4184968Z warning: WeilDefect/MasterRecon/V10B8d.lean:56:6: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-11-29T12:28:56.4185206Z 
+2026-11-29T12:28:56.4185397Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-11-29T12:28:56.4185830Z warning: WeilDefect/MasterRecon/V10B8d.lean:113:6: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+2026-11-29T12:28:56.4186070Z 
+2026-11-29T12:28:56.4186272Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+2026-11-29T12:28:56.4186704Z warning: WeilDefect/MasterRecon/V10B8d.lean:116:13: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+2026-11-29T12:28:56.4186944Z 
+2026-11-29T12:28:56.4187142Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+2026-11-29T12:28:56.4187568Z warning: WeilDefect/MasterRecon/V10B8d.lean:117:14: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-11-29T12:28:56.4187803Z 
+2026-11-29T12:28:56.4187989Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-11-29T12:28:56.4188465Z info: WeilDefect/MasterRecon/V10B8d.lean:157:0: 'WeilDefect.MasterRecon.V10B8d.shift_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:56.4188971Z info: WeilDefect/MasterRecon/V10B8d.lean:158:0: 'WeilDefect.MasterRecon.V10B8d.shift_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:56.4189476Z info: WeilDefect/MasterRecon/V10B8d.lean:159:0: 'WeilDefect.MasterRecon.V10B8d.shift_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:56.4189980Z info: WeilDefect/MasterRecon/V10B8d.lean:160:0: 'WeilDefect.MasterRecon.V10B8d.shift_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:56.4190698Z info: WeilDefect/MasterRecon/V10B8d.lean:161:0: 'WeilDefect.MasterRecon.V10B8d.shiftPair_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:56.4191233Z info: WeilDefect/MasterRecon/V10B8d.lean:162:0: 'WeilDefect.MasterRecon.V10B8d.shiftPair_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:56.4191906Z info: WeilDefect/MasterRecon/V10B8d.lean:163:0: 'WeilDefect.MasterRecon.V10B8d.prime_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:56.4192517Z info: WeilDefect/MasterRecon/V10B8d.lean:164:0: 'WeilDefect.MasterRecon.V10B8d.prime_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:56.4193028Z info: WeilDefect/MasterRecon/V10B8d.lean:165:0: 'WeilDefect.MasterRecon.V10B8d.shift_autocorr' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:56.4193530Z info: WeilDefect/MasterRecon/V10B8d.lean:166:0: 'WeilDefect.MasterRecon.V10B8d.prime_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:56.4194031Z info: WeilDefect/MasterRecon/V10B8d.lean:167:0: 'WeilDefect.MasterRecon.V10B8d.prime_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:56.4194536Z info: WeilDefect/MasterRecon/V10B8d.lean:168:0: 'WeilDefect.MasterRecon.V10B8d.prime_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:56.6184310Z ⚠ [8974/8998] Built WeilDefect.MasterRecon.V10B73a (5.3s)
+2026-11-29T12:28:56.6184643Z warning: WeilDefect/MasterRecon/V10B73a.lean:45:13: Variable name `hC` is not explicitly referenced.
+2026-11-29T12:28:56.6184848Z 
+2026-11-29T12:28:56.6185070Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-11-29T12:28:56.6185378Z   [apply] _hC
+2026-11-29T12:28:56.6185446Z 
+2026-11-29T12:28:56.6185570Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-11-29T12:28:56.6185889Z warning: WeilDefect/MasterRecon/V10B73a.lean:69:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-29T12:28:56.6186088Z 
+2026-11-29T12:28:56.6186213Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-29T12:28:56.6186724Z warning: WeilDefect/MasterRecon/V10B73a.lean:61:2: Unused tactic linter: `change logWeight u ^ 2 * ‖F u‖ ^ 2 ≤ 48 * C ^ 2 * r ^ (-(3 / 2) : ℝ)` does nothing
+2026-11-29T12:28:56.6187010Z 
+2026-11-29T12:28:56.6187120Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-11-29T12:28:56.6187534Z info: WeilDefect/MasterRecon/V10B73a.lean:115:0: 'WeilDefect.MasterRecon.V10B73a.square_weight_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:56.6188085Z info: WeilDefect/MasterRecon/V10B73a.lean:116:0: 'WeilDefect.MasterRecon.V10B73a.square_weighted_of_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:56.6188615Z info: WeilDefect/MasterRecon/V10B73a.lean:117:0: 'WeilDefect.MasterRecon.V10B73a.trial_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:56.6189139Z info: WeilDefect/MasterRecon/V10B73a.lean:118:0: 'WeilDefect.MasterRecon.V10B73a.trial_square_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:57.0188825Z ⚠ [8975/8998] Built WeilDefect.MasterRecon.V09B (5.9s)
+2026-11-29T12:28:57.0189237Z warning: WeilDefect/MasterRecon/V09B.lean:15:35: Variable name `ht` is not explicitly referenced.
+2026-11-29T12:28:57.0189445Z 
+2026-11-29T12:28:57.0189669Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-11-29T12:28:57.0189981Z   [apply] _ht
+2026-11-29T12:28:57.0190052Z 
+2026-11-29T12:28:57.0190170Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-11-29T12:28:57.0190755Z info: WeilDefect/MasterRecon/V09B.lean:145:0: 'WeilDefect.MasterRecon.V09B.kernel_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:57.0191276Z info: WeilDefect/MasterRecon/V09B.lean:146:0: 'WeilDefect.MasterRecon.V09B.mellin_integrand_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:57.0191972Z info: WeilDefect/MasterRecon/V09B.lean:147:0: 'WeilDefect.MasterRecon.V09B.mellin_integrand_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:57.0192629Z info: WeilDefect/MasterRecon/V09B.lean:148:0: 'WeilDefect.MasterRecon.V09B.mellin_integrand_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:57.0193156Z info: WeilDefect/MasterRecon/V09B.lean:149:0: 'WeilDefect.MasterRecon.V09B.mellin_derivative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:57.0193672Z info: WeilDefect/MasterRecon/V09B.lean:150:0: 'WeilDefect.MasterRecon.V09B.mellin_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:57.0194167Z info: WeilDefect/MasterRecon/V09B.lean:151:0: 'WeilDefect.MasterRecon.V09B.mellin_entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:57.0194670Z info: WeilDefect/MasterRecon/V09B.lean:152:0: 'WeilDefect.MasterRecon.V09B.mellin_exponential_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:57.0195191Z info: WeilDefect/MasterRecon/V09B.lean:153:0: 'WeilDefect.MasterRecon.V09B.mellin_imaginary_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:57.0195721Z info: WeilDefect/MasterRecon/V09B.lean:154:0: 'WeilDefect.MasterRecon.V09B.physical_zero_of_mellin_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:28:57.0196255Z info: WeilDefect/MasterRecon/V09B.lean:155:0: 'WeilDefect.MasterRecon.V09B.carrier_zero_of_mellin_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:02.6264825Z ⚠ [8976/8998] Built WeilDefect.MasterRecon.V10B8c (5.6s)
+2026-11-29T12:29:02.6265584Z warning: WeilDefect/MasterRecon/V10B8c.lean:17:33: Variable name `ht` is not explicitly referenced.
+2026-11-29T12:29:02.6266239Z 
+2026-11-29T12:29:02.6266765Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-11-29T12:29:02.6267400Z   [apply] _ht
+2026-11-29T12:29:02.6267643Z 
+2026-11-29T12:29:02.6268025Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-11-29T12:29:02.6268990Z warning: WeilDefect/MasterRecon/V10B8c.lean:84:6: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-11-29T12:29:02.6269562Z 
+2026-11-29T12:29:02.6270021Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-11-29T12:29:02.6271065Z info: WeilDefect/MasterRecon/V10B8c.lean:114:0: 'WeilDefect.MasterRecon.V10B8c.expVector_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:02.6272068Z info: WeilDefect/MasterRecon/V10B8c.lean:115:0: 'WeilDefect.MasterRecon.V10B8c.evalRestricted_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:02.6273045Z info: WeilDefect/MasterRecon/V10B8c.lean:116:0: 'WeilDefect.MasterRecon.V10B8c.eval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:02.6274027Z info: WeilDefect/MasterRecon/V10B8c.lean:117:0: 'WeilDefect.MasterRecon.V10B8c.pole_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:02.6275014Z info: WeilDefect/MasterRecon/V10B8c.lean:118:0: 'WeilDefect.MasterRecon.V10B8c.pole_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:02.6275982Z info: WeilDefect/MasterRecon/V10B8c.lean:119:0: 'WeilDefect.MasterRecon.V10B8c.pole_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:02.6276956Z info: WeilDefect/MasterRecon/V10B8c.lean:120:0: 'WeilDefect.MasterRecon.V10B8c.pole_autocorr' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:06.7456525Z ✔ [8977/8998] Built WeilDefect.MasterRecon.V10B17Defs (4.1s)
+2026-11-29T12:29:07.5463223Z ⚠ [8978/8998] Built WeilDefect.MasterRecon.V10B50a (4.0s)
+2026-11-29T12:29:07.5464654Z warning: WeilDefect/MasterRecon/V10B50a.lean:49:6: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+2026-11-29T12:29:07.5465461Z 
+2026-11-29T12:29:07.5465929Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+2026-11-29T12:29:07.5466867Z info: WeilDefect/MasterRecon/V10B50a.lean:75:0: 'WeilDefect.MasterRecon.V10B50a.moment_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:07.5467872Z info: WeilDefect/MasterRecon/V10B50a.lean:76:0: 'WeilDefect.MasterRecon.V10B50a.eval_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:07.5468858Z info: WeilDefect/MasterRecon/V10B50a.lean:77:0: 'WeilDefect.MasterRecon.V10B50a.pole_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:07.5469864Z info: WeilDefect/MasterRecon/V10B50a.lean:78:0: 'WeilDefect.MasterRecon.V10B50a.adjoint_span_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:08.4514007Z ⚠ [8979/8998] Built WeilDefect.MasterRecon.V10B8e (5.8s)
+2026-11-29T12:29:08.4515092Z warning: WeilDefect/MasterRecon/V10B8e.lean:117:13: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+2026-11-29T12:29:08.4515738Z 
+2026-11-29T12:29:08.4516218Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+2026-11-29T12:29:08.4517087Z warning: WeilDefect/MasterRecon/V10B8e.lean:127:6: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-11-29T12:29:08.4517612Z 
+2026-11-29T12:29:08.4518052Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-11-29T12:29:08.4518987Z warning: WeilDefect/MasterRecon/V10B8e.lean:127:36: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+2026-11-29T12:29:08.4519587Z 
+2026-11-29T12:29:08.4520080Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+2026-11-29T12:29:08.4521265Z info: WeilDefect/MasterRecon/V10B8e.lean:135:0: 'WeilDefect.MasterRecon.V10B8e.spectralPhysical_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:08.4522579Z info: WeilDefect/MasterRecon/V10B8e.lean:136:0: 'WeilDefect.MasterRecon.V10B8e.spectralPhysical_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:08.4523673Z info: WeilDefect/MasterRecon/V10B8e.lean:137:0: 'WeilDefect.MasterRecon.V10B8e.realMultiplier_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:08.4524870Z info: WeilDefect/MasterRecon/V10B8e.lean:138:0: 'WeilDefect.MasterRecon.V10B8e.realMultiplier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:08.4525962Z info: WeilDefect/MasterRecon/V10B8e.lean:139:0: 'WeilDefect.MasterRecon.V10B8e.realMultiplier_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:08.4527081Z info: WeilDefect/MasterRecon/V10B8e.lean:140:0: 'WeilDefect.MasterRecon.V10B8e.realMultiplier_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:08.4528224Z info: WeilDefect/MasterRecon/V10B8e.lean:141:0: 'WeilDefect.MasterRecon.V10B8e.correction_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:08.4529357Z info: WeilDefect/MasterRecon/V10B8e.lean:142:0: 'WeilDefect.MasterRecon.V10B8e.correction_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:08.4530473Z info: WeilDefect/MasterRecon/V10B8e.lean:143:0: 'WeilDefect.MasterRecon.V10B8e.correction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:08.4531615Z info: WeilDefect/MasterRecon/V10B8e.lean:144:0: 'WeilDefect.MasterRecon.V10B8e.arch_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:08.4532919Z info: WeilDefect/MasterRecon/V10B8e.lean:145:0: 'WeilDefect.MasterRecon.V10B8e.arch_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:11.7662085Z ℹ [8980/8998] Built WeilDefect.MasterRecon.V10B50b (4.2s)
+2026-11-29T12:29:11.7681485Z info: WeilDefect/MasterRecon/V10B50b.lean:48:0: 'WeilDefect.MasterRecon.V10B50b.affine_support_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:11.7691256Z info: WeilDefect/MasterRecon/V10B50b.lean:49:0: 'WeilDefect.MasterRecon.V10B50b.reversible_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:11.9654949Z ⚠ [8981/8998] Built WeilDefect.MasterRecon.V10B52b (4.4s)
+2026-11-29T12:29:11.9655451Z warning: WeilDefect/MasterRecon/V10B52b.lean:14:37: Variable name `ht` is not explicitly referenced.
+2026-11-29T12:29:11.9655771Z 
+2026-11-29T12:29:11.9656113Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-11-29T12:29:11.9656598Z   [apply] _ht
+2026-11-29T12:29:11.9656769Z 
+2026-11-29T12:29:11.9656961Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-11-29T12:29:11.9657650Z info: WeilDefect/MasterRecon/V10B52b.lean:81:0: 'WeilDefect.MasterRecon.V10B52b.monomial_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:11.9658583Z info: WeilDefect/MasterRecon/V10B52b.lean:82:0: 'WeilDefect.MasterRecon.V10B52b.polynomial_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:11.9659491Z info: WeilDefect/MasterRecon/V10B52b.lean:83:0: 'WeilDefect.MasterRecon.V10B52b.pairing_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:11.9660381Z info: WeilDefect/MasterRecon/V10B52b.lean:84:0: 'WeilDefect.MasterRecon.V10B52b.pairing_legendre' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:11.9661359Z info: WeilDefect/MasterRecon/V10B52b.lean:85:0: 'WeilDefect.MasterRecon.V10B52b.original_moment_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:12.2658780Z ℹ [8982/8998] Built WeilDefect.MasterRecon.V10B8f (3.8s)
+2026-11-29T12:29:12.2659425Z info: WeilDefect/MasterRecon/V10B8f.lean:51:2: Try this:
+2026-11-29T12:29:12.2659924Z   [apply] ring_nf
+2026-11-29T12:29:12.2660244Z   
+2026-11-29T12:29:12.2660771Z   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+2026-11-29T12:29:12.2661283Z     
+2026-11-29T12:29:12.2661944Z   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+2026-11-29T12:29:12.2662974Z info: WeilDefect/MasterRecon/V10B8f.lean:116:0: 'WeilDefect.MasterRecon.V10B8f.gamma_ne_neg_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:12.2664010Z info: WeilDefect/MasterRecon/V10B8f.lean:117:0: 'WeilDefect.MasterRecon.V10B8f.digamma_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:12.2665031Z info: WeilDefect/MasterRecon/V10B8f.lean:118:0: 'WeilDefect.MasterRecon.V10B8f.gammaSymbol_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:12.2666047Z info: WeilDefect/MasterRecon/V10B8f.lean:119:0: 'WeilDefect.MasterRecon.V10B8f.residual_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:12.2667053Z info: WeilDefect/MasterRecon/V10B8f.lean:120:0: 'WeilDefect.MasterRecon.V10B8f.gammaSymbol_reparam' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:12.2668059Z info: WeilDefect/MasterRecon/V10B8f.lean:121:0: 'WeilDefect.MasterRecon.V10B8f.weight_reparam' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:12.2669030Z info: WeilDefect/MasterRecon/V10B8f.lean:122:0: 'WeilDefect.MasterRecon.V10B8f.log_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:12.2670251Z info: WeilDefect/MasterRecon/V10B8f.lean:123:0: 'WeilDefect.MasterRecon.V10B8f.tail_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:12.2671503Z info: WeilDefect/MasterRecon/V10B8f.lean:124:0: 'WeilDefect.MasterRecon.V10B8f.residual_of_stirling' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:15.4738515Z ⚠ [8983/8998] Built WeilDefect.MasterRecon.V10B61a (3.6s)
+2026-11-29T12:29:15.4739466Z info: WeilDefect/MasterRecon/V10B61a.lean:52:34: Try this:
+2026-11-29T12:29:15.4739964Z   [apply] ring_nf
+2026-11-29T12:29:15.4740269Z   
+2026-11-29T12:29:15.4740782Z   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+2026-11-29T12:29:15.4741254Z     
+2026-11-29T12:29:15.4741887Z   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+2026-11-29T12:29:15.4742774Z warning: WeilDefect/MasterRecon/V10B61a.lean:52:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-11-29T12:29:15.4743231Z 
+2026-11-29T12:29:15.4743545Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-11-29T12:29:15.4744325Z info: WeilDefect/MasterRecon/V10B61a.lean:122:0: 'WeilDefect.MasterRecon.V10B61a.projection_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:15.4745308Z info: WeilDefect/MasterRecon/V10B61a.lean:123:0: 'WeilDefect.MasterRecon.V10B61a.projection_pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:15.4746275Z info: WeilDefect/MasterRecon/V10B61a.lean:124:0: 'WeilDefect.MasterRecon.V10B61a.pointwise_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:15.4747219Z info: WeilDefect/MasterRecon/V10B61a.lean:125:0: 'WeilDefect.MasterRecon.V10B61a.exp_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:15.4748186Z info: WeilDefect/MasterRecon/V10B61a.lean:126:0: 'WeilDefect.MasterRecon.V10B61a.literal_pole_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:15.4749164Z info: WeilDefect/MasterRecon/V10B61a.lean:127:0: 'WeilDefect.MasterRecon.V10B61a.literal_pole_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:16.2777681Z ℹ [8984/8998] Built WeilDefect.MasterRecon.V10B77b (4.0s)
+2026-11-29T12:29:16.2778773Z info: WeilDefect/MasterRecon/V10B77b.lean:16:0: 'WeilDefect.MasterRecon.V10B77b.vertical_stirling' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:16.9793598Z ⚠ [8985/8998] Built WeilDefect.MasterRecon.V10B15a (4.7s)
+2026-11-29T12:29:16.9801227Z warning: WeilDefect/MasterRecon/V10B15a.lean:54:35: This simp argument is unused:
+2026-11-29T12:29:16.9811033Z   Complex.div_im
+2026-11-29T12:29:16.9811296Z 
+2026-11-29T12:29:16.9811646Z Hint: Omit it from the simp argument list.
+2026-11-29T12:29:16.9812032Z   [apply] simp [z]
+2026-11-29T12:29:16.9812278Z 
+2026-11-29T12:29:16.9812631Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-11-29T12:29:16.9813417Z info: WeilDefect/MasterRecon/V10B15a.lean:131:0: 'WeilDefect.MasterRecon.V10B15a.central_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:16.9814403Z info: WeilDefect/MasterRecon/V10B15a.lean:132:0: 'WeilDefect.MasterRecon.V10B15a.reciprocal_square_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:16.9815384Z info: WeilDefect/MasterRecon/V10B15a.lean:133:0: 'WeilDefect.MasterRecon.V10B15a.central_digamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:16.9816335Z info: WeilDefect/MasterRecon/V10B15a.lean:134:0: 'WeilDefect.MasterRecon.V10B15a.central_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:16.9817303Z info: WeilDefect/MasterRecon/V10B15a.lean:135:0: 'WeilDefect.MasterRecon.V10B15a.explicit_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:19.6823308Z ℹ [8986/8998] Built WeilDefect.MasterRecon.V10B64a (4.2s)
+2026-11-29T12:29:19.6824313Z info: WeilDefect/MasterRecon/V10B64a.lean:57:0: 'WeilDefect.MasterRecon.V10B64a.bank_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:19.6825553Z info: WeilDefect/MasterRecon/V10B64a.lean:58:0: 'WeilDefect.MasterRecon.V10B64a.retained_original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:19.6826825Z info: WeilDefect/MasterRecon/V10B64a.lean:59:0: 'WeilDefect.MasterRecon.V10B64a.retained_literal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:20.5837555Z ℹ [8987/8998] Built WeilDefect.MasterRecon.V10B77a (3.6s)
+2026-11-29T12:29:20.5838260Z info: WeilDefect/MasterRecon/V10B77a.lean:25:0: 'WeilDefect.MasterRecon.V10B77a.quarter_not_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:20.5839033Z info: WeilDefect/MasterRecon/V10B77a.lean:26:0: 'WeilDefect.MasterRecon.V10B77a.central_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:20.5839694Z ℹ [8988/8998] Built WeilDefect.MasterRecon.V10B76a (3.6s)
+2026-11-29T12:29:20.5840278Z info: WeilDefect/MasterRecon/V10B76a.lean:49:0: 'WeilDefect.MasterRecon.V10B76a.globalBudget_le_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:20.5841260Z info: WeilDefect/MasterRecon/V10B76a.lean:50:0: 'WeilDefect.MasterRecon.V10B76a.residual_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:20.5842114Z info: WeilDefect/MasterRecon/V10B76a.lean:51:0: 'WeilDefect.MasterRecon.V10B76a.residual_tail_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:20.5842644Z info: WeilDefect/MasterRecon/V10B76a.lean:52:0: 'WeilDefect.MasterRecon.V10B76a.residual_central_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:20.5843169Z info: WeilDefect/MasterRecon/V10B76a.lean:53:0: 'WeilDefect.MasterRecon.V10B76a.residual_uniform_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:20.5843700Z info: WeilDefect/MasterRecon/V10B76a.lean:54:0: 'WeilDefect.MasterRecon.V10B76a.residual_receiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:23.6901106Z ⚠ [8989/8998] Built WeilDefect.MasterRecon.V10B68a (3.0s)
+2026-11-29T12:29:23.6901635Z warning: WeilDefect/MasterRecon/V10B68a.lean:26:18: `if_true` has been deprecated: Use `ite_true` instead
+2026-11-29T12:29:23.6902188Z warning: WeilDefect/MasterRecon/V10B68a.lean:28:18: `if_false` has been deprecated: Use `ite_false` instead
+2026-11-29T12:29:23.6902800Z warning: WeilDefect/MasterRecon/V10B68a.lean:61:6: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+2026-11-29T12:29:23.6903187Z 
+2026-11-29T12:29:23.6903496Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+2026-11-29T12:29:23.6904157Z warning: WeilDefect/MasterRecon/V10B68a.lean:109:18: `if_true` has been deprecated: Use `ite_true` instead
+2026-11-29T12:29:23.6904715Z warning: WeilDefect/MasterRecon/V10B68a.lean:110:18: `if_false` has been deprecated: Use `ite_false` instead
+2026-11-29T12:29:23.6905259Z warning: WeilDefect/MasterRecon/V10B68a.lean:131:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-11-29T12:29:23.6905799Z warning: WeilDefect/MasterRecon/V10B68a.lean:134:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-11-29T12:29:23.6906335Z warning: WeilDefect/MasterRecon/V10B68a.lean:140:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-11-29T12:29:23.6906873Z warning: WeilDefect/MasterRecon/V10B68a.lean:141:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-11-29T12:29:23.6907545Z info: WeilDefect/MasterRecon/V10B68a.lean:164:0: 'WeilDefect.MasterRecon.V10B68a.test_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:23.6908612Z info: WeilDefect/MasterRecon/V10B68a.lean:165:0: 'WeilDefect.MasterRecon.V10B68a.factor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:23.6909533Z info: WeilDefect/MasterRecon/V10B68a.lean:166:0: 'WeilDefect.MasterRecon.V10B68a.row_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:23.6910312Z info: WeilDefect/MasterRecon/V10B68a.lean:167:0: 'WeilDefect.MasterRecon.V10B68a.row_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:23.6911218Z info: WeilDefect/MasterRecon/V10B68a.lean:168:0: 'WeilDefect.MasterRecon.V10B68a.trial_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:23.6912024Z info: WeilDefect/MasterRecon/V10B68a.lean:169:0: 'WeilDefect.MasterRecon.V10B68a.physical_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:23.6912848Z info: WeilDefect/MasterRecon/V10B68a.lean:170:0: 'WeilDefect.MasterRecon.V10B68a.ker_retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:23.6913679Z info: WeilDefect/MasterRecon/V10B68a.lean:171:0: 'WeilDefect.MasterRecon.V10B68a.physical_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:23.6914518Z info: WeilDefect/MasterRecon/V10B68a.lean:172:0: 'WeilDefect.MasterRecon.V10B68a.physical_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:23.6915155Z ℹ [8990/8998] Built WeilDefect.MasterRecon.V10B77c (3.0s)
+2026-11-29T12:29:23.6915729Z info: WeilDefect/MasterRecon/V10B77c.lean:17:0: 'WeilDefect.MasterRecon.V10B77c.residual_uniform_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:23.6916554Z info: WeilDefect/MasterRecon/V10B77c.lean:18:0: 'WeilDefect.MasterRecon.V10B77c.residual_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:27.0940424Z ℹ [8991/8998] Built WeilDefect.MasterRecon.V10B69a (3.4s)
+2026-11-29T12:29:27.0941063Z info: WeilDefect/MasterRecon/V10B69a.lean:92:0: 'WeilDefect.MasterRecon.V10B69a.D_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:27.0941600Z info: WeilDefect/MasterRecon/V10B69a.lean:93:0: 'WeilDefect.MasterRecon.V10B69a.divided_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:27.0942129Z info: WeilDefect/MasterRecon/V10B69a.lean:94:0: 'WeilDefect.MasterRecon.V10B69a.divided_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:27.0942634Z info: WeilDefect/MasterRecon/V10B69a.lean:95:0: 'WeilDefect.MasterRecon.V10B69a.J_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:27.0943143Z info: WeilDefect/MasterRecon/V10B69a.lean:96:0: 'WeilDefect.MasterRecon.V10B69a.pole_physical_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:27.0943669Z info: WeilDefect/MasterRecon/V10B69a.lean:97:0: 'WeilDefect.MasterRecon.V10B69a.row_annihilates_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:27.0944208Z info: WeilDefect/MasterRecon/V10B69a.lean:98:0: 'WeilDefect.MasterRecon.V10B69a.row_subtraction_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:30.0987933Z ⚠ [8992/8998] Built WeilDefect.MasterRecon.V10B74a (3.0s)
+2026-11-29T12:29:30.0988249Z warning: WeilDefect/MasterRecon/V10B74a.lean:34:2: Unused tactic linter: `change
+2026-11-29T12:29:30.0988674Z   ‖D⁻¹‖ ^ 2 * (logWeight u ^ 2 * ‖(𝓕 (trialL2 j) : FullL2) u‖ ^ 2) = logWeight u ^ 2 * ‖F j u‖ ^ 2` does nothing
+2026-11-29T12:29:30.0988868Z 
+2026-11-29T12:29:30.0988998Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-11-29T12:29:30.0989418Z info: WeilDefect/MasterRecon/V10B74a.lean:63:0: 'WeilDefect.MasterRecon.V10B74a.divided_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:30.0989966Z info: WeilDefect/MasterRecon/V10B74a.lean:64:0: 'WeilDefect.MasterRecon.V10B74a.divided_spectrum_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:30.0991066Z info: WeilDefect/MasterRecon/V10B74a.lean:65:0: 'WeilDefect.MasterRecon.V10B74a.divided_square_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:30.0991610Z info: WeilDefect/MasterRecon/V10B74a.lean:66:0: 'WeilDefect.MasterRecon.V10B74a.logSpectrum_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:30.0992142Z info: WeilDefect/MasterRecon/V10B74a.lean:67:0: 'WeilDefect.MasterRecon.V10B74a.principalSpectrum_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:33.0014416Z ℹ [8993/8998] Built WeilDefect.MasterRecon.V10B74b (2.9s)
+2026-11-29T12:29:33.0014892Z info: WeilDefect/MasterRecon/V10B74b.lean:55:0: 'WeilDefect.MasterRecon.V10B74b.gammaSpectrum_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:33.0015430Z info: WeilDefect/MasterRecon/V10B74b.lean:56:0: 'WeilDefect.MasterRecon.V10B74b.actual_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:33.0016025Z info: WeilDefect/MasterRecon/V10B74b.lean:57:0: 'WeilDefect.MasterRecon.V10B74b.physicalAction_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:33.0016600Z info: WeilDefect/MasterRecon/V10B74b.lean:58:0: 'WeilDefect.MasterRecon.V10B74b.physicalAction_fourier_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:36.1048803Z ⚠ [8994/8998] Built WeilDefect.MasterRecon.V10B75a (3.1s)
+2026-11-29T12:29:36.1049219Z warning: WeilDefect/MasterRecon/V10B75a.lean:45:6: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-11-29T12:29:36.1049471Z 
+2026-11-29T12:29:36.1049680Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-11-29T12:29:36.1050130Z warning: WeilDefect/MasterRecon/V10B75a.lean:45:36: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+2026-11-29T12:29:36.1050385Z 
+2026-11-29T12:29:36.1050786Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+2026-11-29T12:29:36.1051163Z warning: WeilDefect/MasterRecon/V10B75a.lean:59:4: this tactic is never executed
+2026-11-29T12:29:36.1051329Z 
+2026-11-29T12:29:36.1051453Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-11-29T12:29:36.1052069Z warning: WeilDefect/MasterRecon/V10B75a.lean:59:4: Unused tactic linter: `exact (Lp.fourierTransformₗᵢ ℝ ℂ).toLinearIsometry.inner_map_map _ _` does nothing
+2026-11-29T12:29:36.1052365Z 
+2026-11-29T12:29:36.1052479Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-11-29T12:29:36.1052880Z info: WeilDefect/MasterRecon/V10B75a.lean:63:0: 'WeilDefect.MasterRecon.V10B75a.principal_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:36.1053408Z info: WeilDefect/MasterRecon/V10B75a.lean:64:0: 'WeilDefect.MasterRecon.V10B75a.arch_spectral_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:36.1053936Z info: WeilDefect/MasterRecon/V10B75a.lean:65:0: 'WeilDefect.MasterRecon.V10B75a.arch_physical_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:39.1067623Z ℹ [8995/8998] Built WeilDefect.MasterRecon.V10B75b (2.9s)
+2026-11-29T12:29:39.1068091Z info: WeilDefect/MasterRecon/V10B75b.lean:51:0: 'WeilDefect.MasterRecon.V10B75b.supported_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:39.1068631Z info: WeilDefect/MasterRecon/V10B75b.lean:52:0: 'WeilDefect.MasterRecon.V10B75b.arch_restricted_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:42.1084067Z ⚠ [8996/8998] Built WeilDefect.MasterRecon.V10B76b (3.0s)
+2026-11-29T12:29:42.1084661Z warning: WeilDefect/MasterRecon/V10B76b.lean:25:6: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-11-29T12:29:42.1085053Z 
+2026-11-29T12:29:42.1085951Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-11-29T12:29:42.1086446Z info: WeilDefect/MasterRecon/V10B76b.lean:39:0: 'WeilDefect.MasterRecon.V10B76b.full_physical_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:42.1086991Z info: WeilDefect/MasterRecon/V10B76b.lean:40:0: 'WeilDefect.MasterRecon.V10B76b.corrected_physical_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:45.2111208Z ℹ [8997/8998] Built WeilDefect.MasterRecon.V10B78a (3.1s)
+2026-11-29T12:29:45.2111694Z info: WeilDefect/MasterRecon/V10B78a.lean:60:0: 'WeilDefect.MasterRecon.V10B78a.action_fourier_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:45.2112229Z info: WeilDefect/MasterRecon/V10B78a.lean:61:0: 'WeilDefect.MasterRecon.V10B78a.arch_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:45.2112761Z info: WeilDefect/MasterRecon/V10B78a.lean:62:0: 'WeilDefect.MasterRecon.V10B78a.full_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:45.2113280Z info: WeilDefect/MasterRecon/V10B78a.lean:63:0: 'WeilDefect.MasterRecon.V10B78a.corrected_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:45.2113794Z info: WeilDefect/MasterRecon/V10B78a.lean:64:0: 'WeilDefect.MasterRecon.V10B78a.trial_entry_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:48.2140256Z ✖ [8998/8998] Building WeilDefect.MasterRecon.V10B94a (2.9s)
+2026-11-29T12:29:48.2144126Z trace: .> LEAN_PATH=/home/runner/work/weil-lab/weil-lab/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.34.0/bin/lean /home/runner/work/weil-lab/weil-lab/WeilDefect/MasterRecon/V10B94a.lean -o /home/runner/work/weil-lab/weil-lab/.lake/build/lib/lean/WeilDefect/MasterRecon/V10B94a.olean -i /home/runner/work/weil-lab/weil-lab/.lake/build/lib/lean/WeilDefect/MasterRecon/V10B94a.ilean -c /home/runner/work/weil-lab/weil-lab/.lake/build/ir/WeilDefect/MasterRecon/V10B94a.c --setup /home/runner/work/weil-lab/weil-lab/.lake/build/ir/WeilDefect/MasterRecon/V10B94a.setup.json --json
+2026-11-29T12:29:48.2147918Z error: WeilDefect/MasterRecon/V10B94a.lean:44:26: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-11-29T12:29:48.2148321Z   ?a - 0
+2026-11-29T12:29:48.2148487Z in the target expression
+2026-11-29T12:29:48.2148681Z   V10B78a.archPole =
+2026-11-29T12:29:48.2148972Z     V10B8e.archOperator (1 / 4) V10B76a.residual_measurable 24 V10B77c.residual_uniform_24 +
+2026-11-29T12:29:48.2149372Z         V10B8c.poleOperator (1 / 4) ⋯ -
+2026-11-29T12:29:48.2149592Z       0
+2026-11-29T12:29:48.2149677Z 
+2026-11-29T12:29:48.2149782Z ⊢ V10B78a.archPole =
+2026-11-29T12:29:48.2150065Z     V10B8e.archOperator (1 / 4) V10B76a.residual_measurable 24 V10B77c.residual_uniform_24 +
+2026-11-29T12:29:48.2150422Z         V10B8c.poleOperator (1 / 4) ⋯ -
+2026-11-29T12:29:48.2150720Z       0
+2026-11-29T12:29:48.2151163Z info: WeilDefect/MasterRecon/V10B94a.lean:49:0: 'WeilDefect.MasterRecon.V10B94a.ofReal_zero_smul_clm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:48.2152185Z info: WeilDefect/MasterRecon/V10B94a.lean:50:0: 'WeilDefect.MasterRecon.V10B94a.bank_weight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:48.2153079Z info: WeilDefect/MasterRecon/V10B94a.lean:51:0: 'WeilDefect.MasterRecon.V10B94a.physical_prime_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:48.2153852Z info: WeilDefect/MasterRecon/V10B94a.lean:52:0: 'WeilDefect.MasterRecon.V10B94a.prime_operator_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T12:29:48.2154630Z info: WeilDefect/MasterRecon/V10B94a.lean:53:0: 'WeilDefect.MasterRecon.V10B94a.archPole_eq_full' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-11-29T12:29:48.2155138Z Some required targets logged failures:
+2026-11-29T12:29:48.2155362Z - WeilDefect.MasterRecon.V10B94a
+2026-11-29T12:29:48.2155563Z error: build failed
+2026-11-29T12:29:48.2607437Z ##[error]Process completed with exit code 1.
+2026-11-29T12:29:48.2702066Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T12:29:48.2702222Z with:
+2026-11-29T12:29:48.2702361Z   name: master-recon-v10b48-coverage
+2026-11-29T12:29:48.2702514Z   path: recon-v10b48-evidence/
+2026-11-29T12:29:48.2702652Z   if-no-files-found: warn
+2026-11-29T12:29:48.2702783Z   compression-level: 6
+2026-11-29T12:29:48.2702909Z   overwrite: false
+2026-11-29T12:29:48.2703029Z   include-hidden-files: false
+2026-11-29T12:29:48.2703161Z ##[endgroup]
+2026-11-29T12:29:48.3795543Z (node:3719) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T12:29:48.3796065Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T12:29:48.3881785Z With the provided path, there will be 5 files uploaded
+2026-11-29T12:29:48.3882226Z Artifact name is valid!
+2026-11-29T12:29:48.3882436Z Root directory input is valid!
+2026-11-29T12:29:48.6158642Z Beginning upload of artifact content to blob storage
+2026-11-29T12:29:48.6366024Z (node:3719) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T12:29:48.6599950Z Uploaded bytes 13863
+2026-11-29T12:29:48.6706737Z Finished uploading artifact content to blob storage!
+2026-11-29T12:29:48.6707118Z SHA256 digest of uploaded artifact zip is efd8d4deea2612c7e6366f9f391ab530795fb1414c10752e06df3b3c3ec7af8f
+2026-11-29T12:29:48.6708202Z Finalizing artifact upload
+2026-11-29T12:29:49.0262242Z Artifact master-recon-v10b48-coverage.zip successfully finalized. Artifact ID 15311021046
+2026-11-29T12:29:49.0262946Z Artifact master-recon-v10b48-coverage has been successfully uploaded! Final size is 13863 bytes. Artifact ID is 15311021046
+2026-11-29T12:29:49.0266082Z Artifact download URL: https://github.com/monocap-tech/weil-lab/actions/runs/46262187730/artifacts/15311021046
+2026-11-29T12:29:49.0454722Z Post job cleanup.
+2026-11-29T12:29:49.1012525Z [command]/usr/bin/git version
+2026-11-29T12:29:49.1045343Z git version 2.56.1
+2026-11-29T12:29:49.1067295Z Temporarily overriding HOME='/home/runner/work/_temp/d736c8a5-ebb9-470f-ad37-b8e3c750cd09' before making global git config changes
+2026-11-29T12:29:49.1067938Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T12:29:49.1071107Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/weil-lab/weil-lab
+2026-11-29T12:29:49.1102386Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T12:29:49.1128607Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T12:29:49.1404244Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T12:29:49.1424828Z http.https://github.com/.extraheader
+2026-11-29T12:29:49.1433579Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T12:29:49.1467386Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T12:29:49.1697297Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T12:29:49.1724520Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T12:29:49.2044722Z Cleaning up orphan processes
+2026-11-29T12:29:49.2385948Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -41,7 +41,8 @@ theorem archPole_eq_full :
     V10B78a.archPole =
       V10B8e.archOperator (1/4) V10B76a.residual_measurable 24 V10B77c.residual_uniform_24 +
         V10B8c.poleOperator (1/4) (by norm_num) - V10B8d.primeOperator (1/4) := by
-  rw [prime_operator_zero,sub_zero]
+  refine ContinuousLinearMap.ext fun g => ?_
+  rw [ContinuousLinearMap.sub_apply,prime_operator_zero,ContinuousLinearMap.zero_apply,sub_zero]
   rfl
 
 end WeilDefect.MasterRecon.V10B94a
