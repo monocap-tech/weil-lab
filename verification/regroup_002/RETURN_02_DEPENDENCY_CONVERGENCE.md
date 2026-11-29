@@ -1,0 +1,24 @@
+# REGROUP-002 — Return 02: dependency convergence
+2026-11-28 Pacific. Owner granted continuation of regroup review. Governance-only; no new mathematical execution, hold release, retirement or admission.
+
+## Authoritative predecessor recovered
+canonical-return governance/regroup-001 research/regroup-001/R03_DEPENDENCY_LEDGER.md blob 9ac8a9d85921e65ffdf8ba9192b989d5729c2c76; R05_COLLECTIVE_DISPOSITION.md blob a5135641332a64e51f5817d3bfccdddebc409722; W02_CONTINUATION_AMENDMENT.md blob ac28b8e46e927f8841a0bf1109eb768ea69cdfd0 and ratification blob 520beed2e114f23b76202554068a47ee7a8246b0. Seven canonical W02 assignments, not the six-row provisional inventory: NF618, IV-AM, IV106, CR-ALP, CR-INT, MASTER-RETURN, MASTER-RECON. F41 is a separately tracked formalization gate, not automatically an eighth W02 front. Restore IV-AM and CR-INT to census. Their current heads not yet reviewed. Delegation permits routine in-jurisdiction progression, not terminal/global claim or blanket named-hold release.
+
+## IV106 versus ALP
+IV106 current inspected branch formalization/iv106-w02-primitive-pole-audit head 61db36d7384b0649bb37a70e83077efd41397ce9. response_02/ADMISSION.md blob 702d183003bdc89a601b4ce7ebae046586e98c64 reports scoped native 16 primitive-pole +10 inverse +6 response targets (not recounted), run 46102682360, actual H=NeutralLogHilbertCarrier(11/10), K=665-cell map kernel, C=P_K A J, response R=C^-1 P_K A, exact solve/pairing and Re<Bv,Rv>>=||Rv||²/17. Later raw_01 RED_TEAM.md blob a7d10e0c6b185af88ea383a59f7d3317ad00faad reports Cardinal02 9/9, raw residual pending; current head preserves failed native raw run 46196097384. Do not count raw admission or assume original F08 terminal delivered. No independent binary audit here.
+ALP uses projected sine/pole-null constraints, different decomposition; same radius and intended original form, not established equivalence of coordinate interfaces. R03/R05 assign IV106 reusable actual complementary inverse machinery plus original F08 terminal; ALP fixed-collar pole restoration. Potential alternative local positivity certificates, complementary infrastructure roles, no demonstrated substitution for downstream F08. Retirement not justified without exact consumer contract and accepted source/domain/form transport. Do not duplicate a common generic lemma where actual interface fits.
+
+## Global edge recovered
+canonical-return research/master-return-106-custody research/master-return-106a/MATHEMATICAL_SUFFICIENCY_REVIEW.md blob 1f13d1dc9e599b9766181b0d05dd64eec82e4e10; research/master-return-106d/GLOBAL_TRANSLATED_INTERACTION.md blob 045c9afa3914832dd3510f734f3bd5a322a62a5a. Historical pinned branch review, not current master terminal. Local RETURN105-B radius 5/4 candidate conditional floor 3/10^59; explicit first 400 mixed-row reader identity attachment in 106-A; later B2 resolution not verified. 106-D exact separated-support identity W(f,g_L)= integral P(s)[C_fg'(s-L)-C_fg(s-L)/2] ds - R_L(f,g), P(s)=e^(-s/2)(psi(e^s)-e^s). Explicit Gamma remainder decays with positive gap. Local diagonal positivity does not control moving-window prime discrepancy/cross interactions. Even separated-bank control requires touching/overlap/density closure or alternative global transport. No global sufficiency established by this record.
+R03 assigns RETURN canonical carrier/metric/physical inclusion and full-divisor sampling/compact factor, RECON actual retained/residual kernel and first-crossing exclusion. These may form alternative globalization architecture; exact current global proof path and all implications still require verification. No inference that 106-D is the sole mandatory route.
+
+## Dependency classification
+- RETURN/RECON: named integration/exclusion owners, exact current terminal graph pending.
+- IV106/ALP: distinct local constraints and interfaces; candidate overlapping local objective, no automatic retirement or joint necessity.
+- IV-AM/CR-INT: prime domination and radius-two exceptional-sector reduction; restored to census, no live adoption asserted.
+- NF618: arithmetic producer; R03 explicitly lacks proven direct downstream dependency. Batch34 qualified and produced in Return 01, admission not established; no new admission branch found in current branch search. Universal hold not released.
+- F41: aggregate gate tracked separately; final hosted receipt still unverified.
+- Phase V: no authoritative phase-entry definition recovered from these records; no promotion.
+
+## Disposition
+Partial dependency convergence, NOT global closure. Next: obtain current IV-AM/CR-INT returns, exact RETURN/RECON present terminal graph and consumers, verify IV106 latest accepted interface versus F08 requirement, then decide minimal necessary fronts. Preserve all existing scopes. No theorem or branch retirement.
