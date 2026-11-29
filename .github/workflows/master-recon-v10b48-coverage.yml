@@ -1,4 +1,4 @@
-name: MASTER-RECON V10B96a pilot data soundness
+name: MASTER-RECON V10B96a revision 1 and V10B97 first data slice
 on:
   push:
     branches: [master-recon-v10b20-staging]
@@ -13,7 +13,7 @@ permissions:
 jobs:
   integration:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Install Elan
@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           mkdir -p recon-v10b48-evidence
           git rev-parse HEAD | tee recon-v10b48-evidence/head.txt
-          sha256sum WeilDefect/MasterRecon/V10B{96a,95a,94a,8d,78a,93a,81a,92a,16c,16a,15b,13b,12a,13a,17Defs,91a,90a,89a,88a,87a,33a,37b,45a,47c,47a,86a,27a,26c,26a,25b,24b,24a,85a,84a,83a,82a,81a,80a,79a,78a,77a,77b,77c,76a,76b,75a,75b,74a,74b,69a,15a,8f,8e,8d}.lean WeilDefect/MasterRecon/V08{H,I}.lean Zeta23/Defs.lean Zeta23/GammaFacts.lean Zeta23/GammaFacts/{Series,Mu,StirlingVert}.lean Zeta23/Analytic/Stirling.lean Zeta23/LICENSE lean-toolchain lakefile.toml lake-manifest.json | tee recon-v10b48-evidence/source.sha256
+          sha256sum WeilDefect/MasterRecon/V10B{97d,97t,97v00,97c00,97r00,96a,95a,94a,8d,78a,93a,81a,92a,16c,16a,15b,13b,12a,13a,17Defs,91a,90a,89a,88a,87a,33a,37b,45a,47c,47a,86a,27a,26c,26a,25b,24b,24a,85a,84a,83a,82a,81a,80a,79a,78a,77a,77b,77c,76a,76b,75a,75b,74a,74b,69a,15a,8f,8e,8d}.lean WeilDefect/MasterRecon/V08{H,I}.lean Zeta23/Defs.lean Zeta23/GammaFacts.lean Zeta23/GammaFacts/{Series,Mu,StirlingVert}.lean Zeta23/Analytic/Stirling.lean Zeta23/LICENSE lean-toolchain lakefile.toml lake-manifest.json | tee recon-v10b48-evidence/source.sha256
           cat lake-manifest.json | tee recon-v10b48-evidence/lake-manifest.json
           lake env lean --version | tee recon-v10b48-evidence/lean-version.txt
           audit() {
@@ -76,6 +76,9 @@ jobs:
             if audit "$mod"; then pass[$mod]=1; else pass[$mod]=0; failed=1; fi
           }
           gate V10B96a
+          gate V10B97t V10B96a
+          gate V10B97c00 V10B96a
+          gate V10B97r00 V10B96a
           exit "$failed"
       - name: Upload compiler and audit evidence
         if: always()
