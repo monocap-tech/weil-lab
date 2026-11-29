@@ -75,7 +75,6 @@ theorem log_power_integral (k : ℕ) :
     field_simp <;> ring
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le zero_le_one hF.continuousOn hd
     (log_power_integrable k)]
-  dsimp only
   rw [Real.log_one, one_pow, zero_pow (Nat.succ_ne_zero k)]
   ring
 
