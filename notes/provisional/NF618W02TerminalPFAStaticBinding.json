@@ -1,0 +1,81 @@
+{
+  "schema": "NF618-W02-terminal-PFA-static-binding-v1",
+  "scope": "Independent static dispatch, source graph, environment lock and conditional historical checkpoint eligibility. No native restoration or universal elaboration.",
+  "parent": "7c43be5f06b35dee3d57467448f10e163b9af7e8",
+  "ec_dispatch_blob": "7245fc973b35f50a8fa2f4b3ce71f9c8caab5025",
+  "accepted": {
+    "run": 46285537183,
+    "source": "3e281f0fadbf5f0e6106eb040d7a1bfa25ae89b5",
+    "custody": "de0f121b85ffc91f8322ded5d32892d4c0e2522a",
+    "artifact": 15319842128,
+    "sha256": "a98011a23c5bf9fecfb1d189c8cf295a962ac6eb145a9e162794598be32dd71b",
+    "inventory_job": 141417196116,
+    "custody_job": 141417448969,
+    "summary_blob": "6df1f5d4c7ba9bafa6ae17f076806d5724ca9c32",
+    "plan_blob": "0d1b53fdcb8ae011753e5a23ac8010fde64102a5",
+    "environment_blob": "222c78fe628f340ff16258079c2756b4d8e81b20",
+    "extended_binding_blob": "c533baaf4022ae78c20917233bc777d1e5dd4c05",
+    "producer_binding_blob": "1336dc5a8a1ed922753a03685546f1dd8a939d8a",
+    "lock_blob": "ab9ceebc9e167b728d82c378697408ecdbac113c"
+  },
+  "supersedes_reporting_only": {
+    "run": 46284927777,
+    "custody": "0c435f551123480596609e3edd7f742c98055222",
+    "defect": "audit variable shadowed by historical bank audit dictionary; corrected count 981; explicit final assertion now passes"
+  },
+  "observed": {
+    "verified_dispatch_files": 247,
+    "verified_audit_targets": 981,
+    "route_count": 7835,
+    "lock_count": 1,
+    "binding_count": 1,
+    "producer_binding_count": 1,
+    "environment": {
+      "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+      "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+      "machine": "x86_64",
+      "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+      "os": "Linux"
+    },
+    "checkpoint_comparison": {
+      "common_replay_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "original_bank_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "w02_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "w02_admitted_producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "common_environment_equal": true,
+      "original_environment_equal": true,
+      "common_source_delta": {
+        "only_left": [],
+        "only_right": [],
+        "changed": []
+      },
+      "original_source_delta": {
+        "only_left": [],
+        "only_right": [
+          "WeilDefect/Arithmetic/ActualZetaOriginalPhysicalTriangularCacheAssembly.lean"
+        ],
+        "changed": []
+      }
+    },
+    "historical_checkpoints": 21,
+    "historical_checkpoints_exact_base_match": 21,
+    "historical_checkpoint_bytes": 1585129647,
+    "native_dispatch": false
+  },
+  "source_graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0",
+  "limitations": [
+    "Environment identity is authenticated archived lock and binding, not a newly installed live environment.",
+    "21 historical checkpoints have exact base fingerprints and prior replay receipts; object-level restore, active-source compatibility, and union importability in the terminal workspace still require native PFA.",
+    "Resource feasibility remains unbenchmarked. No universal proof dispatch or theorem promotion."
+  ],
+  "standing": {
+    "mathematical_head": "Batch39",
+    "ec": "COMPLETE",
+    "pfa": "STATIC_BINDING_PASS_NATIVE_READINESS_PENDING",
+    "universal_assembly": "AUTHORIZED",
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "new_admissions": 0
+  },
+  "next": "PFA native readiness: restore pinned live environment and exact source-bound bank/common checkpoints, discriminate object compatibility and resource capacity before bounded terminal native execution."
+}
