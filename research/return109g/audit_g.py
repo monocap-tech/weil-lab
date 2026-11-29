@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Strict named audit of the RETURN109-G candidates in an assembled F checkout.
 Usage: python3 audit_g.py SOURCE_DIR EVIDENCE_DIR
-Sources are copied from canonical-return cd88ecb and pinned by blob.
+Sources are copied from canonical-return (G repair 1) and pinned by blob.
 """
 import hashlib, json, pathlib, re, subprocess, sys
 
 MODULES = [
     ("LogCarrierGammaRemainderBound", "ea0d7f49921f7f14602d60e5b978bcfbc8695f2c", 9),
-    ("LogCarrierCompactFactor", "36c870befb57d03ccf8661a5062f387ae76b1e75", 24),
+    ("LogCarrierCompactFactor", "3b983aaa1507b552309e8dd28e2970d101e59ef7", 24),
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
