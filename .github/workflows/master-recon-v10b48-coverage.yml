@@ -1,4 +1,4 @@
-name: MASTER-RECON V10B96a revision 1 and V10B97 first data slice
+name: MASTER-RECON V10B97 all pilot entries
 on:
   push:
     branches: [master-recon-v10b20-staging]
@@ -13,7 +13,7 @@ permissions:
 jobs:
   integration:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - name: Install Elan
@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           mkdir -p recon-v10b48-evidence
           git rev-parse HEAD | tee recon-v10b48-evidence/head.txt
-          sha256sum WeilDefect/MasterRecon/V10B{97d,97t,97v00,97c00,97r00,96a,95a,94a,8d,78a,93a,81a,92a,16c,16a,15b,13b,12a,13a,17Defs,91a,90a,89a,88a,87a,33a,37b,45a,47c,47a,86a,27a,26c,26a,25b,24b,24a,85a,84a,83a,82a,81a,80a,79a,78a,77a,77b,77c,76a,76b,75a,75b,74a,74b,69a,15a,8f,8e,8d}.lean WeilDefect/MasterRecon/V08{H,I}.lean Zeta23/Defs.lean Zeta23/GammaFacts.lean Zeta23/GammaFacts/{Series,Mu,StirlingVert}.lean Zeta23/Analytic/Stirling.lean Zeta23/LICENSE lean-toolchain lakefile.toml lake-manifest.json | tee recon-v10b48-evidence/source.sha256
+          sha256sum WeilDefect/MasterRecon/V10B97*.lean WeilDefect/MasterRecon/V10B{96a,95a,94a,8d,78a,93a,81a,92a,16c,16a,15b,13b,12a,13a,17Defs,91a,90a,89a,88a,87a,33a,37b,45a,47c,47a,86a,27a,26c,26a,25b,24b,24a,85a,84a,83a,82a,81a,80a,79a,78a,77a,77b,77c,76a,76b,75a,75b,74a,74b,69a,15a,8f,8e,8d}.lean WeilDefect/MasterRecon/V08{H,I}.lean Zeta23/Defs.lean Zeta23/GammaFacts.lean Zeta23/GammaFacts/{Series,Mu,StirlingVert}.lean Zeta23/Analytic/Stirling.lean Zeta23/LICENSE lean-toolchain lakefile.toml lake-manifest.json | tee recon-v10b48-evidence/source.sha256
           cat lake-manifest.json | tee recon-v10b48-evidence/lake-manifest.json
           lake env lean --version | tee recon-v10b48-evidence/lean-version.txt
           audit() {
@@ -76,9 +76,36 @@ jobs:
             if audit "$mod"; then pass[$mod]=1; else pass[$mod]=0; failed=1; fi
           }
           gate V10B96a
-          gate V10B97t V10B96a
-          gate V10B97c00 V10B96a
-          gate V10B97r00 V10B96a
+          mods=(V10B97t V10B97a)
+          for i in $(seq -w 0 15); do mods+=("V10B97c$i" "V10B97r$i"); done
+          targets=(); for m in "${mods[@]}"; do targets+=("WeilDefect.MasterRecon.$m"); done
+          lake build "${targets[@]}" 2>&1 | tee recon-v10b48-evidence/V10B97-build.log || failed=1
+          python3 - "${mods[@]}" <<'PY' || failed=1
+          import re
+          import sys
+          from pathlib import Path
+          log = Path("recon-v10b48-evidence/V10B97-build.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          bad = []
+          total = 0
+          for mod in sys.argv[1:]:
+              src = Path(f"WeilDefect/MasterRecon/{mod}.lean").read_text()
+              expected = re.findall(r"^#print axioms (\S+)", src, re.M)
+              declared = re.findall(r"^theorem (\w+)", src, re.M)
+              assert expected and set(expected) == {f"WeilDefect.MasterRecon.{mod}.{n}" for n in declared}
+              for name in expected:
+                  m = re.search(re.escape("'" + name + "' depends on axioms: [") + r"([^\]]*)\]", log)
+                  if m is None:
+                      ok = "'" + name + "' does not depend on any axioms" in log
+                  else:
+                      ok = {v.strip() for v in m.group(1).split(",") if v.strip()} <= allowed
+                  total += 1
+                  if not ok:
+                      bad.append(name)
+          print(f"V10B97: audited {total} declarations, failures {len(bad)}: {bad[:20]}")
+          assert not bad
+          Path("recon-v10b48-evidence/V10B97-audit.txt").write_text(f"V10B97: PASS {total}\n")
+          PY
           exit "$failed"
       - name: Upload compiler and audit evidence
         if: always()
