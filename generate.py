@@ -28,7 +28,7 @@ with archive(sys.argv[2],'2327fbf952d4894c9f28f81cad9e94d226c93131d9ef2fafa14c35
     rows=re.findall(r'#\[\n    (.*?)\n  \]',b.decode(),re.S)[s['offset']]
 decomp=json.loads((root/'notes/provisional/NF618W02RootAttachment/FrequencyDecomposition.json').read_text())['rows']
 need(decomp[99]==[99,0,14,3,0,0,14,'combined',None],'admitted slot')
-d=root/'WeilDefect/Generated/NF618W02Batch37';d.mkdir(parents=True,exist_ok=True);mod='WeilDefect.Generated.NF618W02Batch37'
+d=root/'WeilDefect/Generated/NF618W02Batch38';d.mkdir(parents=True,exist_ok=True);mod='WeilDefect.Generated.NF618W02Batch38'
 head='namespace WeilDefect\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n';end='\nend WeilDefect\n'
 names=[];modules=[]
 def emit(file,src):
@@ -46,9 +46,9 @@ emit('Seed',f'''import WeilDefect.Arithmetic.NF618W02RootAttachmentCandidate
 import WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSegmentedExp
 import WeilDefect.Generated.NF618GuardPi.Pi
 {head}
-def nf618B37SegArg : NF591Rect := {rect(arg)}
-def nf618B37SegState0000 : NF633ExpState := {state(*states[0])}
-theorem nf618B37SegPrefix0000 : neutralNF633State nf618B37SegArg nf618GuardQ 0=nf618B37SegState0000 := by
+def nf618B38SegArg : NF591Rect := {rect(arg)}
+def nf618B38SegState0000 : NF633ExpState := {state(*states[0])}
+theorem nf618B38SegPrefix0000 : neutralNF633State nf618B38SegArg nf618GuardQ 0=nf618B38SegState0000 := by
   apply neutralNF633StateEq_sound
   decide +kernel
 '''+end)
@@ -57,58 +57,58 @@ for k in range(0,len(ks),6):
     file=f'Part{k//6:02d}';src=f'import {mod}.{prior}\n'+head
     for j in ks[k:k+6]:
         src+=f'''
-def nf618B37SegState{j:04d} : NF633ExpState := {state(*states[j])}
-theorem nf618B37SegGate{j:04d} : neutralNF633StateEq (neutralNF633Segment nf618B37SegArg nf618GuardQ {prev} nf618B37SegState{prev:04d} {j-prev}) nf618B37SegState{j:04d}=true := by
+def nf618B38SegState{j:04d} : NF633ExpState := {state(*states[j])}
+theorem nf618B38SegGate{j:04d} : neutralNF633StateEq (neutralNF633Segment nf618B38SegArg nf618GuardQ {prev} nf618B38SegState{prev:04d} {j-prev}) nf618B38SegState{j:04d}=true := by
   decide +kernel
-theorem nf618B37SegPrefix{j:04d} : neutralNF633State nf618B37SegArg nf618GuardQ {j}=nf618B37SegState{j:04d} :=
-  neutralNF633Prefix_extend nf618B37SegArg nf618GuardQ {prev} {j-prev} nf618B37SegState{prev:04d} nf618B37SegState{j:04d} nf618B37SegPrefix{prev:04d} nf618B37SegGate{j:04d}
+theorem nf618B38SegPrefix{j:04d} : neutralNF633State nf618B38SegArg nf618GuardQ {j}=nf618B38SegState{j:04d} :=
+  neutralNF633Prefix_extend nf618B38SegArg nf618GuardQ {prev} {j-prev} nf618B38SegState{prev:04d} nf618B38SegState{j:04d} nf618B38SegPrefix{prev:04d} nf618B38SegGate{j:04d}
 '''
         prev=j
     emit(file,src+end);prior=file
 emit('Root',f'''import {mod}.{prior}
 {head}
-def nf618B37SegSmall : NF591Rect := {rect(small)}
-def nf618B37SegPower01 : NF591Rect := {rect(val)}
-theorem nf618B37SegArgCheck : neutralNF633RectEq (neutralNF592PhaseArg nf618GuardPiPi (1/1408) nf618GuardQ) nf618B37SegArg=true := by
+def nf618B38SegSmall : NF591Rect := {rect(small)}
+def nf618B38SegPower01 : NF591Rect := {rect(val)}
+theorem nf618B38SegArgCheck : neutralNF633RectEq (neutralNF592PhaseArg nf618GuardPiPi (1/1408) nf618GuardQ) nf618B38SegArg=true := by
   decide +kernel
-theorem nf618B37SegSmallCheck : neutralNF633RectEq (nf618B37SegState1200.sumState.expand (1/(nf618GuardQ:ℚ))) nf618B37SegSmall=true := by
+theorem nf618B38SegSmallCheck : neutralNF633RectEq (nf618B38SegState1200.sumState.expand (1/(nf618GuardQ:ℚ))) nf618B38SegSmall=true := by
   decide +kernel
-theorem nf618B37SegRootCheck : neutralNF633RectEq ((nf618B37SegSmall.mulQ nf618B37SegSmall nf618GuardQ).mulQ (nf618B37SegSmall.mulQ nf618B37SegSmall nf618GuardQ) nf618GuardQ) nf618B37SegPower01=true := by
+theorem nf618B38SegRootCheck : neutralNF633RectEq ((nf618B38SegSmall.mulQ nf618B38SegSmall nf618GuardQ).mulQ (nf618B38SegSmall.mulQ nf618B38SegSmall nf618GuardQ) nf618GuardQ) nf618B38SegPower01=true := by
   decide +kernel
-theorem nf618B37SegRootEq : neutralNF593Phase nf618GuardPiPi (1/1408) nf618GuardQ nf618GuardExpN=nf618B37SegPower01 := by
-  apply neutralNF633Phase_of_small nf618GuardPiPi (1/1408) nf618GuardQ nf618GuardExpN nf618B37SegSmall nf618B37SegPower01
-  · rw [neutralNF633RectEq_sound _ _ nf618B37SegArgCheck]
-    exact neutralNF633SmallExp_of_state nf618B37SegArg nf618GuardQ nf618GuardExpN nf618B37SegState1200 nf618B37SegSmall nf618B37SegPrefix1200 nf618B37SegSmallCheck
-  · exact nf618B37SegRootCheck
-theorem nf618B37SegPower01_sound : nf618B37SegPower01.Contains (nf618HybridPhase (1/1408)^1) := by
-  rw [pow_one, ← nf618B37SegRootEq, neutralNF593Phase_eq]
+theorem nf618B38SegRootEq : neutralNF593Phase nf618GuardPiPi (1/1408) nf618GuardQ nf618GuardExpN=nf618B38SegPower01 := by
+  apply neutralNF633Phase_of_small nf618GuardPiPi (1/1408) nf618GuardQ nf618GuardExpN nf618B38SegSmall nf618B38SegPower01
+  · rw [neutralNF633RectEq_sound _ _ nf618B38SegArgCheck]
+    exact neutralNF633SmallExp_of_state nf618B38SegArg nf618GuardQ nf618GuardExpN nf618B38SegState1200 nf618B38SegSmall nf618B38SegPrefix1200 nf618B38SegSmallCheck
+  · exact nf618B38SegRootCheck
+theorem nf618B38SegPower01_sound : nf618B38SegPower01.Contains (nf618HybridPhase (1/1408)^1) := by
+  rw [pow_one, ← nf618B38SegRootEq, neutralNF593Phase_eq]
   exact neutralNF592PhaseBall_sound nf618GuardPiPi nf618GuardPiPiSound (1/1408) nf618GuardQ nf618GuardExpN nf618GuardQ_pos (by decide +kernel) nf618GuardExpFee
-#print axioms nf618B37SegRootEq
-#print axioms nf618B37SegPower01_sound
+#print axioms nf618B38SegRootEq
+#print axioms nf618B38SegPower01_sound
 '''+end)
-names.extend(['nf618B37SegRootEq','nf618B37SegPower01_sound'])
+names.extend(['nf618B38SegRootEq','nf618B38SegPower01_sound'])
 
 # Build a shared materialized high precision prefix, in bounded source modules.
-plan=json.loads((root/'notes/provisional/NF618Batch37Plan.json').read_text())
+plan=json.loads((root/'notes/provisional/NF618Batch38Plan.json').read_text())
 ids=sorted(i for g in plan['groups'] for i,_ in g['slots'])
-need(len(ids)==len(set(ids))==116 and plan['rows']==591,'frozen plan')
-need(set(ids)=={r[0] for r in decomp if r[8]==37 and r[7] is None},'demand partition')
+need(len(ids)==len(set(ids))==115 and plan['rows']==596,'frozen plan')
+need(set(ids)=={r[0] for r in decomp if r[8]==38 and r[7] is None},'demand partition')
 pairs=sorted({(decomp[i][5],decomp[i][6]) for i in ids})
-need(len(pairs)==24,'signed phases')
-need(all(decomp[i][1]==0 for i in ids),'exact zero-h partition')
+need(len(pairs)==28,'signed phases')
+need(sorted((i,decomp[i][1],decomp[i][3]+1) for i in ids if decomp[i][1]!=0)==[(95,-1,3),(7830,1,3)],'exact mixed-h partition')
 powers={0:real(1),1:val};a=val;prev='Root'
 for start in range(2,max(abs(r) for _,r in pairs)+1,12):
     file=f'PowerBlock{start:03d}';src=f'import {mod}.{prev}\n'+head
     for j in range(start,min(start+12,max(abs(r) for _,r in pairs)+1)):
         a=zmul(a,val);powers[j]=a
         src+=f'''
-def nf618B37SegPower{j:02d} : NF591Rect := {rect(a)}
-theorem nf618B37SegPower{j:02d}_eq : (nf618B37SegPower{j-1:02d}.mulQ nf618B37SegPower01 nf618GuardQ)=nf618B37SegPower{j:02d} := by
+def nf618B38SegPower{j:02d} : NF591Rect := {rect(a)}
+theorem nf618B38SegPower{j:02d}_eq : (nf618B38SegPower{j-1:02d}.mulQ nf618B38SegPower01 nf618GuardQ)=nf618B38SegPower{j:02d} := by
   apply neutralNF633RectEq_sound
   decide +kernel
-theorem nf618B37SegPower{j:02d}_sound : nf618B37SegPower{j:02d}.Contains (nf618HybridPhase (1/1408)^{j}) := by
-  rw [← nf618B37SegPower{j:02d}_eq]
-  exact NF591Rect.contains_mulQ nf618B37SegPower{j-1:02d}_sound (by simpa only [pow_one] using nf618B37SegPower01_sound) nf618GuardQ nf618GuardQ_pos
+theorem nf618B38SegPower{j:02d}_sound : nf618B38SegPower{j:02d}.Contains (nf618HybridPhase (1/1408)^{j}) := by
+  rw [← nf618B38SegPower{j:02d}_eq]
+  exact NF591Rect.contains_mulQ nf618B38SegPower{j-1:02d}_sound (by simpa only [pow_one] using nf618B38SegPower01_sound) nf618GuardQ nf618GuardQ_pos
 '''
     emit(file,src+end);prev=file
 def rat(f):
@@ -119,12 +119,12 @@ quarter=(v.ZERO,v.ONE);qp=[real(1),quarter]
 for j in range(2,4):qp.append(zmul(qp[-1],quarter))
 phasevals={}
 for q,r in pairs:
-    n='nf618B37'+tag(q,r);file='Phase'+tag(q,r);rep=F(320*q+r,1408)
+    n='nf618B38'+tag(q,r);file='Phase'+tag(q,r);rep=F(320*q+r,1408)
     a=powers[abs(r)];a=a if r>=0 else conj(a)
     high=zmul(qp[q],a)
     lo=tuple((m//10**4,v.ceildiv(rad,10**4)+1) for m,rad in high)
     phasevals[q,r]=lo
-    pn=f'nf618B37SegPower{abs(r):02d}'
+    pn=f'nf618B38SegPower{abs(r):02d}'
     need(r!=0,'nonzero retained power')
     powerexpr=pn if r>=0 else f'(nf618HybridConj {pn})'
     proof=f'{pn}_sound' if r>=0 else f'(nf618HybridConj_sound _ _ {pn}_sound)'
@@ -168,22 +168,22 @@ import WeilDefect.Arithmetic.ActualZetaOriginalPhysicalFastMomentTable
 import WeilDefect.Generated.NF703.Real0001
 import WeilDefect.Generated.NF703.Real0003
 {head}
-theorem nf618B37Unit : NF591Rect.one.Contains (Complex.exp ((0:ℂ)*(11/10))) := by
+theorem nf618B38Unit : NF591Rect.one.Contains (Complex.exp ((0:ℂ)*(11/10))) := by
   norm_num [NF591Rect.one,NF591Rect.Contains,NF591Ball.Contains]
-theorem nf618B37RealNeg : nf703Real0001Value.Contains (Complex.exp ((-1/2:ℚ)*(11/10:ℂ))) := by
+theorem nf618B38RealNeg : nf703Real0001Value.Contains (Complex.exp ((-1/2:ℚ)*(11/10:ℂ))) := by
   rw [← nf703Real0001OriginalEq, neutralNF621RealEndpoint_eq]
   exact neutralNF615RealEndpoint_sound (-1/2) (by norm_num) neutralNF616Q neutralNF616ExpN (by decide +kernel) (by decide +kernel) neutralNF616ExpFee
-theorem nf618B37RealPos : nf703Real0003Value.Contains (Complex.exp ((1/2:ℚ)*(11/10:ℂ))) := by
+theorem nf618B38RealPos : nf703Real0003Value.Contains (Complex.exp ((1/2:ℚ)*(11/10:ℂ))) := by
   rw [← nf703Real0003OriginalEq, neutralNF621RealEndpoint_eq]
   exact neutralNF615RealEndpoint_sound (1/2) (by norm_num) neutralNF616Q neutralNF616ExpN (by decide +kernel) (by decide +kernel) neutralNF616ExpFee
 '''+end)
-names.extend(['nf618B37Unit','nf618B37RealNeg','nf618B37RealPos'])
+names.extend(['nf618B38Unit','nf618B38RealNeg','nf618B38RealPos'])
 records=[];slotmodules=[]
 with archive(sys.argv[2],'2327fbf952d4894c9f28f81cad9e94d226c93131d9ef2fafa14c35f482211b70') as zz:
     files={x['file']:x['sha256'] for x in m['files']}
     for i in ids:
         s=m['slots'][i];dr=decomp[i];h,f=map(F,s['key']);turn,q,r=dr[4:7];rep=F(320*q+r,1408)
-        need(i==s['index']==dr[0] and h==0 and 2*h==dr[1] and 1408*f==dr[2] and s['rows']==dr[3]+1,'slot identity')
+        need(i==s['index']==dr[0] and h in (F(-1,2),F(0),F(1,2)) and 2*h==dr[1] and 1408*f==dr[2] and s['rows']==dr[3]+1,'slot identity')
         need(f==F(10*turn,11)+rep,'decomposition')
         ch=s['chunk'];b=zz.read(ch+'.lean');need(H(b)==files[ch+'.lean'],'chunk identity')
         literal=re.findall(r'#\[\n    (.*?)\n  \]',b.decode(),re.S)[s['offset']]
@@ -193,12 +193,12 @@ with archive(sys.argv[2],'2327fbf952d4894c9f28f81cad9e94d226c93131d9ef2fafa14c35
         need(literal==',\n    '.join('⟨'+','.join(f'({x}:ℚ)/(neutralNF616Q:ℚ)' for x in row)+'⟩' for row in rows),'literal roundtrip')
         a=phasevals[q,r]
         if h==0:
-            rp=rn='NF591Rect.one';sp=sn='nf618B37Unit';ap=an=real(1)
+            rp=rn='NF591Rect.one';sp=sn='nf618B38Unit';ap=an=real(1)
         else:
-            rp,rn,sp,sn=('nf703Real0001Value','nf703Real0003Value','nf618B37RealNeg','nf618B37RealPos') if h<0 else ('nf703Real0003Value','nf703Real0001Value','nf618B37RealPos','nf618B37RealNeg')
+            rp,rn,sp,sn=('nf703Real0001Value','nf703Real0003Value','nf618B38RealNeg','nf618B38RealPos') if h<0 else ('nf703Real0003Value','nf703Real0001Value','nf618B38RealPos','nf618B38RealNeg')
             ap,an=v.real_exp(h),v.real_exp(-h)
         pos=zmul(ap,a);negend=zmul(an,conj(a));z=(exact(h),mul(pi(),exact(2*f)))
-        n=f'nf618B37Slot{i:05d}';pn='nf618B37'+tag(q,r);file=f'Slot{i:05d}';delta=max(abs(h),6*abs(f))
+        n=f'nf618B38Slot{i:05d}';pn='nf618B38'+tag(q,r);file=f'Slot{i:05d}';delta=max(abs(h),6*abs(f))
         phase_identity = 'by rfl' if turn == 0 else f'''by\n  unfold nf618HybridPhase\n  rw [neutralNF592Phase_identity,neutralNF592Phase_identity]\n  rw [show neutralNF592Reduced {rat(f)}=neutralNF592Reduced {rat(rep)} from by decide +kernel]'''
         src=f'''import {mod}.Phase{tag(q,r)}
 import {mod}.Unit
@@ -269,10 +269,10 @@ theorem {n}Concrete : neutralNF690TableSound (neutralNF624BankRead nf690Original
         targets.extend([n+'RowsCheck',n+'Sound',n+'Concrete']);names.extend(targets)
         emit(file,src+end);slotmodules.append(file)
         records.append({'slot':i,'key':s['key'],'rows':count,'chunk':ch,'offset':s['offset'],'source_row_sha256':H(literal.encode()),'chunk_sha256':files[ch+'.lean'],'module':file+'.lean','concrete':n+'Concrete','targets':targets})
-need(sum(x['rows'] for x in records)==591,'row total')
+need(sum(x['rows'] for x in records)==596,'row total')
 audit=''.join(f'import {mod}.{x}\n' for x in slotmodules)+head+''.join(f'#print axioms {n}\n' for n in names)+end
-emit('AuditBatch37',audit)
+emit('AuditBatch38',audit)
 need(len(names)==len(set(names)),'audit uniqueness')
 (e/'targets.txt').write_text('\n'.join(names)+'\n')
-(e/'manifest.json').write_text(json.dumps({'scope':'Batch37 candidate; no admission','plan_blob':'37e29b8062362fb94254163cbff7b07c366c747e','tables':records,'theorems':names,'files':{f+'.lean':H((d/(f+'.lean')).read_bytes()) for f in modules},'source_fingerprint':H('\n'.join(f'{f}.lean:{H((d/(f+".lean")).read_bytes())}' for f in sorted(modules)).encode())},indent=2)+'\n')
-print('Generated Batch37',len(records),sum(x['rows'] for x in records),len(names),len(modules),flush=True)
+(e/'manifest.json').write_text(json.dumps({'scope':'Batch38 candidate; no admission','plan_blob':'ce84bbf36511ed755f4e1252500feea1d4a3bb39','tables':records,'theorems':names,'files':{f+'.lean':H((d/(f+'.lean')).read_bytes()) for f in modules},'source_fingerprint':H('\n'.join(f'{f}.lean:{H((d/(f+".lean")).read_bytes())}' for f in sorted(modules)).encode())},indent=2)+'\n')
+print('Generated Batch38',len(records),sum(x['rows'] for x in records),len(names),len(modules),flush=True)
