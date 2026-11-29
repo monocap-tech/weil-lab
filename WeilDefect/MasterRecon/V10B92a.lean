@@ -13,7 +13,7 @@ open Complex MeasureTheory Set
 open scoped FourierTransform InnerProduct ComplexConjugate
 open V08I (FullL2 logCarrier physicalInclusion logWeight)
 open V08K (supportMeasure restrictPhysical)
-open V10B8e (gammaSymbol residual spectralPhysical archOperator realMultiplier)
+open V10B8e (gammaSymbol spectralPhysical archOperator realMultiplier)
 open V10B13a (moment out input remainderBound)
 open V10B17a (poleDifference)
 open V10B17b (bank retained)
@@ -52,7 +52,7 @@ theorem high_at_three (u : ℝ) (hu : 3 < |u|) :
 
 theorem low_symbol (u : ℝ) : (1/4:ℝ)*logWeight u-24 ≤ gammaSymbol u := by
   have h := (abs_le.mp (V10B77c.residual_uniform_24 u)).1
-  unfold residual at h
+  unfold V10B8e.residual at h
   linarith [V08I.logWeight_pos u]
 
 theorem spectral_sq_integrable (g : logCarrier (1/4)) :
@@ -61,7 +61,7 @@ theorem spectral_sq_integrable (g : logCarrier (1/4)) :
     (𝓕 (physicalInclusion (1/4) g) : FullL2))).mp (Lp.memLp _)
 
 theorem residual_integrable (g : logCarrier (1/4)) :
-    Integrable (fun u => residual u*‖(𝓕 (physicalInclusion (1/4) g) : FullL2) u‖^2) := by
+    Integrable (fun u => V10B8e.residual u*‖(𝓕 (physicalInclusion (1/4) g) : FullL2) u‖^2) := by
   have hf := spectral_sq_integrable g
   refine (hf.const_mul 24).mono'
     (V10B76a.residual_measurable.aestronglyMeasurable.mul hf.aestronglyMeasurable) ?_
@@ -74,23 +74,23 @@ theorem gamma_integrable (g : logCarrier (1/4)) :
   refine ((V08I.logCarrier_energy_integrable (1/4) g).add (residual_integrable g)).congr ?_
   refine Filter.Eventually.of_forall fun u => ?_
   simp only [Pi.add_apply]
-  unfold residual
+  unfold V10B8e.residual
   ring
 
 theorem correction_value (g : logCarrier (1/4)) :
     (inner ℂ (V10B8e.correction (1/4) V10B76a.residual_measurable 24
       V10B77c.residual_uniform_24 g) g).re =
-      ∫ u, residual u*‖(𝓕 (physicalInclusion (1/4) g) : FullL2) u‖^2 := by
+      ∫ u, V10B8e.residual u*‖(𝓕 (physicalInclusion (1/4) g) : FullL2) u‖^2 := by
   unfold V10B8e.correction
   rw [ContinuousLinearMap.comp_apply,ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.adjoint_inner_left]
   rw [L2.inner_def]
-  have hm := V10B8e.realMultiplier_ae residual V10B76a.residual_measurable 24
+  have hm := V10B8e.realMultiplier_ae V10B8e.residual V10B76a.residual_measurable 24
     V10B77c.residual_uniform_24 (spectralPhysical (1/4) g)
-  have he : (fun u : ℝ => inner ℂ ((realMultiplier residual V10B76a.residual_measurable 24
+  have he : (fun u : ℝ => inner ℂ ((realMultiplier V10B8e.residual V10B76a.residual_measurable 24
         V10B77c.residual_uniform_24 (spectralPhysical (1/4) g) : FullL2) u)
         ((spectralPhysical (1/4) g : FullL2) u)) =ᵐ[volume]
-      fun u => ((residual u*‖(𝓕 (physicalInclusion (1/4) g) : FullL2) u‖^2 : ℝ) : ℂ) := by
+      fun u => ((V10B8e.residual u*‖(𝓕 (physicalInclusion (1/4) g) : FullL2) u‖^2 : ℝ) : ℂ) := by
     filter_upwards [hm] with u hu
     rw [hu]
     have hs : (spectralPhysical (1/4) g : FullL2) =
@@ -115,7 +115,7 @@ theorem arch_value (g : logCarrier (1/4)) :
     ← integral_add (V08I.logCarrier_energy_integrable (1/4) g) (residual_integrable g)]
   refine integral_congr_ae (Filter.Eventually.of_forall fun u => ?_)
   dsimp only
-  unfold residual
+  unfold V10B8e.residual
   ring
 
 theorem retained_moment (g : logCarrier (1/4)) (hg : g ∈ retainedᗮ) :
@@ -224,7 +224,6 @@ theorem low_mass (g : logCarrier (1/4)) (hg : g ∈ retainedᗮ) :
     rw [map_sub]
     change _ = V08K.physicalCutoff (1/4) 3 ht h3 g-V10B13a.approximation (1/4) 3 ht h3 15 g
     rw [hz,sub_zero]
-    rfl
   have hn : (2*Real.pi*3)*(1/4)/(((15:ℕ):ℝ)+1) ≤ 1/2 := by
     push_cast
     linarith [Real.pi_lt_d2]
