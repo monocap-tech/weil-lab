@@ -1,0 +1,72 @@
+{
+  "schema": "NF618-W02-terminal-EC-dispatch-source-v1",
+  "scope": "Accept generated universal dispatch as uncompiled candidate only. No new native theorem, physical integration, or global promotion.",
+  "parent": "2e21b04095226992126b4e123723805e0a20b0f3",
+  "ledger_blob": "a49e92b7c7b4b0e5189899e3dc9409e55875d3de",
+  "dependency_closure_blob": "04e4ccd552c03499a39df9318ba99a541c24df22",
+  "accepted": {
+    "run": 46281718966,
+    "source": "261c8e05843c859699eecf557ceaddb5effdf6d7",
+    "custody": "76021d4312ce9cd6377fa486eda12dfbad4c7179",
+    "artifact": 15318870467,
+    "sha256": "2ed82f15f715d4902b99a9cffe5f498e0b41edf1e7a1770cfdf343be5de1dc5b",
+    "inventory_job": 141405177918,
+    "custody_job": 141405764141,
+    "summary_blob": "269bf1382ff318a25e14214940f805247ed16b83",
+    "manifest_blob": "9036bc510948d6dc806df7d74b0f97afb3d24d7d",
+    "source_zip_blob": "aab7022c47a84aa4c6b2f305c6b81c05ef455e83",
+    "source_zip_bytes": 968651,
+    "source_zip_path": "custody/run_46281718966-attempt_1/dispatch-source.zip",
+    "graph_blob": "a91e0ec95a1b821e60bad5696337e9e56bba7190"
+  },
+  "observed": {
+    "status": "DISPATCH_SOURCE_GENERATED_UNCOMPILED",
+    "tables": 7835,
+    "rows": 37994,
+    "combined": 3327,
+    "individual": 4508,
+    "blocks": 123,
+    "modules": 247,
+    "audit_targets": 981,
+    "combined_list_definitions": 478,
+    "max_literal_membership_leaf": 9,
+    "max_membership_path_steps": 42,
+    "graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0",
+    "manifest_sha256": "280d9c40c2f907de3a791dd2fc71bcf60637e53f098b1fb51e909ce88cc4cd68",
+    "source_zip_sha256": "d2add3e0a93dacfdaebf1f48978609e2818d4a57a332e91adc850c1b262eb5db",
+    "native_execution": false,
+    "new_admissions": 0
+  },
+  "independent_reconciliation": {
+    "combined_definition_expansion": 478,
+    "combined_membership_exact_set": 3327,
+    "combined_duplicate_slots": 0,
+    "block_counts_match": true,
+    "contiguous_ranges": [
+      0,
+      7835
+    ],
+    "block_count": 123,
+    "exact_independent_range_tree_audit_targets": 981,
+    "graph_blob_identical_to_accepted_closure": true
+  },
+  "terminal_targets": [
+    "WeilDefect.nf618OriginalUniversalTables",
+    "WeilDefect.nf618OriginalUniversalAllMoments"
+  ],
+  "limitations": [
+    "Source generation and manifest-level reconciliation only; candidate Lean proof terms not elaborated or kernel-checked.",
+    "No native import union, external dependency pin replay, checkpoint compatibility or resource-feasibility proof. These remain PFA obligations.",
+    "Source archive bound by successful durable artifact custody and recorded digest; independent per-file extraction/hash verification deferred to PFA, not claimed in this record."
+  ],
+  "standing": {
+    "mathematical_head": "Batch39",
+    "ec": "SOURCE_CONSTRUCTION_COMPLETE_UNCOMPILED",
+    "pfa": "READY",
+    "universal_assembly": "AUTHORIZED",
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "new_admissions": 0
+  },
+  "next": "PFA: independently restore the exact frozen graph and dispatch archive, verify all 247 file hashes and 981 named audit targets, bind exact Lean/Mathlib environment, choose compatible source-bound compiled checkpoints or rebuild, determine bounded execution plan and resource guards. No universal acceptance until native strict audit and custody."
+}
