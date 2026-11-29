@@ -1,0 +1,17 @@
+# C27.05g' — complete directed masked lattice FFT coverage
+Parent 04a387a9f1575cfc018075bc3c2c1dfce5efff4c. Reopened fft_report.md 09f899087105b18dec6051a995874b89df62c8fe, directed_fft.py 417e579bc9abc0e07e53af65a77f891f1d0391c1 and both prior clipped receipts. Frozen M32, BP=487/200, theta=2/5. No changes to inherited FFT arithmetic or mathematical representative.
+Executed clip_batch.py using exact pinned directed_fft.py, dyadic.py and clipping.jsonl. Task list generated from all 28 signed witness-specific clipping records; exclude only previously executed coarse +27 and refined -21254. Signed mask index is sign*(subcell+1). Each remaining case performs three full-length integer-centre FFTs (value, constant derivative, positive harmonic), verifies root and twiddle radii, exact input carrier hashes, and 18-stage propagation. Negative harmonic recoverable by conjugate-frequency reversal. No cut atom or translation phase added yet. Initial streaming call unavailable, then synchronous four-worker ranges. Commands completed 0 4; 4 12 timed out after cases 4..7 completed; 8 12, 12 16, 16 20, 20 24, 24 26 completed. All expected receipts verified by clip_verify.py; 26 new cases, 78 new transforms, 20447232 new complex outputs. Including two previous clipped cases: 28/28, 84 transforms, 22020096 complex outputs. Plus six earlier uncut transforms gives 90 transforms total. No missing masked lattice case.
+Uniform error radii across all 84 clipped transforms in units 1/10^40: value 55807647; constant derivative 675940556504; positive harmonic 35842979545. Each result carries deterministic full centre SHA256, all stage radii and max centre L1 norm. Full per-case receipts with sample centres remain locally in clip_batch/; compact remote receipts preserve their SHA256 as well as transform digests and radii. Full transform arrays transient and not remotely archived; downstream receiver must regenerate and check digests, or explicitly certify a new equivalent transform. No fresh independent DFT tests for these masks; inherited radius induction unchanged. Library bridge staging retained.
+Exact local Git blob and remote content readback:
+clip_batch.py 0d20b5a442a2cc9bb8fa16e3a51b13445f7d5be8
+clip_verify.py f2e5e872513a7b0ed77b47e6b6944e067f34447b
+clip_summary.jsonl 948f0707d5afcc3d72f08d9a4b5cb135d7a7f0fe
+clip_coarse_0.jsonl 24f76d9cdd783ebbe612aab455ee750451e31876
+clip_coarse_4.jsonl 23bb5270e854927e5d3d6bfd7bf54d24aaead76d
+clip_coarse_8.jsonl c54813f22b250d817e60a28ba67b9e420fabf99d
+clip_coarse_12.jsonl 1f84ef435193ccb6b83e37d92c3b292488757f00
+clip_refined_0.jsonl 4de6129704c1aebe9b329d87e694f06fbe4f4f13
+clip_refined_4.jsonl 9c7e60c2b100191420a33e36a7c700db7819dac4
+clip_refined_8.jsonl c4ba53e495cf88fb0771ca60ecd49deef1e87379
+clip_refined_12.jsonl 688227bb45eeadf3457d2e3e4110c846c6aedee5.
+PASS_COMPLETE_MASKED_LATTICE_FFT_COVERAGE; HOLD_TRANSLATED_PHASES; HOLD_EXPONENTIAL_MOMENTS; HOLD_RESONANT_CORE; HOLD_FULL_FOURIER_RESPONSE; HOLD_CONTINUUM_SIGN; HOLD_WHOLE_BANK_PSD; NO_PROPOSITION_PROMOTION. Next C27.05 phase receiver: use exact rational log brackets and range reduction for exp(-2*pi*i*xi*s) at xi=(u+k)/h; exploit grid and alias progression structure, bound multiplication error and enclose cut-atom addition with edge phase. Then moments and removable resonances at xi=0,+/-1/h. No integrated margin-error budget, no new Lean theorem, no full directed shell replay.
