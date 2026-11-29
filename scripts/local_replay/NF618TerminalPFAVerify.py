@@ -56,7 +56,8 @@ def verify(work,E,P,graph,hi,wi,comb,ledger,gitbytes,gitblob):
         need('∀ i < nf690OriginalBank.size, neutralNF690TableSound (neutralNF624BankRead nf690OriginalBank i)' in recv,'exact table target')
         need('neutralNF624AllMomentsSound' in recv and 'neutralNF624Lookup nf690OriginalBank (neutralNF624Index nf690OriginalBank)' in recv and 'neutralNF624Index_coverage nf690OriginalBank nf690OriginalCoverage' in recv,'exact moments receiver')
     # Read the actual environment and lock bytes from all admitted W02 archives.
-    envs=[];locks={};bindings={};basefiles={}
+    envs=[];locks={};bindings={};basefiles={};producer_bindings={};producer_files={}
+    extra={'WeilDefect/Arithmetic/ActualZetaOriginalPhysicalTriangularCacheAssembly.lean'}
     for n in range(25,40):
         adm=json.loads((P/f'NF618W02Batch{n}Admission.json').read_bytes());p=adm['producer']
         data=gitbytes(p['custody_commit'],p['path']);need(H(data)==p['sha256'],'W02 archive digest')
@@ -64,12 +65,24 @@ def verify(work,E,P,graph,hi,wi,comb,ledger,gitbytes,gitblob):
             need(z.testzip() is None,'W02 CRC')
             lock=z.read('lake-manifest.json');tool=z.read('lean-toolchain')
             body=z.read('recomputed-bank-binding.json');b=json.loads(body)
-            fp=b.pop('fingerprint');need(fp==H(json.dumps(b,sort_keys=True,separators=(',',':')).encode())==adm['base_fingerprint'],'W02 environment fingerprint')
-            need(b['files']['lake-manifest.json']==H(lock) and b['files']['lean-toolchain']==H(tool),'W02 lock binding')
+            pb=z.read('producer-bank-binding.json');pbody=json.loads(pb)
+            fp=b.pop('fingerprint');pf=pbody.pop('fingerprint')
+            print('W02 binding identities',n,'producer',pf,'recomputed',fp,'admitted',adm['base_fingerprint'],flush=True)
+            need(pf==H(json.dumps(pbody,sort_keys=True,separators=(',',':')).encode())==adm['base_fingerprint'],'W02 original producer fingerprint '+str(n))
+            need(fp==H(json.dumps(b,sort_keys=True,separators=(',',':')).encode()),'W02 recomputed fingerprint '+str(n))
+            need(pbody['schema']==b['schema'] and pbody['environment']==b['environment'],'W02 producer/recomputed environment '+str(n))
+            need(all(b['files'].get(k)==v for k,v in pbody['files'].items()),'W02 original source identity '+str(n))
+            need(set(b['files'])-set(pbody['files'])==extra,'W02 exact allowed extra source '+str(n))
+            need(z.read('bank-status.txt').strip()==b'BANK_BINDING_PASS','W02 producer bank gate '+str(n))
+            hist_audit=json.loads(z.read('nf691-complete-audit.json'))
+            need((hist_audit['keys'],hist_audit['rows'],hist_audit['chunks'])==(7835,37994,490) and len(hist_audit['theorems'])==14 and {'nf691OriginalCoverage','nf691OriginalLookup_eq'}<=set(hist_audit['theorems']) and all(set(v)<={'propext','Classical.choice','Quot.sound'} for v in hist_audit['theorems'].values()),'W02 bank audit '+str(n))
+            need(all(x['files']['lake-manifest.json']==H(lock) and x['files']['lean-toolchain']==H(tool) for x in (pbody,b)),'W02 lock binding '+str(n))
             locks[H(lock)]=lock;bindings[fp]=body;basefiles[fp]=b['files']
-            envs.append({'batch':n,'fingerprint':fp,'environment':b['environment'],'lock_sha256':H(lock),'toolchain_sha256':H(tool)})
-    need(len(locks)==len(bindings)==1 and all(e['environment']==envs[0]['environment'] and e['toolchain_sha256']==envs[0]['toolchain_sha256'] for e in envs),'W02 environment divergence')
-    fp=envs[0]['fingerprint'];env=envs[0]['environment'];lock=next(iter(locks.values()))
+            producer_bindings[pf]=pb;producer_files[pf]=pbody['files']
+            envs.append({'batch':n,'fingerprint':fp,'producer_fingerprint':pf,'environment':b['environment'],'lock_sha256':H(lock),'toolchain_sha256':H(tool)})
+            (E/'w02-binding-discrimination.json').write_text(json.dumps(envs,indent=2)+'\n')
+    need(len(locks)==len(bindings)==len(producer_bindings)==1 and all(e['environment']==envs[0]['environment'] and e['toolchain_sha256']==envs[0]['toolchain_sha256'] for e in envs),'W02 environment divergence')
+    fp=envs[0]['fingerprint'];pf=envs[0]['producer_fingerprint'];env=envs[0]['environment'];lock=next(iter(locks.values()))
     # Historical common binding replay is authenticated separately; do not
     # infer that an old compiled-object environment matches W02 merely from
     # the success of its native producer.
@@ -85,8 +98,9 @@ def verify(work,E,P,graph,hi,wi,comb,ledger,gitbytes,gitblob):
         audit=json.loads(z.read('nf691-complete-audit.json'))
         need({'nf691OriginalCoverage','nf691OriginalLookup_eq'}<=set(audit['theorems']) and all(set(v)<={'propext','Classical.choice','Quot.sound'} for v in audit['theorems'].values()),'bank audit')
     bf=basefiles[fp];oldf=old['files'];origf=original['files']
+    need(origfp==pf and origf==producer_files[pf] and original['environment']==env,'historical original producer binding identity')
     delta=lambda a,b:{'only_left':sorted(set(a)-set(b)),'only_right':sorted(set(b)-set(a)),'changed':sorted(k for k in set(a)&set(b) if a[k]!=b[k])}
-    comparison={'common_replay_fingerprint':oldfp,'original_bank_fingerprint':origfp,'w02_fingerprint':fp,'common_environment_equal':old['environment']==env,'original_environment_equal':original['environment']==env,'common_source_delta':delta(oldf,bf),'original_source_delta':delta(origf,bf)}
+    comparison={'common_replay_fingerprint':oldfp,'original_bank_fingerprint':origfp,'w02_fingerprint':fp,'w02_admitted_producer_fingerprint':pf,'common_environment_equal':old['environment']==env,'original_environment_equal':original['environment']==env,'common_source_delta':delta(oldf,bf),'original_source_delta':delta(origf,bf)}
     ck='847140156d9604cfa696b65702c0910ad7217f42';rows=[]
     for n in [3]+list(range(5,25)):
         p=f'custody/checkpoints/batch{n:02d}/receipt.json'
@@ -100,10 +114,11 @@ def verify(work,E,P,graph,hi,wi,comb,ledger,gitbytes,gitblob):
     # proof or actual resource benchmark is run here.
     (E/'lake-manifest.json').write_bytes(lock)
     (E/'expected-bank-binding.json').write_bytes(bindings[fp])
+    (E/'expected-producer-bank-binding.json').write_bytes(producer_bindings[pf])
     (E/'expected-environment.json').write_text(json.dumps(env,indent=2)+'\n')
     tool=gitbytes('1987fef500afe71272d3798d724145e6b473cf5d','lean-toolchain')
     need(H(tool)==envs[0]['toolchain_sha256'],'toolchain pin')
     (E/'lean-toolchain').write_bytes(tool)
     plan={'scope':'PFA static replay only; no native proof execution or checkpoint restore','dispatch_source_zip_sha256':o['source_zip_sha256'],'all_files_verified':len(sources),'audit_targets_verified':len(audit),'individual_routes_consumed':4508,'combined_routes_consumed':3327,'graph_sha256':o['graph_sha256'],'environment_locks':envs,'checkpoint_comparison':comparison,'historical_checkpoints':rows,'checkpoint_bytes':sum(x['bytes'] for x in rows),'execution_design':{'ordered_stages':['Restore exact original bank and mathlib environment; bind source and compiled objects','Authenticate compatible common and earlier receiver checkpoints or rebuild in bounded stages','Build historical and W02 individual module groups in bounded sessions; preserve source-bound checkpoints','Compile bounded dispatch blocks, then balanced join tree, then the two terminal declarations','Run exact 981-target strict axiom audit; preserve source-bound native evidence'],'stop':'first mismatch, out-of-memory, disk, timeout, Lean elaboration or axiom failure; never accept partial dispatch','resource_status':'NOT_BENCHMARKED; runtime capacity and checkpoint compatibility require subsequent PFA discrimination','native_dispatch':False}}
     (E/'pfa-plan.json').write_text(json.dumps(plan,indent=2)+'\n')
-    return {'verified_dispatch_files':len(sources),'verified_audit_targets':len(audit),'route_count':sum(counts.values()),'lock_count':len(locks),'binding_count':len(bindings),'environment':env,'checkpoint_comparison':comparison,'historical_checkpoints':len(rows),'historical_checkpoints_exact_base_match':sum(x['base_fingerprint']==fp for x in rows),'historical_checkpoint_bytes':plan['checkpoint_bytes'],'native_dispatch':False}
+    return {'verified_dispatch_files':len(sources),'verified_audit_targets':len(audit),'route_count':sum(counts.values()),'lock_count':len(locks),'binding_count':len(bindings),'producer_binding_count':len(producer_bindings),'environment':env,'checkpoint_comparison':comparison,'historical_checkpoints':len(rows),'historical_checkpoints_exact_base_match':sum(x['base_fingerprint']==fp for x in rows),'historical_checkpoint_bytes':plan['checkpoint_bytes'],'native_dispatch':False}

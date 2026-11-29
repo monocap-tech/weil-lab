@@ -1,4 +1,4 @@
-name: NF618 terminal PFA source and environment lock
+name: NF618 terminal PFA two-fingerprint binding discrimination
 on:
   push:
     branches: [research/nf618-terminal-pfa]
@@ -58,7 +58,7 @@ jobs:
           python3 -m zipfile -t "$d/evidence.zip"
           if unzip -l "$d/evidence.zip" | grep -q 'dependency-graph.json'; then unzip -p "$d/evidence.zip" dependency-graph.json > "$d/dependency-graph.json"; fi
           if unzip -l "$d/evidence.zip" | grep -q 'summary.json'; then unzip -p "$d/evidence.zip" summary.json > "$d/summary.json"; fi
-          for f in pfa-plan.json expected-environment.json expected-bank-binding.json lake-manifest.json lean-toolchain; do
+          for f in pfa-plan.json expected-environment.json expected-bank-binding.json expected-producer-bank-binding.json w02-binding-discrimination.json lake-manifest.json lean-toolchain; do
             if unzip -l "$d/evidence.zip" | grep -q " $f$"; then unzip -p "$d/evidence.zip" "$f" > "$d/$f"; fi
           done
           printf 'inventory=%s\nmathematical_head=Batch39\nnew_admissions=0\ndownstream_hold=unchanged\n' "$RESULT" > "$d/status.txt"
