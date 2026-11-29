@@ -83,8 +83,17 @@ theorem physical_matrix_certificate (G : H →L[ℂ] H)
   apply physical_bank_certificate G hG T c hc htail J d hd hJ v r hcover hpair
   intro a
   have h := hM a
-  rw [V10B12c.matrixForm_gram,V10B12c.matrixForm_gram,
-    ContinuousLinearMap.one_apply] at h
+  have hgr : matrixForm (gram (1:E →L[ℂ] E) r) a = inner ℂ (synth r a) (synth r a) := by
+    unfold matrixForm gram synth
+    simp only [ContinuousLinearMap.one_apply,sum_inner,inner_sum,inner_smul_left,
+      inner_smul_right,Finset.mul_sum]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro j _
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  rw [hgr,V10B12c.matrixForm_gram] at h
   have hn : (inner ℂ (synth r a) (synth r a)).re = ‖synth r a‖^2 :=
     inner_self_eq_norm_sq (𝕜 := ℂ) _
   rw [hn] at h
