@@ -1,0 +1,40 @@
+{
+  "source": "1cd67a940a6621c0e58d59f4eec2113edfa7e552",
+  "run": 46206791380,
+  "job": 141171211732,
+  "blob": "fa378bf934de7be1befd02825e4257712c0bbe72",
+  "names": [
+    "WeilDefect.MasterRecon.V10B84a.harmonic_cast",
+    "WeilDefect.MasterRecon.V10B84a.power_quotient",
+    "WeilDefect.MasterRecon.V10B84a.shifted_power_integral",
+    "WeilDefect.MasterRecon.V10B84a.power_integral",
+    "WeilDefect.MasterRecon.V10B84a.quotient_integral",
+    "WeilDefect.MasterRecon.V10B84a.half_value_pilot",
+    "WeilDefect.MasterRecon.V10B84a.reflect_eval",
+    "WeilDefect.MasterRecon.V10B84a.restricted_pilot",
+    "WeilDefect.MasterRecon.V10B84a.pilot_eval",
+    "WeilDefect.MasterRecon.V10B84a.trial_re_pilot",
+    "WeilDefect.MasterRecon.V10B84a.trial_pilot_formula"
+  ],
+  "output": [
+    "2026-11-29T00:37:29.7168260Z 'WeilDefect.MasterRecon.V10B84a.harmonic_cast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:37:29.7169261Z 'WeilDefect.MasterRecon.V10B84a.power_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:37:29.7170270Z 'WeilDefect.MasterRecon.V10B84a.shifted_power_integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:37:29.7171179Z 'WeilDefect.MasterRecon.V10B84a.power_integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:37:29.7172125Z 'WeilDefect.MasterRecon.V10B84a.quotient_integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:37:29.7173082Z 'WeilDefect.MasterRecon.V10B84a.half_value_pilot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:37:29.7173887Z 'WeilDefect.MasterRecon.V10B84a.reflect_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:37:29.7175077Z 'WeilDefect.MasterRecon.V10B84a.restricted_pilot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:37:29.7175855Z 'WeilDefect.MasterRecon.V10B84a.pilot_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:37:29.7176606Z 'WeilDefect.MasterRecon.V10B84a.trial_re_pilot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-29T00:37:29.7177416Z 'WeilDefect.MasterRecon.V10B84a.trial_pilot_formula' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "pass": "2026-11-29T00:37:29.9379482Z V10B84a: strict axiom audit PASS (11 declarations)",
+  "artifacts": [
+    {
+      "digest": "sha256:bd3331ca8940944e9f54f5e3d3268b775117b3b20e856e113641ccd9eb5d5ced",
+      "id": 15287867387,
+      "size": 13793
+    }
+  ]
+}
