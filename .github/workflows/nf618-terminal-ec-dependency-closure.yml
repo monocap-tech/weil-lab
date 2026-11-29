@@ -1,0 +1,68 @@
+name: NF618 terminal EC active source dependency closure
+on:
+  push:
+    branches: [research/nf618-terminal-ec-dependency-closure]
+    paths: ['.github/workflows/nf618-terminal-ec-dependency-closure.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            notes/provisional
+            scripts/local_replay/NF618TerminalECDependencyClosure.py
+          sparse-checkout-cone-mode: false
+      - name: Restore exact active sources and traverse dependency graph
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          cp scripts/local_replay/NF618TerminalECDependencyClosure.py evidence/
+          python3 -m py_compile scripts/local_replay/NF618TerminalECDependencyClosure.py
+          python3 scripts/local_replay/NF618TerminalECDependencyClosure.py 2>&1 | tee evidence/inventory.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nf618-terminal-ec-dependency-closure
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: inventory
+    if: always() && needs.inventory.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/nf618-terminal-ec-dependency-closure
+      - name: Preserve exact scoped inventory receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.inventory.result }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="custody/run_$GITHUB_RUN_ID-attempt_$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$d"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="nf618-terminal-ec-dependency-closure" and .expired==false)] | if length==1 then .[0] else error("missing evidence") end' > "$d/metadata.json"
+          id=$(jq -er .id "$d/metadata.json")
+          hash=$(jq -er '.digest | sub("^sha256:";"")' "$d/metadata.json")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$d/evidence.zip"
+          echo "$hash  $d/evidence.zip" | sha256sum -c -
+          python3 -m zipfile -t "$d/evidence.zip"
+          if unzip -l "$d/evidence.zip" | grep -q 'dependency-graph.json'; then unzip -p "$d/evidence.zip" dependency-graph.json > "$d/dependency-graph.json"; fi
+          if unzip -l "$d/evidence.zip" | grep -q 'summary.json'; then unzip -p "$d/evidence.zip" summary.json > "$d/summary.json"; fi
+          printf 'inventory=%s\nmathematical_head=Batch39\nnew_admissions=0\ndownstream_hold=unchanged\n' "$RESULT" > "$d/status.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$d"
+          git commit -m 'NF618 preserve terminal EC dependency closure [skip ci]'
+          git push origin "HEAD:refs/heads/research/nf618-terminal-ec-dependency-closure"
+          git fetch --no-tags origin "research/nf618-terminal-ec-dependency-closure"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$d/evidence.zip" | sha256sum | cut -d' ' -f1)" = "$hash"
