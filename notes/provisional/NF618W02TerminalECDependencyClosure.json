@@ -1,0 +1,91 @@
+{
+  "schema": "NF618-W02-terminal-EC-dependency-closure-v1",
+  "scope": "Static operation-specific project source closure, including deterministic source regeneration and exact original bank; no unified native compilation or mathematical promotion.",
+  "parent": "a665ecd83d3fc350db245ea6ef0e80a177a0b475",
+  "ledger_blob": "a49e92b7c7b4b0e5189899e3dc9409e55875d3de",
+  "accepted": {
+    "run": 46280020354,
+    "source": "0219e8bcf4ae5906825ce3d500772e02d6e12360",
+    "custody": "321c932acd72d05c1e6ea31f36aead98a1d7467c",
+    "artifact": 15317348304,
+    "sha256": "a865399ef9957e0f7606a2f8b6e7555ac257d46e0d971d1ff1d26e350fa18e89",
+    "inventory_job": 141399842706,
+    "custody_job": 141400071829,
+    "summary_blob": "a783a84bbf165babccb4a03cc671279138eb486d",
+    "graph_blob": "a91e0ec95a1b821e60bad5696337e9e56bba7190"
+  },
+  "observed": {
+    "scope": "Static source-only reconstruction and active import graph; no new Lean execution or theorem promotion",
+    "phase": "STATIC_GRAPH_COMPLETE",
+    "errors": [],
+    "native_universal_dispatch": false,
+    "active_roots": 4510,
+    "active_project_modules": 17373,
+    "external_imports": [
+      "Mathlib",
+      "Mathlib.Algebra.Polynomial.Degree.Operations",
+      "Mathlib.Algebra.Polynomial.Roots",
+      "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+      "Mathlib.Analysis.Calculus.Deriv.Pow",
+      "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+      "Mathlib.Analysis.Complex.RealDeriv",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp",
+      "Mathlib.Data.List.Basic",
+      "Mathlib.Data.Rat.Defs",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+      "Mathlib.Tactic"
+    ],
+    "missing": [],
+    "source_conflicts": [],
+    "prior_frontier": {
+      "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalFastMomentTable": "base",
+      "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalHybridEndpoint": "overlay",
+      "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalRationalLocalMoment": "base",
+      "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSegmentedExp": "base",
+      "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSemanticEndpointCache": "overlay",
+      "WeilDefect.Arithmetic.NF618W02RootAttachmentCandidate": "overlay",
+      "WeilDefect.Arithmetic.NF618W02Seeds": "overlay",
+      "WeilDefect.Generated.NF618FourthRoot.Audit": "overlay",
+      "WeilDefect.Generated.NF618GuardPi.Pi": "overlay",
+      "WeilDefect.Generated.NF632.Pi": "overlay",
+      "WeilDefect.Generated.NF690.Bank": "overlay",
+      "WeilDefect.Generated.NF696Concrete.Receiver": "overlay",
+      "WeilDefect.Generated.NF698Unified.Receiver": "overlay",
+      "WeilDefect.Generated.NF701Unified.Receiver": "overlay",
+      "WeilDefect.Generated.NF703.Real0001": "overlay",
+      "WeilDefect.Generated.NF703.Real0003": "overlay",
+      "WeilDefect.Generated.NF703Attachment.Receiver": "overlay"
+    },
+    "overlay_modules": 17673,
+    "bank_manifest_sha256": "8d064584205c62907a397ebc854630a5481a675923648dcdcb7c4051af218bf7",
+    "source_only_blocks": 3,
+    "source_graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0"
+  },
+  "independent_graph_reconciliation": {
+    "project_modules": 17373,
+    "import_edges": 46128,
+    "missing_project_modules": 0,
+    "detected_cycles": 0,
+    "external_imports": 15,
+    "bank_source_sha256": "e3770f3ce297bff97e1a657b3ff300d1d8575094695cf7c154cb43eb4935fdf6",
+    "coverage_source_sha256": "d03188c504a364e5ba9e96364bc86ff7683c37720f40e2dbf0d3c9b7f1e22778",
+    "combined_receiver_sha256": "444754b4879c92412a9b22f0ca699cba236b99566b9274b29a5b45701ca71db1"
+  },
+  "limitations": [
+    "Static import-header graph traversal is not a Lean environment audit; external Lean/Mathlib identity and full declaration compatibility require native verification.",
+    "No compiled-object compatibility, resource budget or new universal dispatch proof has been established.",
+    "Source reconstruction ran in a temporary workspace; exact reconstruction recipe and dependency graph are durable, not a newly retained full source tree."
+  ],
+  "standing": {
+    "mathematical_head": "Batch39",
+    "ec": "STATIC_DEPENDENCY_CLOSURE_PASS_DISPATCH_SOURCE_PENDING",
+    "universal_assembly": "AUTHORIZED",
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "new_admissions": 0
+  },
+  "next": "EC: generate bounded exhaustive dispatch proposal for exact original-bank slot routing; freeze source and strict audit targets before native PFA. PFA must verify same reconstructed source graph, pinned Lean/Mathlib environment, checkpoint compatibility and resource constraints; no downstream physical receiver."
+}
