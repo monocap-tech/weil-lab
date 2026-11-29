@@ -1,4 +1,4 @@
-name: MASTER-RECON V10B100 positivity at one quarter
+name: MASTER-RECON V10B100 positivity assembly (reuses row builds)
 on:
   push:
     branches: [master-recon-v10b20-staging]
@@ -10,34 +10,11 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: read
+  actions: read
+env:
+  ROWS_RUN: "46318391786"
 jobs:
-  base:
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install Elan
-        run: |
-          curl --retry 3 --retry-delay 2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Resolve dependencies
-        run: lake update
-      - name: Fetch mathlib cache
-        run: lake exe cache get
-      - name: Build shared modules
-        shell: bash
-        run: |
-          set -euo pipefail
-          lake build WeilDefect.MasterRecon.V04 WeilDefect.MasterRecon.V06A WeilDefect.MasterRecon.V06B WeilDefect.MasterRecon.V06C WeilDefect.MasterRecon.V06D WeilDefect.MasterRecon.V07A WeilDefect.MasterRecon.V07B WeilDefect.MasterRecon.V07C WeilDefect.MasterRecon.V07D WeilDefect.MasterRecon.V07E WeilDefect.MasterRecon.V07F WeilDefect.MasterRecon.V08A WeilDefect.MasterRecon.V08B WeilDefect.MasterRecon.V08C WeilDefect.MasterRecon.V08D WeilDefect.MasterRecon.V08E WeilDefect.MasterRecon.V08F WeilDefect.MasterRecon.V08G WeilDefect.MasterRecon.V08H WeilDefect.MasterRecon.V08I WeilDefect.MasterRecon.V08J WeilDefect.MasterRecon.V08K WeilDefect.MasterRecon.V09A WeilDefect.MasterRecon.V09B WeilDefect.MasterRecon.V10B12a WeilDefect.MasterRecon.V10B13a WeilDefect.MasterRecon.V10B13b WeilDefect.MasterRecon.V10B15a WeilDefect.MasterRecon.V10B15b WeilDefect.MasterRecon.V10B16a WeilDefect.MasterRecon.V10B16c WeilDefect.MasterRecon.V10B17Defs WeilDefect.MasterRecon.V10B24a WeilDefect.MasterRecon.V10B24b WeilDefect.MasterRecon.V10B25b WeilDefect.MasterRecon.V10B26a WeilDefect.MasterRecon.V10B26c WeilDefect.MasterRecon.V10B27a WeilDefect.MasterRecon.V10B33a WeilDefect.MasterRecon.V10B33b WeilDefect.MasterRecon.V10B34a WeilDefect.MasterRecon.V10B39a WeilDefect.MasterRecon.V10B39b WeilDefect.MasterRecon.V10B39c WeilDefect.MasterRecon.V10B40a WeilDefect.MasterRecon.V10B43a WeilDefect.MasterRecon.V10B45a WeilDefect.MasterRecon.V10B46a WeilDefect.MasterRecon.V10B46b WeilDefect.MasterRecon.V10B46c WeilDefect.MasterRecon.V10B47a WeilDefect.MasterRecon.V10B47b WeilDefect.MasterRecon.V10B47c WeilDefect.MasterRecon.V10B50a WeilDefect.MasterRecon.V10B50b WeilDefect.MasterRecon.V10B52a WeilDefect.MasterRecon.V10B52b WeilDefect.MasterRecon.V10B61a WeilDefect.MasterRecon.V10B64a WeilDefect.MasterRecon.V10B66a WeilDefect.MasterRecon.V10B67a WeilDefect.MasterRecon.V10B68a WeilDefect.MasterRecon.V10B69a WeilDefect.MasterRecon.V10B73a WeilDefect.MasterRecon.V10B74a WeilDefect.MasterRecon.V10B74b WeilDefect.MasterRecon.V10B75a WeilDefect.MasterRecon.V10B75b WeilDefect.MasterRecon.V10B76a WeilDefect.MasterRecon.V10B76b WeilDefect.MasterRecon.V10B77a WeilDefect.MasterRecon.V10B77b WeilDefect.MasterRecon.V10B77c WeilDefect.MasterRecon.V10B78a WeilDefect.MasterRecon.V10B80a WeilDefect.MasterRecon.V10B81a WeilDefect.MasterRecon.V10B82a WeilDefect.MasterRecon.V10B83a WeilDefect.MasterRecon.V10B84a WeilDefect.MasterRecon.V10B85a WeilDefect.MasterRecon.V10B86a WeilDefect.MasterRecon.V10B87a WeilDefect.MasterRecon.V10B88a WeilDefect.MasterRecon.V10B89a WeilDefect.MasterRecon.V10B8a WeilDefect.MasterRecon.V10B8c WeilDefect.MasterRecon.V10B8d WeilDefect.MasterRecon.V10B8e WeilDefect.MasterRecon.V10B8f WeilDefect.MasterRecon.V10B90a WeilDefect.MasterRecon.V10B91a WeilDefect.MasterRecon.V10B92a WeilDefect.MasterRecon.V10B93a WeilDefect.MasterRecon.V10B94a WeilDefect.MasterRecon.V10B95a WeilDefect.MasterRecon.V10B96a WeilDefect.MasterRecon.V10B97d WeilDefect.MasterRecon.V10B97t WeilDefect.MasterRecon.V10B97v00 WeilDefect.MasterRecon.V10B97v01 WeilDefect.MasterRecon.V10B97v02 WeilDefect.MasterRecon.V10B97v03 WeilDefect.MasterRecon.V10B97v04 WeilDefect.MasterRecon.V10B97v05 WeilDefect.MasterRecon.V10B97v06 WeilDefect.MasterRecon.V10B97v07 WeilDefect.MasterRecon.V10B97v08 WeilDefect.MasterRecon.V10B97v09 WeilDefect.MasterRecon.V10B97v10 WeilDefect.MasterRecon.V10B97v11 WeilDefect.MasterRecon.V10B97v12 WeilDefect.MasterRecon.V10B97v13 WeilDefect.MasterRecon.V10B97v14 WeilDefect.MasterRecon.V10B97v15 WeilDefect.MasterRecon.V10B98a WeilDefect.MasterRecon.V10B99d WeilDefect.MasterRecon.V10B99t Zeta23.Analytic.Stirling Zeta23.Defs Zeta23.GammaFacts Zeta23.GammaFacts.Mu Zeta23.GammaFacts.Series Zeta23.GammaFacts.StirlingVert
-          tar -czf base.tar.gz .lake/build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: v10b100-base
-          path: base.tar.gz
-          compression-level: 0
-          retention-days: 14
   preflight:
-    needs: base
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -53,6 +30,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: v10b100-base
+          run-id: ${{ env.ROWS_RUN }}
+          github-token: ${{ github.token }}
       - name: Elaborate the assembly against stubs (not evidence)
         shell: bash
         run: |
@@ -60,50 +39,8 @@ jobs:
           tar -xzf base.tar.gz
           python3 verification/master_recon/v10b100_precheck_stubs.py
           lake build WeilDefect.MasterRecon.V10B100a
-  rows:
-    needs: base
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      matrix:
-        pair: ["00 01", "02 03", "04 05", "06 07", "08 09", "10 11", "12 13", "14 15"]
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install Elan
-        run: |
-          curl --retry 3 --retry-delay 2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Resolve dependencies
-        run: lake update
-      - name: Fetch mathlib cache
-        run: lake exe cache get
-      - uses: actions/download-artifact@v4
-        with:
-          name: v10b100-base
-      - name: Build two matrix rows and two residual rows
-        id: build
-        shell: bash
-        run: |
-          set -euo pipefail
-          tar -xzf base.tar.gz
-          touch marker
-          read -r a b <<< "${{ matrix.pair }}"
-          P=WeilDefect.MasterRecon
-          lake build $P.V10B97c$a $P.V10B97c$b $P.V10B97r$a $P.V10B97r$b 2>&1 | tee rows.log
-          lake build $P.V10B99r$a $P.V10B99r$b 2>&1 | tee -a rows.log
-          find .lake/build -type f -newer marker -print0 | tar --null -czf "rows-$a.tar.gz" -T -
-          echo "id=$a" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: v10b100-rows-${{ steps.build.outputs.id }}
-          path: |
-            rows-*.tar.gz
-            rows.log
-          compression-level: 0
-          retention-days: 14
   assembly:
-    needs: [preflight, rows]
+    needs: preflight
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -120,10 +57,14 @@ jobs:
         with:
           name: v10b100-base
           path: dl/base
+          run-id: ${{ env.ROWS_RUN }}
+          github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
           pattern: v10b100-rows-*
           path: dl/rows
+          run-id: ${{ env.ROWS_RUN }}
+          github-token: ${{ github.token }}
       - name: Merge, assemble and audit
         shell: bash
         run: |
@@ -132,6 +73,8 @@ jobs:
           tar -xzf dl/base/base.tar.gz
           for f in dl/rows/*/rows-*.tar.gz; do tar -xzf "$f"; done
           git rev-parse HEAD | tee recon-v10b48-evidence/head.txt
+          echo "$ROWS_RUN" > recon-v10b48-evidence/rows-run.txt
+          sha256sum dl/base/base.tar.gz dl/rows/*/rows-*.tar.gz | tee recon-v10b48-evidence/reused-artifacts.sha256
           git status --porcelain --untracked-files=no | tee recon-v10b48-evidence/git-status.txt
           find WeilDefect/MasterRecon Zeta23 -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > recon-v10b48-evidence/source.sha256
           sha256sum lean-toolchain lakefile.toml lake-manifest.json >> recon-v10b48-evidence/source.sha256
