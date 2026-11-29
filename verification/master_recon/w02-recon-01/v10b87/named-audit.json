@@ -1,0 +1,33 @@
+{
+  "run": 46217607698,
+  "job": 141205131649,
+  "activation": "b7fdb24ae6f472a7596b88cc0ebd831ea04fb283",
+  "admitted": {
+    "V10B87a": {
+      "blob": "9427fd678694b3234bebad98c484827624e487b8",
+      "names": [
+        "WeilDefect.MasterRecon.V10B87a.listPoly_eval",
+        "WeilDefect.MasterRecon.V10B87a.qPoly_eval",
+        "WeilDefect.MasterRecon.V10B87a.term_integral",
+        "WeilDefect.MasterRecon.V10B87a.frozenK_closed",
+        "WeilDefect.MasterRecon.V10B87a.frozenValue_closed",
+        "WeilDefect.MasterRecon.V10B87a.load_closed_difference"
+      ],
+      "output": [
+        "2026-11-29T02:56:06.1433589Z 'WeilDefect.MasterRecon.V10B87a.listPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-11-29T02:56:06.1451308Z 'WeilDefect.MasterRecon.V10B87a.qPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-11-29T02:56:06.1451973Z 'WeilDefect.MasterRecon.V10B87a.term_integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-11-29T02:56:06.1452566Z 'WeilDefect.MasterRecon.V10B87a.frozenK_closed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-11-29T02:56:06.1453169Z 'WeilDefect.MasterRecon.V10B87a.frozenValue_closed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-11-29T02:56:06.1453804Z 'WeilDefect.MasterRecon.V10B87a.load_closed_difference' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "digest": "sha256:f7cc513782b27d4043efdc964bd7af30ebeb35a96f98459895972224c4582abc",
+      "id": 15292847184,
+      "size": 15120
+    }
+  ]
+}
