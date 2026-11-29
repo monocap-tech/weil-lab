@@ -1,0 +1,126 @@
+{
+  "scope": "Bounded Takeoff independent Batch30\u201334 and shared GuardPi compilation; no universal dispatch or new table admission",
+  "phase": "TAKEOFF_BOUNDED_TRANCHE04_COMPLETE",
+  "errors": [],
+  "native_universal_dispatch": false,
+  "active_roots": 4510,
+  "active_project_modules": 17373,
+  "external_imports": [
+    "Mathlib",
+    "Mathlib.Algebra.Polynomial.Degree.Operations",
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+    "Mathlib.Analysis.Complex.RealDeriv",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp",
+    "Mathlib.Data.List.Basic",
+    "Mathlib.Data.Rat.Defs",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+    "Mathlib.Tactic"
+  ],
+  "missing": [],
+  "source_conflicts": [],
+  "prior_frontier": {
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalFastMomentTable": "base",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalHybridEndpoint": "overlay",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalRationalLocalMoment": "base",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSegmentedExp": "base",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSemanticEndpointCache": "overlay",
+    "WeilDefect.Arithmetic.NF618W02RootAttachmentCandidate": "overlay",
+    "WeilDefect.Arithmetic.NF618W02Seeds": "overlay",
+    "WeilDefect.Generated.NF618FourthRoot.Audit": "overlay",
+    "WeilDefect.Generated.NF618GuardPi.Pi": "overlay",
+    "WeilDefect.Generated.NF632.Pi": "overlay",
+    "WeilDefect.Generated.NF690.Bank": "overlay",
+    "WeilDefect.Generated.NF696Concrete.Receiver": "overlay",
+    "WeilDefect.Generated.NF698Unified.Receiver": "overlay",
+    "WeilDefect.Generated.NF701Unified.Receiver": "overlay",
+    "WeilDefect.Generated.NF703.Real0001": "overlay",
+    "WeilDefect.Generated.NF703.Real0003": "overlay",
+    "WeilDefect.Generated.NF703Attachment.Receiver": "overlay"
+  },
+  "overlay_modules": 17673,
+  "bank_manifest_sha256": "8d064584205c62907a397ebc854630a5481a675923648dcdcb7c4051af218bf7",
+  "source_only_blocks": 3,
+  "source_graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0",
+  "tranche": {
+    "status": "BOUNDED_TRANCHE_NATIVE_PASS",
+    "batch": 31,
+    "tables": 117,
+    "rows": 604,
+    "audit_targets": 1302,
+    "checkpoint_sources": 169,
+    "checkpoint_objects": 1352,
+    "checkpoint_bytes": 64204407,
+    "checkpoint_sha256": "611a66156cd4034eee70cdf51518c8b57602d54773d45cac43e9f8b7820ea7f5",
+    "build_resources": {
+      "seconds": 667.618,
+      "peak_process_group_rss_bytes": 8517799936,
+      "min_disk_free_bytes": 66063122432,
+      "cpu_affinity": [
+        0
+      ],
+      "lean_num_threads": 1
+    },
+    "audit_resources": {
+      "seconds": 6.026,
+      "peak_process_group_rss_bytes": 8234369024,
+      "min_disk_free_bytes": 66062479360,
+      "cpu_affinity": [
+        0
+      ],
+      "lean_num_threads": 1
+    },
+    "universal_dispatch": false,
+    "new_admissions": 0,
+    "reuse": {
+      "checkpoints": [
+        {
+          "tranche": 1,
+          "batch": 25,
+          "prior_checkpoint": "faea590f579b796792d1dd6647875d8a4fb3be332ddd2f0b5f92030bdb78a764",
+          "verified_objects": 2416,
+          "restored_shared_sources": 131,
+          "restored_shared_objects": 1048
+        },
+        {
+          "tranche": 2,
+          "batch": 26,
+          "prior_checkpoint": "a280385bcd0772faa8a5f0dc14583505d2f1b52f06282ecc0947933aae78df62",
+          "verified_objects": 1360,
+          "restored_shared_sources": 0,
+          "restored_shared_objects": 0
+        },
+        {
+          "tranche": 3,
+          "batch": 27,
+          "prior_checkpoint": "d08bc80d38a8e9836f44c098d3e3e885853251a182a1d51be1e8a07b50b3be6a",
+          "verified_objects": 1312,
+          "restored_shared_sources": 0,
+          "restored_shared_objects": 0
+        },
+        {
+          "tranche": 3,
+          "batch": 28,
+          "prior_checkpoint": "d235b1e3557cff7ed9c83ac8d0324f0af587b4df0fb4bd62b94cf36dddd9df55",
+          "verified_objects": 1288,
+          "restored_shared_sources": 0,
+          "restored_shared_objects": 0
+        },
+        {
+          "tranche": 3,
+          "batch": 29,
+          "prior_checkpoint": "45448452d0e9370be822d456c7e606f73a0a189e9305fd3ad6d46d27efb9c7ed",
+          "verified_objects": 1304,
+          "restored_shared_sources": 0,
+          "restored_shared_objects": 0
+        }
+      ],
+      "restored_shared_objects": 1048
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "checkpoints": [
+    {
+      "tranche": 1,
+      "batch": 25,
+      "prior_checkpoint": "faea590f579b796792d1dd6647875d8a4fb3be332ddd2f0b5f92030bdb78a764",
+      "verified_objects": 2416,
+      "restored_shared_sources": 131,
+      "restored_shared_objects": 1048
+    },
+    {
+      "tranche": 2,
+      "batch": 26,
+      "prior_checkpoint": "a280385bcd0772faa8a5f0dc14583505d2f1b52f06282ecc0947933aae78df62",
+      "verified_objects": 1360,
+      "restored_shared_sources": 0,
+      "restored_shared_objects": 0
+    },
+    {
+      "tranche": 3,
+      "batch": 27,
+      "prior_checkpoint": "d08bc80d38a8e9836f44c098d3e3e885853251a182a1d51be1e8a07b50b3be6a",
+      "verified_objects": 1312,
+      "restored_shared_sources": 0,
+      "restored_shared_objects": 0
+    },
+    {
+      "tranche": 3,
+      "batch": 28,
+      "prior_checkpoint": "d235b1e3557cff7ed9c83ac8d0324f0af587b4df0fb4bd62b94cf36dddd9df55",
+      "verified_objects": 1288,
+      "restored_shared_sources": 0,
+      "restored_shared_objects": 0
+    },
+    {
+      "tranche": 3,
+      "batch": 29,
+      "prior_checkpoint": "45448452d0e9370be822d456c7e606f73a0a189e9305fd3ad6d46d27efb9c7ed",
+      "verified_objects": 1304,
+      "restored_shared_sources": 0,
+      "restored_shared_objects": 0
+    }
+  ],
+  "restored_shared_objects": 1048
+}
