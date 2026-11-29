@@ -20,7 +20,7 @@ jobs:
           test "$(git hash-object research/return109f/transport.py)" = a15351f3878a1a46600b8b22e8985f56f70420ac
           cp -r research/return109f "$RUNNER_TEMP/return109f"
           cp -r research/return109j "$RUNNER_TEMP/return109j"
-          test "$(git hash-object "$RUNNER_TEMP/return109j/audit_j.py")" = 1730aac9a13c367d60817ce44113e3903d8c55b3
+          test "$(git hash-object "$RUNNER_TEMP/return109j/audit_j.py")" = bfd47e6cc78998c88d3f0097e0c929d5b4a881ef
           F="$RUNNER_TEMP/return109f"
           python3 "$F/transport.py" research/return108w/assemble_closure.py "$F/assembled.py" "$F/plan.json" 2>&1 | tee "$F/transport.log"
           python3 "$F/test_f6r.py" 2>&1 | tee "$F/fixture.log"
