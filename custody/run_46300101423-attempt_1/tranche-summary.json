@@ -1,0 +1,37 @@
+{
+  "status": "BOUNDED_TRANCHE_NATIVE_PASS",
+  "batch": 26,
+  "tables": 120,
+  "rows": 537,
+  "audit_targets": 1243,
+  "checkpoint_sources": 170,
+  "checkpoint_objects": 1360,
+  "checkpoint_bytes": 63445293,
+  "checkpoint_sha256": "a280385bcd0772faa8a5f0dc14583505d2f1b52f06282ecc0947933aae78df62",
+  "build_resources": {
+    "seconds": 776.633,
+    "peak_process_group_rss_bytes": 8563040256,
+    "min_disk_free_bytes": 66310631424,
+    "cpu_affinity": [
+      0
+    ],
+    "lean_num_threads": 1
+  },
+  "audit_resources": {
+    "seconds": 6.035,
+    "peak_process_group_rss_bytes": 8272834560,
+    "min_disk_free_bytes": 66310115328,
+    "cpu_affinity": [
+      0
+    ],
+    "lean_num_threads": 1
+  },
+  "universal_dispatch": false,
+  "new_admissions": 0,
+  "reuse": {
+    "prior_checkpoint": "faea590f579b796792d1dd6647875d8a4fb3be332ddd2f0b5f92030bdb78a764",
+    "verified_objects": 2416,
+    "restored_shared_sources": 131,
+    "restored_shared_objects": 1048
+  }
+}
