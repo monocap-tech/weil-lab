@@ -1,9 +1,9 @@
 {
   "schema": "NF618-custody-hold-v1",
   "scope": "Custody only; no new mathematical or native certification claims",
-  "state": "PARTIAL_RELEASE_NATIVE_BATCHES_25_39",
+  "state": "SCOPED_RELEASE_TERMINAL_UNIVERSAL_ASSEMBLY_ONLY",
   "allow_native_batches_25_39": true,
-  "allow_dependent_universal_dispatch": false,
+  "allow_dependent_universal_dispatch": true,
   "verified": {
     "deployment_index_blob": "7104217aa045d5e9f7008745fb83c5c5452f23af",
     "exact_plans": 40,
@@ -56,13 +56,20 @@
     "tables": 7835,
     "rows": 37994
   },
-  "release_rule": "Owner explicitly released the native Batch25–39 hold. Dependent universal dispatch remains held; each batch remains subject to strict admission and custody gates.",
-  "investigation_state": "BATCH39_ADMITTED_NATIVE_EXHAUSTIVITY_COMPLETE_UNIVERSAL_HOLD",
-  "permitted_activity": "Finite native certification and cumulative admission complete; dependent universal dispatch remains held pending separate authorization.",
-  "release_record": "notes/provisional/NF618W02CustodyRelease.json",
+  "release_rule": "Owner explicitly releases NF618 terminal universal assembly only; previous native release remains historical. Separate downstream integration and global promotion holds remain binding.",
+  "investigation_state": "BATCH39_ADMITTED_TERMINAL_UNIVERSAL_ASSEMBLY_AUTHORIZED",
+  "permitted_activity": "Exact original NF690 bank universal table soundness and concrete all-moments receiver only, as projected in immutable Gate 0. Authorized EC, PFA, isolated native execution, strict audit, durable custody and scoped acceptance only. No downstream physical solve or global theorem dispatch.",
+  "release_record": "notes/provisional/NF618W02TerminalUniversalRelease.json",
   "current_ledger": {
     "path": "notes/provisional/NF618CertifiedSlotLedgerBatch39.json",
     "sha256": "71e4794cc9c98f331bf7e05237d84f381666b7ac5e575fa1548181693f317f0c",
     "admission_record": "notes/provisional/NF618W02Batch39Admission.json"
-  }
+  },
+  "allow_terminal_universal_assembly": true,
+  "allow_downstream_integration": false,
+  "allow_global_promotion": false,
+  "allow_global_merge": false,
+  "prior_release_record": "notes/provisional/NF618W02CustodyRelease.json",
+  "universal_gate0_record": "notes/provisional/NF618W02TerminalUniversalGate0.json",
+  "universal_gate0_status": "PROJECTED_AUTHORIZED_FOR_EC"
 }

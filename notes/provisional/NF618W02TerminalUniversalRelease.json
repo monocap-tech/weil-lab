@@ -1,0 +1,40 @@
+{
+  "schema": "NF618-W02-terminal-universal-release-v1",
+  "authorization": {
+    "actor": "owner, explicit conversation instruction",
+    "literal": "Release the NF618 terminal universal assembly hold, retaining the separate downstream integration and global promotion holds.",
+    "date_local": "2026-11-29",
+    "governing_amendment": "monocap-tech/canonical-return@d4e482f2f616112dca11f6d8fd803a3dffb5a80c:research/regroup-001/W02_CONTINUATION_AMENDMENT.md"
+  },
+  "prior": {
+    "commit": "92d7b379a47aa372d58bcda36010700f250edb1c",
+    "hold_blob": "8ddb4774b1be08d226c655ee16b66fbcd44d58c0",
+    "gate0_blob": "7432621e43f28ccb4f321a1b66a147707bf27fb3",
+    "native_release_blob": "96419ef84f626700d708524f24a65aad4b8e824b"
+  },
+  "decision": "SCOPED_RELEASE_TERMINAL_UNIVERSAL_ASSEMBLY_ONLY",
+  "allow_dependent_universal_dispatch": true,
+  "allow_terminal_universal_assembly": true,
+  "allow_downstream_integration": false,
+  "allow_global_promotion": false,
+  "allow_global_merge": false,
+  "scope": "Exact original NF690 bank universal table soundness and concrete all-moments receiver only, as projected in immutable Gate 0. Authorized EC, PFA, isolated native execution, strict audit, durable custody and scoped acceptance only. No downstream physical solve or global theorem dispatch.",
+  "mathematical_head": "Batch39",
+  "ledger": {
+    "path": "notes/provisional/NF618CertifiedSlotLedgerBatch39.json",
+    "sha256": "71e4794cc9c98f331bf7e05237d84f381666b7ac5e575fa1548181693f317f0c",
+    "admission_record": "notes/provisional/NF618W02Batch39Admission.json"
+  },
+  "census": [
+    7835,
+    37994,
+    0,
+    0
+  ],
+  "gate0": "PROJECTED_AUTHORIZED_FOR_EC",
+  "next": "EC: actual declaration and module inventory across 43 groups; exact source/environment and bounded dispatch compilation",
+  "stop": "First unresolved load-bearing edge or native universal receiver PASS; downstream integration remains held.",
+  "new_admissions": 0,
+  "new_native_executions": 0,
+  "status": "OWNER_AUTHORIZED_SCOPED_RELEASE"
+}
