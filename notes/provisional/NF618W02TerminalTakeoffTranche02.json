@@ -1,0 +1,85 @@
+{
+  "schema": "NF618-W02-terminal-takeoff-tranche02-v1",
+  "scope": "Native rebuild of already admitted Batch26 using verified shared tranche01 objects; incremental compiled checkpoint, not new table admission or universal theorem.",
+  "parent": "6ff9c7f3e9ecb760bc476040e62ac158affcd0c3",
+  "prior_tranche_blob": "d769f3b72907e63c4a8a22cc1932e3b34ebfc334",
+  "accepted": {
+    "run": 46300101423,
+    "source": "e58b5dddce3f2d2b4653c7b111168b837e95c258",
+    "custody": "fe9d55bbf127b2c1f1777a230c2f846bece37709",
+    "artifact": 15325944449,
+    "sha256": "1da0324d2c2cd9a8736affb986a81aa32a0038abdebfde554108ef0bae50698f",
+    "replay_job": 141462816370,
+    "custody_job": 141468578421,
+    "receipt_path": "custody/run_46300101423-attempt_1/archive-receipt.json",
+    "receipt_blob": "886624ac1041e44ef2c66ae10c23e0faed82805e",
+    "checkpoint_blob": "32b321a39e97ef18e66df567cd8c98ed8b7435ec",
+    "audit_blob": "82ddddabe83cec39a870af9e2925c54a52718df8",
+    "manifest_blob": "81f6a58a4c70b01defca127b8c5861f525a17331",
+    "reuse_blob": "a500e5dcd168e091acb6786e418502acde3c349f",
+    "summary_blob": "a562aa172e5d7ed3b0fb50017f3922e5fd9fbff8"
+  },
+  "observed": {
+    "status": "BOUNDED_TRANCHE_NATIVE_PASS",
+    "batch": 26,
+    "tables": 120,
+    "rows": 537,
+    "audit_targets": 1243,
+    "checkpoint_sources": 170,
+    "checkpoint_objects": 1360,
+    "checkpoint_bytes": 63445293,
+    "checkpoint_sha256": "a280385bcd0772faa8a5f0dc14583505d2f1b52f06282ecc0947933aae78df62",
+    "build_resources": {
+      "seconds": 776.633,
+      "peak_process_group_rss_bytes": 8563040256,
+      "min_disk_free_bytes": 66310631424,
+      "cpu_affinity": [
+        0
+      ],
+      "lean_num_threads": 1
+    },
+    "audit_resources": {
+      "seconds": 6.035,
+      "peak_process_group_rss_bytes": 8272834560,
+      "min_disk_free_bytes": 66310115328,
+      "cpu_affinity": [
+        0
+      ],
+      "lean_num_threads": 1
+    },
+    "universal_dispatch": false,
+    "new_admissions": 0,
+    "reuse": {
+      "prior_checkpoint": "faea590f579b796792d1dd6647875d8a4fb3be332ddd2f0b5f92030bdb78a764",
+      "verified_objects": 2416,
+      "restored_shared_sources": 131,
+      "restored_shared_objects": 1048
+    }
+  },
+  "independent_postflight": {
+    "source_hash_mismatches": 0,
+    "missing_oleans": 0,
+    "exact_audit_target_set": 1243,
+    "unapproved_axioms": 0,
+    "checkpoint_uncompressed_bytes": 1234261228,
+    "remote_chunks": 4,
+    "remote_archive_bytes": 63758972,
+    "prior_shared_object_drift_gate": "PASS"
+  },
+  "limitations": [
+    "Incremental Batch26 objects require consumer-side extraction/hash verification before reuse.",
+    "No native union or universal dispatch compiled. Build time comparison with Batch25 is observational, not controlled causal benchmark."
+  ],
+  "standing": {
+    "mathematical_head": "Batch39",
+    "takeoff01": "PASS",
+    "takeoff02": "PASS",
+    "shared_checkpoint_reuse": "PASS",
+    "checkpoint": "AVAILABLE_CONDITIONAL_NATIVE_REBIND",
+    "universal_assembly": "AUTHORIZED",
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "new_admissions": 0
+  },
+  "next": "Bounded tranche03: compile next admitted W02 population using authenticated shared tranche01 objects; consider grouped or isolated independent batch builds under actual measured disk/memory/time bounds and verified durable custody."
+}
