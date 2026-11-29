@@ -27,7 +27,7 @@ theorem eval_bound (cs : List ℝ) (r : ℝ) (hr : |r| ≤ 1/2) :
     rw [eval,budget]
     calc
       _ ≤ |c|+|r*eval cs r| := abs_add_le _ _
-      _ = |c|+|r|*|eval cs r| := by rw [abs_mul]
+      _ = |c|+(|r| * |eval cs r|) := by rw [abs_mul]
       _ ≤ _ := by
         have hm := mul_le_mul hr ih (abs_nonneg _) (by norm_num : (0:ℝ) ≤ 1/2)
         linarith only [hm]
