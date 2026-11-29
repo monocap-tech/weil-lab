@@ -1,0 +1,27 @@
+{
+  "cpu_count": 4,
+  "disk_free_bytes": 65151508480,
+  "meminfo": [
+    "MemTotal:       16366632 kB",
+    "MemFree:         1079096 kB",
+    "MemAvailable:   14691600 kB"
+  ],
+  "historical_checkpoint_uncompressed_bytes": 31545069739,
+  "historical_checkpoint_objects": 37392,
+  "distinct_object_paths": 37392,
+  "sample": {
+    "batch": 24,
+    "slot": 87,
+    "module": "WeilDefect.Generated.NF618HybridPilot.Slot00087",
+    "declaration": "WeilDefect.nf618PilotSlot00087Concrete",
+    "build": {
+      "seconds": 59.761,
+      "peak_rss_kib": 7239964
+    },
+    "audit": {
+      "seconds": 5.139,
+      "peak_rss_kib": 7178212
+    }
+  },
+  "scope": "bounded sample only; no extrapolated guarantee of full terminal assembly feasibility"
+}
