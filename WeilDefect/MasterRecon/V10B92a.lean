@@ -66,8 +66,12 @@ theorem residual_integrable (g : logCarrier (1/4)) :
   refine (hf.const_mul 24).mono'
     (V10B76a.residual_measurable.aestronglyMeasurable.mul hf.aestronglyMeasurable) ?_
   refine Filter.Eventually.of_forall fun u => ?_
-  rw [Real.norm_eq_abs,abs_mul,abs_of_nonneg (sq_nonneg _)]
-  exact mul_le_mul_of_nonneg_right (V10B77c.residual_uniform_24 u) (sq_nonneg _)
+  have h := mul_le_mul_of_nonneg_right (V10B77c.residual_uniform_24 u)
+    (sq_nonneg ‖(𝓕 (physicalInclusion (1/4) g) : FullL2) u‖)
+  refine le_trans (le_of_eq ?_) h
+  show ‖V10B8e.residual u*‖(𝓕 (physicalInclusion (1/4) g) : FullL2) u‖^2‖ =
+    |V10B8e.residual u|*‖(𝓕 (physicalInclusion (1/4) g) : FullL2) u‖^2
+  rw [norm_mul,norm_pow,norm_norm,Real.norm_eq_abs]
 
 theorem gamma_integrable (g : logCarrier (1/4)) :
     Integrable (fun u => gammaSymbol u*‖(𝓕 (physicalInclusion (1/4) g) : FullL2) u‖^2) := by
