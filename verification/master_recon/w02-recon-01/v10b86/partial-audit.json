@@ -1,0 +1,74 @@
+{
+  "run": 46209472104,
+  "job": 141179681563,
+  "activation": "c91b6b7de63f98a5c98e1d998c0fb7efbb570883",
+  "admitted": {
+    "V10B26a": {
+      "blob": "2e66c158a4552a0cb151f13259329c86f8b1f22d",
+      "names": [
+        "WeilDefect.MasterRecon.V10B26a.exp_series",
+        "WeilDefect.MasterRecon.V10B26a.den_series",
+        "WeilDefect.MasterRecon.V10B26a.geometric_tail",
+        "WeilDefect.MasterRecon.V10B26a.exp_tail",
+        "WeilDefect.MasterRecon.V10B26a.den_tail",
+        "WeilDefect.MasterRecon.V10B26a.num_tail"
+      ]
+    },
+    "V10B26c": {
+      "blob": "4e2d17b37a1488050ea98411dfd2d2840fe99033",
+      "names": [
+        "WeilDefect.MasterRecon.V10B26c.literal_kernel",
+        "WeilDefect.MasterRecon.V10B26c.uniform_num",
+        "WeilDefect.MasterRecon.V10B26c.uniform_den",
+        "WeilDefect.MasterRecon.V10B26c.frozen_budget"
+      ]
+    }
+  },
+  "replayed": {
+    "V10B24a": {
+      "blob": "85207fc3df0e8f89f871d8664eb88111edd72b4d",
+      "names": [
+        "WeilDefect.MasterRecon.V10B24a.dd_mul",
+        "WeilDefect.MasterRecon.V10B24a.dd_eq",
+        "WeilDefect.MasterRecon.V10B24a.convolution_monomial",
+        "WeilDefect.MasterRecon.V10B24a.reflected_power_integral",
+        "WeilDefect.MasterRecon.V10B24a.dd_integral"
+      ]
+    },
+    "V10B24b": {
+      "blob": "456348c6ae84de4d11e5318d3d3a4d69ee245366",
+      "names": [
+        "WeilDefect.MasterRecon.V10B24b.den_pos",
+        "WeilDefect.MasterRecon.V10B24b.restricted_split",
+        "WeilDefect.MasterRecon.V10B24b.outside_shift_left",
+        "WeilDefect.MasterRecon.V10B24b.outside_shift_right",
+        "WeilDefect.MasterRecon.V10B24b.far_action",
+        "WeilDefect.MasterRecon.V10B24b.log_den_deriv",
+        "WeilDefect.MasterRecon.V10B24b.b_integral",
+        "WeilDefect.MasterRecon.V10B24b.finite_constant"
+      ]
+    },
+    "V10B25b": {
+      "blob": "76bfef3c60eac13b2f92295c246091dbf378e2d7",
+      "names": [
+        "WeilDefect.MasterRecon.V10B25b.denominator_ge_one",
+        "WeilDefect.MasterRecon.V10B25b.quotient_residual",
+        "WeilDefect.MasterRecon.V10B25b.residual_budget",
+        "WeilDefect.MasterRecon.V10B25b.analytic_receiver"
+      ]
+    }
+  },
+  "failed": [
+    "V10B27a"
+  ],
+  "blocked": [
+    "V10B86a"
+  ],
+  "artifacts": [
+    {
+      "digest": "sha256:93b788fcc18efbdb4777b4eaf5bf7e7ea44ccc177ef7533e8c8e9557e9a85c0f",
+      "id": 15289350742,
+      "size": 11953
+    }
+  ]
+}

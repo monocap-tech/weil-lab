@@ -1,0 +1,7 @@
+# V10B86 first submission — partial admission and one failure
+
+Activation c91b6b7de63f98a5c98e1d998c0fb7efbb570883, run 46209472104 job 141179681563, conclusion failure. V10B24a (5), V10B24b (8), V10B25b (4) replayed PASS, no new credit. V10B26a (6, repaired source blob 2e66c158a4552a0cb151f13259329c86f8b1f22d) and V10B26c (4, blob 4e2d17b37a1488050ea98411dfd2d2840fe99033, first complete compile) passed full module build and strict named audit; only propext, Classical.choice, Quot.sound. Admit WeilDefect.MasterRecon.V10B26a.exp_series, WeilDefect.MasterRecon.V10B26a.den_series, WeilDefect.MasterRecon.V10B26a.geometric_tail, WeilDefect.MasterRecon.V10B26a.exp_tail, WeilDefect.MasterRecon.V10B26a.den_tail, WeilDefect.MasterRecon.V10B26a.num_tail, WeilDefect.MasterRecon.V10B26c.literal_kernel, WeilDefect.MasterRecon.V10B26c.uniform_num, WeilDefect.MasterRecon.V10B26c.uniform_den, WeilDefect.MasterRecon.V10B26c.frozen_budget. W02 +237 (=227+10).
+
+V10B27a failed: line 30 column 16, `|r|*|eval cs r|` is not parsed (token `|*`), leaving eval_bound incomplete; eval_bound and frozen_kernel_bound carry sorryAx in this log and are not admitted, and no other V10B27a name is admitted because the module failed. The rational identities and budgets in that module elaborated without a reported error. V10B86a was not built (blocked).
+
+Job log preserved; artifact metadata [{"digest": "sha256:93b788fcc18efbdb4777b4eaf5bf7e7ea44ccc177ef7533e8c8e9557e9a85c0f", "id": 15289350742, "size": 11953}]; artifact ZIP not downloaded.
