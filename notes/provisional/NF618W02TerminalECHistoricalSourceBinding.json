@@ -1,0 +1,66 @@
+{
+  "schema": "NF618-W02-terminal-EC-historical-source-binding-v1",
+  "scope": "Static exact historical individual source binding and immediate combined receiver source binding; no transitive closure or unified Lean proof.",
+  "parent": "a7eaf9b93a09a8d21a359c377e5fbb294bf54c05",
+  "ledger_blob": "a49e92b7c7b4b0e5189899e3dc9409e55875d3de",
+  "accepted": {
+    "run": 46278076354,
+    "source": "2e09d1a9537a07f5b50a98034a186b91ca97ee47",
+    "custody": "e2cc55d3f544fd1a49582dc384acaa96472a6a8d",
+    "artifact": 15316324719,
+    "sha256": "fbf6c23b7452ce20a6fbc8575b8c0431e533bee65198aa6756136e356df88d6d",
+    "inventory_job": 141393763019,
+    "custody_job": 141393883728,
+    "summary_blob": "483ba281d0a8594129cac21a2f3995b4771c664e",
+    "inventory_blob": "15837737a419a046cb90d442e057c746c383ed91"
+  },
+  "observed": {
+    "historical_individual_bindings": 2770,
+    "w02_individual_bindings": 1738,
+    "combined_membership": 3327,
+    "exact_historical_log_triple_equality": true,
+    "immediate_module_union": 7817,
+    "conflicting_module_names": 0,
+    "historical_static_declaration_collision_candidates": 0,
+    "errors": 0,
+    "amplitude": {
+      "module": "WeilDefect.Generated.NF618HybridPilot.Amplitude",
+      "groups": 25,
+      "sha256": "a3d774e7b8cefbc58fe6a056e43813269282bf05e03ea92e7960c79a759078ad",
+      "standing": "identical archived source in all 25 groups"
+    },
+    "unresolved_direct_imports": [
+      "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalFastMomentTable",
+      "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalHybridEndpoint",
+      "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalRationalLocalMoment",
+      "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSegmentedExp",
+      "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSemanticEndpointCache",
+      "WeilDefect.Arithmetic.NF618W02RootAttachmentCandidate",
+      "WeilDefect.Arithmetic.NF618W02Seeds",
+      "WeilDefect.Generated.NF618FourthRoot.Audit",
+      "WeilDefect.Generated.NF618GuardPi.Pi",
+      "WeilDefect.Generated.NF632.Pi",
+      "WeilDefect.Generated.NF690.Bank",
+      "WeilDefect.Generated.NF696Concrete.Receiver",
+      "WeilDefect.Generated.NF698Unified.Receiver",
+      "WeilDefect.Generated.NF701Unified.Receiver",
+      "WeilDefect.Generated.NF703.Real0001",
+      "WeilDefect.Generated.NF703.Real0003",
+      "WeilDefect.Generated.NF703Attachment.Receiver"
+    ]
+  },
+  "limitations": [
+    "The module union omits W02 guard-pi and control sources from the cross-inventory scan; their within-W02 equality is established separately.",
+    "Historical declaration scan is not Lean elaboration; no full cross-population declaration census is claimed.",
+    "Immediate combined receiver is source-bound, but its imported producer chain and exact original bank/coverage environment are not yet closed."
+  ],
+  "standing": {
+    "mathematical_head": "Batch39",
+    "ec": "PARTIAL_ALL_INDIVIDUAL_SOURCE_BINDINGS_PASS",
+    "universal_assembly": "AUTHORIZED",
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "new_admissions": 0
+  },
+  "next": "Resolve 17 direct import names to exact pinned source inventories and recursively close operation-specific dependencies; preserve first conflict or missing edge, then unified preflight."
+}
