@@ -1,0 +1,553 @@
+{
+  "schema": "NF618-W02-terminal-takeoff-tranche04-v1",
+  "parent": "de0cc1685294edd910d9a90ac84d73b2b85844d6",
+  "scope": "Bounded isolated matrix native recompilation of admitted W02 Batches30–34; no universal dispatch or new admissions.",
+  "accepted": {
+    "run": 46313316281,
+    "source": "a8d29291b13023676eab9c60a8dd3a64bc6e5c6f",
+    "custody": "57ccc2a8c97fa6b3e8a3240076062cd3fa13567f",
+    "custody_job": 141515425209
+  },
+  "batches": [
+    {
+      "batch": 30,
+      "accepted": {
+        "run": 46313316281,
+        "source": "a8d29291b13023676eab9c60a8dd3a64bc6e5c6f",
+        "custody": "57ccc2a8c97fa6b3e8a3240076062cd3fa13567f",
+        "artifact": 15331552329,
+        "replay_job": 141504430859,
+        "receipt_path": "custody/run_46313316281-attempt_1/batch30/archive-receipt.json",
+        "receipt_blob": "68b2ed62a6ca74364a9777b6b6ce08a20d9fd98b",
+        "sha256": "6cc22037c8fc30f175c0eb6fbea27c6f8075e6dc0079d71533c39829f7a2bd16",
+        "checkpoint_blob": "c7e68fe304b2634c37d9b02417ba33e9a356d236",
+        "audit_blob": "d5d7c0471a31a045d93affd0325bca06914ae82a",
+        "manifest_blob": "727b24b74858687106472dc8a86ebe054aa84a8e",
+        "summary_blob": "538f29546aef003c42ebd567a07b8b37358fb7cf",
+        "reuse_blob": "9758bffa5df2854713d92be0487d11a35b3ca4b4"
+      },
+      "observed": {
+        "status": "BOUNDED_TRANCHE_NATIVE_PASS",
+        "batch": 30,
+        "tables": 112,
+        "rows": 610,
+        "audit_targets": 1279,
+        "checkpoint_sources": 162,
+        "checkpoint_objects": 1296,
+        "checkpoint_bytes": 61568584,
+        "checkpoint_sha256": "1b906d726655fe2ede99f8bcc7be34523422d9752bfbaccf7b380d499b364180",
+        "build_resources": {
+          "seconds": 761.595,
+          "peak_process_group_rss_bytes": 8541970432,
+          "min_disk_free_bytes": 66114883584,
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1
+        },
+        "audit_resources": {
+          "seconds": 7.047,
+          "peak_process_group_rss_bytes": 8284848128,
+          "min_disk_free_bytes": 66114068480,
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1
+        },
+        "universal_dispatch": false,
+        "new_admissions": 0,
+        "reuse": {
+          "checkpoints": [
+            {
+              "tranche": 1,
+              "batch": 25,
+              "prior_checkpoint": "faea590f579b796792d1dd6647875d8a4fb3be332ddd2f0b5f92030bdb78a764",
+              "verified_objects": 2416,
+              "restored_shared_sources": 131,
+              "restored_shared_objects": 1048
+            },
+            {
+              "tranche": 2,
+              "batch": 26,
+              "prior_checkpoint": "a280385bcd0772faa8a5f0dc14583505d2f1b52f06282ecc0947933aae78df62",
+              "verified_objects": 1360,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            },
+            {
+              "tranche": 3,
+              "batch": 27,
+              "prior_checkpoint": "d08bc80d38a8e9836f44c098d3e3e885853251a182a1d51be1e8a07b50b3be6a",
+              "verified_objects": 1312,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            },
+            {
+              "tranche": 3,
+              "batch": 28,
+              "prior_checkpoint": "d235b1e3557cff7ed9c83ac8d0324f0af587b4df0fb4bd62b94cf36dddd9df55",
+              "verified_objects": 1288,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            },
+            {
+              "tranche": 3,
+              "batch": 29,
+              "prior_checkpoint": "45448452d0e9370be822d456c7e606f73a0a189e9305fd3ad6d46d27efb9c7ed",
+              "verified_objects": 1304,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            }
+          ],
+          "restored_shared_objects": 1048
+        }
+      },
+      "independent_postflight": {
+        "source_hash_mismatches": 0,
+        "missing_oleans": 0,
+        "exact_audit_target_set": 1279,
+        "unapproved_axioms": 0,
+        "checkpoint_uncompressed_bytes": 1179521529,
+        "remote_chunks": 4,
+        "remote_archive_bytes": 61931953,
+        "prior_shared_object_drift_gate": "PASS"
+      }
+    },
+    {
+      "batch": 31,
+      "accepted": {
+        "run": 46313316281,
+        "source": "a8d29291b13023676eab9c60a8dd3a64bc6e5c6f",
+        "custody": "57ccc2a8c97fa6b3e8a3240076062cd3fa13567f",
+        "artifact": 15332100043,
+        "replay_job": 141504431215,
+        "receipt_path": "custody/run_46313316281-attempt_1/batch31/archive-receipt.json",
+        "receipt_blob": "c02da5e4449cde174c22317d1d6eca0ab1715fad",
+        "sha256": "e8d6707c0956c444dfbd58eaa79df95a20afe269632b22456030ab84f0fdafa4",
+        "checkpoint_blob": "0e57d7d6dc8a03a4877a7049988a0aaa07f23c16",
+        "audit_blob": "7bce788bd539534561209258c39c6f5a3c4714f8",
+        "manifest_blob": "a6e983372fe5f6eeacf7a47ddd206f2c1785f5a3",
+        "summary_blob": "035e1c1dea5a9847bb0d72c6acc4e18bca6a381c",
+        "reuse_blob": "9758bffa5df2854713d92be0487d11a35b3ca4b4"
+      },
+      "observed": {
+        "status": "BOUNDED_TRANCHE_NATIVE_PASS",
+        "batch": 31,
+        "tables": 117,
+        "rows": 604,
+        "audit_targets": 1302,
+        "checkpoint_sources": 169,
+        "checkpoint_objects": 1352,
+        "checkpoint_bytes": 64204407,
+        "checkpoint_sha256": "611a66156cd4034eee70cdf51518c8b57602d54773d45cac43e9f8b7820ea7f5",
+        "build_resources": {
+          "seconds": 667.618,
+          "peak_process_group_rss_bytes": 8517799936,
+          "min_disk_free_bytes": 66063122432,
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1
+        },
+        "audit_resources": {
+          "seconds": 6.026,
+          "peak_process_group_rss_bytes": 8234369024,
+          "min_disk_free_bytes": 66062479360,
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1
+        },
+        "universal_dispatch": false,
+        "new_admissions": 0,
+        "reuse": {
+          "checkpoints": [
+            {
+              "tranche": 1,
+              "batch": 25,
+              "prior_checkpoint": "faea590f579b796792d1dd6647875d8a4fb3be332ddd2f0b5f92030bdb78a764",
+              "verified_objects": 2416,
+              "restored_shared_sources": 131,
+              "restored_shared_objects": 1048
+            },
+            {
+              "tranche": 2,
+              "batch": 26,
+              "prior_checkpoint": "a280385bcd0772faa8a5f0dc14583505d2f1b52f06282ecc0947933aae78df62",
+              "verified_objects": 1360,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            },
+            {
+              "tranche": 3,
+              "batch": 27,
+              "prior_checkpoint": "d08bc80d38a8e9836f44c098d3e3e885853251a182a1d51be1e8a07b50b3be6a",
+              "verified_objects": 1312,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            },
+            {
+              "tranche": 3,
+              "batch": 28,
+              "prior_checkpoint": "d235b1e3557cff7ed9c83ac8d0324f0af587b4df0fb4bd62b94cf36dddd9df55",
+              "verified_objects": 1288,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            },
+            {
+              "tranche": 3,
+              "batch": 29,
+              "prior_checkpoint": "45448452d0e9370be822d456c7e606f73a0a189e9305fd3ad6d46d27efb9c7ed",
+              "verified_objects": 1304,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            }
+          ],
+          "restored_shared_objects": 1048
+        }
+      },
+      "independent_postflight": {
+        "source_hash_mismatches": 0,
+        "missing_oleans": 0,
+        "exact_audit_target_set": 1302,
+        "unapproved_axioms": 0,
+        "checkpoint_uncompressed_bytes": 1230526122,
+        "remote_chunks": 4,
+        "remote_archive_bytes": 64530883,
+        "prior_shared_object_drift_gate": "PASS"
+      }
+    },
+    {
+      "batch": 32,
+      "accepted": {
+        "run": 46313316281,
+        "source": "a8d29291b13023676eab9c60a8dd3a64bc6e5c6f",
+        "custody": "57ccc2a8c97fa6b3e8a3240076062cd3fa13567f",
+        "artifact": 15332105217,
+        "replay_job": 141504431069,
+        "receipt_path": "custody/run_46313316281-attempt_1/batch32/archive-receipt.json",
+        "receipt_blob": "83dec2a1c67f5f854bc2dab58bccf15b4882504a",
+        "sha256": "92266e9c94d4a660f031b7bcd62ddd4f8d4912e0634cbb419df807afd4e151d7",
+        "checkpoint_blob": "63031e010d1d009b51fbfdfe6db8f4fd269e470b",
+        "audit_blob": "6888f923e80ccd94966bc5b51e5309601190b22c",
+        "manifest_blob": "b51cc0d054715c8285161bca2ac97f1e7b3c8392",
+        "summary_blob": "9a508568c06de7302f9583b23d79b0bdb1c75798",
+        "reuse_blob": "9758bffa5df2854713d92be0487d11a35b3ca4b4"
+      },
+      "observed": {
+        "status": "BOUNDED_TRANCHE_NATIVE_PASS",
+        "batch": 32,
+        "tables": 109,
+        "rows": 592,
+        "audit_targets": 1242,
+        "checkpoint_sources": 156,
+        "checkpoint_objects": 1248,
+        "checkpoint_bytes": 59260811,
+        "checkpoint_sha256": "77e2a05e8382a755d1b42566a642aba13b2298f7a15931936dd5678ed5c822f0",
+        "build_resources": {
+          "seconds": 778.932,
+          "peak_process_group_rss_bytes": 8518975488,
+          "min_disk_free_bytes": 66159443968,
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1
+        },
+        "audit_resources": {
+          "seconds": 7.067,
+          "peak_process_group_rss_bytes": 8243691520,
+          "min_disk_free_bytes": 66159202304,
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1
+        },
+        "universal_dispatch": false,
+        "new_admissions": 0,
+        "reuse": {
+          "checkpoints": [
+            {
+              "tranche": 1,
+              "batch": 25,
+              "prior_checkpoint": "faea590f579b796792d1dd6647875d8a4fb3be332ddd2f0b5f92030bdb78a764",
+              "verified_objects": 2416,
+              "restored_shared_sources": 131,
+              "restored_shared_objects": 1048
+            },
+            {
+              "tranche": 2,
+              "batch": 26,
+              "prior_checkpoint": "a280385bcd0772faa8a5f0dc14583505d2f1b52f06282ecc0947933aae78df62",
+              "verified_objects": 1360,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            },
+            {
+              "tranche": 3,
+              "batch": 27,
+              "prior_checkpoint": "d08bc80d38a8e9836f44c098d3e3e885853251a182a1d51be1e8a07b50b3be6a",
+              "verified_objects": 1312,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            },
+            {
+              "tranche": 3,
+              "batch": 28,
+              "prior_checkpoint": "d235b1e3557cff7ed9c83ac8d0324f0af587b4df0fb4bd62b94cf36dddd9df55",
+              "verified_objects": 1288,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            },
+            {
+              "tranche": 3,
+              "batch": 29,
+              "prior_checkpoint": "45448452d0e9370be822d456c7e606f73a0a189e9305fd3ad6d46d27efb9c7ed",
+              "verified_objects": 1304,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            }
+          ],
+          "restored_shared_objects": 1048
+        }
+      },
+      "independent_postflight": {
+        "source_hash_mismatches": 0,
+        "missing_oleans": 0,
+        "exact_audit_target_set": 1242,
+        "unapproved_axioms": 0,
+        "checkpoint_uncompressed_bytes": 1135786994,
+        "remote_chunks": 4,
+        "remote_archive_bytes": 59640348,
+        "prior_shared_object_drift_gate": "PASS"
+      }
+    },
+    {
+      "batch": 33,
+      "accepted": {
+        "run": 46313316281,
+        "source": "a8d29291b13023676eab9c60a8dd3a64bc6e5c6f",
+        "custody": "57ccc2a8c97fa6b3e8a3240076062cd3fa13567f",
+        "artifact": 15331194583,
+        "replay_job": 141504431244,
+        "receipt_path": "custody/run_46313316281-attempt_1/batch33/archive-receipt.json",
+        "receipt_blob": "b56d375a918fefd273ee0a8f4c4bc461effbe888",
+        "sha256": "1bac80b4edf9ef3663f44a28d539319060371456c3fcd6432eb1d364801e53a2",
+        "checkpoint_blob": "aeb74e0f1751fcbaad0de934633839a6d5d86dea",
+        "audit_blob": "3a41e241f2eb4f60cf5537a22428ff04cb58620d",
+        "manifest_blob": "a0cb3778ac55f5ec1a65a44b837fb4e399f74d88",
+        "summary_blob": "04109a870468f1d5285a18e6a3784a8e5a49cf29",
+        "reuse_blob": "9758bffa5df2854713d92be0487d11a35b3ca4b4"
+      },
+      "observed": {
+        "status": "BOUNDED_TRANCHE_NATIVE_PASS",
+        "batch": 33,
+        "tables": 120,
+        "rows": 516,
+        "audit_targets": 1213,
+        "checkpoint_sources": 166,
+        "checkpoint_objects": 1328,
+        "checkpoint_bytes": 62794196,
+        "checkpoint_sha256": "a083a1fee2263ab53ab17f0861e5ad86c72691b7e7b5b1d268c6ccd95975c014",
+        "build_resources": {
+          "seconds": 759.459,
+          "peak_process_group_rss_bytes": 8546930688,
+          "min_disk_free_bytes": 66088955904,
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1
+        },
+        "audit_resources": {
+          "seconds": 6.035,
+          "peak_process_group_rss_bytes": 8284643328,
+          "min_disk_free_bytes": 66088206336,
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1
+        },
+        "universal_dispatch": false,
+        "new_admissions": 0,
+        "reuse": {
+          "checkpoints": [
+            {
+              "tranche": 1,
+              "batch": 25,
+              "prior_checkpoint": "faea590f579b796792d1dd6647875d8a4fb3be332ddd2f0b5f92030bdb78a764",
+              "verified_objects": 2416,
+              "restored_shared_sources": 131,
+              "restored_shared_objects": 1048
+            },
+            {
+              "tranche": 2,
+              "batch": 26,
+              "prior_checkpoint": "a280385bcd0772faa8a5f0dc14583505d2f1b52f06282ecc0947933aae78df62",
+              "verified_objects": 1360,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            },
+            {
+              "tranche": 3,
+              "batch": 27,
+              "prior_checkpoint": "d08bc80d38a8e9836f44c098d3e3e885853251a182a1d51be1e8a07b50b3be6a",
+              "verified_objects": 1312,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            },
+            {
+              "tranche": 3,
+              "batch": 28,
+              "prior_checkpoint": "d235b1e3557cff7ed9c83ac8d0324f0af587b4df0fb4bd62b94cf36dddd9df55",
+              "verified_objects": 1288,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            },
+            {
+              "tranche": 3,
+              "batch": 29,
+              "prior_checkpoint": "45448452d0e9370be822d456c7e606f73a0a189e9305fd3ad6d46d27efb9c7ed",
+              "verified_objects": 1304,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            }
+          ],
+          "restored_shared_objects": 1048
+        }
+      },
+      "independent_postflight": {
+        "source_hash_mismatches": 0,
+        "missing_oleans": 0,
+        "exact_audit_target_set": 1213,
+        "unapproved_axioms": 0,
+        "checkpoint_uncompressed_bytes": 1208220673,
+        "remote_chunks": 4,
+        "remote_archive_bytes": 63132410,
+        "prior_shared_object_drift_gate": "PASS"
+      }
+    },
+    {
+      "batch": 34,
+      "accepted": {
+        "run": 46313316281,
+        "source": "a8d29291b13023676eab9c60a8dd3a64bc6e5c6f",
+        "custody": "57ccc2a8c97fa6b3e8a3240076062cd3fa13567f",
+        "artifact": 15332455387,
+        "replay_job": 141504431133,
+        "receipt_path": "custody/run_46313316281-attempt_1/batch34/archive-receipt.json",
+        "receipt_blob": "a8c73725ffccc99d04c3bf904de6d43a055f233d",
+        "sha256": "9fe967176f764ce6f0cfdbf6d08715015481cd4362dfc8d05b933b2f0bc2ae21",
+        "checkpoint_blob": "2e8f05673da912ee77da677dc80f6bdbea3a6e69",
+        "audit_blob": "2432cbc15769f07fee25b00e47539f10640221da",
+        "manifest_blob": "2ffd4870ed51e6033b43b0321c41608cbfa669d6",
+        "summary_blob": "13529b8063932b11360c03c666755b7ed9ad0d84",
+        "reuse_blob": "9758bffa5df2854713d92be0487d11a35b3ca4b4"
+      },
+      "observed": {
+        "status": "BOUNDED_TRANCHE_NATIVE_PASS",
+        "batch": 34,
+        "tables": 122,
+        "rows": 574,
+        "audit_targets": 1289,
+        "checkpoint_sources": 168,
+        "checkpoint_objects": 1344,
+        "checkpoint_bytes": 63507960,
+        "checkpoint_sha256": "06c2ad9dc96ce7b2fa0ae0563bdafde4b115f06a73a85c80705cab210dc9fa1d",
+        "build_resources": {
+          "seconds": 661.461,
+          "peak_process_group_rss_bytes": 8543830016,
+          "min_disk_free_bytes": 66071977984,
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1
+        },
+        "audit_resources": {
+          "seconds": 6.021,
+          "peak_process_group_rss_bytes": 8249106432,
+          "min_disk_free_bytes": 66071076864,
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1
+        },
+        "universal_dispatch": false,
+        "new_admissions": 0,
+        "reuse": {
+          "checkpoints": [
+            {
+              "tranche": 1,
+              "batch": 25,
+              "prior_checkpoint": "faea590f579b796792d1dd6647875d8a4fb3be332ddd2f0b5f92030bdb78a764",
+              "verified_objects": 2416,
+              "restored_shared_sources": 131,
+              "restored_shared_objects": 1048
+            },
+            {
+              "tranche": 2,
+              "batch": 26,
+              "prior_checkpoint": "a280385bcd0772faa8a5f0dc14583505d2f1b52f06282ecc0947933aae78df62",
+              "verified_objects": 1360,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            },
+            {
+              "tranche": 3,
+              "batch": 27,
+              "prior_checkpoint": "d08bc80d38a8e9836f44c098d3e3e885853251a182a1d51be1e8a07b50b3be6a",
+              "verified_objects": 1312,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            },
+            {
+              "tranche": 3,
+              "batch": 28,
+              "prior_checkpoint": "d235b1e3557cff7ed9c83ac8d0324f0af587b4df0fb4bd62b94cf36dddd9df55",
+              "verified_objects": 1288,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            },
+            {
+              "tranche": 3,
+              "batch": 29,
+              "prior_checkpoint": "45448452d0e9370be822d456c7e606f73a0a189e9305fd3ad6d46d27efb9c7ed",
+              "verified_objects": 1304,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            }
+          ],
+          "restored_shared_objects": 1048
+        }
+      },
+      "independent_postflight": {
+        "source_hash_mismatches": 0,
+        "missing_oleans": 0,
+        "exact_audit_target_set": 1289,
+        "unapproved_axioms": 0,
+        "checkpoint_uncompressed_bytes": 1222564566,
+        "remote_chunks": 4,
+        "remote_archive_bytes": 63837510,
+        "prior_shared_object_drift_gate": "PASS"
+      }
+    }
+  ],
+  "standing": {
+    "mathematical_head": "Batch39",
+    "takeoff01": "PASS",
+    "takeoff02": "PASS",
+    "takeoff03": "PASS",
+    "takeoff04": "PASS",
+    "parallel_compilation": "DEMONSTRATED",
+    "batch27_29_consumer_object_authentication": "PASS",
+    "universal_assembly": "AUTHORIZED",
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "new_admissions": 0
+  },
+  "limitations": [
+    "New Batch30–34 checkpoint objects require consumer-side extraction/hash verification before reuse.",
+    "Batch26–29 checkpoint objects were authenticated but none were needed in the five import closures.",
+    "Remote archive chunk byte replay was executed by custody job; independent postflight compared remote receipts and artifact digests, not a second byte extraction.",
+    "Full unified importability and universal dispatch remain pending."
+  ],
+  "next": "Bounded Takeoff05 Batches35–39, at most three isolated concurrent runners; preserve strict evidence and serial custody."
+}
