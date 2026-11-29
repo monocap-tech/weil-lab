@@ -1,0 +1,508 @@
+{
+  "scope": "PFA static replay only; no native proof execution or checkpoint restore",
+  "dispatch_source_zip_sha256": "d2add3e0a93dacfdaebf1f48978609e2818d4a57a332e91adc850c1b262eb5db",
+  "all_files_verified": 247,
+  "audit_targets_verified": 981,
+  "individual_routes_consumed": 4508,
+  "combined_routes_consumed": 3327,
+  "graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0",
+  "environment_locks": [
+    {
+      "batch": 25,
+      "fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "environment": {
+        "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+        "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "machine": "x86_64",
+        "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+        "os": "Linux"
+      },
+      "lock_sha256": "ee1f46bbaccddd653470cc9659d27375ed2d8a50ac0f4aee632820ab42d15bf2",
+      "toolchain_sha256": "3f9803cfd3bce5e50120efa5412d1c92f58adbe802154353d29ac98e5722269e"
+    },
+    {
+      "batch": 26,
+      "fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "environment": {
+        "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+        "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "machine": "x86_64",
+        "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+        "os": "Linux"
+      },
+      "lock_sha256": "ee1f46bbaccddd653470cc9659d27375ed2d8a50ac0f4aee632820ab42d15bf2",
+      "toolchain_sha256": "3f9803cfd3bce5e50120efa5412d1c92f58adbe802154353d29ac98e5722269e"
+    },
+    {
+      "batch": 27,
+      "fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "environment": {
+        "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+        "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "machine": "x86_64",
+        "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+        "os": "Linux"
+      },
+      "lock_sha256": "ee1f46bbaccddd653470cc9659d27375ed2d8a50ac0f4aee632820ab42d15bf2",
+      "toolchain_sha256": "3f9803cfd3bce5e50120efa5412d1c92f58adbe802154353d29ac98e5722269e"
+    },
+    {
+      "batch": 28,
+      "fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "environment": {
+        "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+        "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "machine": "x86_64",
+        "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+        "os": "Linux"
+      },
+      "lock_sha256": "ee1f46bbaccddd653470cc9659d27375ed2d8a50ac0f4aee632820ab42d15bf2",
+      "toolchain_sha256": "3f9803cfd3bce5e50120efa5412d1c92f58adbe802154353d29ac98e5722269e"
+    },
+    {
+      "batch": 29,
+      "fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "environment": {
+        "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+        "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "machine": "x86_64",
+        "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+        "os": "Linux"
+      },
+      "lock_sha256": "ee1f46bbaccddd653470cc9659d27375ed2d8a50ac0f4aee632820ab42d15bf2",
+      "toolchain_sha256": "3f9803cfd3bce5e50120efa5412d1c92f58adbe802154353d29ac98e5722269e"
+    },
+    {
+      "batch": 30,
+      "fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "environment": {
+        "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+        "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "machine": "x86_64",
+        "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+        "os": "Linux"
+      },
+      "lock_sha256": "ee1f46bbaccddd653470cc9659d27375ed2d8a50ac0f4aee632820ab42d15bf2",
+      "toolchain_sha256": "3f9803cfd3bce5e50120efa5412d1c92f58adbe802154353d29ac98e5722269e"
+    },
+    {
+      "batch": 31,
+      "fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "environment": {
+        "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+        "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "machine": "x86_64",
+        "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+        "os": "Linux"
+      },
+      "lock_sha256": "ee1f46bbaccddd653470cc9659d27375ed2d8a50ac0f4aee632820ab42d15bf2",
+      "toolchain_sha256": "3f9803cfd3bce5e50120efa5412d1c92f58adbe802154353d29ac98e5722269e"
+    },
+    {
+      "batch": 32,
+      "fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "environment": {
+        "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+        "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "machine": "x86_64",
+        "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+        "os": "Linux"
+      },
+      "lock_sha256": "ee1f46bbaccddd653470cc9659d27375ed2d8a50ac0f4aee632820ab42d15bf2",
+      "toolchain_sha256": "3f9803cfd3bce5e50120efa5412d1c92f58adbe802154353d29ac98e5722269e"
+    },
+    {
+      "batch": 33,
+      "fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "environment": {
+        "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+        "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "machine": "x86_64",
+        "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+        "os": "Linux"
+      },
+      "lock_sha256": "ee1f46bbaccddd653470cc9659d27375ed2d8a50ac0f4aee632820ab42d15bf2",
+      "toolchain_sha256": "3f9803cfd3bce5e50120efa5412d1c92f58adbe802154353d29ac98e5722269e"
+    },
+    {
+      "batch": 34,
+      "fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "environment": {
+        "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+        "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "machine": "x86_64",
+        "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+        "os": "Linux"
+      },
+      "lock_sha256": "ee1f46bbaccddd653470cc9659d27375ed2d8a50ac0f4aee632820ab42d15bf2",
+      "toolchain_sha256": "3f9803cfd3bce5e50120efa5412d1c92f58adbe802154353d29ac98e5722269e"
+    },
+    {
+      "batch": 35,
+      "fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "environment": {
+        "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+        "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "machine": "x86_64",
+        "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+        "os": "Linux"
+      },
+      "lock_sha256": "ee1f46bbaccddd653470cc9659d27375ed2d8a50ac0f4aee632820ab42d15bf2",
+      "toolchain_sha256": "3f9803cfd3bce5e50120efa5412d1c92f58adbe802154353d29ac98e5722269e"
+    },
+    {
+      "batch": 36,
+      "fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "environment": {
+        "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+        "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "machine": "x86_64",
+        "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+        "os": "Linux"
+      },
+      "lock_sha256": "ee1f46bbaccddd653470cc9659d27375ed2d8a50ac0f4aee632820ab42d15bf2",
+      "toolchain_sha256": "3f9803cfd3bce5e50120efa5412d1c92f58adbe802154353d29ac98e5722269e"
+    },
+    {
+      "batch": 37,
+      "fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "environment": {
+        "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+        "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "machine": "x86_64",
+        "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+        "os": "Linux"
+      },
+      "lock_sha256": "ee1f46bbaccddd653470cc9659d27375ed2d8a50ac0f4aee632820ab42d15bf2",
+      "toolchain_sha256": "3f9803cfd3bce5e50120efa5412d1c92f58adbe802154353d29ac98e5722269e"
+    },
+    {
+      "batch": 38,
+      "fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "environment": {
+        "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+        "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "machine": "x86_64",
+        "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+        "os": "Linux"
+      },
+      "lock_sha256": "ee1f46bbaccddd653470cc9659d27375ed2d8a50ac0f4aee632820ab42d15bf2",
+      "toolchain_sha256": "3f9803cfd3bce5e50120efa5412d1c92f58adbe802154353d29ac98e5722269e"
+    },
+    {
+      "batch": 39,
+      "fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "environment": {
+        "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+        "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+        "machine": "x86_64",
+        "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+        "os": "Linux"
+      },
+      "lock_sha256": "ee1f46bbaccddd653470cc9659d27375ed2d8a50ac0f4aee632820ab42d15bf2",
+      "toolchain_sha256": "3f9803cfd3bce5e50120efa5412d1c92f58adbe802154353d29ac98e5722269e"
+    }
+  ],
+  "checkpoint_comparison": {
+    "common_replay_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+    "original_bank_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+    "w02_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+    "w02_admitted_producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+    "common_environment_equal": true,
+    "original_environment_equal": true,
+    "common_source_delta": {
+      "only_left": [],
+      "only_right": [],
+      "changed": []
+    },
+    "original_source_delta": {
+      "only_left": [],
+      "only_right": [
+        "WeilDefect/Arithmetic/ActualZetaOriginalPhysicalTriangularCacheAssembly.lean"
+      ],
+      "changed": []
+    }
+  },
+  "historical_checkpoints": [
+    {
+      "batch": 3,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch03/receipt.json",
+      "receipt_blob": "8d1076e563cbb5241b48624f20a7b8b35e98edcd",
+      "sha256": "ab04a847f103d0620121ba98a96ede2c344b384c5fdbd7861aafdca943b7dc03",
+      "bytes": 75864864,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 224,
+      "objects": 1792,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 5,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch05/receipt.json",
+      "receipt_blob": "129d33f7039f246001906a8e071b3cc851d49f53",
+      "sha256": "8c6e495c2f27298fe91f930a83144e543d7fe638493d2581b3b1189e547b4b93",
+      "bytes": 77679743,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 229,
+      "objects": 1832,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 6,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch06/receipt.json",
+      "receipt_blob": "daaa3fe65631cba45791ef4e55b3e46e48f36d8f",
+      "sha256": "d342e643f4249bab9cd46aa5e4f293471f6c08f2130f5b63d99a534844de7de8",
+      "bytes": 76691201,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 226,
+      "objects": 1808,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 7,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch07/receipt.json",
+      "receipt_blob": "fc8cfbeeeb9af57831025a60e4c1a52c40c4a7f2",
+      "sha256": "787a2bf889a0c3e5113e49e86261f2a1157fd67f89e5522ba18247c46eee28b1",
+      "bytes": 75749353,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 224,
+      "objects": 1792,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 8,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch08/receipt.json",
+      "receipt_blob": "abdfba3ce844993afefe2e6d80fa51f9c2f8323c",
+      "sha256": "2bb89eaa62de072515fc19eb3a6ac6a35c5d15c4d09fc1d3be04eb2504f065bd",
+      "bytes": 75861428,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 223,
+      "objects": 1784,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 9,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch09/receipt.json",
+      "receipt_blob": "d0e0f444efb5235cd3e27687a8a937fb85bb4738",
+      "sha256": "10651de24a7fd3513745ba84df98331a967c2e8c4153e5766462e34277e2d31b",
+      "bytes": 75986853,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 224,
+      "objects": 1792,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 10,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch10/receipt.json",
+      "receipt_blob": "6b264ef4779a79aa622481fef59460163c6a05b6",
+      "sha256": "ed967ffc54314ff90734ea0bd0c03802f065c80fb0d0f6d47ec8ea2bfe92993d",
+      "bytes": 71393783,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 211,
+      "objects": 1688,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 11,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch11/receipt.json",
+      "receipt_blob": "c9b4ee4c5c7cdd9a41b1fb5e41a669d58f933080",
+      "sha256": "1c89e4d11753faaedd07a61a6f4384b8825012c37ece4170a707c85758f39f44",
+      "bytes": 76198618,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 225,
+      "objects": 1800,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 12,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch12/receipt.json",
+      "receipt_blob": "cfa9cf4555323ec73818e3519bfc35a2bcf639c9",
+      "sha256": "ff29729461d451895084c0d3779f205e1cc4298830bb6961e8786b5d4165c7f8",
+      "bytes": 76395113,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 225,
+      "objects": 1800,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 13,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch13/receipt.json",
+      "receipt_blob": "46b1a56d8b8bf222c2bfd861f06a169b5942f718",
+      "sha256": "651e635b22dcb3b9fc2f337b159fb8e9386a17f1acc96020b8ff22810c72c85e",
+      "bytes": 73218782,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 216,
+      "objects": 1728,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 14,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch14/receipt.json",
+      "receipt_blob": "c33f5531b96bd22c17872a4e226b9c5fd55db3a4",
+      "sha256": "245fb4a8f1ed94557a9d64e811cc2d535b4fe10f729292d0325ceda29e01152e",
+      "bytes": 76925104,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 227,
+      "objects": 1816,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 15,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch15/receipt.json",
+      "receipt_blob": "92fd5e4541aa76c5163e62520354609a0c708b0b",
+      "sha256": "8b77202897bf586694e81bbe4e665581e5251f59a00ae139fb6dcf99ceb6ec1c",
+      "bytes": 76969787,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 227,
+      "objects": 1816,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 16,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch16/receipt.json",
+      "receipt_blob": "3ef3a547b26fd14e72afd1b05b7e53dd2b8bf63e",
+      "sha256": "032465dde0b13d1138546db693d79350d0ed781fe657475c8b9e8ca55aae3111",
+      "bytes": 72479024,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 214,
+      "objects": 1712,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 17,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch17/receipt.json",
+      "receipt_blob": "a80b513133e816b30d0d64af238697431edabe51",
+      "sha256": "4d8fed7c4e4619dd02fbf300850651be573806bbfea9097b9140b50c11dbe96f",
+      "bytes": 74559360,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 220,
+      "objects": 1760,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 18,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch18/receipt.json",
+      "receipt_blob": "885189b1c248db996454026fa6466dd974ff69e1",
+      "sha256": "f20dfaac2d0875285f7f3317b6bcbe80c36c4eba1b1466f9ffdaa021208dff46",
+      "bytes": 79204361,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 233,
+      "objects": 1864,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 19,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch19/receipt.json",
+      "receipt_blob": "508eace84470b76fbc92577af9481365d8fe1967",
+      "sha256": "1d5dd2e2c386eceef04a3ce28076ac0f25effe306358c86d188c3b68d87cee4c",
+      "bytes": 74522386,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 220,
+      "objects": 1760,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 20,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch20/receipt.json",
+      "receipt_blob": "e70e1abcfb7537638f3dd56ec22c98c497cf51c8",
+      "sha256": "c7b88f87a1e2a971799d1e6904901bec2c4a2aa9bb7c1643f900da00da1fafaf",
+      "bytes": 74444282,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 220,
+      "objects": 1760,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 21,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch21/receipt.json",
+      "receipt_blob": "8fdf7041d773ceabd1dd087017cd3ad52cf49d0f",
+      "sha256": "62ea023932bfb71c6feb4c977bb9178e9a98292c4132ab9308dfeb99cc8411dd",
+      "bytes": 76495195,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 225,
+      "objects": 1800,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 22,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch22/receipt.json",
+      "receipt_blob": "726eb3b6ad1bf61215b3d1099bd7172df190151b",
+      "sha256": "e0cff7156d98ac78e1881c83f65e5f316c1ecd002f7758a67dc6c5741917c309",
+      "bytes": 74015577,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 218,
+      "objects": 1744,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 23,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch23/receipt.json",
+      "receipt_blob": "604dcdf762fde3974b1476a2279260d13a9b879f",
+      "sha256": "fdcc942f575c87961133db84803c191daf52eaced6d3e766df1e447c8721c672",
+      "bytes": 74332571,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 219,
+      "objects": 1752,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    },
+    {
+      "batch": 24,
+      "ref": "847140156d9604cfa696b65702c0910ad7217f42",
+      "path": "custody/checkpoints/batch24/receipt.json",
+      "receipt_blob": "a52070042a6c47b33a12940ac59eb9443661ed37",
+      "sha256": "d28f260caa0588665b359e7797f0aa8be559327e8d07954f7dcfef844932b23a",
+      "bytes": 76142262,
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "source_modules": 224,
+      "objects": 1792,
+      "reuse": "CONDITIONAL_NATIVE_REBIND"
+    }
+  ],
+  "checkpoint_bytes": 1585129647,
+  "execution_design": {
+    "ordered_stages": [
+      "Restore exact original bank and mathlib environment; bind source and compiled objects",
+      "Authenticate compatible common and earlier receiver checkpoints or rebuild in bounded stages",
+      "Build historical and W02 individual module groups in bounded sessions; preserve source-bound checkpoints",
+      "Compile bounded dispatch blocks, then balanced join tree, then the two terminal declarations",
+      "Run exact 981-target strict axiom audit; preserve source-bound native evidence"
+    ],
+    "stop": "first mismatch, out-of-memory, disk, timeout, Lean elaboration or axiom failure; never accept partial dispatch",
+    "resource_status": "NOT_BENCHMARKED; runtime capacity and checkpoint compatibility require subsequent PFA discrimination",
+    "native_dispatch": false
+  }
+}

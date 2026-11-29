@@ -1,0 +1,89 @@
+{
+  "scope": "Static source-only reconstruction and active import graph; no new Lean execution or theorem promotion",
+  "phase": "PFA_STATIC_BINDING_COMPLETE",
+  "errors": [],
+  "native_universal_dispatch": false,
+  "active_roots": 4510,
+  "active_project_modules": 17373,
+  "external_imports": [
+    "Mathlib",
+    "Mathlib.Algebra.Polynomial.Degree.Operations",
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+    "Mathlib.Analysis.Complex.RealDeriv",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp",
+    "Mathlib.Data.List.Basic",
+    "Mathlib.Data.Rat.Defs",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+    "Mathlib.Tactic"
+  ],
+  "missing": [],
+  "source_conflicts": [],
+  "prior_frontier": {
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalFastMomentTable": "base",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalHybridEndpoint": "overlay",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalRationalLocalMoment": "base",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSegmentedExp": "base",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSemanticEndpointCache": "overlay",
+    "WeilDefect.Arithmetic.NF618W02RootAttachmentCandidate": "overlay",
+    "WeilDefect.Arithmetic.NF618W02Seeds": "overlay",
+    "WeilDefect.Generated.NF618FourthRoot.Audit": "overlay",
+    "WeilDefect.Generated.NF618GuardPi.Pi": "overlay",
+    "WeilDefect.Generated.NF632.Pi": "overlay",
+    "WeilDefect.Generated.NF690.Bank": "overlay",
+    "WeilDefect.Generated.NF696Concrete.Receiver": "overlay",
+    "WeilDefect.Generated.NF698Unified.Receiver": "overlay",
+    "WeilDefect.Generated.NF701Unified.Receiver": "overlay",
+    "WeilDefect.Generated.NF703.Real0001": "overlay",
+    "WeilDefect.Generated.NF703.Real0003": "overlay",
+    "WeilDefect.Generated.NF703Attachment.Receiver": "overlay"
+  },
+  "overlay_modules": 17673,
+  "bank_manifest_sha256": "8d064584205c62907a397ebc854630a5481a675923648dcdcb7c4051af218bf7",
+  "source_only_blocks": 3,
+  "source_graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0",
+  "pfa": {
+    "verified_dispatch_files": 247,
+    "verified_audit_targets": 981,
+    "route_count": 7835,
+    "lock_count": 1,
+    "binding_count": 1,
+    "producer_binding_count": 1,
+    "environment": {
+      "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+      "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+      "machine": "x86_64",
+      "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+      "os": "Linux"
+    },
+    "checkpoint_comparison": {
+      "common_replay_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "original_bank_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "w02_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "w02_admitted_producer_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+      "common_environment_equal": true,
+      "original_environment_equal": true,
+      "common_source_delta": {
+        "only_left": [],
+        "only_right": [],
+        "changed": []
+      },
+      "original_source_delta": {
+        "only_left": [],
+        "only_right": [
+          "WeilDefect/Arithmetic/ActualZetaOriginalPhysicalTriangularCacheAssembly.lean"
+        ],
+        "changed": []
+      }
+    },
+    "historical_checkpoints": 21,
+    "historical_checkpoints_exact_base_match": 21,
+    "historical_checkpoint_bytes": 1585129647,
+    "native_dispatch": false
+  }
+}
