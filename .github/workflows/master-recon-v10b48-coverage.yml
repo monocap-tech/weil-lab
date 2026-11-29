@@ -1,4 +1,4 @@
-name: MASTER-RECON kernel cost trial
+name: MASTER-RECON kernel cost trial degree 160
 on:
   push:
     branches: [master-recon-v10b20-staging]
@@ -30,7 +30,7 @@ jobs:
           cd verification/master_recon/trial-kernel-cost
           sha256sum Trial?.lean
           failed=0
-          for f in A B C; do
+          for f in C; do
             echo "== Trial$f"
             /usr/bin/time -f "Trial$f seconds=%e maxrss_kb=%M" timeout 900 lean "Trial$f.lean" 2>&1 | tee "../../../recon-v10b48-evidence/Trial$f.log" || { echo "Trial$f FAILED status=$?"; failed=1; }
           done
