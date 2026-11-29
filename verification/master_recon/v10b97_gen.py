@@ -177,5 +177,59 @@ theorem rowW_eq : rowW sc sh T mom1 {me}.p {me}.r = w := by
 '''
         thms.append(f'close{j:02d}')
     module(f'V10B97r{i:02d}',[cn(j) for j in range(16)],GEN+f'Kernel computation of pilot matrix row {i}.',body,thms)
+
+# assembly
+body="""open V10B95a (contractL dotL)
+open V10B96a (Tables TableFacts columnOK closeOK entryL rowW expScale expPlus expMinus entryError)
+open V10B69a (dividedTrial)
+open scoped InnerProduct
+
+theorem certify (t : Tables) (ht : TableFacts t) (i j : Fin 16)
+    (p r q s w lw lr gm : List ℤ) (a mpi mmi mpj mmj : ℤ)
+    (hi : columnOK i.val p r = true) (hj : columnOK j.val q s = true)
+    (hw : rowW t.sc t.sh t.T t.mom1 p r = w)
+    (hlw : contractL p t.mom2 160 = lw) (hlr : contractL r t.mom2 160 = lr)
+    (hgm : contractL p t.mom1 160 = gm)
+    (h1 : dotL p (contractL expMinus t.mom1 160) = mmi)
+    (h2 : dotL q (contractL expPlus t.mom1 160) = mpj)
+    (h3 : dotL p (contractL expPlus t.mom1 160) = mpi)
+    (h4 : dotL q (contractL expMinus t.mom1 160) = mmj)
+    (h : closeOK a expScale t.S t.L (V10B45a.denom : ℤ)
+      (entryL t.S t.L w lw lr q s) mmi mpj mpi mmj (dotL q gm) = true) :
+    ‖inner ℂ (V10B78a.archPole (dividedTrial i)) (dividedTrial j) -
+        ((((a:ℝ)/2^40 : ℝ)) : ℂ)‖ ≤ entryError := by
+  subst hw hlw hlr hgm h1 h2 h3 h4
+  exact V10B96a.entry_certificate t ht i j p r q s a hi hj h
+
+theorem table_facts : TableFacts V10B97d.t :=
+  V10B96a.tables_facts V10B97d.t V10B97t.tables_ok
+
+"""
+thm=['certify','table_facts']
+for i in range(16):
+    I=f'{i:02d}'; vi=f'V10B97v{I}'; ci=f'V10B97c{I}'; ri=f'V10B97r{I}'
+    body+=f"""theorem row_bound{I} (j : Fin 16) :
+    ‖inner ℂ (V10B78a.archPole (dividedTrial {i})) (dividedTrial j) -
+        (((({ri}.a.getD j.val 0 : ℤ) : ℝ)/2^40 : ℝ) : ℂ)‖ ≤ entryError := by
+  fin_cases j
+"""
+    for j in range(16):
+        J=f'{j:02d}'; vj=f'V10B97v{J}'; cj=f'V10B97c{J}'
+        body+=f"""  · exact certify V10B97d.t table_facts {i} {j} {vi}.p {vi}.r {vj}.p {vj}.r
+      {ri}.w {vi}.lw {vi}.lr {vi}.gm ({ri}.a.getD {j} 0) {vi}.mp {vi}.mm {vj}.mp {vj}.mm
+      {ci}.column_ok {cj}.column_ok {ri}.rowW_eq {ci}.lw_eq {ci}.lr_eq {ci}.gm_eq
+      {ci}.mm_eq {cj}.mp_eq {ci}.mp_eq {cj}.mm_eq {ri}.close{J}
+"""
+    body+='\n'; thm.append(f'row_bound{I}')
+body+='def centre : Fin 16 → List ℤ := !['+', '.join(f'V10B97r{i:02d}.a' for i in range(16))+']\n\n'
+body+="""theorem pilot_entries (i j : Fin 16) :
+    ‖inner ℂ (V10B78a.archPole (dividedTrial i)) (dividedTrial j) -
+        (((((centre i).getD j.val 0 : ℤ) : ℝ)/2^40 : ℝ) : ℂ)‖ ≤ entryError := by
+  fin_cases i
+"""
+for i in range(16): body+=f"  · exact row_bound{i:02d} j\n"
+thm.append('pilot_entries')
+module('V10B97a',['V10B97t']+[f'V10B97c{i:02d}' for i in range(16)]+[f'V10B97r{i:02d}' for i in range(16)],
+       GEN+'Every Archimedean-plus-pole entry on the divided trial space is within entryError of an explicit rational. No residual or positivity statement.',body,thm)
 import shutil; shutil.copy(__file__,'/home/claude/work/wl-recon/verification/master_recon/v10b97_gen.py')
 json.dump(dict(denominator=2**40,centres=[r['a'] for r in rows]),open('/home/claude/work/p97/centres.json','w'))
