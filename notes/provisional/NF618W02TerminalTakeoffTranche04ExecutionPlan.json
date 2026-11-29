@@ -1,0 +1,58 @@
+{
+  "schema": "NF618-W02-terminal-takeoff-tranche04-execution-plan-v1",
+  "parent": "de0cc1685294edd910d9a90ac84d73b2b85844d6",
+  "scope": "Native recompilation of admitted Batch30–34, isolated matrix capped at three runners, no new admissions or universal dispatch.",
+  "authorization": "APPROVED_UNDER_PRECEDING_WAVE_POLICY",
+  "population": [
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "expected": {
+    "30": {
+      "tables": 112,
+      "rows": 610,
+      "audit": 1279
+    },
+    "31": {
+      "tables": 117,
+      "rows": 604,
+      "audit": 1302
+    },
+    "32": {
+      "tables": 109,
+      "rows": 592,
+      "audit": 1242
+    },
+    "33": {
+      "tables": 120,
+      "rows": 516,
+      "audit": 1213
+    },
+    "34": {
+      "tables": 122,
+      "rows": 574,
+      "audit": 1289
+    }
+  },
+  "authenticated_predecessor_population": [
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "resource_bounds": {
+    "max_parallel": 3,
+    "threads_per_build": 1,
+    "disk_floor_GiB": 12,
+    "available_memory_floor_MiB": 1536,
+    "build_timeout_seconds": 6000
+  },
+  "custody": "Serialized matrix custody; independent postflight required before canonical acceptance",
+  "downstream_integration": "HELD",
+  "global_promotion": "HELD",
+  "execution_status": "PREPARED_NOT_EXECUTED"
+}
