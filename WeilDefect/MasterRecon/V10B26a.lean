@@ -20,7 +20,7 @@ noncomputable def denPoly (r : ℝ) := ∑ j ∈ Finset.range 15, sinhTerm r j
 
 theorem exp_series (r : ℝ) : HasSum (expTerm r) (Real.exp (r/2)) := by
   rw [Real.exp_eq_exp_ℝ]
-  exact expSeries_div_hasSum_exp (r/2)
+  exact NormedSpace.expSeries_div_hasSum_exp (r/2)
 
 theorem den_series (r : ℝ) (hr : 0 < r) : HasSum (sinhTerm r) (D r) := by
   have h := (Real.hasSum_sinh r).div_const r
@@ -96,12 +96,21 @@ theorem num_tail (r : ℝ) (hr : 0 < r) (hrh : r ≤ 1/2) :
   rw [← sub_div,show Real.exp (r/2)-D r-(expPoly r-denPoly r)=
     (Real.exp (r/2)-expPoly r)-(D r-denPoly r) by ring,abs_div,abs_of_pos (by positivity : 0 < 2*r)]
   apply (div_le_iff₀ (by positivity : 0 < 2*r)).mpr
-  have h := (abs_sub_le (Real.exp (r/2)-expPoly r) (D r-denPoly r)).trans (add_le_add he hd)
+  have h := (abs_sub (Real.exp (r/2)-expPoly r) (D r-denPoly r)).trans (add_le_add he hd)
   refine h.trans ?_
-  have hE : (r/2)^30 = r^30/(2:ℝ)^30 := by rw [div_pow]
-  rw [hE,pow_succ r 29]
-  norm_num [Nat.factorial]
-  nlinarith only [show 0 ≤ r^29*r by positivity]
+  have hf : (Nat.factorial 31:ℝ) = 31*(Nat.factorial 30:ℝ) := by
+    have h31 : Nat.factorial 31 = 31*Nat.factorial 30 := Nat.factorial_succ 30
+    rw [h31,Nat.cast_mul]
+    norm_num
+  have hF : (0:ℝ) < (Nat.factorial 30:ℝ) := by exact_mod_cast Nat.factorial_pos 30
+  rw [hf]
+  generalize (Nat.factorial 30:ℝ) = F at hF ⊢
+  have e1 : 2*(r/2)^30/F+2*r^30/(31*F) = (2*r^30/F)*(1/2^30+1/31) := by
+    rw [div_pow]
+    ring
+  have e2 : r^29/F*(2*r) = 2*r^30/F := by ring
+  rw [e1,e2]
+  exact mul_le_of_le_one_right (by positivity) (by norm_num)
 
 end WeilDefect.MasterRecon.V10B26a
 
