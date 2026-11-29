@@ -61,10 +61,22 @@ for group in inv['groups']:
                 names=re.findall(r'(?m)^(?:private\s+|protected\s+|noncomputable\s+)*(?:def|theorem|lemma|abbrev)\s+([A-Za-z_][\w\']*)',src)
                 for dn in names:decls['WeilDefect.'+dn][name+':'+mod]=digest
                 inventory.append([mod,digest,re.findall(r'(?m)^import\s+(\S+)',src)])
-            pi=[n for n in z.namelist() if n.startswith('guard-pi/') and n.endswith('.lean')]
-            need(len(pi)==adm['independent']['guard_pi_files'],'guard-pi count')
-            for n in pi:modules['WeilDefect.Generated.NF618GuardPi.'+PurePosixPath(n).stem][name]=H(z.read(n))
-            records.append({'group':name,'status':'STATIC_SOURCE_BOUND','run':g['run'],'archive_sha256':H(raw),'manifest_sha256':H(mraw),'records':out,'modules':inventory,'guard_pi':len(pi),'base_fingerprint':adm['base_fingerprint']})
+            # The independent regeneration counts the manifest alongside Lean files.
+            # Validate the manifest's actual file set and hashes, not a relaxed count.
+            pi=[n for n in z.namelist() if n.startswith('guard-pi/') and not n.endswith('/')]
+            pm='guard-pi/manifest.json'
+            need(pm in pi and len(pi)==adm['independent']['guard_pi_files'],'guard-pi file census including manifest')
+            pmanifest=json.loads(z.read(pm))
+            need(pmanifest['full'] is True,'guard-pi full generation')
+            pfiles={r['file']:r['sha256'] for r in pmanifest['files']}
+            need(len(pfiles)==len(pmanifest['files']) and set(pi)=={pm}|{'guard-pi/'+n for n in pfiles},'guard-pi exact manifest partition')
+            need(all(n.endswith('.lean') and '/' not in n and H(z.read('guard-pi/'+n))==digest for n,digest in pfiles.items()),'guard-pi source hash')
+            for n,digest in pfiles.items():
+                modules['WeilDefect.Generated.NF618GuardPi.'+PurePosixPath(n).stem][name]=digest
+            # These frozen common source files were included in the independent replay.
+            for n in ('GuardParams.lean','GuardPiBase.lean','NF618W02Seeds.lean','RootAttachmentCandidate.lean'):
+                modules['CONTROL_SOURCE:'+n][name]=H(z.read(n))
+            records.append({'group':name,'status':'STATIC_SOURCE_BOUND','run':g['run'],'archive_sha256':H(raw),'manifest_sha256':H(mraw),'records':out,'modules':inventory,'guard_pi':len(pi),'guard_pi_lean_modules':len(pfiles),'guard_pi_manifest_sha256':H(z.read(pm)),'base_fingerprint':adm['base_fingerprint']})
             print(name,'STATIC_SOURCE_BOUND',len(out),len(fs),flush=True)
     except Exception as e:
         errors.append({'group':name,'error':str(e)});print(name,'LOCALIZED',e,flush=True)
