@@ -1,0 +1,54 @@
+{
+  "schema": "NF618-W02-terminal-EC-native-source-binding-v1",
+  "scope": "Static exact archive and source binding of Batches25–39 only; no new native compilation, no full import union or universal theorem.",
+  "parent": "7693ffdbaa7fbecc11ac28d1835511694b0ca4b6",
+  "ledger_blob": "a49e92b7c7b4b0e5189899e3dc9409e55875d3de",
+  "log_inventory_blob": "db2c453090ce902074fce2bbd920f5f39c4f2cbf",
+  "failed_attempt": {
+    "run": 46276786064,
+    "custody": "6c944ac8f10e2f233d4555a31ca71aec4d7ad83c",
+    "cause": "Verifier compared 127 Lean modules to 128 total files including manifest; not an observed mathematical defect."
+  },
+  "accepted": {
+    "run": 46277402697,
+    "source": "5e3c61b61bd00e6b2645b4df1630bb755f0a041c",
+    "custody": "48dce7d30f71dff3dd3a57c64f85ff07d98e152a",
+    "artifact": 15316940992,
+    "sha256": "66b4baf8a5c4b55ad40fbb2f66a695b7ccfd61f78d154e5c52e3459d6234587a",
+    "receipt_path": "custody/run_46277402697-attempt_1/source-inventory.json",
+    "receipt_blob": "ae8267dba388f9f66ae0903f049ac2a5398a24ca",
+    "inventory_job": 141391635528,
+    "custody_job": 141391748343
+  },
+  "observed": {
+    "groups": 15,
+    "exact_slot_declaration_module_matches": 1738,
+    "expected": 1738,
+    "source_module_occurrences": 2482,
+    "guard_pi_lean_modules_per_group": 127,
+    "guard_pi_total_files_per_group": 128,
+    "guard_pi_manifest_sha256": "05e5fe022c1de210eb00c58bc404c4a1ee68e82ef618705c5dab2b19a6b2d68c",
+    "common_base_fingerprint": "ee433e1d5e3da0365b043a80bdc7d5d747a354b4b648ee78345e32f33637abdf",
+    "repeated_equal_module_or_control_names": 131,
+    "conflicting_module_or_control_names": 0,
+    "static_declaration_collision_candidates": 0,
+    "errors": 0
+  },
+  "verification": "Both remote jobs succeeded; artifact digest matches custody metadata; read full receipt from Git blob and compared all 1738 slot/module/declaration triples exactly against frozen native log inventory. Static declaration scan is not Lean elaboration; common base fingerprints are recorded evidence pins, not a fresh dependency rebuild.",
+  "remaining": {
+    "historical_individual_source_bindings": 2770,
+    "combined_dependency_closure": 3327,
+    "shared_historical_module": "WeilDefect.Generated.NF618HybridPilot.Amplitude",
+    "unified_importability": "OPEN",
+    "universal_native_execution": "NOT_STARTED"
+  },
+  "standing": {
+    "mathematical_head": "Batch39",
+    "ec": "PARTIAL_W02_SOURCE_BINDING_PASS",
+    "universal_assembly": "AUTHORIZED",
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "new_admissions": 0
+  },
+  "next": "Authenticate historical source archives and exact theorem statements, reconcile repeated helper bytes across historical, combined and W02 imports; only then proceed to unified native preflight."
+}
