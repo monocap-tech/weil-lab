@@ -95,8 +95,8 @@ def verify(work,E,P,graph,hi,wi,comb,ledger,gitbytes,gitblob):
         oldfp=old.pop('fingerprint');need(oldfp==H(json.dumps(old,sort_keys=True,separators=(',',':')).encode()),'historical fingerprint')
         original=json.loads(z.read('producer-bank-binding.json'))
         origfp=original.pop('fingerprint');need(origfp==H(json.dumps(original,sort_keys=True,separators=(',',':')).encode()),'bank producer fingerprint')
-        audit=json.loads(z.read('nf691-complete-audit.json'))
-        need({'nf691OriginalCoverage','nf691OriginalLookup_eq'}<=set(audit['theorems']) and all(set(v)<={'propext','Classical.choice','Quot.sound'} for v in audit['theorems'].values()),'bank audit')
+        bank_audit=json.loads(z.read('nf691-complete-audit.json'))
+        need({'nf691OriginalCoverage','nf691OriginalLookup_eq'}<=set(bank_audit['theorems']) and all(set(v)<={'propext','Classical.choice','Quot.sound'} for v in bank_audit['theorems'].values()),'bank audit')
     bf=basefiles[fp];oldf=old['files'];origf=original['files']
     need(origfp==pf and origf==producer_files[pf] and original['environment']==env,'historical original producer binding identity')
     delta=lambda a,b:{'only_left':sorted(set(a)-set(b)),'only_right':sorted(set(b)-set(a)),'changed':sorted(k for k in set(a)&set(b) if a[k]!=b[k])}
@@ -119,6 +119,7 @@ def verify(work,E,P,graph,hi,wi,comb,ledger,gitbytes,gitblob):
     tool=gitbytes('1987fef500afe71272d3798d724145e6b473cf5d','lean-toolchain')
     need(H(tool)==envs[0]['toolchain_sha256'],'toolchain pin')
     (E/'lean-toolchain').write_bytes(tool)
+    need(len(audit)==981,'final dispatch audit count')
     plan={'scope':'PFA static replay only; no native proof execution or checkpoint restore','dispatch_source_zip_sha256':o['source_zip_sha256'],'all_files_verified':len(sources),'audit_targets_verified':len(audit),'individual_routes_consumed':4508,'combined_routes_consumed':3327,'graph_sha256':o['graph_sha256'],'environment_locks':envs,'checkpoint_comparison':comparison,'historical_checkpoints':rows,'checkpoint_bytes':sum(x['bytes'] for x in rows),'execution_design':{'ordered_stages':['Restore exact original bank and mathlib environment; bind source and compiled objects','Authenticate compatible common and earlier receiver checkpoints or rebuild in bounded stages','Build historical and W02 individual module groups in bounded sessions; preserve source-bound checkpoints','Compile bounded dispatch blocks, then balanced join tree, then the two terminal declarations','Run exact 981-target strict axiom audit; preserve source-bound native evidence'],'stop':'first mismatch, out-of-memory, disk, timeout, Lean elaboration or axiom failure; never accept partial dispatch','resource_status':'NOT_BENCHMARKED; runtime capacity and checkpoint compatibility require subsequent PFA discrimination','native_dispatch':False}}
     (E/'pfa-plan.json').write_text(json.dumps(plan,indent=2)+'\n')
     return {'verified_dispatch_files':len(sources),'verified_audit_targets':len(audit),'route_count':sum(counts.values()),'lock_count':len(locks),'binding_count':len(bindings),'producer_binding_count':len(producer_bindings),'environment':env,'checkpoint_comparison':comparison,'historical_checkpoints':len(rows),'historical_checkpoints_exact_base_match':sum(x['base_fingerprint']==fp for x in rows),'historical_checkpoint_bytes':plan['checkpoint_bytes'],'native_dispatch':False}
