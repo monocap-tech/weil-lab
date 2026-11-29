@@ -1,4 +1,4 @@
-name: RETURN109-F-E1 closed domain identity
+name: RETURN109-G1 compact signed factor
 on:
   push:
     branches: [research/return108s-kernel-core]
@@ -19,6 +19,8 @@ jobs:
           set -euo pipefail
           test "$(git hash-object research/return109f/transport.py)" = a15351f3878a1a46600b8b22e8985f56f70420ac
           cp -r research/return109f "$RUNNER_TEMP/return109f"
+          cp -r research/return109g "$RUNNER_TEMP/return109g"
+          test "$(git hash-object "$RUNNER_TEMP/return109g/audit_g.py")" = 25693882fa58337297c9a5c10c33736b9cd0183a
           F="$RUNNER_TEMP/return109f"
           python3 "$F/transport.py" research/return108w/assemble_closure.py "$F/assembled.py" "$F/plan.json" 2>&1 | tee "$F/transport.log"
           python3 "$F/test_f6r.py" 2>&1 | tee "$F/fixture.log"
@@ -55,17 +57,16 @@ jobs:
         run: |
           set -euo pipefail
           lake build WeilDefect.MasterReturn.LogCarrierBoundedAnalysis 2>&1 | tee return109f-E-rebuild.log
-      - name: F-E closed identity strict named audit
+      - name: G compact signed factor strict named audit
         shell: bash
         run: |
           set -euo pipefail
-          F="$RUNNER_TEMP/return109f"
-          python3 "$F/audit_f_stage.py" "$F/plan.json" F-E-closed-identity return109f-e-evidence 2>&1 | tee return109f-e-audit.log
+          python3 "$RUNNER_TEMP/return109g/audit_g.py" "$RUNNER_TEMP/return109g" return109g-evidence 2>&1 | tee return109g-audit.log
       - name: Preserve verification evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: return109f-e1-integration
+          name: return109g1-integration
           path: |
             ${{ runner.temp }}/return109f/transport.log
             ${{ runner.temp }}/return109f/fixture.log
@@ -75,6 +76,6 @@ jobs:
             return109f-closure.json
             return109f-assembly.log
             return109f-E-rebuild.log
-            return109f-e-audit.log
-            return109f-e-evidence/
+            return109g-audit.log
+            return109g-evidence/
             lake-manifest.json
