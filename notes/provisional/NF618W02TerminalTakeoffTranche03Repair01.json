@@ -1,0 +1,20 @@
+{
+  "schema": "NF618-W02-terminal-takeoff-tranche03-repair01-v1",
+  "failed_run": 46303009982,
+  "failed_source": "408a969fdeefa653182d816426a0f3cf460ce403",
+  "durable_failure_head": "b4ae361a72a22e50de51676d51886d016f3f4b64",
+  "classification": "PRE_NATIVE_CHECKPOINT_AUDIT_NAMESPACE_BINDING",
+  "population": [
+    27,
+    28,
+    29
+  ],
+  "observed": "All three matrix jobs reached frozen source graph with no missing imports or conflicts, then rejected historical Batch25 audit namespace; custody succeeded.",
+  "repair": {
+    "tranche01": "WeilDefect.Generated.NF618W02Segmented.AuditBatch25",
+    "tranche02": "WeilDefect.Generated.NF618W02Batch26.AuditBatch26",
+    "batch25_digest": "1576e1b35b4d1912b7f41fa083f48b862b0da8b9796ab68f7134dbc2d2df92bb",
+    "batch26_digest": "bb2f3c01bcc63c113bf0334288ef7840b5522ac33b5373d42cce683fa33fe6a2"
+  },
+  "scope": "Exact namespace correction; manifest hash, compiled-object verification, source graph, audit gates, resource bounds, and holds retained."
+}

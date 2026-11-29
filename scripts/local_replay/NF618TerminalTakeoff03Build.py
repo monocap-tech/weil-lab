@@ -136,7 +136,9 @@ def build(work,E,P,graph,gitbytes,gitblob):
             for rel,digest in ck['sources'].items():
                 mod=rel[:-5].replace('/','.')
                 if mod in graph:need(graph[mod]['sha256']==digest,'checkpoint graph binding '+mod)
-                else:need(mod==f"WeilDefect.Generated.NF618W02Batch{prior_record['observed']['batch']}.AuditBatch{prior_record['observed']['batch']}" and prior_manifest['files'][Path(rel).name]==digest,'checkpoint audit source binding '+mod)
+                else:
+                    expected_audit={1:'WeilDefect.Generated.NF618W02Segmented.AuditBatch25',2:'WeilDefect.Generated.NF618W02Batch26.AuditBatch26'}[tranche]
+                    need(mod==expected_audit and prior_manifest['files'][Path(rel).name]==digest,'checkpoint audit source binding '+mod)
                 if mod in closure:need(sha(live/rel)==digest,'shared source binding '+mod)
             selected_stems={rel[:-5] for rel in ck['sources'] if rel[:-5].replace('/','.') in closure}
             need(tranche!=1 or len(selected_stems)>=131,'shared guard dependency census')

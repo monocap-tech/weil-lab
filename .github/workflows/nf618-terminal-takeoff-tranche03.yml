@@ -1,4 +1,5 @@
 name: NF618 terminal Takeoff bounded tranche 03
+# Repair 01: exact historical Batch25 segmented audit namespace; unchanged evidence gates.
 on:
   push:
     branches: [research/nf618-terminal-takeoff-tranche03]
