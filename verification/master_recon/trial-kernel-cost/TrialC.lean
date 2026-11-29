@@ -1,6 +1,7 @@
 /-! Kernel cost trial (not an admission): row 0 of the 16x16 energy
 polynomial part at truncation degree 160, by integer list arithmetic. -/
 set_option maxRecDepth 100000
+set_option maxHeartbeats 0
 namespace TrialC
 
 def addL : List Int → List Int → List Int
