@@ -1,0 +1,28 @@
+{
+  "status": "PASS_EXACT_CONTROLLING_VECTOR_REMOTE_CUSTODY",
+  "parent": "a2e0d53a21ba00b10d991a5b05f50cdcdebfbe21",
+  "encoding": "Concatenated base64 lines; 2660 little-endian IEEE754 binary64 coefficients in profile-major order [indicator,cosine,sine,ramp], 665 each. First cardinal unit-vector witness, no reoptimization.",
+  "carriers": [
+    {
+      "path": "coarse_witness.b64",
+      "Q": 8192,
+      "K": 32,
+      "blob": "e532db0fde2da3f2f17467b0e9c4fc82d03b33d2",
+      "raw_sha256": "547ce86523e3c52364e672b27e400069f1e7e1d13dada596fd421f394a975cad",
+      "npz_sha256": "bf66b8092b1cb18e89f0c31b5882fd684e3e4eb9d797c247afe4897a48fdc44d"
+    },
+    {
+      "path": "refined_witness.b64",
+      "Q": 16384,
+      "K": 64,
+      "blob": "29d6bbc9dda82ce23b8f36b38bfa99c8f421385c",
+      "raw_sha256": "441cfca871ed697ff1f1861df19f2e365c676fcf0f5eb96abc1f52330b8ce18a",
+      "npz_sha256": "96eb613c049203ebeba2ca4f4f359a01ae7701d217b832df051677a1e110c4c4"
+    }
+  ],
+  "raw_bytes_each": 21280,
+  "encoded_bytes_each": 28432,
+  "verification": "Both exact local NPZ SHA256 matched recovery report; extracted trial[:,0], raw SHA256 matched prior manifest. Base64 transferred via personal Library text bridge, repository blob matched exact locally computed Git blob and content readback matched sent text. First 55 lines 512 chars, last 216 chars. No floating conversion or rounding.",
+  "scope": "Fixed-witness use only. Full original NPZ archives including all five vectors and 1995x665 selector remain local; HOLD_FULL_NPZ_REMOTE_CUSTODY. Exact controlling vector custody unblocks fixed-witness A-only screening, not whole-bank promotion or closure. Library staging copies retained.",
+  "next": "Test finite exterior gamma expansion annihilator on these exact controlling vectors, retain all Bank12 numerical certification holds."
+}
