@@ -1,0 +1,43 @@
+{
+  "schema": "NF618-W02-terminal-takeoff-tranche03-execution-plan-v1",
+  "parent": "e3b681d3f65195860053cf6b08b54e9f20411da3",
+  "scope": "User-approved bounded concurrent compilation of admitted W02 Batches27–29, isolated runner per batch; no new admissions or universal dispatch.",
+  "authorization": "APPROVED",
+  "population": [
+    27,
+    28,
+    29
+  ],
+  "expected": {
+    "27": {
+      "tables": 114,
+      "rows": 594,
+      "audit": 1270
+    },
+    "28": {
+      "tables": 112,
+      "rows": 579,
+      "audit": 1252
+    },
+    "29": {
+      "tables": 110,
+      "rows": 565,
+      "audit": 1236
+    }
+  },
+  "checkpoints": [
+    1,
+    2
+  ],
+  "resource_bounds": {
+    "max_parallel": 3,
+    "threads_per_build": 1,
+    "disk_floor_GiB": 12,
+    "available_memory_floor_MiB": 1536,
+    "build_timeout_seconds": 6000
+  },
+  "custody": "serial after matrix; canonical acceptance requires independent postflight",
+  "downstream_integration": "HELD",
+  "global_promotion": "HELD",
+  "execution_status": "PREPARED_NOT_EXECUTED"
+}
