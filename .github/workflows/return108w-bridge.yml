@@ -1,4 +1,4 @@
-name: RETURN109-F-D3 density repair
+name: RETURN109-F-E1 closed domain identity
 on:
   push:
     branches: [research/return108s-kernel-core]
@@ -55,23 +55,17 @@ jobs:
         run: |
           set -euo pipefail
           lake build WeilDefect.MasterReturn.LogCarrierBoundedAnalysis 2>&1 | tee return109f-E-rebuild.log
-      - name: Diagnostic build of remaining F modules (non-admitting)
-        shell: bash
-        run: |
-          set -uo pipefail
-          lake build WeilDefect.MasterReturn.LogCarrierCompressionLift WeilDefect.MasterReturn.LogCarrierMollifierLift WeilDefect.MasterReturn.LogCarrierInteriorDensity WeilDefect.MasterReturn.LogCarrierClosedDomainIdentity > return109f-sweep.log 2>&1 || true
-          grep -E -A12 '^(error|✖)|^- ' return109f-sweep.log | head -c 60000 || true
-      - name: F-D density assembly strict named audit
+      - name: F-E closed identity strict named audit
         shell: bash
         run: |
           set -euo pipefail
           F="$RUNNER_TEMP/return109f"
-          python3 "$F/audit_f_stage.py" "$F/plan.json" F-D-density-assembly return109f-d-evidence 2>&1 | tee return109f-d-audit.log
+          python3 "$F/audit_f_stage.py" "$F/plan.json" F-E-closed-identity return109f-e-evidence 2>&1 | tee return109f-e-audit.log
       - name: Preserve verification evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: return109f-d3-integration
+          name: return109f-e1-integration
           path: |
             ${{ runner.temp }}/return109f/transport.log
             ${{ runner.temp }}/return109f/fixture.log
@@ -81,7 +75,6 @@ jobs:
             return109f-closure.json
             return109f-assembly.log
             return109f-E-rebuild.log
-            return109f-d-audit.log
-            return109f-sweep.log
-            return109f-d-evidence/
+            return109f-e-audit.log
+            return109f-e-evidence/
             lake-manifest.json
