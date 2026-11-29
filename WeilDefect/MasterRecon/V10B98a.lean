@@ -504,7 +504,7 @@ theorem h1_table (Lr : ℤ) (l : List ℤ) (j : ℕ) (hc : checkH1 Lr j l = true
           apply mul_right_cancel₀ hne
           have r : (Lr:ℝ) * (harmonic (j+1+1) : ℝ) * ((j:ℝ)+2) =
               (Lr:ℝ) * (harmonic (j+1) : ℝ) * ((j:ℝ)+2) + (Lr:ℝ) := by
-            rw [hs, mul_add, add_mul,
+            rw [hs, mul_add (Lr:ℝ), add_mul,
               mul_assoc (Lr:ℝ) (((j:ℝ)+2)⁻¹), inv_mul_cancel₀ hne, mul_one]
           rw [r]
           rw [ha] at e
@@ -917,7 +917,7 @@ theorem small_lp (v : V08F.PhysicalL2 (V08K.supportMeasure (1/4))) (C : ℝ)
       rw [Measure.restrict_apply_univ, Real.volume_Icc]
       exact ENNReal.ofReal_le_one.mpr (by norm_num)
     unfold measureUnivNNReal
-    exact ENNReal.toNNReal_le_of_le_coe (by simpa using h1)
+    exact (ENNReal.toNNReal_mono ENNReal.one_ne_top h1).trans_eq ENNReal.toNNReal_one
   have hu' : ((measureUnivNNReal (V08K.supportMeasure (1/4)) : ℝ))
       ^ ((2 : ENNReal).toReal)⁻¹ ≤ 1 :=
     Real.rpow_le_one (NNReal.coe_nonneg _) (by exact_mod_cast hu) (by positivity)
@@ -1345,7 +1345,7 @@ theorem residual_bound (t : Tables) (ht : TableFacts t) (u : RTables)
         ring
       rw [e]
       refine (abs_add_le _ _).trans ?_
-      rw [abs_mul, abs_mul]
+      rw [abs_mul (D⁻¹ * Mm), abs_mul (D⁻¹ * Mp)]
       have b1 := mul_le_mul hMmb a1 (abs_nonneg _) zero_le_one
       have b2 := mul_le_mul hMpb a2 (abs_nonneg _) zero_le_one
       linarith
