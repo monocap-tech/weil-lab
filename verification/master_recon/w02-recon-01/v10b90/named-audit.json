@@ -1,0 +1,39 @@
+{
+  "run": 46229628503,
+  "job": 141242316481,
+  "activation": "43244c66abce9cf9672a3aa63037548801a95d66",
+  "admitted": {
+    "V10B90a": {
+      "blob": "883a79de3d5100fea866743b7a8d6e6859c99c80",
+      "names": [
+        "WeilDefect.MasterRecon.V10B90a.denomR_pos",
+        "WeilDefect.MasterRecon.V10B90a.loadFrozen_measurable",
+        "WeilDefect.MasterRecon.V10B90a.divided_trial_ae",
+        "WeilDefect.MasterRecon.V10B90a.scaled_trial_abs",
+        "WeilDefect.MasterRecon.V10B90a.load_ae",
+        "WeilDefect.MasterRecon.V10B90a.integrand_integrable",
+        "WeilDefect.MasterRecon.V10B90a.entry_difference",
+        "WeilDefect.MasterRecon.V10B90a.pole_integral",
+        "WeilDefect.MasterRecon.V10B90a.entry_split"
+      ],
+      "output": [
+        "2026-11-29T05:39:31.3117395Z 'WeilDefect.MasterRecon.V10B90a.denomR_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-11-29T05:39:31.3118104Z 'WeilDefect.MasterRecon.V10B90a.loadFrozen_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-11-29T05:39:31.3118798Z 'WeilDefect.MasterRecon.V10B90a.divided_trial_ae' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-11-29T05:39:31.3119407Z 'WeilDefect.MasterRecon.V10B90a.scaled_trial_abs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-11-29T05:39:31.3119997Z 'WeilDefect.MasterRecon.V10B90a.load_ae' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-11-29T05:39:31.3120588Z 'WeilDefect.MasterRecon.V10B90a.integrand_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-11-29T05:39:31.3121261Z 'WeilDefect.MasterRecon.V10B90a.entry_difference' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-11-29T05:39:31.3121842Z 'WeilDefect.MasterRecon.V10B90a.pole_integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-11-29T05:39:31.3122405Z 'WeilDefect.MasterRecon.V10B90a.entry_split' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "digest": "sha256:ae5550c6b8154c816d8942e3b08ae2687cca4a604a99a7fbfdb6667df4f8d5d0",
+      "id": 15297657381,
+      "size": 15901
+    }
+  ]
+}
