@@ -1,0 +1,68 @@
+name: NF618 terminal EC historical exact source inventory
+on:
+  push:
+    branches: [research/nf618-terminal-ec-historical-inventory]
+    paths: ['.github/workflows/nf618-terminal-ec-historical-inventory.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            notes/provisional
+            scripts/local_replay/NF618TerminalECHistoricalInventory.py
+          sparse-checkout-cone-mode: false
+      - name: Bind historical archived declarations and compare module identities
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          cp scripts/local_replay/NF618TerminalECHistoricalInventory.py evidence/
+          python3 -m py_compile scripts/local_replay/NF618TerminalECHistoricalInventory.py
+          python3 scripts/local_replay/NF618TerminalECHistoricalInventory.py 2>&1 | tee evidence/inventory.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nf618-terminal-ec-historical-inventory
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: inventory
+    if: always() && needs.inventory.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/nf618-terminal-ec-historical-inventory
+      - name: Preserve exact scoped inventory receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.inventory.result }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="custody/run_$GITHUB_RUN_ID-attempt_$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$d"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="nf618-terminal-ec-historical-inventory" and .expired==false)] | if length==1 then .[0] else error("missing evidence") end' > "$d/metadata.json"
+          id=$(jq -er .id "$d/metadata.json")
+          hash=$(jq -er '.digest | sub("^sha256:";"")' "$d/metadata.json")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$d/evidence.zip"
+          echo "$hash  $d/evidence.zip" | sha256sum -c -
+          python3 -m zipfile -t "$d/evidence.zip"
+          if unzip -l "$d/evidence.zip" | grep -q 'source-inventory.json'; then unzip -p "$d/evidence.zip" source-inventory.json > "$d/source-inventory.json"; fi
+          if unzip -l "$d/evidence.zip" | grep -q 'summary.json'; then unzip -p "$d/evidence.zip" summary.json > "$d/summary.json"; fi
+          printf 'inventory=%s\nmathematical_head=Batch39\nnew_admissions=0\ndownstream_hold=unchanged\n' "$RESULT" > "$d/status.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$d"
+          git commit -m 'NF618 preserve terminal EC historical source inventory [skip ci]'
+          git push origin "HEAD:refs/heads/research/nf618-terminal-ec-historical-inventory"
+          git fetch --no-tags origin "research/nf618-terminal-ec-historical-inventory"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$d/evidence.zip" | sha256sum | cut -d' ' -f1)" = "$hash"
