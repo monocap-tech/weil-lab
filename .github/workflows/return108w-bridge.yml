@@ -1,4 +1,4 @@
-name: RETURN109-G1R1 compact factor, F re-audit, H
+name: RETURN109-I first crossing
 on:
   push:
     branches: [research/return108s-kernel-core]
@@ -19,10 +19,8 @@ jobs:
           set -euo pipefail
           test "$(git hash-object research/return109f/transport.py)" = a15351f3878a1a46600b8b22e8985f56f70420ac
           cp -r research/return109f "$RUNNER_TEMP/return109f"
-          cp -r research/return109g "$RUNNER_TEMP/return109g"
-          test "$(git hash-object "$RUNNER_TEMP/return109g/audit_g.py")" = 900ad9755fd6fe40b14ad7d0ea7c31cd9fdfdd0c
-          cp -r research/return109h "$RUNNER_TEMP/return109h"
-          test "$(git hash-object "$RUNNER_TEMP/return109h/audit_h.py")" = 31afb4f799b86a7e1ccaa287be5e5536f90163a7
+          cp -r research/return109i "$RUNNER_TEMP/return109i"
+          test "$(git hash-object "$RUNNER_TEMP/return109i/audit_i.py")" = e6b8d65a28104ab61dc1cb203ff5dfec9954d09f
           F="$RUNNER_TEMP/return109f"
           python3 "$F/transport.py" research/return108w/assemble_closure.py "$F/assembled.py" "$F/plan.json" 2>&1 | tee "$F/transport.log"
           python3 "$F/test_f6r.py" 2>&1 | tee "$F/fixture.log"
@@ -59,29 +57,16 @@ jobs:
         run: |
           set -euo pipefail
           lake build WeilDefect.MasterReturn.LogCarrierBoundedAnalysis 2>&1 | tee return109f-E-rebuild.log
-      - name: G compact signed factor strict named audit
-        id: g
+      - name: I first-crossing strict named audit
         shell: bash
         run: |
           set -euo pipefail
-          python3 "$RUNNER_TEMP/return109g/audit_g.py" "$RUNNER_TEMP/return109g" return109g-evidence 2>&1 | tee return109g-audit.log
-      - name: F re-audit of the 111 stage names
-        if: ${{ !cancelled() && steps.g.outcome != 'skipped' }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 "$RUNNER_TEMP/return109h/audit_h.py" f "$RUNNER_TEMP/return109f/plan.json" return109f-reaudit 2>&1 | tee return109f-reaudit.log
-      - name: H full-kernel strict named audit
-        if: ${{ !cancelled() && steps.g.outcome == 'success' }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 "$RUNNER_TEMP/return109h/audit_h.py" h "$RUNNER_TEMP/return109h" return109h-evidence 2>&1 | tee return109h-audit.log
+          python3 "$RUNNER_TEMP/return109i/audit_i.py" "$RUNNER_TEMP/return109i" return109i-evidence 2>&1 | tee return109i-audit.log
       - name: Preserve verification evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: return109g1-integration
+          name: return109i-first-crossing
           path: |
             ${{ runner.temp }}/return109f/transport.log
             ${{ runner.temp }}/return109f/fixture.log
@@ -91,10 +76,6 @@ jobs:
             return109f-closure.json
             return109f-assembly.log
             return109f-E-rebuild.log
-            return109g-audit.log
-            return109g-evidence/
-            return109f-reaudit.log
-            return109f-reaudit/
-            return109h-audit.log
-            return109h-evidence/
+            return109i-audit.log
+            return109i-evidence/
             lake-manifest.json
