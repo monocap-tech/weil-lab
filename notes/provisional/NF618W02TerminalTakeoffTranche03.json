@@ -1,0 +1,269 @@
+{
+  "schema": "NF618-W02-terminal-takeoff-tranche03-v1",
+  "parent": "e3b681d3f65195860053cf6b08b54e9f20411da3",
+  "scope": "Bounded isolated matrix native recompilation of admitted W02 Batches27–29; no universal dispatch or new admissions.",
+  "accepted": {
+    "run": 46303770492,
+    "source": "831d9b8dca05c63fea7eb247cefb827c9d285806",
+    "custody": "8aa356fa9fc54a87d2f623ebf5a9a6d8d5ae46d0",
+    "custody_job": 141480233972
+  },
+  "failed_predecessor": {
+    "run": 46303009982,
+    "source": "408a969fdeefa653182d816426a0f3cf460ce403",
+    "custody": "b4ae361a72a22e50de51676d51886d016f3f4b64",
+    "classification": "PRE_NATIVE_CHECKPOINT_AUDIT_NAMESPACE_BINDING"
+  },
+  "batches": [
+    {
+      "batch": 27,
+      "accepted": {
+        "run": 46303770492,
+        "source": "831d9b8dca05c63fea7eb247cefb827c9d285806",
+        "custody": "8aa356fa9fc54a87d2f623ebf5a9a6d8d5ae46d0",
+        "artifact": 15327489034,
+        "replay_job": 141474378024,
+        "receipt_path": "custody/run_46303770492-attempt_1/batch27/archive-receipt.json",
+        "receipt_blob": "4f8046804e7bcf8c84838e3f133f0f467ae7807b",
+        "sha256": "a7a192706b6fc959c3ef46ce0645ddc5c0f564e06459fc3acc736167973b3b98",
+        "checkpoint_blob": "6b7ab5ef6e205f567a74569a8414a4e951a6d0e1",
+        "audit_blob": "ca00c72b6cc5fc715407ff335101745f6a70abfa",
+        "manifest_blob": "f9f05a661b249335f5ffd45ced6805923e424318",
+        "summary_blob": "aceeed8caf0f1f6b19abb6510c21802e04564902"
+      },
+      "observed": {
+        "status": "BOUNDED_TRANCHE_NATIVE_PASS",
+        "batch": 27,
+        "tables": 114,
+        "rows": 594,
+        "audit_targets": 1270,
+        "checkpoint_sources": 164,
+        "checkpoint_objects": 1312,
+        "checkpoint_bytes": 61370039,
+        "checkpoint_sha256": "d08bc80d38a8e9836f44c098d3e3e885853251a182a1d51be1e8a07b50b3be6a",
+        "build_resources": {
+          "seconds": 794.236,
+          "peak_process_group_rss_bytes": 8464502784,
+          "min_disk_free_bytes": 66284769280,
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1
+        },
+        "audit_resources": {
+          "seconds": 7.069,
+          "peak_process_group_rss_bytes": 8213618688,
+          "min_disk_free_bytes": 66284224512,
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1
+        },
+        "universal_dispatch": false,
+        "new_admissions": 0,
+        "reuse": {
+          "checkpoints": [
+            {
+              "tranche": 1,
+              "prior_checkpoint": "faea590f579b796792d1dd6647875d8a4fb3be332ddd2f0b5f92030bdb78a764",
+              "verified_objects": 2416,
+              "restored_shared_sources": 131,
+              "restored_shared_objects": 1048
+            },
+            {
+              "tranche": 2,
+              "prior_checkpoint": "a280385bcd0772faa8a5f0dc14583505d2f1b52f06282ecc0947933aae78df62",
+              "verified_objects": 1360,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            }
+          ],
+          "restored_shared_objects": 1048
+        }
+      },
+      "independent_postflight": {
+        "source_hash_mismatches": 0,
+        "missing_oleans": 0,
+        "exact_audit_target_set": 1270,
+        "unapproved_axioms": 0,
+        "checkpoint_uncompressed_bytes": 1190889183,
+        "remote_chunks": 4,
+        "remote_archive_bytes": 61726909,
+        "prior_shared_object_drift_gate": "PASS"
+      }
+    },
+    {
+      "batch": 28,
+      "accepted": {
+        "run": 46303770492,
+        "source": "831d9b8dca05c63fea7eb247cefb827c9d285806",
+        "custody": "8aa356fa9fc54a87d2f623ebf5a9a6d8d5ae46d0",
+        "artifact": 15327028887,
+        "replay_job": 141474378257,
+        "receipt_path": "custody/run_46303770492-attempt_1/batch28/archive-receipt.json",
+        "receipt_blob": "f36262a975c1ae62381a220f0e6962a946b7b1da",
+        "sha256": "3dffa37a3355ebb2140abb4056e834d948349dccbe657580ec0360ff9f0c582a",
+        "checkpoint_blob": "878ca7ba94225abdb043dac5be4d1878ca9389a4",
+        "audit_blob": "c9075e404f8c0995b8379f0ec85b663b8c91f841",
+        "manifest_blob": "aa3cfd9955d861fc833cb677121dba4fffcdcea0",
+        "summary_blob": "6a032b37e4e0b102048c3d72025a56f23c964011"
+      },
+      "observed": {
+        "status": "BOUNDED_TRANCHE_NATIVE_PASS",
+        "batch": 28,
+        "tables": 112,
+        "rows": 579,
+        "audit_targets": 1252,
+        "checkpoint_sources": 161,
+        "checkpoint_objects": 1288,
+        "checkpoint_bytes": 60930170,
+        "checkpoint_sha256": "d235b1e3557cff7ed9c83ac8d0324f0af587b4df0fb4bd62b94cf36dddd9df55",
+        "build_resources": {
+          "seconds": 747.489,
+          "peak_process_group_rss_bytes": 8547708928,
+          "min_disk_free_bytes": 66306187264,
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1
+        },
+        "audit_resources": {
+          "seconds": 7.029,
+          "peak_process_group_rss_bytes": 8287793152,
+          "min_disk_free_bytes": 66305564672,
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1
+        },
+        "universal_dispatch": false,
+        "new_admissions": 0,
+        "reuse": {
+          "checkpoints": [
+            {
+              "tranche": 1,
+              "prior_checkpoint": "faea590f579b796792d1dd6647875d8a4fb3be332ddd2f0b5f92030bdb78a764",
+              "verified_objects": 2416,
+              "restored_shared_sources": 131,
+              "restored_shared_objects": 1048
+            },
+            {
+              "tranche": 2,
+              "prior_checkpoint": "a280385bcd0772faa8a5f0dc14583505d2f1b52f06282ecc0947933aae78df62",
+              "verified_objects": 1360,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            }
+          ],
+          "restored_shared_objects": 1048
+        }
+      },
+      "independent_postflight": {
+        "source_hash_mismatches": 0,
+        "missing_oleans": 0,
+        "exact_audit_target_set": 1252,
+        "unapproved_axioms": 0,
+        "checkpoint_uncompressed_bytes": 1171479847,
+        "remote_chunks": 4,
+        "remote_archive_bytes": 61301138,
+        "prior_shared_object_drift_gate": "PASS"
+      }
+    },
+    {
+      "batch": 29,
+      "accepted": {
+        "run": 46303770492,
+        "source": "831d9b8dca05c63fea7eb247cefb827c9d285806",
+        "custody": "8aa356fa9fc54a87d2f623ebf5a9a6d8d5ae46d0",
+        "artifact": 15327895454,
+        "replay_job": 141474378328,
+        "receipt_path": "custody/run_46303770492-attempt_1/batch29/archive-receipt.json",
+        "receipt_blob": "1adfb2cb2779589a214542171a1b3b56f44131ff",
+        "sha256": "49915c25cf478399b8aada9cf6b0cbc69b31a3746a9211f13206b99d4cbc49e8",
+        "checkpoint_blob": "04e72624067995e73f5691d80729a1ea73f43f74",
+        "audit_blob": "634aa162dd9ae94a2e5fd02a735c0841ec4d2637",
+        "manifest_blob": "08f658412f621af82a9e83806369cc1d68e6d07b",
+        "summary_blob": "bb1f39facbd43189517a3cc7f7ce4f8d920b3d91"
+      },
+      "observed": {
+        "status": "BOUNDED_TRANCHE_NATIVE_PASS",
+        "batch": 29,
+        "tables": 110,
+        "rows": 565,
+        "audit_targets": 1236,
+        "checkpoint_sources": 163,
+        "checkpoint_objects": 1304,
+        "checkpoint_bytes": 61738176,
+        "checkpoint_sha256": "45448452d0e9370be822d456c7e606f73a0a189e9305fd3ad6d46d27efb9c7ed",
+        "build_resources": {
+          "seconds": 716.362,
+          "peak_process_group_rss_bytes": 8529895424,
+          "min_disk_free_bytes": 66293211136,
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1
+        },
+        "audit_resources": {
+          "seconds": 6.035,
+          "peak_process_group_rss_bytes": 8285196288,
+          "min_disk_free_bytes": 66292445184,
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1
+        },
+        "universal_dispatch": false,
+        "new_admissions": 0,
+        "reuse": {
+          "checkpoints": [
+            {
+              "tranche": 1,
+              "prior_checkpoint": "faea590f579b796792d1dd6647875d8a4fb3be332ddd2f0b5f92030bdb78a764",
+              "verified_objects": 2416,
+              "restored_shared_sources": 131,
+              "restored_shared_objects": 1048
+            },
+            {
+              "tranche": 2,
+              "prior_checkpoint": "a280385bcd0772faa8a5f0dc14583505d2f1b52f06282ecc0947933aae78df62",
+              "verified_objects": 1360,
+              "restored_shared_sources": 0,
+              "restored_shared_objects": 0
+            }
+          ],
+          "restored_shared_objects": 1048
+        }
+      },
+      "independent_postflight": {
+        "source_hash_mismatches": 0,
+        "missing_oleans": 0,
+        "exact_audit_target_set": 1236,
+        "unapproved_axioms": 0,
+        "checkpoint_uncompressed_bytes": 1185875487,
+        "remote_chunks": 4,
+        "remote_archive_bytes": 62098153,
+        "prior_shared_object_drift_gate": "PASS"
+      }
+    }
+  ],
+  "standing": {
+    "mathematical_head": "Batch39",
+    "takeoff01": "PASS",
+    "takeoff02": "PASS",
+    "takeoff03": "PASS",
+    "parallel_compilation": "DEMONSTRATED",
+    "batch26_consumer_object_authentication": "PASS",
+    "universal_assembly": "AUTHORIZED",
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "new_admissions": 0
+  },
+  "limitations": [
+    "New Batch27–29 checkpoint objects require consumer-side extraction/hash verification before reuse.",
+    "Batch26 checkpoint objects were authenticated but none were needed in these three import closures.",
+    "Remote archive chunk byte replay was executed by custody job; independent postflight compared remote receipts and artifact digests, not a second byte extraction.",
+    "Full unified importability and universal dispatch remain pending."
+  ],
+  "next": "Bounded Takeoff04 Batches30–34, at most three isolated concurrent runners; preserve strict evidence and serial custody."
+}
