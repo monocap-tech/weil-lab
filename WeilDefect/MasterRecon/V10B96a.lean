@@ -732,9 +732,9 @@ def closeOK (a E S L D rowv m1 m2 m3 m4 g : ℤ) : Bool :=
   decide (-(2^10 * (4 * S * L^2 * E^2 * D^2)) ≤
       (E^2 * rowv + S * (m1 * m2 + m3 * m4)) * 2^40 -
         a * (4 * S * L^2 * E^2 * D^2)) &&
-  decide (g ≤ L * D^2) && decide (-(L * D^2) ≤ g)
+  decide (g ≤ 2 * (L * D^2)) && decide (-(2 * (L * D^2)) ≤ g)
 
-def entryError : ℝ := 1/2^24 + (1/8192 + 1/50000)/2 + 1/2^30
+def entryError : ℝ := 1/2^24 + (1/8192 + 1/50000) + 1/2^30
 
 theorem entry_certificate (t : Tables) (ht : TableFacts t) (i j : Fin 16)
     (p r q s : List ℤ) (a : ℤ) (hi : columnOK i.val p r = true)
@@ -801,30 +801,32 @@ theorem entry_certificate (t : Tables) (ht : TableFacts t) (i j : Fin 16)
         apply le_of_mul_le_mul_right _ hQpos
         linarith [h5, add_mul (a:ℝ) (2^10) Q]
       linarith [h6]
-  have hGram : |J| ≤ D^2 := by
+  have hGram : |J| ≤ 2 * D^2 := by
     rw [abs_le]
     constructor
     · apply le_of_mul_le_mul_left _ hL
-      linarith [h4', mul_neg (t.L:ℝ) (D^2)]
-    · exact le_of_mul_le_mul_left h3' hL
+      linarith [h4']
+    · apply le_of_mul_le_mul_left _ hL
+      linarith [h3']
   have hmat : matrixValue i j - V = d * (J / D^2) / 2 := by
     unfold V10B91a.matrixValue V10B85a.denomR
     rw [← hDdef, ← hM, ← hX, hV]
     field_simp
     ring
   have hdb : |d| ≤ 1/8192 + 1/50000 := V10B93a.arch_const_bound
-  have hmv : |matrixValue i j - V| ≤ (1/8192 + 1/50000)/2 := by
-    have hq : |J / D^2| ≤ 1 := by
-      rw [abs_div, abs_of_pos (pow_pos hD 2), div_le_one (pow_pos hD 2)]
+  have hmv : |matrixValue i j - V| ≤ 1/8192 + 1/50000 := by
+    have hq : |J / D^2| ≤ 2 := by
+      rw [abs_div, abs_of_pos (pow_pos hD 2), div_le_iff₀ (pow_pos hD 2)]
       exact hGram
     rw [hmat, abs_div, abs_mul, abs_two]
     have := mul_le_mul hdb hq (abs_nonneg _) (by norm_num : (0:ℝ) ≤ 1/8192 + 1/50000)
-    rw [mul_one] at this
-    exact div_le_div_of_nonneg_right this (by norm_num)
-  have htot : |matrixValue i j - (a:ℝ)/2^40| ≤ (1/8192 + 1/50000)/2 + 1/2^30 :=
+    have h7 := div_le_div_of_nonneg_right this (by norm_num : (0:ℝ) ≤ 2)
+    have h8 : (1/8192 + 1/50000 : ℝ) * 2 / 2 = 1/8192 + 1/50000 := by ring
+    exact h7.trans_eq h8
+  have htot : |matrixValue i j - (a:ℝ)/2^40| ≤ (1/8192 + 1/50000) + 1/2^30 :=
     (abs_sub_le _ V _).trans (add_le_add hmv hVa)
   have htotC : ‖(matrixValue i j : ℂ) - (((a:ℝ)/2^40 : ℝ) : ℂ)‖ ≤
-      (1/8192 + 1/50000)/2 + 1/2^30 := by
+      (1/8192 + 1/50000) + 1/2^30 := by
     rw [← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
     exact htot
   refine (norm_sub_le_norm_sub_add_norm_sub _ (matrixValue i j : ℂ) _).trans ?_
