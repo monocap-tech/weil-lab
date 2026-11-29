@@ -1,0 +1,75 @@
+{
+  "schema": "NF618-W02-terminal-takeoff-tranche01-v1",
+  "scope": "Native rebuild of already admitted Batch25 and shared guard dependencies; compiled checkpoint candidate, not new table admission or universal theorem.",
+  "parent": "f22258447337b3915bad211c4dc1c770d095de1d",
+  "pfa_blob": "799d4163369b0038a6aff5e61f2ae2f95e9fe425",
+  "accepted": {
+    "run": 46290038369,
+    "source": "cda53a4535b5d72a10d93f520ef44be5908b3462",
+    "custody": "5ddce003dbf5712d073fe465b691c31dbf7a4af4",
+    "artifact": 15323090630,
+    "sha256": "0834681ac144ad57092796718ebfe6720fe08c792fa17538d7541ddcc71c45f7",
+    "replay_job": 141431334843,
+    "custody_job": 141439096727,
+    "receipt_path": "custody/run_46290038369-attempt_1/archive-receipt.json",
+    "receipt_blob": "98ac5a7de0bf538162902259367dac1da8e16e26",
+    "checkpoint_blob": "b9a3a98c604512b080328671998b3e964b0af057",
+    "audit_blob": "2c9af526c7d272890dfbe48a25eca44acf198ccd",
+    "manifest_blob": "3d464201e7ecf07c2ca08b71950ae94b6485dab0",
+    "summary_blob": "3e8175a100eaac35b0c481c2a0e38ac123b24a1b"
+  },
+  "observed": {
+    "status": "BOUNDED_TRANCHE_NATIVE_PASS",
+    "batch": 25,
+    "tables": 120,
+    "rows": 554,
+    "audit_targets": 1260,
+    "checkpoint_sources": 302,
+    "checkpoint_objects": 2416,
+    "checkpoint_bytes": 103372879,
+    "checkpoint_sha256": "faea590f579b796792d1dd6647875d8a4fb3be332ddd2f0b5f92030bdb78a764",
+    "build_resources": {
+      "seconds": 1243.949,
+      "peak_process_group_rss_bytes": 8521584640,
+      "min_disk_free_bytes": 66408017920,
+      "cpu_affinity": [
+        0
+      ],
+      "lean_num_threads": 1
+    },
+    "audit_resources": {
+      "seconds": 6.035,
+      "peak_process_group_rss_bytes": 8278953984,
+      "min_disk_free_bytes": 66407792640,
+      "cpu_affinity": [
+        0
+      ],
+      "lean_num_threads": 1
+    },
+    "universal_dispatch": false,
+    "new_admissions": 0
+  },
+  "independent_postflight": {
+    "source_hash_mismatches": 0,
+    "missing_oleans": 0,
+    "exact_audit_target_set": 1260,
+    "unapproved_axioms": 0,
+    "checkpoint_uncompressed_bytes": 2149190474,
+    "remote_chunks": 7,
+    "remote_archive_bytes": 103482385
+  },
+  "limitations": [
+    "Compiled checkpoint archive authenticated by producer and durable remote chunk replay; individual object extraction/hash and native cache reuse must be verified by the next consumer.",
+    "Full combined receiver or universal dispatch not compiled; no inference of union resource feasibility from this tranche."
+  ],
+  "standing": {
+    "mathematical_head": "Batch39",
+    "takeoff01": "PASS",
+    "checkpoint": "AVAILABLE_CONDITIONAL_NATIVE_REBIND",
+    "universal_assembly": "AUTHORIZED",
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "new_admissions": 0
+  },
+  "next": "Bounded tranche02: restore and verify tranche01 checkpoint against exact live base/source graph, revalidate shared guard dependencies, compile next admitted W02 batch under measured resource bounds and strict audit, preserve incremental compiled objects with durable chunked custody."
+}
