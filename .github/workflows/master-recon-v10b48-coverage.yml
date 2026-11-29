@@ -1,4 +1,4 @@
-name: MASTER-RECON V10B94a prime part vanishes repair 1
+name: MASTER-RECON kernel cost trial
 on:
   push:
     branches: [master-recon-v10b20-staging]
@@ -20,62 +20,20 @@ jobs:
         run: |
           curl --retry 3 --retry-delay 2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Resolve dependencies
-        run: lake update
-      - name: Fetch mathlib cache
-        run: lake exe cache get
-      - name: Compile and audit staged chain
+      - name: Kernel cost trial
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p recon-v10b48-evidence
           git rev-parse HEAD | tee recon-v10b48-evidence/head.txt
-          sha256sum WeilDefect/MasterRecon/V10B{94a,8d,78a,93a,81a,92a,16c,16a,15b,13b,12a,13a,17Defs,91a,90a,89a,88a,87a,33a,37b,45a,47c,47a,86a,27a,26c,26a,25b,24b,24a,85a,84a,83a,82a,81a,80a,79a,78a,77a,77b,77c,76a,76b,75a,75b,74a,74b,69a,15a,8f,8e,8d}.lean WeilDefect/MasterRecon/V08{H,I}.lean Zeta23/Defs.lean Zeta23/GammaFacts.lean Zeta23/GammaFacts/{Series,Mu,StirlingVert}.lean Zeta23/Analytic/Stirling.lean Zeta23/LICENSE lean-toolchain lakefile.toml lake-manifest.json | tee recon-v10b48-evidence/source.sha256
-          cat lake-manifest.json | tee recon-v10b48-evidence/lake-manifest.json
-          lake env lean --version | tee recon-v10b48-evidence/lean-version.txt
-          audit() {
-            local mod="$1"
-            file="WeilDefect/MasterRecon/${mod}.lean"
-            lake build "WeilDefect.MasterRecon.${mod}" 2>&1 | tee "recon-v10b48-evidence/${mod}-build.log" || return 1
-            lake env lean "$file" 2>&1 | tee "recon-v10b48-evidence/${mod}-lean.log" || return 1
-            python3 - "$mod" <<'PY' || return 1
-          import re
-          import sys
-          from pathlib import Path
-          mod = sys.argv[1]
-          src = Path(f"WeilDefect/MasterRecon/{mod}.lean").read_text()
-          log = Path(f"recon-v10b48-evidence/{mod}-lean.log").read_text()
-          expected = re.findall(r"^#print axioms (\S+)", src, re.M)
-          declared = re.findall(r"^theorem (\w+)", src, re.M)
-          assert expected and len(expected) == len(set(expected))
-          assert set(expected) == {f"WeilDefect.MasterRecon.{mod}.{name}" for name in declared}
-          allowed = {"propext", "Classical.choice", "Quot.sound"}
-          for name in expected:
-              m = re.search(re.escape("'" + name + "' depends on axioms: [") + r"([^\]]*)\]", log)
-              if m is None:
-                  assert "'" + name + "' does not depend on any axioms" in log, name
-              else:
-                  assert {v.strip() for v in m.group(1).split(",") if v.strip()} <= allowed, name
-          print(f"{mod}: strict axiom audit PASS ({len(expected)} declarations)")
-          Path(f"recon-v10b48-evidence/{mod}-audit.txt").write_text(f"{mod}: PASS {len(expected)}\n")
-          PY
-          }
+          lean --version | tee recon-v10b48-evidence/lean-version.txt
+          cd verification/master_recon/trial-kernel-cost
+          sha256sum Trial?.lean
           failed=0
-          declare -A pass
-          gate() {
-            local mod="$1"; shift
-            local dep
-            for dep in "$@"; do
-              if [[ "${pass[$dep]:-0}" != 1 ]]; then
-                echo "$mod: BLOCKED by $dep" | tee "recon-v10b48-evidence/$mod-blocked.txt"
-                pass[$mod]=0
-                failed=1
-                return 0
-              fi
-            done
-            if audit "$mod"; then pass[$mod]=1; else pass[$mod]=0; failed=1; fi
-          }
-          gate V10B94a
+          for f in A B C; do
+            echo "== Trial$f"
+            /usr/bin/time -f "Trial$f seconds=%e maxrss_kb=%M" timeout 900 lean "Trial$f.lean" 2>&1 | tee "../../../recon-v10b48-evidence/Trial$f.log" || { echo "Trial$f FAILED status=$?"; failed=1; }
+          done
           exit "$failed"
       - name: Upload compiler and audit evidence
         if: always()
