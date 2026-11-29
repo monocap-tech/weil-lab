@@ -45,7 +45,7 @@ theorem bsum_bounds (d k : ℕ) (hk : 0 < k) :
     simpa [bsum] using h
   | succ d ih =>
     have h1 := ih k hk
-    have h2 := ih (k + 2^d) (by omega)
+    have h2 := ih (k + 2^d) (Nat.add_pos_left hk _)
     have hs : ∑ i ∈ range (2^(d+1)), (((k+i : ℕ)):ℝ)⁻¹ =
         (∑ i ∈ range (2^d), (((k+i : ℕ)):ℝ)⁻¹) +
           ∑ i ∈ range (2^d), (((k + 2^d + i : ℕ)):ℝ)⁻¹ := by
