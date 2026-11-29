@@ -1,0 +1,25 @@
+{
+  "schema": "NF618-W02-terminal-assembly01-execution-plan-v1",
+  "parent": "4953173f25964cb5c278efc02ed4b0cbd2ddd869",
+  "scope": "Bounded W02 union: authenticate all 15 W02 checkpoints and exact dispatch archive, restore W02 compiled objects in one pinned workspace, native import of 15 existing audit modules and strict sample audit. No historical union, dispatch elaboration or downstream integration.",
+  "authority": "Existing scoped universal release and bounded PFA policy",
+  "resource_bounds": {
+    "native_threads": 1,
+    "minimum_initial_disk_GiB": 40,
+    "disk_floor_GiB": 12,
+    "memory_floor_MiB": 1536,
+    "import_timeout_seconds": 1200
+  },
+  "expected": {
+    "batches": 15,
+    "tables": 1738,
+    "dispatch_files": 247,
+    "dispatch_audit_targets": 981,
+    "sample_audit_targets": 15
+  },
+  "holds": {
+    "downstream_integration": true,
+    "global_promotion": true
+  },
+  "execution_status": "PREPARED_NOT_EXECUTED"
+}
