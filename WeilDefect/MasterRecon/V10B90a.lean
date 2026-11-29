@@ -123,6 +123,8 @@ theorem integrand_integrable (i j : Fin 16) :
   have hA : |denomR⁻¹ * loadFrozen i x| ≤
       ‖(V10B78a.load i : ℝ → ℂ) x‖ + 4 / 2^28 := by linarith
   rw [Real.norm_eq_abs, abs_mul]
+  change |denomR⁻¹ * loadFrozen i x| * |denomR⁻¹ * trialRe j x| ≤
+    (‖(V10B78a.load i : ℝ → ℂ) x‖ + 4 / 2^28) * 6
   exact mul_le_mul hA (scaled_trial_abs j x hx) (abs_nonneg _) (by positivity)
 
 theorem entry_difference (i j : Fin 16) :
@@ -138,7 +140,10 @@ theorem entry_difference (i j : Fin 16) :
   have h1 : Integrable (fun x => inner ℂ ((V10B78a.load i : ℝ → ℂ) x)
       ((J (dividedTrial j) : ℝ → ℂ) x)) (supportMeasure (1/4)) :=
     L2.integrable_inner (V10B78a.load i) (J (dividedTrial j))
-  rw [V10B78a.trial_entry_pair, L2.inner_def, hc, ← integral_sub h1 hI.ofReal]
+  have h2 : Integrable (fun x =>
+      (((denomR⁻¹ * loadFrozen i x) * (denomR⁻¹ * trialRe j x) : ℝ) : ℂ))
+      (supportMeasure (1/4)) := hI.ofReal
+  rw [V10B78a.trial_entry_pair, L2.inner_def, hc, ← integral_sub h1 h2]
   have hb : ∀ᵐ x ∂supportMeasure (1/4),
       ‖inner ℂ ((V10B78a.load i : ℝ → ℂ) x) ((J (dividedTrial j) : ℝ → ℂ) x) -
         (((denomR⁻¹ * loadFrozen i x) * (denomR⁻¹ * trialRe j x) : ℝ) : ℂ)‖ ≤
