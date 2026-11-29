@@ -1,0 +1,50 @@
+{
+  "status": "BOUNDED_TRANCHE_NATIVE_PASS",
+  "batch": 28,
+  "tables": 112,
+  "rows": 579,
+  "audit_targets": 1252,
+  "checkpoint_sources": 161,
+  "checkpoint_objects": 1288,
+  "checkpoint_bytes": 60930170,
+  "checkpoint_sha256": "d235b1e3557cff7ed9c83ac8d0324f0af587b4df0fb4bd62b94cf36dddd9df55",
+  "build_resources": {
+    "seconds": 747.489,
+    "peak_process_group_rss_bytes": 8547708928,
+    "min_disk_free_bytes": 66306187264,
+    "cpu_affinity": [
+      0
+    ],
+    "lean_num_threads": 1
+  },
+  "audit_resources": {
+    "seconds": 7.029,
+    "peak_process_group_rss_bytes": 8287793152,
+    "min_disk_free_bytes": 66305564672,
+    "cpu_affinity": [
+      0
+    ],
+    "lean_num_threads": 1
+  },
+  "universal_dispatch": false,
+  "new_admissions": 0,
+  "reuse": {
+    "checkpoints": [
+      {
+        "tranche": 1,
+        "prior_checkpoint": "faea590f579b796792d1dd6647875d8a4fb3be332ddd2f0b5f92030bdb78a764",
+        "verified_objects": 2416,
+        "restored_shared_sources": 131,
+        "restored_shared_objects": 1048
+      },
+      {
+        "tranche": 2,
+        "prior_checkpoint": "a280385bcd0772faa8a5f0dc14583505d2f1b52f06282ecc0947933aae78df62",
+        "verified_objects": 1360,
+        "restored_shared_sources": 0,
+        "restored_shared_objects": 0
+      }
+    ],
+    "restored_shared_objects": 1048
+  }
+}
