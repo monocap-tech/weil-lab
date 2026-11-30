@@ -1,0 +1,83 @@
+{
+  "schema": "nf618-takeoff02-import-repair-independent-postflight-v1",
+  "standing": "PASS_INDEPENDENT_IMPORT_REPAIR_PFA_POSTFLIGHT_EVIDENCE",
+  "parent": "52d8c077147d7d8a8727e69fbd4a63f531c3de9f",
+  "activation": "942b3c460213e56db2814d5b039be174a7439338",
+  "run": 46479371884,
+  "replay_job": 142062216176,
+  "custody_job": 142066992245,
+  "artifact": {
+    "id": 15406394909,
+    "bytes": 1069816,
+    "sha256": "ac5ddf5232c6183c114f03c9c0da17182c5f86496d9bf5908fc05499957ef1b0"
+  },
+  "pins": {
+    "compiler": "018cb5dcb65ddfb5df6a0c138e1dfa7f069decd5",
+    "fixture": "c76f6317e0baa0c0aa04a2390195bf26dbf635a7",
+    "workflow": "62984abc248678bb327b26d5e2547940d7321d5f",
+    "repair_record": "1f0f53e76433483902639c1b91ed950317561fd8",
+    "summary": "40970f68edf7bb44ac6ff4ea1d4309548b25498e",
+    "native_summary": "39c840a70944e3128c5c799cb060f2d00d78e29a",
+    "metadata": "8e5c46bb1f8673d92bd822f5ef3f1a1ebdfa238e",
+    "isolated_preflight": "916fb04718c64688c427db26cebdb09a86f5fa53",
+    "negative_log": "af9c753dbe207e0a1a4645e798f9e9bb7dd0e818",
+    "fixture_a_log": "a511d4a83a8959c035a17f151d249c2f7d8e1f41",
+    "fixture_b_log": "a11a02e96947c47a9e2f29562788ce09a3990ec6",
+    "isolated_log": "6e87b1ea5b73df1b1e7229dd37ac225b72f6c643",
+    "fixture_a_source": "0af3660477a7ace3fdd3f6f99504bd48eb58b9e3",
+    "fixture_b_source": "429838cd32ea2dfd68f8fdd9ee6dfa56e60686e9",
+    "probe": "6734e9bb506e75e633980b112f940e5df0cae2a2",
+    "plan": "05e1389ed2dc28fe254ace314ef1b61fd361cad3",
+    "source": "a85cc24fa1ddb194bd51faa4e4b179f4d7554ec5",
+    "objects": "c587f500deb00d67b47f6e14569c61467e962a52",
+    "audit": "8aa071080fa56fc2a4ae4ecc82377d01cf0c0a5e"
+  },
+  "checks": {
+    "both_jobs_success": true,
+    "exact_test_inventory": 20,
+    "source_rows": 841,
+    "predecessors": 764,
+    "selected_order": 77,
+    "predecessor_closure": true,
+    "disjoint": true,
+    "probe_roots_independently_derived": 19,
+    "audit_names": 306,
+    "allowed_axioms": true,
+    "negative_reproduction_exact_missing_predecessor": true,
+    "negative_exit": 1,
+    "positive_fixture_a_exit": 0,
+    "positive_fixture_b_exit": 0,
+    "fixture_a_imports_actual_predecessor": true,
+    "fixture_b_imports_fixture_a_and_actual_predecessor": true,
+    "reported_candidate_only_export_and_immutable_predecessors": true,
+    "reported_duplicate_collision_rejected": true,
+    "remote_digest_verified_in_native_custody_job": true
+  },
+  "measurements": {
+    "negative_seconds": 1.1,
+    "fixture_a_seconds": 5.52,
+    "fixture_b_seconds": 5.46,
+    "isolated_probe_seconds": 5.34,
+    "fixture_a_max_rss_kib": 6870076,
+    "fixture_b_max_rss_kib": 6868468
+  },
+  "limitations": [
+    "Independent reconciliation of receipts, source graph and native logs, not independent rerun or full ZIP extraction in this pass.",
+    "Fixture sources import the exact actual predecessor but are not the real selected mathematical modules; resource adequacy remains unproved.",
+    "Prior production driver hardcodes old compiler blob. It must be repinned and gate binding verified against this postflight before separate retry release."
+  ],
+  "control": {
+    "mathematical_head": "Batch39",
+    "uncovered_residual": 4248,
+    "selected": 77,
+    "conditional_remaining": 4171,
+    "selected_compilation": 0,
+    "new_admissions": 0,
+    "takeoff_eligible": false,
+    "prior_release_reuse": false,
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "global_merge": "HELD"
+  },
+  "next": "TAKEOFF_02_IMPORT_REPAIR_DRIVER_REPIN_AND_SCOPED_RETRY_RELEASE"
+}
