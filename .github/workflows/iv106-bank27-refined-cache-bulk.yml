@@ -1,0 +1,121 @@
+name: IV106 Bank 27 refined cache bounded bulk regeneration
+
+on:
+  push:
+    branches:
+      - formalization/iv106-w02-primitive-pole-audit
+    paths:
+      - .github/workflows/iv106-bank27-refined-cache-bulk.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iv106-bank27-formalization
+  cancel-in-progress: false
+
+jobs:
+  refined-cache-bulk:
+    if: github.ref == 'refs/heads/formalization/iv106-w02-primitive-pole-audit'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      BANK: verification/iv106/regroup_001/w02_primitive_pole_audit/bank_27
+      BRANCH: formalization/iv106-w02-primitive-pole-audit
+      BASE: 1e2abf323a936c4e6a948349e37952bb10de2ecd
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-primitive-pole-audit
+          fetch-depth: 0
+      - name: Authenticate dormant adapter and frozen refined inputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/$BRANCH"
+          git merge-base --is-ancestor "$BASE" HEAD
+          test "$(git hash-object "$BANK/refined_cache_regen.py")" = e7f93fd34ed0e238dc7dd42cc5a57e4397a86129
+          test "$(git hash-object .github/workflows/iv106-bank27-bulk-coarse.yml)" = 882b64df2db4146948432ddafa8b3f8ebcb9f84c
+          python3 -c 'import json,sys; s=json.load(open(sys.argv[1])); assert s["status"]=="PASS_COMPLETE_COARSE" and s["cumulative_coarse"]==4097 and s["remaining_coarse"]==0 and s["remaining_refined"]==4097 and s["no_proposition_promotion"] is True' "$BANK/core_vector_bulk_cursor.json"
+          sudo install -d -o "$(id -u)" -g "$(id -g)" /mnt/data/bank27 /mnt/data/bank17_inputs
+          restore_blob() {
+            local sha="$1" dest="$2"
+            if git cat-file -e "$sha^{blob}" 2>/dev/null; then
+              git cat-file blob "$sha" > "$dest"
+            else
+              gh api "repos/$GITHUB_REPOSITORY/git/blobs/$sha" --jq .content | base64 -d > "$dest"
+            fi
+            test "$(git hash-object "$dest")" = "$sha"
+          }
+          restore_blob 0f03d1d21a2def4c987c981a27f479876015bc40 /mnt/data/bank27/IV106_Bank24_refined_M32.b64.txt
+          restore_blob effe9a7df9ea4ba09226494231a8a0dfc29b2227 /mnt/data/bank17_inputs/IV106_Bank15_refined_witness_transfer.txt
+          test "$(git hash-object .github/workflows/iv106-bank27-refined-cache-pilot.yml)" = 3972ad27000e426b2f4f99a185048f3f27df214b
+          test "$(git hash-object "$BANK/refined_cache_custody/clip_0.zip")" = 081c977d467b9f9200487bb3b7d0f5591e26cf97
+          test "$(git hash-object "$BANK/refined_cache_custody/pilot_receipt.json")" = 6d83b5f550d3e547eee0d547bf5cae06d4c32f99
+          python3 -m py_compile "$BANK/refined_cache_regen.py"
+          python3 "$BANK/refined_cache_regen.py" plan
+          git diff --exit-code
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+      - name: Regenerate and persist only remaining 14 refined FFT cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIR="$BANK/refined_cache_custody"
+          TOOL="$BANK/refined_cache_regen.py"
+          test ! -e "$DIR/recovery_manifest.json"
+          python3 -u "$TOOL" pilot > "$RUNNER_TEMP/pilot-recheck.json"
+          cmp "$DIR/pilot_receipt.json" "$RUNNER_TEMP/pilot-recheck.json"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          clips=(-21254 -6705 14576 -10627 10654 -13410 7871 -15568 5713 -18823 2458 -20114 1167 27)
+          test "${#clips[@]}" -eq 14
+          for i in $(seq 1 14); do
+            clip="${clips[$((i-1))]}"
+            receipt="$DIR/case_$i.json"
+            archive="$DIR/clip_$clip.zip"
+            tmp="$RUNNER_TEMP/refined-case-$i.json"
+            git fetch origin "$BRANCH"
+            test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+            python3 -u "$TOOL" one "$i" > "$tmp"
+            python3 - "$tmp" "$archive" "$i" "$clip" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          r=json.load(open(sys.argv[1]))
+          p=Path(sys.argv[2])
+          assert r["status"]=="PASS_REFINED_CACHE_CASE" and r["index"]==int(sys.argv[3]) and r["core_fibers_executed"]==0
+          a=r["record"]
+          assert a["clip"]==int(sys.argv[4]) and a["file"]==p.name and a["bytes"]==p.stat().st_size
+          assert len(a["arrays"])==3 and all(x["bytes"]==10485760 for x in a["arrays"])
+          assert a["sha256"]==hashlib.sha256(p.read_bytes()).hexdigest()
+          PY
+            if test -f "$receipt"; then cmp "$receipt" "$tmp"; else cp "$tmp" "$receipt"; fi
+            git add -- "$archive" "$receipt"
+            git fetch origin "$BRANCH"
+            test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+            if ! git diff --cached --quiet; then
+              git commit -m "IV106 Bank27 persist refined cache case $i clip $clip [custody only]"
+              git push origin "HEAD:$BRANCH"
+            fi
+            git fetch origin "$BRANCH"
+            test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+            for p in "$archive" "$receipt"; do
+              test "$(git hash-object "$p")" = "$(git rev-parse "FETCH_HEAD:$p")"
+            done
+            python3 -u "$TOOL" one "$i" > "$RUNNER_TEMP/refined-recheck-$i.json"
+            cmp "$receipt" "$RUNNER_TEMP/refined-recheck-$i.json"
+            echo "PASS_DURABLE_REFINED_CASE_INDEX=$i CLIP=$clip"
+          done
+          test "$(find "$DIR" -maxdepth 1 -name 'clip_*.zip' | wc -l)" -eq 15
+          test "$(find "$DIR" -maxdepth 1 -name 'case_*.json' | wc -l)" -eq 14
+          test ! -e "$DIR/recovery_manifest.json"
+          test "$(git hash-object "$BANK/core_vector_bulk_cursor.json")" = 132077f68927dbd995e842f69bc3a692cfa80e62
+          echo 'PASS_REFINED_15_CASES_DURABLE'
+          echo 'HOLD_REFINED_CACHE_MANIFEST_SEAL'
+          echo 'HOLD_REFINED_CORE_EXECUTION'
+          echo 'NO_PROPOSITION_PROMOTION'
+          git rev-parse HEAD
