@@ -1,0 +1,20 @@
+import WeilDefect.Generated.NF703Attachment.Receiver
+#print axioms WeilDefect.nf703AttachmentPair00Sound
+#print axioms WeilDefect.nf703AttachmentPair01Sound
+#print axioms WeilDefect.nf703AttachmentPair02Sound
+#print axioms WeilDefect.nf703AttachmentPair03Sound
+#print axioms WeilDefect.nf703AttachmentPair04Sound
+#print axioms WeilDefect.nf703AttachmentPair05Sound
+#print axioms WeilDefect.nf703AttachmentPair06Sound
+#print axioms WeilDefect.nf703AttachmentPair07Sound
+#print axioms WeilDefect.nf703AttachmentPair08Sound
+#print axioms WeilDefect.nf703AttachmentPair09Sound
+#print axioms WeilDefect.nf703AttachmentPair10Sound
+#print axioms WeilDefect.nf703AttachmentPair11Sound
+#print axioms WeilDefect.nf703AttachmentPair12Sound
+#print axioms WeilDefect.nf703AttachmentPair13Sound
+#print axioms WeilDefect.nf703AttachmentPair14Sound
+#print axioms WeilDefect.nf703AttachmentPair15Sound
+#print axioms WeilDefect.nf703AttachmentPair16Sound
+#print axioms WeilDefect.nf703AttachmentPair17Sound
+#print axioms WeilDefect.nf703AttachmentSound
