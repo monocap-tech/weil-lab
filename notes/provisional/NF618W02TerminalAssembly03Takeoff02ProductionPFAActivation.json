@@ -1,0 +1,32 @@
+{
+  "schema": "nf618-takeoff02-production-pfa-activation-v1",
+  "parent": "a81a6851a36fda1ef8c5c23297c40a342a83d239",
+  "standing": "DISPATCH_AUTHORIZED_PFA_ONLY",
+  "pins": {
+    "baseline_workflow": "df4a534ebba9d214da548943860a5e92e573626a",
+    "compiler": "432b6baa61259b399680d2f34fdf2247a6d191fa",
+    "test_runner": "0b3fb139e109a3f3fa3bef3a0d53445ac5b279e2",
+    "workflow": "f040b4095b42383508172fb3c56f8d2e1d6ebd91"
+  },
+  "scope": "Repeat accepted native predecessor reconstruction, exercise frozen production prepare and checkpoint fixtures, isolated two-module nonproduction Lean fixture and negative guards. Do not compile any selected module; no production release.",
+  "resource_policy": {
+    "replay_job_minutes": 185,
+    "new_step_minutes": 35,
+    "native_fixture_per_module_seconds": 120,
+    "checkpoint_fixture_seconds": 120,
+    "synthetic_timeout_seconds": 1
+  },
+  "control": {
+    "mathematical_head": "Batch39",
+    "uncovered_residual": 4248,
+    "selected": 77,
+    "conditional_remaining": 4171,
+    "new_admissions": 0,
+    "selected_compilation": 0,
+    "takeoff_eligible": false,
+    "universal_dispatch": false,
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD"
+  },
+  "next": "Inspect native run and independently verify remote receipt; production workflow and custody transport still require freeze."
+}
