@@ -1,0 +1,75 @@
+name: IV106 Bank 27 authenticated cache recovery
+on:
+  push:
+    branches:
+      - custody/iv106-bank27-actions-cache-recovery
+    paths:
+      - '.github/workflows/iv106-bank27-cache-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: iv106-bank27-cache-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/custody/iv106-bank27-actions-cache-recovery'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      BANK: verification/iv106/regroup_001/w02_primitive_pole_audit/bank_27
+      BASE: 51d382a8dfc25def2c27f76248d754f5fb361e06
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Authenticate frozen source and reconstruct exact witness paths
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$BASE" HEAD
+          test "$(git rev-parse "$BASE:$BANK/core_chunk_summary.json")" = 184d7b8dcf7e0f5b0ecb3b2ec784bf6ff80b14fb
+          sudo install -d -o "$(id -u)" -g "$(id -g)" /mnt/data/bank27 /mnt/data/bank17_inputs
+          restore_blob() {
+            local sha="$1" dest="$2"
+            if git cat-file -e "$sha^{blob}" 2>/dev/null; then
+              git cat-file blob "$sha" > "$dest"
+            else
+              gh api "repos/$GITHUB_REPOSITORY/git/blobs/$sha" --jq .content | base64 -d > "$dest"
+            fi
+            test "$(git hash-object "$dest")" = "$sha"
+          }
+          restore_blob 297fba324d16560980e7224249d94868313afba3 /mnt/data/bank27/IV106_Bank24_coarse_M32.b64.txt
+          restore_blob 970de7940eeead9abbcedbd97dce632495f782d9 /mnt/data/bank17_inputs/IV106_Bank15_coarse_witness_transfer.txt
+          python3 --version
+          python3 -m py_compile "$BANK/actions_cache_recover.py"
+      - name: Regenerate and authenticate all historical packed arrays
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -u "$BANK/actions_cache_recover.py" recover
+          python3 -u "$BANK/actions_cache_recover.py" verify
+          git diff --exit-code
+      - name: Persist actual binaries in isolated Git custody branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/custody/iv106-bank27-actions-cache-recovery
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$BANK/coarse_cache_custody"
+          if ! git diff --cached --quiet; then
+            git commit -m 'IV106 Bank27 recover and authenticate 45 historical packed arrays [custody only]'
+            git push origin "HEAD:$GITHUB_REF"
+          fi
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          for path in "$BANK/coarse_cache_custody/"*; do
+            test "$(git hash-object "$path")" = "$(git rev-parse "FETCH_HEAD:$path")"
+          done
+          python3 -u "$BANK/actions_cache_recover.py" verify
+          echo "PASS_GITHUB_BINARY_CUSTODY; HOLD_METADATA_REPIN; HOLD_TAKEOFF"
+          git rev-parse HEAD
