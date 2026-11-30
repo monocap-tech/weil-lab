@@ -595,20 +595,24 @@
         "artifact_sha256": "a91352fbbfe9569c5963a7ccd77609d133928674a598b76433878d3c92c94d71"
       },
       {
-        "ref": "1728b5afadf2e81f59a719966f892202f9d525d6",
+        "ref": "58ccd06e4cf7e76a5f521679f643a64f8e7ad199",
         "dir": "closed_01",
         "manifest_blob": "f7dd1bdc4d38b3325c7404828fe34400d1a09099",
-        "native_status": "UNCONFIRMED"
+        "native_status": "PASS",
+        "run_id": 46462326334,
+        "artifact_sha256": "45afab5866e67a12e6f09a95ddd8e45d1548cecdb7453c217e44d3d996ba59fc"
       },
       {
-        "ref": "066eee3ec50e08f413884102bedf31637a40fd9d",
+        "ref": "6cee444d20737dc07caa3091b8c262a36883f928",
         "dir": "prime_continuity_01",
         "manifest_blob": "5bb475356054eb8f3bd958ace5962aa867b48322",
-        "native_status": "UNCONFIRMED"
+        "native_status": "PASS",
+        "run_id": 46463259238,
+        "artifact_sha256": "add72251f90277626e470281ef7507c8d42b194a005996426c6217466c27d039"
       }
     ],
     "added_source": "53d7fe38f0939119e10e708d45ff56279c7326de",
     "scope": "unconditional sharp prime on supported log carrier; literal diagonal comparison on closed cell kernel; full-domain variational estimate remains explicit; no physical residual identification presumed",
-    "dispatch": "HOLD until parent audits admitted; re-pin any repaired modules"
+    "dispatch": "HOLD literal 02 only; all other immediate predecessors native PASS"
   }
 }
