@@ -1,0 +1,25 @@
+{
+  "downstream_integration": "HELD",
+  "error": "stage timeout",
+  "global_promotion": "HELD",
+  "mathematical_head": "Batch39",
+  "new_admissions": 0,
+  "selected_compilation": 0,
+  "standing": "BLOCKED_PRODUCTION_PFA",
+  "takeoff_eligible": false,
+  "tests": [
+    "exact_frozen_compiler_blob",
+    "exact_audit_parser",
+    "reject_missing_audit",
+    "reject_duplicate_audit",
+    "reject_unapproved_axiom",
+    "reject_wrong_allowed_axiom",
+    "reject_existing_file",
+    "77_synthetic_object_checkpoint_roundtrip",
+    "reject_checkpoint_overwrite",
+    "reject_incomplete_checkpoint",
+    "reject_expired_checkpoint",
+    "reject_mutated_object"
+  ],
+  "universal_dispatch": false
+}
