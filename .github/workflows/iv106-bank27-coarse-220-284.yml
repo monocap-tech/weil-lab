@@ -1,0 +1,92 @@
+name: IV106 Bank 27 bounded coarse 220–284
+on:
+  push:
+    branches:
+      - formalization/iv106-w02-primitive-pole-audit
+    paths:
+      - '.github/workflows/iv106-bank27-coarse-220-284.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: iv106-bank27-formalization
+  cancel-in-progress: false
+jobs:
+  coarse-220-284:
+    if: github.ref == 'refs/heads/formalization/iv106-w02-primitive-pole-audit'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      BANK: verification/iv106/regroup_001/w02_primitive_pole_audit/bank_27
+      BASE: e9417fff0508b1672892ef81a8e05b454956f4bd
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-primitive-pole-audit
+          fetch-depth: 0
+      - name: Preflight frozen parent and platform
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/formalization/iv106-w02-primitive-pole-audit
+          git merge-base --is-ancestor "$BASE" HEAD
+          test "$(git hash-object "$BANK/actions_repin_continue.py")" = "$(git rev-parse "e9bd39b86be040f83b4360fb95efd35f2a33459d:$BANK/actions_repin_continue.py")"
+          test "$(git hash-object "$BANK/core_vector_range_verify.py")" = baac142d6a6416efae4e126f3c1668b2ce9f865b
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 -m venv "$RUNNER_TEMP/iv106-venv"
+          "$RUNNER_TEMP/iv106-venv/bin/python" -m pip install numpy==2.2.6
+          "$RUNNER_TEMP/iv106-venv/bin/python" -c 'import platform,numpy as np,ctypes; assert platform.machine()=="x86_64"; assert np.finfo(np.longdouble).nmant==63 and np.finfo(np.longdouble).maxexp==16384; assert ctypes.CDLL(None).fegetround()==0; print(platform.platform(),np.__version__)'
+      - name: Restore and verify pinned cache and prior cursor
+        shell: bash
+        run: |
+          set -euo pipefail
+          PY="$RUNNER_TEMP/iv106-venv/bin/python"
+          test "$(git hash-object "$BANK/actions_coarse_220_284.py")" = "45236dc47495d1e9446fc8f2e0ce95911bb687a5"
+          test "$(git hash-object "$BANK/core_vector_batch_156_220_summary.json")" = 3ccb7420ddecf9b4fd1228e82887169f13dbcb59
+          test "$(git hash-object "$BANK/core_cache_repin_receipt.json")" = 205852f96292ef1642e9aa723f138bb86f5219be
+          "$PY" "$BANK/actions_repin_continue.py" verify
+          git diff --exit-code
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          echo "PASS_REPIN_READBACK; NEXT_COARSE_J220"
+      - name: Execute only authorized coarse range and verify every subrange
+        shell: bash
+        run: |
+          set -euo pipefail
+          PY="$RUNNER_TEMP/iv106-venv/bin/python"
+          cd "$BANK"
+          if test ! -f core_vector_batch_220_284_summary.json; then
+            "$PY" -u core_vector_batch_repin.py 220 284 16 | tee batch_220_284.log
+            for a in 220 236 252 268; do
+              b=$((a+16))
+              "$PY" -u core_vector_range_verify.py "$a" "$b" | tee "core_vector_verified_${a}_${b}.json"
+            done
+          fi
+          "$PY" actions_coarse_220_284.py
+          echo "PASS_COARSE_RANGE_220_284"
+      - name: Commit actual row evidence and verify remote receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=("$BANK/batch_220_284.log" "$BANK/core_vector_batch_220_284_summary.json")
+          for a in 220 236 252 268; do
+            b=$((a+16))
+            files+=("$BANK/core_vector_${a}_${b}.json" "$BANK/core_vector_rows_${a}_${b}.zip" "$BANK/core_vector_verified_${a}_${b}.json")
+          done
+          git add -- "${files[@]}"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          if ! git diff --cached --quiet; then
+            git commit -m 'IV106 Bank27 certify bounded coarse range 220–284 and persist exact row evidence'
+            git push origin "HEAD:$GITHUB_REF"
+          fi
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          for path in "${files[@]}"; do
+            test "$(git hash-object "$path")" = "$(git rev-parse "FETCH_HEAD:$path")"
+          done
+          "$RUNNER_TEMP/iv106-venv/bin/python" "$BANK/actions_repin_continue.py" summarize
+          echo "PASS_COARSE_RANGE_220_284; PASS_REMOTE_CUSTODY; NEXT_COARSE_J284; NO_PROPOSITION_PROMOTION"
+          git rev-parse HEAD
