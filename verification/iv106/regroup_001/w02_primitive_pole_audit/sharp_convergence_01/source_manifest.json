@@ -1,5 +1,5 @@
 {
-  "status": "STAGED_HOLD_PREDECESSOR_NATIVE_READBACK",
+  "status": "READY_NATIVE_CONVERGENCE_ALL_PREDECESSORS_PASS",
   "research": {
     "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
     "tree": "f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9",
@@ -580,11 +580,13 @@
         "native_status": "PASS"
       },
       {
-        "ref": "e471a49c69a48b248072faa556d7cd4f39fe5316",
+        "ref": "41257449162b610f4cfee1200ee025b27ae53fb8",
         "dir": "sharp_literal_02",
         "manifest_blob": "f7eac5b93c31247deaccd04b91620a1824a91d5e",
-        "native_status": "UNCONFIRMED",
-        "supersedes_failed_run": 46460274553
+        "native_status": "PASS",
+        "supersedes_failed_run": 46460274553,
+        "run_id": 46465521892,
+        "artifact_sha256": "67dd4c276e140269411ef3771d1d17b2bd7a53e5c1b98d9e268201bfe228f998"
       },
       {
         "ref": "f57ed842a29d25bbb00d177f1e26ad4aa704b724",
@@ -613,6 +615,6 @@
     ],
     "added_source": "53d7fe38f0939119e10e708d45ff56279c7326de",
     "scope": "unconditional sharp prime on supported log carrier; literal diagonal comparison on closed cell kernel; full-domain variational estimate remains explicit; no physical residual identification presumed",
-    "dispatch": "HOLD literal 02 only; all other immediate predecessors native PASS"
+    "dispatch": "All immediate predecessor native audits and custody passed. Authenticate all five evidence archives before build."
   }
 }
