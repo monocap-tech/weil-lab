@@ -29,6 +29,7 @@ def static():
     pinned(REPLAY,'f051e36b98a1d5a701bd9116e187e6f82374094d')
     f=json.loads(FREEZE.read_bytes())
     need(f['standing']=='PASS_STATIC_ADAPTER_FREEZE_NATIVE_ACTIVATION_AND_POSTFLIGHT_HELD','freeze standing')
+    git('fetch','--quiet','--depth=1','origin','8324623966946e4eb02043ad3a9b5b1a3733a4e8')
     need(git('show','8324623966946e4eb02043ad3a9b5b1a3733a4e8:'+str(FREEZE.relative_to(ROOT)))==FREEZE.read_bytes(),'freeze pin')
     hold=json.loads((P/'NF618CustodyHold.json').read_bytes())
     need(hold['allow_terminal_universal_assembly'] and not any(hold[k] for k in ('allow_downstream_integration','allow_global_promotion','allow_global_merge')),'scope hold')
@@ -54,7 +55,8 @@ def native():
     import NF618TerminalAssembly03Takeoff03Wave01PFA as adapter
     p=json.loads(PLAN.read_bytes())
     selected={r['module'] for r in p['closure']['dependency_order']}
-    allowed={r['module'] for r in p['closure']['preexisting']}
+    sources={r['module']:r['source'] for r in p['closure']['preexisting']}
+    allowed=set(sources)
     need(len(selected)==51 and len(allowed)==766 and not selected&allowed,'plan partition')
     real=monitor.bounded
     def guard(args,cwd,log,seconds):
@@ -72,6 +74,7 @@ def native():
             seen.add(n)
             src=cwd/(n.replace('.','/')+'.lean')
             need(src.is_file() and not src.is_symlink(),'missing broad source '+n)
+            if n in sources:need(h(src)==sources[n]['sha256'],'broad source digest '+n)
             for line in src.read_text().splitlines():
                 m=re.match(r'^\s*(?:public\s+|private\s+)?import\s+(.+)$',line)
                 if m:
@@ -102,6 +105,10 @@ def native():
                     stem=n.replace('.','/')
                     need(not any('/'+stem+'.' in '/'+k or k.endswith('/'+stem) for k in after),'selected output '+n)
                 need(not removed,'broad build removed existing outputs')
+                for k in changed:
+                    if 'WeilDefect/' in k:
+                        stem=k[k.index('WeilDefect/'):]
+                        need(any(stem.startswith(n.replace('.','/')+'.') for n in seen),'foreign changed project output '+k)
         return stats
     monitor.bounded=guard
     adapter.main()
