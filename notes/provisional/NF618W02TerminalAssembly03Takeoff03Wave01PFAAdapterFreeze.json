@@ -1,0 +1,76 @@
+{
+  "schema": "nf618-takeoff03-wave01-native-pfa-adapter-freeze-v1",
+  "standing": "PASS_STATIC_ADAPTER_FREEZE_NATIVE_ACTIVATION_AND_POSTFLIGHT_HELD",
+  "parent": "9eb01bc80c554057be924425e1d6763f74dd0dd2",
+  "static_binding": {
+    "commit": "d6f076d6230f61df950f47540002586451072d12",
+    "blob": "225b83dd6c21fca87e95ae5785799843749484fc",
+    "graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0"
+  },
+  "adapter": {
+    "path": "scripts/local_replay/NF618TerminalAssembly03Takeoff03Wave01PFA.py",
+    "blob": "b51bc733c6ccc635227e18248abfce095b9c7031",
+    "source_replay_ref": "543bdfe2507ac2d085e07801719437dd6917e7d2",
+    "source_replay_blob": "f051e36b98a1d5a701bd9116e187e6f82374094d",
+    "prior_guard_blob": "e9af64ae89dce75c35aee61ff49311615fd4fc6c",
+    "bounded_monitor_blob": "3f28bc604bc22e24acf6a105f16dd72ce7b22d57",
+    "single_project_root_precedent": "018cb5dcb65ddfb5df6a0c138e1dfa7f069decd5",
+    "default_entrypoint": "inactive; no workflow added"
+  },
+  "checks": {
+    "prior_receipt_exact_matches": 764,
+    "prior_predecessor_closure_has_no_edge_to_new_objects": true,
+    "selected_modules": 51,
+    "closure_sources": 817,
+    "predecessors": 766,
+    "probe_roots_match_static_binding": true,
+    "probe_roots": [
+      "WeilDefect.Generated.NF618HybridPilot.Amplitude",
+      "WeilDefect.Generated.NF690.Bank"
+    ],
+    "original_audit_targets": 192,
+    "remote_adapter_readback": true,
+    "python_syntax_check": "NOT_EXECUTED",
+    "native_test": "NOT_EXECUTED"
+  },
+  "bootstrap": {
+    "standing": "PROPOSED_BOUNDED_ISOLATED_PREDECESSOR_ONLY_REPLAY; NOT ACTIVATED",
+    "order": [
+      "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalHybridEndpoint",
+      "WeilDefect.Generated.NF618HybridPilot.Amplitude"
+    ],
+    "prior_replay": "Retain prior exact NF691.OriginalLookup/Amplitude replay for the nine previously authenticated objects. Broad-tree HybridEndpoint/Amplitude outputs are not accepted as new object bindings. Copy only 764 receipt-bound objects into a new single project import root, then direct Lean -o the two named additional modules there in order.",
+    "source_and_import_receipts": "Check exact static graph/source hashes, digest and size of each new object and sidecars, log digest and resource stats, before/after inventory; verify isolated import probe.",
+    "historical_digest_search": "Neither of the two Takeoff01 candidate preexisting_closure_oleans receipts supplied these object digests. No exhaustive archive absence claim.",
+    "resource_policy": {
+      "initial_disk_gib": 40,
+      "remaining_disk_gib": 12,
+      "available_memory_mib": 1536,
+      "threads": 1,
+      "per_native_command_seconds": 1200
+    }
+  },
+  "required_before_activation": [
+    "Freeze actual Wave01 native PFA workflow/driver with exact adapter blob and inherited authenticated restoration inputs, including source replay helper and bounded monitor; review activation path and syntax-check without native execution.",
+    "Pin source-only replay entry and new bootstrap scope in activation; preserve separate selected production release and independent postflight.",
+    "Confirm isolated import path, external roots, and evidence export/custody on actual runner; no selected module compilation or acceptance."
+  ],
+  "limitations": [
+    "Adapter implementation is a static candidate; no Python execution or syntax test, source reconstruction, native import, new object hash, or runner resource measurement occurred this pass.",
+    "Prior replay uses the existing broad lake build pair only for exact nine-object historical reconstitution; review its output inventory at activation. New predecessor binding must use isolated direct compilation, not broad-tree output.",
+    "The new adapter is not a production compiler, workflow activation, or independently accepted PFA. No archive absence theorem or mathematical promotion."
+  ],
+  "control": {
+    "accepted": 5113,
+    "residual": 4171,
+    "selected_compilation": 0,
+    "new_admissions": 0,
+    "predecessor_receipts": 764,
+    "native_pfa": "HELD",
+    "universal_dispatch": false,
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "global_merge": "HELD"
+  },
+  "next": "TAKEOFF_03_WAVE01_NATIVE_PFA_WORKFLOW_ACTIVATION_FREEZE_AND_STATIC_VALIDATION"
+}
