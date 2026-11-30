@@ -1,0 +1,121 @@
+name: IV106 Bank 27 canonical refined core pilot R6
+
+on:
+  push:
+    branches:
+      - formalization/iv106-w02-primitive-pole-audit
+    paths:
+      - .github/workflows/iv106-bank27-refined-core-pilot.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iv106-bank27-formalization
+  cancel-in-progress: false
+
+jobs:
+  refined-core-pilot:
+    if: github.ref == 'refs/heads/formalization/iv106-w02-primitive-pole-audit'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BANK: verification/iv106/regroup_001/w02_primitive_pole_audit/bank_27
+      BRANCH: formalization/iv106-w02-primitive-pole-audit
+      BASE: b4865a86672f2a14ae7a60a158848e538a4a539a
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-primitive-pole-audit
+          fetch-depth: 20
+      - name: Authenticate canonical source and all holds
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/$BRANCH"
+          git merge-base --is-ancestor "$BASE" HEAD
+          test "$(git hash-object "$BANK/refined_r5_canonical_selection.md")" = 218d9bc4b8550eaa02d68cb69dc3c693f7033fa8
+          test "$(git hash-object "$BANK/refined_core_vector.py")" = f30e944e0265e0969bfc954ca2cfe57c67cba9ba
+          test "$(git hash-object "$BANK/refined_core_range_verify.py")" = 9b5e28be84a2873b19ade82742e7549cc1a35340
+          test "$(git hash-object "$BANK/refined_cache_custody/recovery_manifest.json")" = 8a76a74eea6e92e8652d41bb4caa301c168e11c4
+          test "$(git hash-object "$BANK/core_vector_bulk_cursor.json")" = 132077f68927dbd995e842f69bc3a692cfa80e62
+          test "$(git hash-object .github/workflows/iv106-bank27-refined-core-preflight.yml)" = 34de080c32411fac9cbc3f0c3142d5a229de44f8
+          test "$(git hash-object .github/workflows/iv106-bank27-refined-receiver-preflight.yml)" = 2c8fe93ab46a05e24ae840d1c68a48ab522e3625
+          test "$(git hash-object .github/workflows/iv106-bank27-refined-cache-seal.yml)" = e80c187658f6de33469b74eb93f2364f73c2e282
+          test "$(git hash-object .github/workflows/iv106-bank27-bulk-coarse.yml)" = 882b64df2db4146948432ddafa8b3f8ebcb9f84c
+          test ! -e "$BANK/refined_core_pilot_summary.json"
+          python3 -m venv "$RUNNER_TEMP/iv106-venv"
+          PY="$RUNNER_TEMP/iv106-venv/bin/python"
+          "$PY" -m pip install numpy==2.2.6
+          "$PY" -m py_compile "$BANK/refined_core_vector.py" "$BANK/refined_core_range_verify.py"
+          "$PY" -c 'import ctypes,platform,numpy as np; from fractions import Fraction as F; T=np.longdouble; assert platform.machine()=="x86_64" and np.finfo(T).nmant==63 and np.finfo(T).maxexp==16384 and ctypes.CDLL(None).fegetround()==0; assert np.nextafter(T(0),T(1))>0 and np.finfo(T).tiny/T(2)>0 and (T(2)**-100).as_integer_ratio()==(1,2**100); assert 2*F(1,3)**81/(81*(1-F(1,9)))<F(1,2**100)'
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+      - name: Execute only three refined pilot fibers and independently verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          PY="$RUNNER_TEMP/iv106-venv/bin/python"
+          for range in '0 2' '4096 4097'; do
+            read -r a b <<< "$range"
+            p="$BANK/refined_core_vector_${a}_${b}.json"
+            v="$BANK/refined_core_verify_${a}_${b}.json"
+            z="$BANK/refined_core_vector_rows_${a}_${b}.zip"
+            test ! -e "$p" && test ! -e "$v" && test ! -e "$z"
+            "$PY" -u "$BANK/refined_core_vector.py" "$a" "$b" --archive > "$p"
+            "$PY" -u "$BANK/refined_core_range_verify.py" "$a" "$b" > "$v"
+            cat "$v" | cut -c1-300
+          done
+          "$PY" - "$BANK" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          from fractions import Fraction as F
+          if hasattr(sys,'set_int_max_str_digits'):sys.set_int_max_str_digits(0)
+          root=Path(sys.argv[1]); rec=[]
+          def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          def pair(x):return F(int(x[0]),int(x[1]))
+          def serial(x):return [str(x.numerator),str(x.denominator)]
+          weighted=F(0); margins=[F(0),F(0)]
+          for a,b in [(0,2),(4096,4097)]:
+              p=root/f"refined_core_vector_{a}_{b}.json"
+              v=root/f"refined_core_verify_{a}_{b}.json"
+              z=root/f"refined_core_vector_rows_{a}_{b}.zip"
+              r=json.loads(p.read_bytes());q=json.loads(v.read_bytes())
+              assert q['name']=='refined' and q['manifest_blob']=='8a76a74eea6e92e8652d41bb4caa301c168e11c4'
+              assert q['range']==[a,b] and q['rows']==(b-a)*513 and q['exact_interval_containment_checks']==(b-a)*520
+              assert q['offbase_checks']==(b-a)*512 and q['positive_denominators']==b-a
+              assert q['resonant_Z_containment_checks']==(6 if a==0 else 0) and q['refined_base_sample_intersections']==(9 if a==0 else 0)
+              assert q['platform_checks']=='PASS' and q['archive_sha256']==digest(z) and q['receipt_sha256']==digest(p)
+              assert pair(q['min_D_lower'])>0 and pair(q['min_delta_lower'])>0
+              weighted+=pair(q['weighted_margin_width'])
+              for row in r['aggregate']:
+                  weight=F((1 if row['j'] in (0,4096) else 2)*3325,8192*11)
+                  for i in (0,1):margins[i]+=weight*pair(row['margin'][i])
+              rec.append(dict(range=[a,b],receipt=p.name,receipt_sha256=digest(p),verifier=v.name,verifier_sha256=digest(v),archive=z.name,archive_sha256=digest(z)))
+          assert margins[1]-margins[0]==weighted
+          result=dict(status='PASS_R6_REFINED_CORE_PILOT',receiver_blob='f30e944e0265e0969bfc954ca2cfe57c67cba9ba',verifier_blob='9b5e28be84a2873b19ade82742e7549cc1a35340',manifest_blob='8a76a74eea6e92e8652d41bb4caa301c168e11c4',covered=[0,1,4096],signed=[0,1,-4096],remaining_refined=4094,next_refined_j=2,aliases=1539,exact_interval_containment_checks=1560,offbase_checks=1536,positive_denominators=3,resonant_Z_containment_checks=6,refined_base_sample_intersections=9,partial_weighted_margin=[serial(x) for x in margins],weighted_margin_width=serial(weighted),ranges=rec,no_proposition_promotion=True,holds=['R7_BULK_REFINED','COUPLED_SHELL','INFINITE_TAIL','CONTINUUM_SIGN','WHOLE_BANK_PSD'])
+          (root/'refined_core_pilot_summary.json').write_text(json.dumps(result,sort_keys=True,separators=(',',':'))+'\n')
+          PY
+      - name: Admit all three verified fibers atomically
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          files=("$BANK/refined_core_pilot_summary.json" "$BANK"/refined_core_vector_0_2.json "$BANK"/refined_core_vector_4096_4097.json "$BANK"/refined_core_verify_0_2.json "$BANK"/refined_core_verify_4096_4097.json "$BANK"/refined_core_vector_rows_0_2.zip "$BANK"/refined_core_vector_rows_4096_4097.zip)
+          git add -- "${files[@]}"
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git hash-object "$BANK/core_vector_bulk_cursor.json")" = 132077f68927dbd995e842f69bc3a692cfa80e62
+          git commit -m 'IV106 Bank27 admit three verified refined R6 core pilot fibers [partial finite core only]'
+          git push origin "HEAD:$BRANCH"
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          for p in "${files[@]}"; do
+            test "$(git hash-object "$p")" = "$(git rev-parse "FETCH_HEAD:$p")"
+          done
+          echo 'PASS_R6_REFINED_CORE_PILOT'
+          echo 'HOLD_R7_BULK_REFINED'
+          echo 'NO_PROPOSITION_PROMOTION'
