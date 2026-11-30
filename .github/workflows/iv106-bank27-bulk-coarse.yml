@@ -1,0 +1,120 @@
+name: IV106 Bank 27 resumable bulk coarse traversal
+
+on:
+  workflow_dispatch:
+    inputs:
+      stop_exclusive:
+        description: 'Exclusive coarse cursor; 4096 completes the coarse grid'
+        required: true
+        default: '4096'
+        type: choice
+        options:
+          - '4096'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iv106-bank27-formalization
+  cancel-in-progress: false
+
+jobs:
+  bulk-coarse:
+    if: github.ref == 'refs/heads/formalization/iv106-w02-primitive-pole-audit'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      BANK: verification/iv106/regroup_001/w02_primitive_pole_audit/bank_27
+      BRANCH: formalization/iv106-w02-primitive-pole-audit
+      BASE: 7962e6a8b86e864b38158f267f524781a55e4998
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-primitive-pole-audit
+          fetch-depth: 0
+
+      - name: Authenticate platform, branch, and fixed coarse receiver
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/$BRANCH"
+          git merge-base --is-ancestor "$BASE" HEAD
+          test "$(git hash-object "$BANK/core_vector_repin.py")" = 376039cfe458b5e17b0300bbd34ceb00bbb8afc9
+          test "$(git hash-object "$BANK/core_vector_range_verify.py")" = baac142d6a6416efae4e126f3c1668b2ce9f865b
+          test "$(git hash-object "$BANK/core_cache_repin_receipt.json")" = 205852f96292ef1642e9aa723f138bb86f5219be
+          test "$(git hash-object "$BANK/core_vector_batch_284_348_summary.json")" = ad9086f15ebd108bd9782621e01372e3a5149645
+          test "$(git hash-object "$BANK/bank27_bulk_coarse.py")" = 55552b8b07da98e6e68cb1666af1de0bf79188c2
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 -m venv "$RUNNER_TEMP/iv106-venv"
+          "$RUNNER_TEMP/iv106-venv/bin/python" -m pip install numpy==2.2.6
+          "$RUNNER_TEMP/iv106-venv/bin/python" -c 'import ctypes,platform,numpy as np; assert platform.machine()=="x86_64"; assert np.finfo(np.longdouble).nmant==63 and np.finfo(np.longdouble).maxexp==16384; assert ctypes.CDLL(None).fegetround()==0'
+          "$RUNNER_TEMP/iv106-venv/bin/python" -m py_compile "$BANK/bank27_bulk_coarse.py"
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+
+      - name: Traverse, independently verify, and checkpoint each 64-fiber batch
+        shell: bash
+        run: |
+          set -euo pipefail
+          PY="$RUNNER_TEMP/iv106-venv/bin/python"
+          TOOL="$BANK/bank27_bulk_coarse.py"
+          stop='${{ inputs.stop_exclusive }}'
+          test "$stop" -eq 4096
+          lo="$($PY "$TOOL" cursor)"
+          test "$lo" -ge 348
+          test "$lo" -le "$stop"
+
+          while test "$lo" -lt "$stop"; do
+            hi=$((lo + 64))
+            if test "$hi" -gt "$stop"; then hi="$stop"; fi
+            echo "BEGIN_AUTHORIZED_COARSE_RANGE=$lo:$hi"
+            "$PY" -u "$TOOL" run "$lo" "$hi" 16 | tee "$BANK/bulk_${lo}_${hi}.log"
+
+            files=("$BANK/bulk_${lo}_${hi}.log")
+            for ((a=lo; a<hi; a+=16)); do
+              b=$((a + 16))
+              if test "$b" -gt "$hi"; then b="$hi"; fi
+              verify="$BANK/core_vector_verified_${a}_${b}.json"
+              tmp="$(mktemp)"
+              "$PY" -u "$BANK/core_vector_range_verify.py" "$a" "$b" > "$tmp"
+              if test -f "$verify"; then
+                cmp "$tmp" "$verify"
+                rm "$tmp"
+              else
+                mv "$tmp" "$verify"
+              fi
+              files+=(
+                "$BANK/core_vector_${a}_${b}.json"
+                "$BANK/core_vector_rows_${a}_${b}.zip"
+                "$verify"
+              )
+            done
+
+            "$PY" -u "$TOOL" summarize "$lo" "$hi" 16
+            summary="$BANK/core_vector_bulk_${lo}_${hi}_summary.json"
+            cursor="$BANK/core_vector_bulk_cursor.json"
+            files+=("$summary" "$cursor")
+            git add -- "${files[@]}"
+
+            git fetch origin "$BRANCH"
+            test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+            git commit -m "IV106 Bank27 bulk-certify coarse range ${lo}–${hi} [no proposition promotion]"
+            git push origin "HEAD:$BRANCH"
+            git fetch origin "$BRANCH"
+            test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+            for path in "${files[@]}"; do
+              test "$(git hash-object "$path")" = "$(git rev-parse "FETCH_HEAD:$path")"
+            done
+            test "$($PY "$TOOL" cursor)" -eq "$hi"
+            echo "PASS_REMOTE_COARSE_CHECKPOINT=$lo:$hi"
+            lo="$hi"
+          done
+
+          test "$lo" -eq 4096
+          echo 'PASS_COMPLETE_COARSE_4097_OF_4097'
+          echo 'HOLD_REFINED_ENGINE_INSTALLATION'
+          echo 'HOLD_COUPLED_SHELL_INFINITE_TAIL_CONTINUUM_PSD'
+          echo 'NO_PROPOSITION_PROMOTION'
+          git rev-parse HEAD
