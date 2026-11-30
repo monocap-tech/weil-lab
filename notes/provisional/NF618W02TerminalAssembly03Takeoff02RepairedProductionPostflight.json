@@ -1,0 +1,108 @@
+{
+  "schema": "nf618-takeoff02-repaired-production-independent-postflight-v1",
+  "standing": "PASS_INDEPENDENT_REPAIRED_PRODUCTION_CANDIDATE_POSTFLIGHT",
+  "parent": "a83706162d225f785c248b719ea4fa4d89d3209a",
+  "activation": "543bdfe2507ac2d085e07801719437dd6917e7d2",
+  "run": 46492137443,
+  "replay_job": 142107244746,
+  "custody_job": 142120153474,
+  "pins": {
+    "release": "261f57e838a64f45d2bdadd57c304db630617d4c",
+    "compiler": "018cb5dcb65ddfb5df6a0c138e1dfa7f069decd5",
+    "driver": "ac30526bc0205d6c6050f0076e7d6c06418bcfc2",
+    "transport": "bb1120dfe1bac6499c9ee230941b4e519987657b",
+    "repair_postflight": "e43eb75cd57bffb1b1349d7c00df903b35a30ad2",
+    "plan": "05e1389ed2dc28fe254ace314ef1b61fd361cad3",
+    "graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0",
+    "source_binding": "a85cc24fa1ddb194bd51faa4e4b179f4d7554ec5",
+    "predecessor_binding": "c587f500deb00d67b47f6e14569c61467e962a52",
+    "original_audit_binding": "8aa071080fa56fc2a4ae4ecc82377d01cf0c0a5e",
+    "metadata": "b84db2c3f093d93c803b9709d412097720b652f5",
+    "transport_receipt": "05d987614de5e6bbdd0b2692d5267c4628646eea"
+  },
+  "artifact": {
+    "id": 15414312243,
+    "bytes": 3905664,
+    "sha256": "498766b60d49024b45ec3226d1f0c46da78766faa9b66a2c699ad07befc34810",
+    "remote_part_blob": "98fda9f21c33f8c5128f8d6d8d0ee831c852f035",
+    "downloaded_zip_git_blob_matches_remote_part": true,
+    "checkpoint_sha256": "21dae50c7e2233d7d55dfd03e830a048632c9de8534cfbd79a29d7cca639dfd9",
+    "compiled_archive_sha256": "95b15b935afa5d8795e33ad5e5e250ebad18f68e383a41a6fbafb020b565210d",
+    "compiled_archive_bytes": 2723781,
+    "compiled_object_bytes": 8845288
+  },
+  "checks": {
+    "both_jobs_success": true,
+    "downloaded_artifact_sha256_match": true,
+    "zip_crc_and_unique_member_names": true,
+    "remote_git_blob_identity_match": true,
+    "remote_reassembly_log_receipts": 2,
+    "checkpoint_digest_and_archive_digest_match": true,
+    "execution_identity_and_success": true,
+    "canonical_full_graph_digest_match": true,
+    "graph_nodes": 17373,
+    "source_binding_rows": 841,
+    "predecessors": 764,
+    "bootstrap_reproduced": 9,
+    "selected_order": 77,
+    "predecessor_closure_and_disjoint_selected": true,
+    "plan_selected_schedule_digest": "ad77bd91e85dd6d40364f324c917bfaae60cac56665201383cacaff5459eb903",
+    "plan_order_digest": "85402f3103ec4dc417351880907efa447ef5f67d640588bf206e8c65e949f79e",
+    "plan_predecessor_schedule_digest": "33aecba90dfc3d841d6f059bcc4c3c8b9c1f8a763cedec2d9994d55a301f47f3",
+    "plan_audit_roots_digest": "f8670fed10ffc3c791c1f05bb4a08c17be240e0940398ccad829c4ad84b3d251",
+    "plan_audit_names_digest": "1257a81e270c714d7b13a29c4f9f9b4d12c08f6c8d0181ac59692bd1f1cb073a",
+    "progress_records_match_checkpoint": 77,
+    "successful_native_module_logs": 77,
+    "single_import_root_in_all_module_commands": true,
+    "per_module_log_digests_match": 77,
+    "actual_tar_member_digest_and_size_verified": 77,
+    "exact_candidate_only_inventory": true,
+    "olean_header_check": 77,
+    "audit_roots": 66,
+    "audit_targets": 306,
+    "audit_groups": {
+      "fourth_root": 39,
+      "mixed": 261,
+      "real": 6
+    },
+    "audit_source_and_log_digests_match": true,
+    "audit_log_native_exit": 0,
+    "exact_original_axiom_sets_match": 306,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "measurements": {
+    "module_seconds_sum": 463.05,
+    "module_seconds_min": 5.021,
+    "module_seconds_max": 6.036,
+    "max_module_process_group_rss_bytes": 8293507072,
+    "audit_seconds": 6.026
+  },
+  "scope": {
+    "first_module": "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalExactFourthRoot",
+    "last_module": "WeilDefect.Generated.NF618FourthRoot.Audit",
+    "original_import_failure_crossed": true,
+    "candidate_modules": 77,
+    "accepted_modules": 0
+  },
+  "limitations": [
+    "Independent downloaded-byte verification, tar inventory and digest checks, source graph reconciliation, and native Lean log audit; not a second Lean kernel replay.",
+    "Predecessor actual bytes and source immutability are bound through authenticated native receipts rather than separately recovered and rehashed in this pass.",
+    "Compilation and axiom audit do not establish global RH, completeness of all residual obligations, or admission. Conditional residual subtraction is not yet an accepted ledger transition."
+  ],
+  "control": {
+    "mathematical_head": "Batch39",
+    "uncovered_residual": 4248,
+    "selected": 77,
+    "conditional_remaining": 4171,
+    "new_admissions": 0,
+    "universal_dispatch": false,
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "global_merge": "HELD"
+  },
+  "next": "TAKEOFF_02_SCOPED_CANDIDATE_ACCEPTANCE_AND_RESIDUAL_LEDGER_RECONCILIATION"
+}
