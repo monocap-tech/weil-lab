@@ -1,6 +1,8 @@
 """Refined witness directed vector receiver derived from coarse 376039cfe458b5e17b0300bbd34ceb00bbb8afc9. Platform conditional; no proposition promotion."""
 import hashlib,json,time,sys,zipfile
 from pathlib import Path
+# Exact dyadic subnormal endpoints may exceed Python's default decimal digit limit.
+if hasattr(sys,'set_int_max_str_digits'):sys.set_int_max_str_digits(0)
 import numpy as np
 import ctypes
 assert ctypes.CDLL(None).fegetround()==0 # FE_TONEAREST on this Linux x86 ABI
@@ -8,6 +10,7 @@ from fractions import Fraction as F
 root=Path(__file__).resolve().parent
 P=10**40;Q=8192;L=Q*32;T=np.longdouble
 assert np.finfo(T).nmant==63 and np.finfo(T).maxexp==16384
+assert sys.flags.optimize==0
 np.seterr(over='raise',invalid='raise',divide='raise')
 def pin(n,sha):
  b=(root/n).read_bytes();assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==sha,n;return b
@@ -209,7 +212,7 @@ def main():
      vals.append(json.dumps(row,separators=(',',':'))+'\n')
     raw=''.join(vals).encode();archive.writestr(f'{j}.jsonl',raw);result['aggregate'][i]['rows_sha256']=hashlib.sha256(raw).hexdigest()
   result['archive_sha256']=hashlib.sha256(out.read_bytes()).hexdigest();result['archive_bytes']=out.stat().st_size
- # total widths over actual executed positive interior half-grid, weight 2/(Q*h); exact dyadic bounds
+ # Endpoint weights 1/(Q*h), interior weights 2/(Q*h); exact dyadic bounds
  w=sum(((F(int(r['margin'][1][0]),int(r['margin'][1][1]))-F(int(r['margin'][0][0]),int(r['margin'][0][1])))*F((1 if r['j'] in (0,4096) else 2)*3325,Q*11) for r in result['aggregate']),F(0))
  result['weighted_margin_width']=[str(w.numerator),str(w.denominator)]
  print(json.dumps(result,separators=(',',':')))
