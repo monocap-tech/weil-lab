@@ -1,11 +1,6 @@
 name: IV106 Bank 27 refined cache one-case pilot
 
 on:
-  push:
-    branches:
-      - formalization/iv106-w02-primitive-pole-audit
-    paths:
-      - .github/workflows/iv106-bank27-refined-cache-pilot.yml
   workflow_dispatch:
 
 permissions:
