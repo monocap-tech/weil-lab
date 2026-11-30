@@ -1,0 +1,22 @@
+{
+  "schema": "NF618-W02-terminal-assembly03-EC-repair01-v1",
+  "parent": "59b5f53c859a558cb8e530ad2de1f04802361e29",
+  "canonical_parent": "a6d161c77e9c15a4ccc233fe82b5013e9e7aeef4",
+  "failed_run": 46342204400,
+  "failure": "KeyError: bytes; historical archive receipt uses chunk lengths, not a top-level length field",
+  "preserved": {
+    "partition_blob": "7cc028bb7908b4c22b85d13bd4168eae6fb4dddd",
+    "w02_classes_blob": "5beb9ac197d8b022c202465a1fd9a401609ce5bb",
+    "state_blob": "63582a7391b38dfe6e1f4a1a33066539ac752ee4"
+  },
+  "repair": "Use independently pinned PFA length for historical archives; require byte/replay PASS, exact batch, chunk census, each chunk length and hash, final archive length and SHA256. Direct archives retain their explicit pinned length. No mathematical, object-family omission, resource or target changes.",
+  "verified_receipt_samples": [
+    3,
+    5,
+    24
+  ],
+  "native_execution": false,
+  "new_admissions": 0,
+  "downstream_integration": "HELD",
+  "global_promotion": "HELD"
+}

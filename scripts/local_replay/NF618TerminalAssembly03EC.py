@@ -25,14 +25,17 @@ def digest_stream(f):
     h=hashlib.sha256()
     for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
     return h.hexdigest()
-def recover(ref,root,receipt,dest):
+def recover(ref,root,receipt,dest,expected_bytes):
+    need(type(expected_bytes) is int and expected_bytes>0,'expected archive size '+root)
+    need(sum(ch['bytes'] for ch in receipt['chunks'])==expected_bytes,'chunk length census '+root)
+    if 'bytes' in receipt:need(receipt['bytes']==expected_bytes,'receipt length '+root)
     h=hashlib.sha256();n=0
     with dest.open('wb') as f:
         for ch in receipt['chunks']:
             b=gb(ref,root+ch['file'])
             need(len(b)==ch['bytes'] and H(b)==ch['sha256'],'archive chunk '+root+ch['file'])
             f.write(b);h.update(b);n+=len(b)
-    need(n==receipt['bytes'] and h.hexdigest()==receipt['sha256'],'archive digest '+root)
+    need(n==expected_bytes and h.hexdigest()==receipt['sha256'],'archive digest '+root)
 def unique(z,n):
     names=[x for x in z.namelist() if x==n or x.endswith('/'+n)]
     need(len(names)==1,'unique member '+n);return names[0]
@@ -123,8 +126,8 @@ try:
         tmp=Path(td)/'archive.zip'
         for row in plan['historical_checkpoints']:
             b=row['batch'];ref=row['ref'];rp=row['path'];rr=json.loads(pinned(ref,rp,row['receipt_blob']))
-            need(rr['sha256']==row['sha256'] and rr['bytes']==row['bytes'],'historical archive binding')
-            recover(ref,rp.rsplit('/',1)[0]+'/',rr,tmp)
+            need(rr['sha256']==row['sha256'] and rr['batch']==b and rr['byte_status']=='PASS' and rr['replay_status']=='PASS' and sum(ch['bytes'] for ch in rr['chunks'])==row['bytes'],'historical archive binding')
+            recover(ref,rp.rsplit('/',1)[0]+'/',rr,tmp,row['bytes'])
             with zipfile.ZipFile(tmp) as z:
                 zipcheck(z);ck=json.loads(member(z,'checkpoint.json'))
                 need(json.loads(member(z,'nf697-bank-binding.json'))==expected,'historical environment')
@@ -144,7 +147,7 @@ try:
         for id,stage,receipt_blob in candidate_ids:
             d=f'archives/{id}/';rr=json.loads(pinned(direct,d+'receipt.json',receipt_blob))
             need(rr['status']=='BYTE_PASS' and rr['producer_conclusion']=='success' and rr['id']==id,'candidate archive receipt')
-            recover(direct,d,rr,tmp)
+            recover(direct,d,rr,tmp,rr['bytes'])
             with zipfile.ZipFile(tmp) as z:
                 zipcheck(z);sums=member(z,'SHA256SUMS').decode().splitlines()
                 pins={}
