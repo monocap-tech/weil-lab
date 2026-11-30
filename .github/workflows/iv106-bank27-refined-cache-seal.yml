@@ -1,11 +1,6 @@
 name: IV106 Bank 27 refined cache manifest seal
 
 on:
-  push:
-    branches:
-      - formalization/iv106-w02-primitive-pole-audit
-    paths:
-      - .github/workflows/iv106-bank27-refined-cache-seal.yml
   workflow_dispatch:
 
 permissions:
