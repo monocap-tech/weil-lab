@@ -1,0 +1,222 @@
+{
+  "candidate_archives": [
+    {
+      "archive_sha256": "addbf4a3360086b467cbb789aee2087b3296e0c1d8d7202ee708c29c0b4ec78b",
+      "artifact": 15144848365,
+      "base_delta": {
+        "candidate_only": [],
+        "changed": [],
+        "live_only": []
+      },
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "classes": {
+        "c": {
+          "bytes": 57794450,
+          "objects": 1563
+        },
+        "c.hash": {
+          "bytes": 25008,
+          "objects": 1563
+        },
+        "ilean": {
+          "bytes": 17995162,
+          "objects": 1563
+        },
+        "ilean.hash": {
+          "bytes": 25008,
+          "objects": 1563
+        },
+        "olean": {
+          "bytes": 123245232,
+          "objects": 1563
+        },
+        "olean.hash": {
+          "bytes": 25008,
+          "objects": 1563
+        },
+        "setup.json": {
+          "bytes": 10178383670,
+          "objects": 1563
+        },
+        "trace": {
+          "bytes": 5319956,
+          "objects": 1563
+        }
+      },
+      "compiled_tar_sha256": "a97cdbe8952cfe5d8c4e2247f6de7cae5e85463195d49afd6582e3b3fcc49707",
+      "environment_equal": true,
+      "objects": 12504,
+      "producer_audit_targets": 79,
+      "receipt_blob": "ca0d5806f29ff6f547d1c2567f32e75e717826f5",
+      "source_conflicts": [],
+      "source_matches": 1563,
+      "stage": "nf701",
+      "standing": "CONDITIONAL_CANDIDATE_NOT_NATIVE_REBOUND"
+    },
+    {
+      "archive_sha256": "b79579f019af6cb40bdeff61b43223a7dbc6eb128fd7004b51ed7d51972a728a",
+      "artifact": 15141543134,
+      "base_delta": {
+        "candidate_only": [],
+        "changed": [],
+        "live_only": []
+      },
+      "base_fingerprint": "79bc8e3e31a4a05fe501986d3d3da4ce8f7e2259a76207b6ac003ccf97289a21",
+      "classes": {
+        "c": {
+          "bytes": 140722732,
+          "objects": 3741
+        },
+        "c.hash": {
+          "bytes": 59856,
+          "objects": 3741
+        },
+        "ilean": {
+          "bytes": 47056857,
+          "objects": 3741
+        },
+        "ilean.hash": {
+          "bytes": 59856,
+          "objects": 3741
+        },
+        "olean": {
+          "bytes": 301663840,
+          "objects": 3741
+        },
+        "olean.hash": {
+          "bytes": 59856,
+          "objects": 3741
+        },
+        "setup.json": {
+          "bytes": 24354128136,
+          "objects": 3741
+        },
+        "trace": {
+          "bytes": 11591439,
+          "objects": 3741
+        }
+      },
+      "compiled_tar_sha256": "6b66e68aafbf2d14d91f68ecda175c1080c1c6bbfdee5aacdd1d56eaec762dc5",
+      "environment_equal": true,
+      "objects": 29928,
+      "producer_audit_targets": 19,
+      "receipt_blob": "417fab83c05df78f9b5409bb3f45adc496826910",
+      "source_conflicts": [],
+      "source_matches": 3741,
+      "stage": "nf703",
+      "standing": "CONDITIONAL_CANDIDATE_NOT_NATIVE_REBOUND"
+    }
+  ],
+  "conditional_candidate_covered_modules": 5036,
+  "full_checkpoint_payload_bytes": 50509273859,
+  "graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0",
+  "historical_objects": 37392,
+  "import_only_projection": "NOT_NATIVE_TESTED; no object family authorized for omission until native probe; Lake build and Lean import have different requirements",
+  "native_execution": false,
+  "new_admissions": 0,
+  "next": "PFA: verify candidate transitive source/environment bindings, choose first bounded residual group and test import-only object family in pinned native workspace; retain 12 GiB floor; no universal proof elaboration yet",
+  "non_olean_family_payload_bytes": 49441134627,
+  "not_covered_by_inspected_candidate_archives": 4248,
+  "object_classes": {
+    "c": {
+      "bytes": 435028618,
+      "objects": 7287
+    },
+    "c.hash": {
+      "bytes": 116592,
+      "objects": 7287
+    },
+    "ilean": {
+      "bytes": 132020209,
+      "objects": 7287
+    },
+    "ilean.hash": {
+      "bytes": 116592,
+      "objects": 7287
+    },
+    "olean": {
+      "bytes": 1068022640,
+      "objects": 7287
+    },
+    "olean.hash": {
+      "bytes": 116592,
+      "objects": 7287
+    },
+    "setup.json": {
+      "bytes": 48842601621,
+      "objects": 7287
+    },
+    "trace": {
+      "bytes": 31250995,
+      "objects": 7287
+    }
+  },
+  "olean_family_payload_bytes": 1068139232,
+  "partitions": {
+    "WeilDefect.Generated.NF618FourthRoot.Audit": {
+      "conditional_candidate_oleans": 0,
+      "not_covered_by_inspected_candidate_archives": 10,
+      "residual": 10
+    },
+    "WeilDefect.Generated.NF696Concrete.Receiver": {
+      "conditional_candidate_oleans": 0,
+      "not_covered_by_inspected_candidate_archives": 1108,
+      "residual": 1108
+    },
+    "WeilDefect.Generated.NF698Unified.Receiver": {
+      "conditional_candidate_oleans": 0,
+      "not_covered_by_inspected_candidate_archives": 2476,
+      "residual": 2476
+    },
+    "WeilDefect.Generated.NF701Unified.Receiver": {
+      "conditional_candidate_oleans": 1436,
+      "not_covered_by_inspected_candidate_archives": 0,
+      "residual": 1436
+    },
+    "WeilDefect.Generated.NF703Attachment.Receiver": {
+      "conditional_candidate_oleans": 3600,
+      "not_covered_by_inspected_candidate_archives": 0,
+      "residual": 3600
+    },
+    "batch00": {
+      "conditional_candidate_oleans": 0,
+      "not_covered_by_inspected_candidate_archives": 51,
+      "residual": 51
+    },
+    "batch01": {
+      "conditional_candidate_oleans": 0,
+      "not_covered_by_inspected_candidate_archives": 83,
+      "residual": 83
+    },
+    "batch02": {
+      "conditional_candidate_oleans": 0,
+      "not_covered_by_inspected_candidate_archives": 229,
+      "residual": 229
+    },
+    "batch04": {
+      "conditional_candidate_oleans": 0,
+      "not_covered_by_inspected_candidate_archives": 223,
+      "residual": 223
+    },
+    "combined_receiver_join": {
+      "conditional_candidate_oleans": 0,
+      "not_covered_by_inspected_candidate_archives": 1,
+      "residual": 1
+    },
+    "mixed": {
+      "conditional_candidate_oleans": 0,
+      "not_covered_by_inspected_candidate_archives": 66,
+      "residual": 66
+    },
+    "real": {
+      "conditional_candidate_oleans": 0,
+      "not_covered_by_inspected_candidate_archives": 1,
+      "residual": 1
+    }
+  },
+  "projected_full_object_union_disk_free_bytes": 15254978560,
+  "residual_modules": 9284,
+  "status": "ASSEMBLY03_EC_RESIDUAL_PARTITION_AND_ARCHIVE_CENSUS_PASS",
+  "universal_dispatch": false,
+  "w02_objects": 20904
+}

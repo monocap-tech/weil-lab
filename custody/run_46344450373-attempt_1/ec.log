@@ -1,0 +1,27 @@
+PARTITION_EXACT_RESIDUAL_GRAPH
+W02_OBJECT_CLASS_CENSUS
+HISTORICAL_OBJECT_CLASS_CENSUS
+historical class census 3
+historical class census 5
+historical class census 6
+historical class census 7
+historical class census 8
+historical class census 9
+historical class census 10
+historical class census 11
+historical class census 12
+historical class census 13
+historical class census 14
+historical class census 15
+historical class census 16
+historical class census 17
+historical class census 18
+historical class census 19
+historical class census 20
+historical class census 21
+historical class census 22
+historical class census 23
+historical class census 24
+RECOVER_CANDIDATE_COMBINED_CHECKPOINT_INVENTORIES
+RESOURCE_AND_EXECUTION_DISCRIMINATION
+{"conditional_candidate_covered_modules": 5036, "full_checkpoint_payload_bytes": 50509273859, "graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0", "historical_objects": 37392, "import_only_projection": "NOT_NATIVE_TESTED; no object family authorized for omission until native probe; Lake build and Lean import have different requirements", "native_execution": false, "new_admissions": 0, "next": "PFA: verify candidate transitive source/environment bindings, choose first bounded residual group and test import-only object family in pinned native workspace; retain 12 GiB floor; no universal proof elaboration yet", "non_olean_family_payload_bytes": 49441134627, "not_covered_by_inspected_candidate_archives": 4248, "olean_family_payload_bytes": 1068139232, "partitions": {"WeilDefect.Generated.NF618FourthRoot.Audit": {"conditional_candidate_oleans": 0, "not_covered_by_inspected_candidate_archives": 10, "residual": 10}, "WeilDefect.Generated.NF696Concrete.Receiver": {"conditional_candidate_oleans": 0, "not_covered_by_inspected_candidate_archives": 1108, "residual": 1108}, "WeilDefect.Generated.NF698Unified.Receiver": {"conditional_candidate_oleans": 0, "not_covered_by_inspected_candidate_archives": 2476, "residual": 2476}, "WeilDefect.Generated.NF701Unified.Receiver": {"conditional_candidate_oleans": 1436, "not_covered_by_inspected_candidate_archives": 0, "residual": 1436}, "WeilDefect.Generated.NF703Attachment.Receiver": {"conditional_candidate_oleans": 3600, "not_covered_by_inspected_candidate_archives": 0, "residual": 3600}, "batch00": {"conditional_candidate_oleans": 0, "not_covered_by_inspected_candidate_archives": 51, "residual": 51}, "batch01": {"conditional_candidate_oleans": 0, "not_covered_by_inspected_candidate_archives": 83, "residual": 83}, "batch02": {"conditional_candidate_oleans": 0, "not_covered_by_inspected_candidate_archives": 229, "residual": 229}, "batch04": {"conditional_candidate_oleans": 0, "not_covered_by_inspected_candidate_archives": 223, "residual": 223}, "combined_receiver_join": {"conditional_candidate_oleans": 0, "not_covered_by_inspected_candidate_archives": 1, "residual": 1}, "mixed": {"conditional_candidate_oleans": 0, "not_covered_by_inspected_candidate_archives": 66, "residual": 66}, "real": {"conditional_candidate_oleans": 0, "not_covered_by_inspected_candidate_archives": 1, "residual": 1}}, "projected_full_object_union_disk_free_bytes": 15254978560, "residual_modules": 9284, "status": "ASSEMBLY03_EC_RESIDUAL_PARTITION_AND_ARCHIVE_CENSUS_PASS", "universal_dispatch": false, "w02_objects": 20904}
