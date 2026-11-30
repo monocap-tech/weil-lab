@@ -1,0 +1,8 @@
+PARTITION_EXACT_RESIDUAL_GRAPH
+W02_OBJECT_CLASS_CENSUS
+HISTORICAL_OBJECT_CLASS_CENSUS
+Traceback (most recent call last):
+  File "/home/runner/work/weil-lab/weil-lab/scripts/local_replay/NF618TerminalAssembly03EC.py", line 126, in <module>
+    need(rr['sha256']==row['sha256'] and rr['bytes']==row['bytes'],'historical archive binding')
+                                         ~~^^^^^^^^^
+KeyError: 'bytes'
