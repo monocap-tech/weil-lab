@@ -55,7 +55,19 @@ def verify(work,E,P,graph,hi,lg,historical,direct,opened,pins,bounded,gitbytes,g
     need(len(basewanted)==622 and len(commonwanted)==142,'predecessor owner census')
     for path,n in basewanted.items():need(base['files'][n.replace('.','/')+'.lean']==graph[n]['sha256'],'base source binding '+n)
     found={}
-    def scan(t,wanted,owner,expected=None):
+    # Exactly nine source-bound base predecessors were not in the producer tar.
+    bootstrap_expected={
+        ".lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaOriginalCachedModeJets.olean": "ac9c9a132cf14a0ecf207b11dcc8e4c9e2c075eaf861b6d78497453a826521ed",
+        ".lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaOriginalFixedpointModeJets.olean": "f20b3c39ce31ce984462459e2ea0831ab04b2720b84b6294ff4987ff26910e96",
+        ".lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaOriginalNF407CanonicalJetRecurrence.olean": "08c7d40f8cfbe1fec6b419a324c99a14da55ed35346a56f71d1fbccd46c62885",
+        ".lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaOriginalPhysicalChunkedBank.olean": "b0b8592051460296078323e45e0aa81ba40078438a5f2f69cc9c603f97a00c5d",
+        ".lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaOriginalPhysicalFastMomentTable.olean": "7f8fa811822609440394856ecc3b1efcea35f89b4a8252cb473b877f0e4eae8d",
+        ".lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaOriginalPhysicalRationalLocalMoment.olean": "0e6200e48da5dd0ff8f4f4c6c59e9d99b7c7551386538039f438fce450a3ffdc",
+        ".lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaOriginalPhysicalSegmentedExp.olean": "779b10b279e3a2397a5aca6247f6099241676c83681524127b0eaae608b5116b",
+        ".lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaOriginalPhysicalSegmentedPi.olean": "9b55645806e707f0c5753b8ddf69d093da1c3606f2a8324835fd49fd877b3e72",
+        ".lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaOriginalPhysicalSharedEndpointCache.olean": "a1cd9eaa0b240e3d56394ad56f231fabb241bcebaffb5b92e4da6d4458635f73"
+    }
+    def scan(t,wanted,owner,expected=None,allowed_missing=None):
         seen=set()
         for x in t:
             name=x.name.removeprefix('./')
@@ -67,8 +79,8 @@ def verify(work,E,P,graph,hi,lg,historical,direct,opened,pins,bounded,gitbytes,g
             q=live/name
             need(q.is_file() and not q.is_symlink() and sha(q)==digest,'live object mismatch '+name)
             found[name]={'module':wanted[name],'sha256':digest,'bytes':x.size,'owner':owner}
-        need(seen==set(wanted),'missing object members '+str(sorted(set(wanted)-seen)))
-    with tarfile.open(banktar,'r:gz') as t:scan(t,basewanted,'base')
+        need(set(wanted)-seen==set(allowed_missing or ()),'missing object members '+str(sorted(set(wanted)-seen)))
+    with tarfile.open(banktar,'r:gz') as t:scan(t,basewanted,'base',allowed_missing=bootstrap_expected)
     commonzip=Path(os.environ['RUNNER_TEMP'])/'nf618-inputs/15154802905.zip'
     need(sha(commonzip)==pins[15154802905],'common ZIP digest')
     with zipfile.ZipFile(commonzip) as z:
@@ -79,6 +91,29 @@ def verify(work,E,P,graph,hi,lg,historical,direct,opened,pins,bounded,gitbytes,g
         with z.open(prefix+'compiled.tar.gz') as stream:need(hashlib.file_digest(stream,'sha256').hexdigest()==c['archive_sha256'],'common tar digest')
         with z.open(prefix+'compiled.tar.gz') as stream:
             with tarfile.open(fileobj=stream,mode='r|gz') as t:scan(t,commonwanted,'common',c['objects'])
+    need(len(found)==755 and set(bootstrap_expected)<=set(basewanted),'archive object census before bootstrap')
+    emit(E,'predecessor-object-binding.json',found)
+    # The accepted Takeoff01 runner built precisely these absent objects in its
+    # bounded NF691/Amplitude bootstrap. Its NF701 and NF703 closure receipts
+    # independently record the same nine SHA256 digests. Reproduce that exact
+    # earlier target pair; no residual selected modules are permitted.
+    prior='0c569adeb7f6ac99f2b10bbd38a7b1080224e7f4'
+    rd='custody/run_46354154194-attempt_1/'
+    for stage,blob in [('nf701','3e6af63c2dca1c4b46e3c4a0feed416cf825fd64'),('nf703','75f4fb635903f389080d6401a65814d6d135c107')]:
+        rp=rd+stage+'-object-rebind.json'
+        need(gitblob(prior,rp)==blob,'bootstrap prior receipt pin '+stage)
+        old=json.loads(gitbytes(prior,rp))['preexisting_closure_oleans']
+        need(all(old.get(n)==h for n,h in bootstrap_expected.items()),'bootstrap prior digest '+stage)
+    need(all(not (live/obj(n)).exists() for n in selected),'selected production boundary before bootstrap')
+    pre_boot=resource(live);need(pre_boot['disk_free_bytes']>=40*1024**3 and pre_boot['memory_available_bytes']>=1536*1024**2,'bootstrap resource floor')
+    stats=bounded(['lake','build','WeilDefect.Generated.NF691.OriginalLookup','WeilDefect.Generated.NF618HybridPilot.Amplitude'],live,E/'predecessor-bootstrap.log',1200)
+    need(all(sha(live/n)==v['sha256'] for n,v in found.items()),'archived predecessor digest drift during bootstrap')
+    for n,h in bootstrap_expected.items():
+        q=live/n
+        need(q.is_file() and not q.is_symlink() and sha(q)==h,'bootstrap prior digest mismatch '+n)
+        found[n]={'module':basewanted[n],'sha256':h,'bytes':q.stat().st_size,'owner':'prior_takeoff01_bounded_bootstrap_replay'}
+    need(all(not (live/obj(n)).exists() for n in selected),'selected production boundary after bootstrap')
+    emit(E,'predecessor-bootstrap-receipt.json',{'scope':'exact prior two-target bootstrap only','reproduced_objects':bootstrap_expected,'archive_objects_unchanged':755,'resources':stats})
     need(len(found)==764,'complete predecessor object census')
     emit(E,'predecessor-object-binding.json',found)
     for n in selected:need(not (live/obj(n)).exists(),'selected object already present '+n)
@@ -118,5 +153,5 @@ def verify(work,E,P,graph,hi,lg,historical,direct,opened,pins,bounded,gitbytes,g
     need(all(sha(live/n)==v['sha256'] for n,v in found.items()),'predecessor object drift')
     need(all(not (live/obj(n)).exists() for n in selected),'selected production boundary crossed')
     after=resource(live);need(after['disk_free_bytes']>=12*1024**3 and after['memory_available_bytes']>=1536*1024**2,'post-probe resource floor')
-    result={'status':'PASS_NATIVE_PFA_IMPORT_AND_SOURCE_BINDING','graph_sha256':gd,'source_modules':841,'predecessor_objects':764,'selected_modules':77,'original_audit_targets':306,'probe_roots':allroots,'resources':{'before':before,'probe':stat,'after':after},'selected_compilation':0,'new_admissions':0,'universal_dispatch':False,'takeoff_eligible':False,'next':'Independent PFA postflight and freeze actual production compiler/checkpoint writer before Takeoff'}
+    result={'status':'PASS_NATIVE_PFA_IMPORT_AND_SOURCE_BINDING','graph_sha256':gd,'source_modules':841,'predecessor_objects':764,'selected_modules':77,'original_audit_targets':306,'probe_roots':allroots,'resources':{'before':before,'probe':stat,'after':after},'selected_compilation':0,'predecessor_bootstrap_replayed':9,'new_admissions':0,'universal_dispatch':False,'takeoff_eligible':False,'next':'Independent PFA postflight and freeze actual production compiler/checkpoint writer before Takeoff'}
     emit(E,'takeoff02-native-pfa-summary.json',result);return result
