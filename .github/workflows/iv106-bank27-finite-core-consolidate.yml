@@ -1,0 +1,91 @@
+name: IV106 Bank 27 two-witness finite-core receipt consolidation
+
+on:
+  push:
+    branches:
+      - formalization/iv106-w02-primitive-pole-audit
+    paths:
+      - .github/workflows/iv106-bank27-finite-core-consolidate.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iv106-bank27-formalization
+  cancel-in-progress: false
+
+jobs:
+  consolidate:
+    if: github.ref == 'refs/heads/formalization/iv106-w02-primitive-pole-audit'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BANK: verification/iv106/regroup_001/w02_primitive_pole_audit/bank_27
+      BRANCH: formalization/iv106-w02-primitive-pole-audit
+      BASE: 44ea7cf55f2aaf896b2ad48e0a370b9ea169efdd
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-primitive-pole-audit
+          fetch-depth: 0
+      - name: Authenticate frozen terminal evidence and consolidation source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/$BRANCH"
+          git merge-base --is-ancestor "$BASE" HEAD
+          test "$(git hash-object "$BANK/finite_core_consolidate.py")" = f70534e6dec1c0b4df7c2b9527e9e57854264255
+          test "$(git hash-object "$BANK/bank27_bulk_refined.py")" = 3e2ccbf6a7d62b9a32287e927253b9b91cbecece
+          test "$(git hash-object "$BANK/core_vector_bulk_cursor.json")" = 132077f68927dbd995e842f69bc3a692cfa80e62
+          test "$(git hash-object "$BANK/refined_core_bulk_cursor.json")" = 514e46344190812b6575743935162c0fda506d86
+          test "$(git hash-object .github/workflows/iv106-bank27-bulk-refined.yml)" = cd55ec8c0e48a02d798ae063ac096552d59a00b4
+          test "$(git hash-object .github/workflows/iv106-bank27-bulk-coarse.yml)" = 882b64df2db4146948432ddafa8b3f8ebcb9f84c
+          test "$(git diff --name-only "$BASE" HEAD -- "$BANK")" = "$BANK/finite_core_consolidate.py"
+          git diff --exit-code
+          python3 -m py_compile "$BANK/finite_core_consolidate.py" "$BANK/bank27_bulk_refined.py"
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+      - name: Consolidate exact weighted sums and reconcile all receipt ranges
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -u "$BANK/finite_core_consolidate.py"
+          python3 - "$BANK/finite_core_consolidation.json" <<'PY'
+          import json,sys
+          from fractions import Fraction as F
+          r=json.load(open(sys.argv[1]))
+          assert r['status']=='PASS_FINITE_CORE_RECEIPT_CONSOLIDATION'
+          assert r['coarse']['fibers']==r['refined']['fibers']==4097
+          assert len(r['coarse']['batches'])==len(r['refined']['batches'])==64
+          assert r['coarse']['raw_archive_gap_fibers']+r['coarse']['archive_hash_reauthenticated_fibers']==4097
+          assert r['refined']['archive_hash_reauthenticated_fibers']==4097
+          assert r['core_fibers_executed']==0 and r['raw_arithmetic_replayed'] is False and r['no_proposition_promotion'] is True
+          for name in ('coarse','refined'):
+              for key,val in r[name]['weighted_sums'].items():
+                  lo,hi=(F(int(n),int(d)) for n,d in val)
+                  assert lo<=hi
+                  print(name,key,float(lo),float(hi))
+          PY
+      - name: Commit only consolidation certificate and authenticate remote readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="$BANK/finite_core_consolidation.json"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$p"
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          git commit -m 'IV106 Bank27 consolidate complete finite-core receipts with historical archive gaps [no proposition promotion]'
+          git push origin "HEAD:$BRANCH"
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git hash-object "$p")" = "$(git rev-parse "FETCH_HEAD:$p")"
+          test "$(git hash-object "$BANK/core_vector_bulk_cursor.json")" = 132077f68927dbd995e842f69bc3a692cfa80e62
+          test "$(git hash-object "$BANK/refined_core_bulk_cursor.json")" = 514e46344190812b6575743935162c0fda506d86
+          echo 'PASS_FINITE_CORE_RECEIPT_CONSOLIDATION'
+          echo 'HOLD_COARSE_HISTORICAL_ARCHIVE_RECOVERY_OR_REPLAY'
+          echo 'HOLD_COUPLED_SHELL_INFINITE_TAIL_CONTINUUM_PSD'
+          echo 'NO_PROPOSITION_PROMOTION'
