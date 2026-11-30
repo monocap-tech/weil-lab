@@ -1,0 +1,76 @@
+{
+  "schema": "nf618-takeoff02-production-workflow-static-freeze-v1",
+  "standing": "STATIC_WORKFLOW_AND_TRANSPORT_FREEZE_NATIVE_TEST_HELD",
+  "parent": "640a185ece80a58740eff10f4d4e881cbede4f82",
+  "accepted_pfa_postflight_blob": "4615bb9a0e2cc0c7e512e642386b10c3cae50508",
+  "compiler_blob": "432b6baa61259b399680d2f34fdf2247a6d191fa",
+  "static_plan_blob": "05e1389ed2dc28fe254ace314ef1b61fd361cad3",
+  "files": {
+    "scripts/local_replay/NF618TerminalAssembly03Takeoff02Driver.py": "3bbc6337efa087ead81600c170d3365e2ad6a2ac",
+    "scripts/local_replay/NF618TerminalAssembly03Takeoff02Transport.py": "bb1120dfe1bac6499c9ee230941b4e519987657b",
+    "notes/provisional/NF618Takeoff02ProductionWorkflow.yml.in": "6d43169f8b84194a9b666e1ed204c2e9b02a8a8b"
+  },
+  "activation": {
+    "template": "notes/provisional/NF618Takeoff02ProductionWorkflow.yml.in",
+    "destination": ".github/workflows/nf618-terminal-production-assembly03-02.yml",
+    "substitution": "Replace exactly one UNRELEASED_TAKEOFF02_BLOB with separately accepted release Git blob. No active workflow or release created in this freeze.",
+    "release_path": "notes/provisional/NF618W02TerminalAssembly03Takeoff02ProductionRelease.json",
+    "required_release_fields": [
+      "standing",
+      "parent",
+      "plan_blob",
+      "production_pfa_postflight_blob",
+      "compiler_sha256",
+      "driver_blob",
+      "transport_blob",
+      "template_blob",
+      "selected_order",
+      "allow_selected_compilation",
+      "allow_universal_dispatch",
+      "allow_admission"
+    ]
+  },
+  "policy": {
+    "production_module_seconds": 1200,
+    "production_aggregate_seconds": 7200,
+    "production_step_minutes": 140,
+    "replay_job_minutes": 300,
+    "custody_job_minutes": 45,
+    "artifact_transport_ceiling_bytes": 1073741824,
+    "part_max_bytes": 33554432,
+    "maximum_parts": 32,
+    "transport_ceiling_basis": "New bounded operational ceiling, not a prediction of candidate size. Fail closed if exceeded.",
+    "resource_policy_unchanged": true
+  },
+  "static_checks": [
+    "accepted postflight and frozen source pins",
+    "one dormant release substitution",
+    "gate before reconstruction",
+    "reuse accepted PFA reconstruction",
+    "selected-only candidate export only after compiler returns",
+    "failure diagnostic classification",
+    "checkpoint and per-object archive digest and membership",
+    "source/order and audit binding",
+    "whole artifact metadata digest and ordered part reassembly after remote fetch",
+    "no admission"
+  ],
+  "limitations": [
+    "New wrapper and transport code have not been executed or syntax-checked natively; template is not a live workflow.",
+    "Transport cap and job ceilings are design choices; native transport and production adequacy are not established.",
+    "Independent postflight remains separate; actual candidate resource and log receipts must be checked there."
+  ],
+  "control": {
+    "mathematical_head": "Batch39",
+    "uncovered_residual": 4248,
+    "selected": 77,
+    "conditional_remaining": 4171,
+    "selected_compilation": 0,
+    "new_admissions": 0,
+    "takeoff_eligible": false,
+    "universal_dispatch": false,
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "global_merge": "HELD"
+  },
+  "next": "TAKEOFF_02_WORKFLOW_TRANSPORT_PFA_NO_SELECTED_COMPILATION"
+}
