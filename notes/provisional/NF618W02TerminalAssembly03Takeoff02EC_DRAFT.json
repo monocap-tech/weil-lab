@@ -1,0 +1,268 @@
+{
+  "schema": "NF618-W02-terminal-assembly03-takeoff02-ec-draft-v1",
+  "parent": "cd3cb822060c5ef467b17a369887bda2c19479f6",
+  "standing": "EC_STATIC_SELECTION_COMPLETE_PFA_BLOCKED_PENDING_GRAPH_ARCHIVE_AND_RESOURCE_VERIFICATION",
+  "scope": "Preparation only; no Lean execution, no new admissions, no universal dispatch, no promotion. This is a research-branch draft, not canonical acceptance.",
+  "source_partition": {
+    "commit": "d503930f6d76367706234bb44f20c714c15d9072",
+    "path": "custody/run_46344450373-attempt_1/residual-partition.json",
+    "blob": "7cc028bb7908b4c22b85d13bd4168eae6fb4dddd",
+    "graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0",
+    "frontier_blob": "4bad14f3352a6235eca6d925f96535872d0b679b"
+  },
+  "selection": {
+    "new_modules": 77,
+    "roots": 66,
+    "partitions": [
+      {
+        "closure_modules": 830,
+        "earlier_residual_dependencies": [],
+        "name": "mixed",
+        "new_modules": [
+          "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalExactFourthRoot",
+          "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalMixedFourthRoot",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00000",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00002",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00003",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00005",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00006",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00007",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00009",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00010",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00012",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00014",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00015",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00016",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00018",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00020",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00021",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00023",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00024",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00026",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00027",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00029",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00031",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00032",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00034",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00035",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00036",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00038",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00039",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00040",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00042",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00043",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00044",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00046",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07735",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07737",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07738",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07740",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07741",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07742",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07744",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07745",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07747",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07749",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07750",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07751",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07753",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07755",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07756",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07758",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07759",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07761",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07762",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07764",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07766",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07767",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07769",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07770",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07771",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07773",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07774",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07775",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07777",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07778",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07779",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07781"
+        ],
+        "residual_closure_modules": 66,
+        "roots": [
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00000",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00002",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00003",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00005",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00006",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00007",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00009",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00010",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00012",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00014",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00015",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00016",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00018",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00020",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00021",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00023",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00024",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00026",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00027",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00029",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00031",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00032",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00034",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00035",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00036",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00038",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00039",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00040",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00042",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00043",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00044",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot00046",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07735",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07737",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07738",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07740",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07741",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07742",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07744",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07745",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07747",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07749",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07750",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07751",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07753",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07755",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07756",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07758",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07759",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07761",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07762",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07764",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07766",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07767",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07769",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07770",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07771",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07773",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07774",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07775",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07777",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07778",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07779",
+          "WeilDefect.Generated.NF618MixedFourthRoot.Slot07781"
+        ]
+      },
+      {
+        "closure_modules": 765,
+        "earlier_residual_dependencies": [],
+        "name": "real",
+        "new_modules": [
+          "WeilDefect.Generated.NF618RealTerminal.Slot"
+        ],
+        "residual_closure_modules": 1,
+        "roots": [
+          "WeilDefect.Generated.NF618RealTerminal.Slot"
+        ]
+      },
+      {
+        "closure_modules": 753,
+        "earlier_residual_dependencies": [
+          "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalExactFourthRoot"
+        ],
+        "name": "WeilDefect.Generated.NF618FourthRoot.Audit",
+        "new_modules": [
+          "WeilDefect.Generated.NF618FourthRoot.Slot01081",
+          "WeilDefect.Generated.NF618FourthRoot.Slot01569",
+          "WeilDefect.Generated.NF618FourthRoot.Slot01711",
+          "WeilDefect.Generated.NF618FourthRoot.Slot02375",
+          "WeilDefect.Generated.NF618FourthRoot.Slot03866",
+          "WeilDefect.Generated.NF618FourthRoot.Slot04239",
+          "WeilDefect.Generated.NF618FourthRoot.Slot04289",
+          "WeilDefect.Generated.NF618FourthRoot.Slot06315",
+          "WeilDefect.Generated.NF618FourthRoot.Slot07388",
+          "WeilDefect.Generated.NF618FourthRoot.Audit"
+        ],
+        "residual_closure_modules": 11,
+        "roots": [
+          "WeilDefect.Generated.NF618FourthRoot.Audit"
+        ]
+      }
+    ],
+    "order": [
+      "mixed",
+      "real",
+      "WeilDefect.Generated.NF618FourthRoot.Audit"
+    ],
+    "order_note": "Mixed and real are independent; fourth-root audit requires the exact fourth-root arithmetic module in mixed. Derive dependency-first ordering within partitions from the full pinned graph; do not assume list order is a topological proof."
+  },
+  "recovery_discrimination": {
+    "primary": [
+      {
+        "receiver": "NF696",
+        "residual": 1108,
+        "producer_ref": "427eab07ea6c9c41453f018b04087a261a856dd5",
+        "producer_workflow": ".github/workflows/nf692-nf696-concrete-receiver.yml",
+        "standing": "SOURCE_PRODUCER_LOCATED_ARCHIVE_NOT_AUTHENTICATED"
+      },
+      {
+        "receiver": "NF698",
+        "residual": 2476,
+        "producer_ref": "9a92621d2feea0681dc6f612a828377fc01adf49",
+        "producer_workflow": ".github/workflows/nf698-nf705-unified-receiver.yml",
+        "standing": "SOURCE_PRODUCER_LOCATED_ARCHIVE_NOT_AUTHENTICATED"
+      }
+    ],
+    "historical_groups": [
+      "batch00",
+      "batch01",
+      "batch02",
+      "batch04"
+    ],
+    "policy": "Recover only compiled artifacts with exact provenance, source/environment and import-family digest binding; absence from inspected candidate archives is not evidence of nonexistence. If compatible archive cannot be found, prepare a separately bounded dependency-first compile."
+  },
+  "prior_runner": {
+    "commit": "52ca815e2d7e72f73b033e89e6314bde4e7ef31f",
+    "path": "scripts/local_replay/NF618TerminalAssembly03Takeoff01Build.py",
+    "blob": "3f28bc604bc22e24acf6a105f16dd72ce7b22d57"
+  },
+  "guards": {
+    "initial_w02_union_free_disk_gib": 40,
+    "minimum_free_disk_gib": 12,
+    "minimum_available_memory_gib": 1.5,
+    "lean_threads": 1,
+    "cpu_affinity_count": 1,
+    "stage_timeout": "must be frozen and verified in PFA",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "no_unapproved_axioms": true,
+    "no_graph_foreign_compiled_objects": true,
+    "no_unbounded_build": true,
+    "no_lake_incremental_claim": true
+  },
+  "pfa_required": [
+    "Reconstruct frozen source graph and exact dependency-first selected subgraph; verify every predecessor is already accepted or selected.",
+    "Resolve historical base checkpoint provenance, source bytes and selected object-family import closure; verify candidate archive IDs and digests if available.",
+    "Freeze executable direct Lean compilation with pinned environment, explicit per-module time bounds and actual resource preflight; no Lake rebuild assumption.",
+    "Derive exact strict audit targets from original receiver source and manifest, verify joint compatibility, define durable reduced checkpoint and independent postflight.",
+    "Only mark takeoff eligible after all preflight checks close."
+  ],
+  "counts": {
+    "accepted_residual": 5036,
+    "uncovered_residual": 4248,
+    "selected_for_next_bounded_compile_or_reuse": 77,
+    "hypothetical_remaining_if_selected_passes": 4171
+  },
+  "holds": {
+    "mathematical_head": "Batch39",
+    "new_admissions": 0,
+    "universal_dispatch": false,
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD"
+  },
+  "next": "Takeoff02 PFA: exact graph, archive and executable resource preflight; no launch yet"
+}
