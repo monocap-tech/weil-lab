@@ -1,0 +1,188 @@
+{
+  "scope": "Bounded assembly02: historical checkpoint union and exact residual dependency census",
+  "phase": "ASSEMBLY02_HISTORICAL_UNION_COMPLETE",
+  "errors": [],
+  "native_universal_dispatch": false,
+  "active_roots": 4510,
+  "active_project_modules": 17373,
+  "external_imports": [
+    "Mathlib",
+    "Mathlib.Algebra.Polynomial.Degree.Operations",
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+    "Mathlib.Analysis.Complex.RealDeriv",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp",
+    "Mathlib.Data.List.Basic",
+    "Mathlib.Data.Rat.Defs",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+    "Mathlib.Tactic"
+  ],
+  "missing": [],
+  "source_conflicts": [],
+  "prior_frontier": {
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalFastMomentTable": "base",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalHybridEndpoint": "overlay",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalRationalLocalMoment": "base",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSegmentedExp": "base",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSemanticEndpointCache": "overlay",
+    "WeilDefect.Arithmetic.NF618W02RootAttachmentCandidate": "overlay",
+    "WeilDefect.Arithmetic.NF618W02Seeds": "overlay",
+    "WeilDefect.Generated.NF618FourthRoot.Audit": "overlay",
+    "WeilDefect.Generated.NF618GuardPi.Pi": "overlay",
+    "WeilDefect.Generated.NF632.Pi": "overlay",
+    "WeilDefect.Generated.NF690.Bank": "overlay",
+    "WeilDefect.Generated.NF696Concrete.Receiver": "overlay",
+    "WeilDefect.Generated.NF698Unified.Receiver": "overlay",
+    "WeilDefect.Generated.NF701Unified.Receiver": "overlay",
+    "WeilDefect.Generated.NF703.Real0001": "overlay",
+    "WeilDefect.Generated.NF703.Real0003": "overlay",
+    "WeilDefect.Generated.NF703Attachment.Receiver": "overlay"
+  },
+  "overlay_modules": 17673,
+  "bank_manifest_sha256": "8d064584205c62907a397ebc854630a5481a675923648dcdcb7c4051af218bf7",
+  "source_only_blocks": 3,
+  "source_graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0",
+  "tranche": {
+    "status": "HISTORICAL_CHECKPOINT_UNION_NATIVE_IMPORT_PASS",
+    "checkpoints": 21,
+    "checkpoint_sources": 4674,
+    "compiled_objects": 37392,
+    "checkpoint_uncompressed_bytes": 31545069739,
+    "covered_individual_roots": 2364,
+    "historical_individual_tables": 2770,
+    "combined_tables": 3327,
+    "sample_audit": {
+      "WeilDefect.nf618PilotSlot00064Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00388Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00061Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00088Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00093Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00248Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00163Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00056Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00030Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00090Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00327Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00070Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00190Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00067Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00063Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00496Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00076Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00091Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00135Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00092Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00087Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "native_resources": {
+      "seconds": 11.06,
+      "peak_process_group_rss_bytes": 8734793728,
+      "min_disk_free_bytes": 35013148672,
+      "cpu_affinity": [
+        0
+      ],
+      "lean_num_threads": 1
+    },
+    "historical_missing_oleans": 653,
+    "combined_missing_oleans": 8632,
+    "distinct_missing_receiver_oleans": 9284,
+    "disk_before_restore_bytes": 68259020800,
+    "disk_after_import_bytes": 35013136384,
+    "historical_disk_delta_bytes": 33245884416,
+    "projected_w02_historical_union_free_bytes": 15254978560,
+    "projection_only": true,
+    "full_historical_union": false,
+    "combined_receiver_native": false,
+    "universal_dispatch": false,
+    "new_admissions": 0
+  }
+}
