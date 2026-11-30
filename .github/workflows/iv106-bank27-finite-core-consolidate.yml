@@ -1,11 +1,6 @@
 name: IV106 Bank 27 two-witness finite-core receipt consolidation
 
 on:
-  push:
-    branches:
-      - formalization/iv106-w02-primitive-pole-audit
-    paths:
-      - .github/workflows/iv106-bank27-finite-core-consolidate.yml
   workflow_dispatch:
 
 permissions:
