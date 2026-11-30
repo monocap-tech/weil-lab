@@ -1,0 +1,101 @@
+name: IV106 Bank 27 refined cache manifest seal
+
+on:
+  push:
+    branches:
+      - formalization/iv106-w02-primitive-pole-audit
+    paths:
+      - .github/workflows/iv106-bank27-refined-cache-seal.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iv106-bank27-formalization
+  cancel-in-progress: false
+
+jobs:
+  refined-cache-seal:
+    if: github.ref == 'refs/heads/formalization/iv106-w02-primitive-pole-audit'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BANK: verification/iv106/regroup_001/w02_primitive_pole_audit/bank_27
+      BRANCH: formalization/iv106-w02-primitive-pole-audit
+      BASE: 383dafa75e0c13121fb9215864efabeb63c71780
+      CUSTODY: 5a9f20d85764525400a46afb88470a6fda2fc635
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-primitive-pole-audit
+          fetch-depth: 0
+      - name: Authenticate frozen inputs and all durable case objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/$BRANCH"
+          git merge-base --is-ancestor "$BASE" HEAD
+          git merge-base --is-ancestor "$CUSTODY" "$BASE"
+          test "$(git hash-object "$BANK/refined_cache_regen.py")" = e7f93fd34ed0e238dc7dd42cc5a57e4397a86129
+          test "$(git hash-object .github/workflows/iv106-bank27-bulk-coarse.yml)" = 882b64df2db4146948432ddafa8b3f8ebcb9f84c
+          test "$(git hash-object .github/workflows/iv106-bank27-refined-cache-pilot.yml)" = 3972ad27000e426b2f4f99a185048f3f27df214b
+          test "$(git hash-object .github/workflows/iv106-bank27-refined-cache-bulk.yml)" = 01cb14cf2772a93b2c91b449522697bdaefa403b
+          test "$(git hash-object "$BANK/core_vector_bulk_cursor.json")" = 132077f68927dbd995e842f69bc3a692cfa80e62
+          DIR="$BANK/refined_cache_custody"
+          test "$(find "$DIR" -maxdepth 1 -name 'clip_*.zip' | wc -l)" -eq 15
+          test "$(find "$DIR" -maxdepth 1 -name 'case_*.json' | wc -l)" -eq 14
+          for p in "$DIR"/clip_*.zip "$DIR"/case_*.json "$DIR/pilot_receipt.json"; do
+            test "$(git hash-object "$p")" = "$(git rev-parse "$CUSTODY:$p")"
+          done
+          python3 -m py_compile "$BANK/refined_cache_regen.py"
+          python3 "$BANK/refined_cache_regen.py" plan
+          git diff --exit-code
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+      - name: Seal and independently reconcile the full cache inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIR="$BANK/refined_cache_custody"
+          TOOL="$BANK/refined_cache_regen.py"
+          test ! -e "$DIR/recovery_manifest.json"
+          python3 -u "$TOOL" seal
+          python3 - "$DIR" <<'PY'
+          import json,sys
+          from pathlib import Path
+          d=Path(sys.argv[1])
+          m=json.loads((d/"recovery_manifest.json").read_bytes())
+          assert m["status"]=="PASS_REFINED_45_ARRAY_CACHE"
+          assert m["cases"]==15 and m["arrays"]==45 and m["raw_bytes"]==471859200
+          assert m["remaining_refined"]==4097 and m["core_fibers_executed"]==0 and m["no_proposition_promotion"] is True
+          clips=[0,-21254,-6705,14576,-10627,10654,-13410,7871,-15568,5713,-18823,2458,-20114,1167,27]
+          assert len(m["archives"])==15 and [a["clip"] for a in m["archives"]]==clips
+          for i,a in enumerate(m["archives"]):
+              r=json.loads((d/("pilot_receipt.json" if i==0 else f"case_{i}.json")).read_bytes())
+              assert r["status"]=="PASS_REFINED_CACHE_CASE" and r["index"]==i and r["core_fibers_executed"]==0
+              assert a==r["record"]
+          assert {p.name for p in d.glob("clip_*.zip")}=={a["file"] for a in m["archives"]}
+          print("PASS_ALL_15_RECEIPTS_EQUAL_MANIFEST")
+          PY
+          python3 -u "$TOOL" verify
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$DIR/recovery_manifest.json"
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          git commit -m 'IV106 Bank27 seal refined 45-array cache manifest [custody only]'
+          git push origin "HEAD:$BRANCH"
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          for p in "$DIR"/clip_*.zip "$DIR"/case_*.json "$DIR/pilot_receipt.json" "$DIR/recovery_manifest.json"; do
+            test "$(git hash-object "$p")" = "$(git rev-parse "FETCH_HEAD:$p")"
+          done
+          test "$(git hash-object "$BANK/core_vector_bulk_cursor.json")" = 132077f68927dbd995e842f69bc3a692cfa80e62
+          python3 -u "$TOOL" verify
+          echo 'PASS_R4_REFINED_CACHE_MANIFEST_SEALED'
+          echo 'HOLD_REFINED_RECEIVER_INSTALLATION'
+          echo 'HOLD_REFINED_CORE_EXECUTION'
+          echo 'NO_PROPOSITION_PROMOTION'
+          git rev-parse HEAD
