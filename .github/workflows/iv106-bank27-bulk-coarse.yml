@@ -1,6 +1,11 @@
 name: IV106 Bank 27 resumable bulk coarse traversal
 
 on:
+  push:
+    branches:
+      - formalization/iv106-w02-primitive-pole-audit
+    paths:
+      - '.github/workflows/iv106-bank27-bulk-coarse.yml'
   workflow_dispatch:
     inputs:
       stop_exclusive:
