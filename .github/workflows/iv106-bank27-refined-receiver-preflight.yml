@@ -1,10 +1,5 @@
 name: IV106 Bank 27 refined receiver installation preflight
 on:
-  push:
-    branches:
-      - formalization/iv106-w02-primitive-pole-audit
-    paths:
-      - .github/workflows/iv106-bank27-refined-receiver-preflight.yml
   workflow_dispatch:
 permissions:
   contents: write
