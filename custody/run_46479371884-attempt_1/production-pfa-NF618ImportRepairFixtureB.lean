@@ -1,0 +1,3 @@
+import WeilDefect.Arithmetic.NF618ImportRepairFixtureA
+import WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSemanticEndpointCache
+theorem nf618_import_repair_fixture_return : True := NF618ImportRepairFixture.one

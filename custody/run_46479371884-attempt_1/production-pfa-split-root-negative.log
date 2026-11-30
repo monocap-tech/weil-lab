@@ -1,0 +1,25 @@
+/home/runner/work/weil-lab/weil-lab/research/nf618-import-repair-fixture-iq0bnp1y/src/WeilDefect/Arithmetic/NF618ImportRepairFixtureA.lean:1:0: error: object file '/home/runner/work/weil-lab/weil-lab/research/nf618-import-repair-fixture-iq0bnp1y/shadow/WeilDefect/Arithmetic/ActualZetaOriginalPhysicalSemanticEndpointCache.olean' of module WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSemanticEndpointCache does not exist
+Command exited with non-zero status 1
+	Command being timed: "lake env env LEAN_PATH=/home/runner/work/weil-lab/weil-lab/research/nf618-import-repair-fixture-iq0bnp1y/shadow:/home/runner/work/weil-lab/weil-lab/control/evidence/takeoff02-production/predecessor:/home/runner/work/weil-lab/weil-lab/research/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/research/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/research/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/research/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/research/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/research/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/research/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/research/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/weil-lab/weil-lab/research/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.34.0/lib/lean lean --root=/home/runner/work/weil-lab/weil-lab/research/nf618-import-repair-fixture-iq0bnp1y/src -o /home/runner/work/weil-lab/weil-lab/research/nf618-import-repair-fixture-iq0bnp1y/shadow/WeilDefect/Arithmetic/NF618ImportRepairFixtureA.olean /home/runner/work/weil-lab/weil-lab/research/nf618-import-repair-fixture-iq0bnp1y/src/WeilDefect/Arithmetic/NF618ImportRepairFixtureA.lean"
+	User time (seconds): 0.61
+	System time (seconds): 0.48
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.10
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 853144
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 36924
+	Voluntary context switches: 87
+	Involuntary context switches: 82
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

@@ -1,0 +1,66 @@
+{
+  "graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0",
+  "new_admissions": 0,
+  "next": "Independent PFA postflight and freeze actual production compiler/checkpoint writer before Takeoff",
+  "original_audit_targets": 306,
+  "predecessor_bootstrap_replayed": 9,
+  "predecessor_objects": 764,
+  "probe_roots": [
+    "Mathlib",
+    "Mathlib.Algebra.Polynomial.Degree.Operations",
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+    "Mathlib.Analysis.Complex.RealDeriv",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp",
+    "Mathlib.Data.List.Basic",
+    "Mathlib.Data.Rat.Defs",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+    "Mathlib.Tactic",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSemanticEndpointCache",
+    "WeilDefect.Generated.NF690.Bank",
+    "WeilDefect.Generated.NF703.Real0001",
+    "WeilDefect.Generated.NF703.Real0003"
+  ],
+  "resources": {
+    "after": {
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "disk_free_bytes": 68508475392,
+      "memory_available_bytes": 15391494144
+    },
+    "before": {
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "disk_free_bytes": 68508504064,
+      "memory_available_bytes": 15387090944
+    },
+    "probe": {
+      "cpu_affinity": [
+        0
+      ],
+      "lean_num_threads": 1,
+      "min_disk_free_bytes": 68508487680,
+      "peak_process_group_rss_bytes": 8119246848,
+      "seconds": 6.036
+    }
+  },
+  "selected_compilation": 0,
+  "selected_modules": 77,
+  "source_modules": 841,
+  "status": "PASS_NATIVE_PFA_IMPORT_AND_SOURCE_BINDING",
+  "takeoff_eligible": false,
+  "universal_dispatch": false
+}
