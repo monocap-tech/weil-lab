@@ -1,5 +1,5 @@
 {
-  "scope": "single declaration rename and all its uses; no changes to statements or tactics except the identifier",
+  "scope": "Exact reversible identifier-only renaming of the finite reciprocal namespace; both L_positive and Lweight collide with PrimeRows. No proof changes.",
   "transforms": [
     {
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ReciprocalReserve.lean",
@@ -11,11 +11,11 @@
       },
       "new": {
         "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ReciprocalReserve.lean",
-        "ref": "56bde504a211fd2ed7639172d08f93d0bdad5cf2",
+        "ref": "63615ceb3a7fece657c29346d12d619dcf0719db",
         "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/actual_reserve_01/ActualZetaIV106W02ReciprocalReserve.lean",
-        "sha": "6a94e857e7c8677778a6d1c4d4e9f164c7bdfa8b"
+        "sha": "1903b256c013229922d31c9474f11ef22b3402e9"
       },
-      "replacements": 4
+      "reversible": true
     },
     {
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02InfiniteReciprocal.lean",
@@ -27,11 +27,27 @@
       },
       "new": {
         "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02InfiniteReciprocal.lean",
-        "ref": "2a4ca779634a959ca1bc02d2ad2029d929d61653",
+        "ref": "2e8522820488950e544bd83060851d2c210a3310",
         "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/actual_reserve_01/ActualZetaIV106W02InfiniteReciprocal.lean",
-        "sha": "7d9b9deba535f184ac57c4af170ee29519b6530a"
+        "sha": "1d7ba11b276efabda1c1ed52205278bc3a04a146"
       },
-      "replacements": 6
+      "reversible": true
+    },
+    {
+      "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02BaseElimination.lean",
+      "original": {
+        "ref": "f41970cff9ae7ec3d15a18a2795bddce9915763c",
+        "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/base_elimination_02/ActualZetaIV106W02BaseElimination.lean",
+        "sha": "5cbf504a70c9096ea4ab7355ddb84aba63ce1203",
+        "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02BaseElimination.lean"
+      },
+      "new": {
+        "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02BaseElimination.lean",
+        "ref": "8b59cd3fc48cb2b7e1b31c91fed6d21f12d9c6ca",
+        "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/actual_reserve_01/ActualZetaIV106W02BaseElimination.lean",
+        "sha": "d49bd2415cf4b5be5311f13c263faff809b7f628"
+      },
+      "reversible": true
     },
     {
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ReserveClosure.lean",
@@ -43,11 +59,11 @@
       },
       "new": {
         "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ReserveClosure.lean",
-        "ref": "e08fb937c035b418e3bbea4e16398dc78816f697",
+        "ref": "689d32b39a6d271d332d7168a91aecc9d5262592",
         "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/actual_reserve_01/ActualZetaIV106W02ReserveClosure.lean",
-        "sha": "bfdfeb8e70d651702cfc1cbbb10994a4dcfd29b8"
+        "sha": "fe6db13174fba3954d408fc195a483010c95a267"
       },
-      "replacements": 1
+      "reversible": true
     }
   ]
 }
