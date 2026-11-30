@@ -1,0 +1,37 @@
+{
+  "schema": "nf618-takeoff02-production-pfa-repair01-v1",
+  "parent": "912d0a074fc7f5c2dcbaf5114a667fedae72eae7",
+  "standing": "REPAIR01_HARNESS_EXCEPTION_DISPATCH_PFA_ONLY",
+  "prior": {
+    "run": 46410612063,
+    "replay_job": 141820244536,
+    "custody_job": 141823770871,
+    "artifact": 15376035081,
+    "artifact_sha256": "1b1b50d0cb91fbef2394b2cb4337656516de50da9049a5bf6fc98a953e5b1d98",
+    "summary_blob": "cb9fb3ff946ba041ca1a42e404cfca95b12d20b2",
+    "native_pfa_summary_blob": "40ed206758d7989c11b856ae69b8d3f48ea776d2"
+  },
+  "diagnosis": "Inherited bounded() raised ValueError('stage timeout') as intended; fixture reject() caught RuntimeError and FileExistsError only. No selected compilation and no evidence of a mathematical failure.",
+  "repair": {
+    "old_test_blob": "0b3fb139e109a3f3fa3bef3a0d53445ac5b279e2",
+    "new_test_blob": "f3a564dcb828e556f928332517b31d8cc3f811e4",
+    "old_workflow_blob": "f040b4095b42383508172fb3c56f8d2e1d6ebd91",
+    "new_workflow_blob": "ee20ffe792427704e7ec299595b4da20404f4928",
+    "change": "Add ValueError to the existing exception tuple; retain exact existing message substring check and all test cases. Repin runner and identify R1 in workflow name.",
+    "production_compiler_unchanged": "432b6baa61259b399680d2f34fdf2247a6d191fa",
+    "resource_policy_unchanged": true
+  },
+  "scope": "One bounded PFA replay, no release, no production compiler invocation for selected modules, no admission.",
+  "control": {
+    "mathematical_head": "Batch39",
+    "uncovered_residual": 4248,
+    "selected": 77,
+    "conditional_remaining": 4171,
+    "new_admissions": 0,
+    "takeoff_eligible": false,
+    "universal_dispatch": false,
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD"
+  },
+  "next": "Fetch R1 result and independently postflight evidence; only then consider production workflow freeze."
+}

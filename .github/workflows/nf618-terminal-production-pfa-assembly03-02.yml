@@ -1,4 +1,4 @@
-name: NF618 terminal Assembly03 Takeoff02 production infrastructure PFA
+name: NF618 terminal Assembly03 Takeoff02 production infrastructure PFA R1
 # PFA only: replay authenticated predecessor closure, test dormant production infrastructure; no selected compilation or release.
 on:
   push:
@@ -299,7 +299,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD:scripts/local_replay/NF618TerminalAssembly03Takeoff02Production.py)" = 432b6baa61259b399680d2f34fdf2247a6d191fa
-          test "$(git rev-parse HEAD:scripts/local_replay/NF618TerminalAssembly03Takeoff02ProductionPFA.py)" = 0b3fb139e109a3f3fa3bef3a0d53445ac5b279e2
+          test "$(git rev-parse HEAD:scripts/local_replay/NF618TerminalAssembly03Takeoff02ProductionPFA.py)" = f3a564dcb828e556f928332517b31d8cc3f811e4
           cp scripts/local_replay/NF618TerminalAssembly03Takeoff02Production*.py ../evidence/
           python3 -m py_compile scripts/local_replay/NF618TerminalAssembly03Takeoff02Production*.py
           python3 scripts/local_replay/NF618TerminalAssembly03Takeoff02ProductionPFA.py 2>&1 | tee ../evidence/production-pfa.log

@@ -12,7 +12,7 @@ from NF618TerminalAssembly03Takeoff01Build import bounded
 def reject(fn, label, expected):
     try:
         fn()
-    except (RuntimeError, FileExistsError) as e:
+    except (RuntimeError, FileExistsError, ValueError) as e:
         p.need(expected in str(e), "wrong failure for "+label+": "+str(e))
         return label
     raise RuntimeError("unexpected success: "+label)
