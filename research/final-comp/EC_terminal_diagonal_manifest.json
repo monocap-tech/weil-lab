@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "state": "HOLD_EC_COMBINED_CLOSURE_NOT_EXECUTED",
+  "parent_g0": "0ac96e855b1708076a6fced1569b268580826b45",
+  "candidate": {
+    "commit": "8a399b2a59cf7c7bba22db6cbd88354e6797c4fc",
+    "path": "research/final-comp/TerminalDiagonalAdapter.lean.staged",
+    "blob": "23f96e2c5d22cf65944ff31d912c7dcf3d1860d4",
+    "target": "WeilDefect/FinalComp/TerminalDiagonalAdapter.lean",
+    "named_axioms": [
+      "WeilDefect.FinalComp.arithmeticForm_eq_native",
+      "WeilDefect.FinalComp.arithmeticNonneg_iff_native",
+      "WeilDefect.FinalComp.rh_of_cofinal_native_nonneg"
+    ]
+  },
+  "return_original": {
+    "ref": "5a9e4d5752d7a16b60380d68a5901e7b3c01f719",
+    "base": "f2e8ec89ae4bf8687a652b299b730d6d1baa43f7",
+    "RECON": "d3067677cad7a0a583ef14b5466018dfad5f0afe",
+    "transport_blob": "a15351f3878a1a46600b8b22e8985f56f70420ac",
+    "base_assembler_blob": "b25ed55d1ab8511a784cf3863aa630db9bb84a55",
+    "f_generator_blob": "3257815278ec64de4978d1f0ed1319b1a4df5344",
+    "audit_l_blob": "e665848fbd8d1141d3f67c70de7f14bc9dfb20ff",
+    "expected_supplier_count": 314,
+    "expected_F_generated": 16,
+    "expected_L_sources": 7,
+    "expected_L_suppliers": 6
+  },
+  "iv_delta": {
+    "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
+    "base": "f2e8ec89ae4bf8687a652b299b730d6d1baa43f7",
+    "comparison": {
+      "ahead_by": 43,
+      "behind_by": 0,
+      "changed_paths": 31,
+      "all_added": true
+    },
+    "files": [
+      {
+        "path": "WeilDefect/Arithmetic/ActualZetaIV092OriginalGreenGradientErrorGate.lean",
+        "blob": "65335677ce6fd4645cf7cb9564684fee0ae7066a"
+      },
+      {
+        "path": "WeilDefect/Arithmetic/ActualZetaIV093OriginalRestrictedCoercivityTransferGate.lean",
+        "blob": "f24847375987c254e95e84cb9dca18b8fce187ed"
+      },
+      {
+        "path": "WeilDefect/Arithmetic/ActualZetaIV094OriginalDiagonalSignedTailGate.lean",
+        "blob": "c2e00c9ab2a6cb4fba9b1471e6c163a7cf164e20"
+      },
+      {
+        "path": "WeilDefect/Arithmetic/ActualZetaIV095OriginalUniformCollarSectorGate.lean",
+        "blob": "c44c072cff7019290f0376f04fc5b1125854ce9b"
+      },
+      {
+        "path": "WeilDefect/Arithmetic/ActualZetaIV096OriginalEffectiveCollarCutoffGate.lean",
+        "blob": "79acb8066d49fc2263dda4f8977474a6079c7f49"
+      },
+      {
+        "path": "WeilDefect/Arithmetic/ActualZetaIV097OriginalSmoothPlateauGate.lean",
+        "blob": "f8867fd4d93a8d24a389bc020e8714b74638bd82"
+      },
+      {
+        "path": "WeilDefect/Arithmetic/ActualZetaIV098OriginalReflectedCollarSectorGate.lean",
+        "blob": "16022deac7f26db8cbe885e2e4e814227715447d"
+      },
+      {
+        "path": "WeilDefect/Arithmetic/ActualZetaIV099OriginalFiniteCollarSectorGate.lean",
+        "blob": "6c8a982332fcd049a3d2ea2e5b7f968c89553b7f"
+      },
+      {
+        "path": "WeilDefect/Arithmetic/ActualZetaIV100OriginalAffineCollarPacking.lean",
+        "blob": "295dd23aba1b824a5d4ad4ea6613a1dbecfce9c5"
+      },
+      {
+        "path": "WeilDefect/Arithmetic/ActualZetaIV101OriginalPackedComplementReceiver.lean",
+        "blob": "f8fc24c976bf07d05a6103e65b5e6d844fb389a5"
+      },
+      {
+        "path": "WeilDefect/Arithmetic/ActualZetaIV102OriginalSchwartzMetricTransport.lean",
+        "blob": "a5c23e597136062b5b485e03f22a81c26753983f"
+      },
+      {
+        "path": "WeilDefect/Arithmetic/ActualZetaIV103OriginalSchwartzSpectralAttachment.lean",
+        "blob": "51a58fff565bb27453ab19fe276d49621b951563"
+      }
+    ]
+  },
+  "f08": {
+    "ref": "d0b44321f65381607593138187ee527ce7866058",
+    "workflow_blob": "0f19f7024cf72916824a231e5cfec8b07bfee70b",
+    "copy_pins": [
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_027/F08NativeFrequencyScalingMeasure.lean",
+        "blob": "eecfe2a849fa79aa13810ede85e9ba625eba7777",
+        "target": "WeilDefect/Generated/F08/NativeFrequencyScalingMeasure.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_029/F08NativeL2PushforwardNorm.lean",
+        "blob": "4da65f9b9df7cae6ea30a4a7f25d3e6c1606c294",
+        "target": "WeilDefect/Generated/F08/NativeL2PushforwardNorm.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_030/F08NativeFrequencyDilation.lean",
+        "blob": "5c260b69f464f5793e095f9b5448c90f7984617f",
+        "target": "WeilDefect/Generated/F08/NativeFrequencyDilation.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_033/F08NativeFrequencyDilationIsometry.lean",
+        "blob": "8b4055c065ab7987a01bf55143908d8cd77f0f23",
+        "target": "WeilDefect/Generated/F08/NativeFrequencyDilationIsometry.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_035/F08NativeDilationLinearIsometry.lean",
+        "blob": "7038c5d23cecdef6cc3f6bca1d12548246e65bd7",
+        "target": "WeilDefect/Generated/F08/NativeDilationLinearIsometry.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_037/F08CompactSchwartzNativeL2Dense.lean",
+        "blob": "f6d8bc01053ff811a2a9ebc6b83837f714e8d90f",
+        "target": "WeilDefect/Generated/F08/CompactSchwartzNativeL2Dense.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_038/F08NativeL2ContinuityDenseTransfer.lean",
+        "blob": "354922e7ed1727292f9ef41cf9b4f7d20f59a753",
+        "target": "WeilDefect/Generated/F08/NativeL2ContinuityDenseTransfer.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_040/F08OriginalSchwartzDilationPointwise.lean",
+        "blob": "f728a7fc3c5528c7311b7ed8dc27b2f60e445f81",
+        "target": "WeilDefect/Generated/F08/OriginalSchwartzDilationPointwise.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_042/F08CompactSchwartzSupportRadiusAndBound.lean",
+        "blob": "f3ecfbf236898ca62baac18111595a06b2a9874f",
+        "target": "WeilDefect/Generated/F08/CompactSchwartzSupportRadiusAndBound.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_045/F08CompactSchwartzCommonScaledSupport.lean",
+        "blob": "6fd895d4ae3cfa550fa0ed08f194ce299ea051b6",
+        "target": "WeilDefect/Generated/F08/CompactSchwartzCommonScaledSupport.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_046/F08OriginalSchwartzNormalizedDifferenceBounds.lean",
+        "blob": "9212867e3c7594461d153777ad1c4db7c3693150",
+        "target": "WeilDefect/Generated/F08/OriginalSchwartzNormalizedDifferenceBounds.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_048/F08OriginalSchwartzIntegrableSquareEnvelope.lean",
+        "blob": "08b60de243f59503f33be0970600861d62f92e0d",
+        "target": "WeilDefect/Generated/F08/OriginalSchwartzIntegrableSquareEnvelope.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_051/F08OriginalCompactSchwartzFilteredDCT.lean",
+        "blob": "e6d0da5a8e350e9f49bf4f10228f820492c5e83b",
+        "target": "WeilDefect/Generated/F08/OriginalCompactSchwartzFilteredDCT.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_052/F08OriginalNativeL2SquareIntegral.lean",
+        "blob": "16a7053b3a1ea6f0e0f91a89de6e40a91987cd92",
+        "target": "WeilDefect/Generated/F08/OriginalNativeL2SquareIntegral.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_055/F08OriginalNativeL2StrongContinuity.lean",
+        "blob": "90ecd5258d1fa2fc843349e6fa4278ae20956062",
+        "target": "WeilDefect/Generated/F08/OriginalNativeL2StrongContinuity.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_001/F08LogWeightDilation.lean",
+        "blob": "5dce3a647223afbf75ef09f72d90c8afb331ee81",
+        "target": "WeilDefect/Generated/F08/LogWeightDilation.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_025/F08NativeLogDilationFactor.lean",
+        "blob": "d208814f79f04a9926c2059d427419e73d6abb4b",
+        "target": "WeilDefect/Generated/F08/NativeLogDilationFactor.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_057/F08LogDilationFixedVectorCorrection.lean",
+        "blob": "d1c2d9241f58541e23b1975aec610c63eb84b92f",
+        "target": "WeilDefect/Generated/F08/LogDilationFixedVectorCorrection.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_059/F08OriginalLogCorrectedDilationConvergence.lean",
+        "blob": "5febf418b614e49a1e040a41b889b6b51fbc1a18",
+        "target": "WeilDefect/Generated/F08/OriginalLogCorrectedDilationConvergence.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_060/F08OriginalPhysicalDilationScaling.lean",
+        "blob": "fc488dea4d0fde809ece29e0fc863c6a35b2455b",
+        "target": "WeilDefect/Generated/F08/OriginalPhysicalDilationScaling.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_062/F08OriginalNativePhysicalFourierIdentity.lean",
+        "blob": "11c535117029f3ecb9d72af56d1671e94e9ba130",
+        "target": "WeilDefect/Generated/F08/OriginalNativePhysicalFourierIdentity.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_063/F08OriginalWeightedCoordinateIdentity.lean",
+        "blob": "34caef0d68578ac7c3fc15b5f839e148ad0e0a00",
+        "target": "WeilDefect/Generated/F08/OriginalWeightedCoordinateIdentity.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_064/F08OriginalFormDomainEnergyReceiver.lean",
+        "blob": "9423bc10b0db9d07078299bdedbe60b585fede7d",
+        "target": "WeilDefect/Generated/F08/OriginalFormDomainEnergyReceiver.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_067/F08TerminalOriginalWeightedDilation.lean",
+        "blob": "985e467f8a284c7c5be5bf794062155c24e70bea",
+        "target": "WeilDefect/Generated/F08/TerminalOriginalWeightedDilation.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_005/F08WeightedMollifierMultiplier.lean",
+        "blob": "2a8199ff817f59d1437fa173518a588cbbd467b9",
+        "target": "WeilDefect/Generated/F08/OriginalWeightedMollifierMultiplier.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_007/F08OriginalWindowMollifierFourier.lean",
+        "blob": "606d324ca9fcfd53d059efe1b57d1b0e30349476",
+        "target": "WeilDefect/Generated/F08/OriginalWindowMollifierFourier.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_009/F08OriginalWindowConvolutionSupport.lean",
+        "blob": "6badab7f17605d3131ee414282683d390c6f1964",
+        "target": "WeilDefect/Generated/F08/OriginalWindowConvolutionSupport.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_011/F08OriginalNormalizedMollifier.lean",
+        "blob": "b1f53459762df682f6d1d358aae9c82b5396c5a7",
+        "target": "WeilDefect/Generated/F08/OriginalNormalizedMollifier.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_013/F08OriginalMollifierFourierLimit.lean",
+        "blob": "7b91eda87ce5a0d7691fdc643865e72fb153287c",
+        "target": "WeilDefect/Generated/F08/OriginalMollifierFourierLimit.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_015/F08ActualMollifierWeightedDCT.lean",
+        "blob": "f1969dede41f0d799788411420c0cb2a63c5e53a",
+        "target": "WeilDefect/Generated/F08/ActualMollifierWeightedDCT.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_017/F08ExplicitShrinkingPhysicalMollifier.lean",
+        "blob": "b767da47b302734c9b1de0bd0fde38b727c84b20",
+        "target": "WeilDefect/Generated/F08/ExplicitShrinkingPhysicalMollifier.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_019/F08OriginalSmoothedWindow.lean",
+        "blob": "efe3260cbd8798ad7192142c1e656f31a6729d13",
+        "target": "WeilDefect/Generated/F08/OriginalSmoothedWindow.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_021/F08OriginalSmoothedWindowNativeFourier.lean",
+        "blob": "f7f769dd120810645a6bed9fa3ef379c94986a77",
+        "target": "WeilDefect/Generated/F08/OriginalSmoothedWindowNativeFourier.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_023/F08OriginalWindowNativeWeightedSmoothing.lean",
+        "blob": "b0712d54ff2c5a3c3c5496f5c007559abf946bf3",
+        "target": "WeilDefect/Generated/F08/OriginalWindowNativeWeightedSmoothing.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_068/F08OriginalSupportedSmoothingReceiver.lean",
+        "blob": "c30f57a1d581c9a8be44ecd9dfccd5ea2e9f6e43",
+        "target": "WeilDefect/Generated/F08/OriginalSupportedSmoothingReceiver.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_069/F08OriginalFixedWindowAssemblyReceiver.lean",
+        "blob": "b8f15156f6fa2b45b934517e5277527aab074406",
+        "target": "WeilDefect/Generated/F08/OriginalFixedWindowAssemblyReceiver.lean"
+      },
+      {
+        "origin": "producer",
+        "ref": "ca9e73b47ded1cb945d980f6f461d0a5669dbe2f",
+        "source": "verification/f08/f08_073/F08TerminalOriginalFixedSupportSmoothDensity.lean",
+        "blob": "f1fb72ae584aa9de2e71ac5ee17fb46c4c7e9f36",
+        "target": "WeilDefect/Generated/F08/TerminalOriginalFixedSupportSmoothDensity.lean"
+      },
+      {
+        "origin": "previous",
+        "ref": "5da3d10040919836dbf6b8cd248cc67185121e5a",
+        "source": "verification/f08/f08_075/F08OriginalSchwartzCarrierApprox.lean",
+        "blob": "0d13864a380c2975ef3c6dfc985e1bebffe44365",
+        "target": "WeilDefect/Generated/F08/OriginalSchwartzCarrierApprox.lean"
+      },
+      {
+        "origin": "dense",
+        "ref": "329c6c6c44c1e3b5c6d896f9f0b0f52780eb5a37",
+        "source": "verification/f08/f08_076/F08OriginalDenseCoreTransfer.lean",
+        "blob": "08ae8410ef5f53b7b3c05fbb05b8b100750d122f",
+        "target": "WeilDefect/Generated/F08/OriginalDenseCoreTransfer.lean"
+      },
+      {
+        "origin": "candidate",
+        "ref": "d0b44321f65381607593138187ee527ce7866058",
+        "source": "verification/f08/f08_077/F08OriginalArithmeticTransfer.lean",
+        "blob": "f711996d79a664eaa95e77e6af866bd807af8f55",
+        "target": "WeilDefect/Generated/F08/OriginalArithmeticTransfer.lean"
+      }
+    ]
+  },
+  "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+  "lean": "leanprover/lean4:v4.34.0",
+  "rules": [
+    "Retain exact RETURN original assembly and all original repairs; do not replace its base with later IV by fiat.",
+    "Reconcile actual complete source closure against both supplier trees and generated module inventories before adding any target. Existing target allowed only if same bytes; refuse divergent target, missing source, unexpected import, conflicting declaration or package pin.",
+    "IV delta 12 source paths; F08 40 copy pins transcribed from successful workflow, not a claim of fresh byte verification of every F08 file.",
+    "No native Lean compile or combined checkout in EC. No dispatch. No source promotion."
+  ],
+  "supplier_quantifiers": {
+    "native_adapter": "a>0; every g in NeutralLogHilbertCarrier a; equality without sign premise",
+    "cofinal_terminal": "b:Nat→Real; all b(n)>0; every real a has n with a≤b(n); every n and every g in carrier b(n) native diagonal ≥0",
+    "neutral_exclusion": "every c>0 and N>exp(2c), every signed operator kernel vector zero; independent alternative",
+    "current_supplier": "No unconditional cofinal native sign or universal signed-kernel exclusion established by inspected sources. Fixed collar sign, finite matrix or residual bounds are not these premises."
+  },
+  "next": "FC-EC-CLOSURE-RECONCILIATION; authenticate full merged recursive closure; then native compilation only within separately authorized gate."
+}
