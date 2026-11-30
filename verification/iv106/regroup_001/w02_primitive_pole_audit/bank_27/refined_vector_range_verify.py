@@ -2,10 +2,12 @@
 from fractions import Fraction as F
 import hashlib,json,zipfile,ctypes,sys,time
 from pathlib import Path
+# Exact dyadic subnormal endpoints may exceed Python's default decimal digit limit.
+if hasattr(sys,'set_int_max_str_digits'):sys.set_int_max_str_digits(0)
 import numpy as np
 root=Path(__file__).resolve().parent
 T=np.longdouble
-assert np.finfo(T).nmant==63 and ctypes.CDLL(None).fegetround()==0
+assert sys.flags.optimize==0 and np.finfo(T).nmant==63 and np.finfo(T).maxexp==16384 and ctypes.CDLL(None).fegetround()==0
 assert (T(2)**-100).as_integer_ratio()==(1,2**100)
 assert np.nextafter(T(0),T(1))>0 and np.finfo(T).tiny/T(2)>0
 # Verify exact rational Taylor tail bound used for logunit (after terms through 79).
