@@ -1,0 +1,158 @@
+{
+  "schema": "NF618-W02-terminal-assembly01-v1",
+  "parent": "4953173f25964cb5c278efc02ed4b0cbd2ddd869",
+  "scope": "Bounded native W02 checkpoint union importability; exact dispatch source authentication only; no historical union or universal dispatch.",
+  "accepted": {
+    "run": 46326054117,
+    "source": "e735504813ef039c26b3feeeb59a818bab298515",
+    "custody": "d33aedbcb73be15fbd205cd142c4ddae5d206b04",
+    "artifact": 15335468983,
+    "sha256": "2d8fc1451c31ecc814a1bdf128beef9ae12f230da7a2a5d5c959d9738ac31a1b",
+    "archive_bytes": 968423,
+    "archive_path": "custody/run_46326054117-attempt_1/evidence.zip",
+    "replay_job": 141544986507,
+    "custody_job": 141548166551,
+    "summary_blob": "c35d9b7e238e7603ebb0551c4c16007660f1b774",
+    "coverage_blob": "cdb0d2794143073f3d851b69d773476d660a8388",
+    "progress_blob": "ca125ba0499c34851541f0831d42f9fb4ee1922a",
+    "dispatch_binding_blob": "c936c87da39e1b8f12d511c0afab9e84e2f24e6c",
+    "probe_blob": "59692674ad1545a9339b729fd7f6d1b263f68ff5",
+    "native_log_blob": "18847b5fabdc7f6082d4b926056738e3a36470c2",
+    "status_blob": "4adf49b352f3bcde788bd65d49afcbfd0761749e"
+  },
+  "observed": {
+    "status": "W02_UNION_NATIVE_IMPORT_PASS",
+    "batches": 15,
+    "tables": 1738,
+    "source_modules": 3378,
+    "compiled_objects": 20904,
+    "verified_checkpoint_objects": 20904,
+    "sample_audit": {
+      "WeilDefect.nf618B25Slot00259Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B26Slot00185Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B27Slot00148Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B28Slot00089Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B29Slot00060Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B30Slot00301Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B31Slot00172Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B32Slot00222Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B33Slot00708Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B34Slot00325Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B35Slot00252Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B36Slot00062Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B37Slot00677Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B38Slot00095Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B39Slot00075Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "native_resources": {
+      "seconds": 9.058,
+      "peak_process_group_rss_bytes": 8621285376,
+      "min_disk_free_bytes": 48500862976,
+      "cpu_affinity": [
+        0
+      ],
+      "lean_num_threads": 1
+    },
+    "dispatch_source_authenticated": true,
+    "universal_dispatch": false,
+    "historical_union": false,
+    "new_admissions": 0
+  },
+  "independent_postflight": {
+    "exact_accepted_checkpoint_population": 15,
+    "checkpoint_source_inventory": 2613,
+    "checkpoint_object_inventory": 20904,
+    "missing_oleans": 0,
+    "exact_import_modules": 15,
+    "exact_sample_audit_targets": 15,
+    "unapproved_axioms": 0,
+    "exit_status": 0,
+    "dispatch_file_count": 247,
+    "dispatch_audit_target_count": 981,
+    "dispatch_binding": "MATCH_ACCEPTED_EC",
+    "resource_guard": "PASS",
+    "artifact_metadata": "MATCH",
+    "remote_archive_replay": "PASS_BY_CUSTODY_RUNNER"
+  },
+  "standing": {
+    "mathematical_head": "Batch39",
+    "bounded_native_batch_population": "15_OF_15_PASS",
+    "assembly01": "PASS",
+    "w02_union": "NATIVE_IMPORT_PASS",
+    "batch35_39_consumer_object_authentication": "PASS",
+    "dispatch_source": "AUTHENTICATED_UNCOMPILED",
+    "historical_union": "PENDING",
+    "universal_assembly": "AUTHORIZED",
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "new_admissions": 0
+  },
+  "limitations": [
+    "The 15-target audit is a native sample across W02, not the 981-target universal audit.",
+    "No historical receiver union, combined receiver native reconciliation, or universal dispatch elaboration in this run.",
+    "Restored union is not separately archived; its accepted individual checkpoint archives remain the durable reconstruction inputs.",
+    "Independent postflight checked evidence records and native output; byte replay was performed by custody runner, not independently rerun here.",
+    "Remaining free disk was 48.5 GB; previously measured historical inventory was 31.545 GB uncompressed, leaving only a projected 16.96 GB before additional objects and overhead. Full union capacity is not established."
+  ],
+  "next": "Assembly02: bounded historical receiver and combined dependency reconciliation in pinned environment, using exact accepted historical checkpoint inventory and actual resource checks. Establish historical native importability and determine full-union/dispatch resource feasibility before further promotion."
+}
