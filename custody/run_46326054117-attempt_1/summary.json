@@ -1,0 +1,148 @@
+{
+  "scope": "Bounded assembly01: W02 checkpoint union and native import probe; dispatch source authentication only",
+  "phase": "ASSEMBLY01_W02_UNION_COMPLETE",
+  "errors": [],
+  "native_universal_dispatch": false,
+  "active_roots": 4510,
+  "active_project_modules": 17373,
+  "external_imports": [
+    "Mathlib",
+    "Mathlib.Algebra.Polynomial.Degree.Operations",
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+    "Mathlib.Analysis.Complex.RealDeriv",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp",
+    "Mathlib.Data.List.Basic",
+    "Mathlib.Data.Rat.Defs",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+    "Mathlib.Tactic"
+  ],
+  "missing": [],
+  "source_conflicts": [],
+  "prior_frontier": {
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalFastMomentTable": "base",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalHybridEndpoint": "overlay",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalRationalLocalMoment": "base",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSegmentedExp": "base",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSemanticEndpointCache": "overlay",
+    "WeilDefect.Arithmetic.NF618W02RootAttachmentCandidate": "overlay",
+    "WeilDefect.Arithmetic.NF618W02Seeds": "overlay",
+    "WeilDefect.Generated.NF618FourthRoot.Audit": "overlay",
+    "WeilDefect.Generated.NF618GuardPi.Pi": "overlay",
+    "WeilDefect.Generated.NF632.Pi": "overlay",
+    "WeilDefect.Generated.NF690.Bank": "overlay",
+    "WeilDefect.Generated.NF696Concrete.Receiver": "overlay",
+    "WeilDefect.Generated.NF698Unified.Receiver": "overlay",
+    "WeilDefect.Generated.NF701Unified.Receiver": "overlay",
+    "WeilDefect.Generated.NF703.Real0001": "overlay",
+    "WeilDefect.Generated.NF703.Real0003": "overlay",
+    "WeilDefect.Generated.NF703Attachment.Receiver": "overlay"
+  },
+  "overlay_modules": 17673,
+  "bank_manifest_sha256": "8d064584205c62907a397ebc854630a5481a675923648dcdcb7c4051af218bf7",
+  "source_only_blocks": 3,
+  "source_graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0",
+  "tranche": {
+    "status": "W02_UNION_NATIVE_IMPORT_PASS",
+    "batches": 15,
+    "tables": 1738,
+    "source_modules": 3378,
+    "compiled_objects": 20904,
+    "verified_checkpoint_objects": 20904,
+    "sample_audit": {
+      "WeilDefect.nf618B25Slot00259Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B26Slot00185Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B27Slot00148Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B28Slot00089Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B29Slot00060Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B30Slot00301Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B31Slot00172Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B32Slot00222Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B33Slot00708Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B34Slot00325Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B35Slot00252Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B36Slot00062Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B37Slot00677Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B38Slot00095Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618B39Slot00075Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "native_resources": {
+      "seconds": 9.058,
+      "peak_process_group_rss_bytes": 8621285376,
+      "min_disk_free_bytes": 48500862976,
+      "cpu_affinity": [
+        0
+      ],
+      "lean_num_threads": 1
+    },
+    "dispatch_source_authenticated": true,
+    "universal_dispatch": false,
+    "historical_union": false,
+    "new_admissions": 0
+  }
+}

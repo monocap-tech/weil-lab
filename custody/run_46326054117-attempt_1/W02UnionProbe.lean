@@ -1,0 +1,30 @@
+import WeilDefect.Generated.NF618W02Segmented.AuditBatch25
+import WeilDefect.Generated.NF618W02Batch26.AuditBatch26
+import WeilDefect.Generated.NF618W02Batch27.AuditBatch27
+import WeilDefect.Generated.NF618W02Batch28.AuditBatch28
+import WeilDefect.Generated.NF618W02Batch29.AuditBatch29
+import WeilDefect.Generated.NF618W02Batch30.AuditBatch30
+import WeilDefect.Generated.NF618W02Batch31.AuditBatch31
+import WeilDefect.Generated.NF618W02Batch32.AuditBatch32
+import WeilDefect.Generated.NF618W02Batch33.AuditBatch33
+import WeilDefect.Generated.NF618W02Batch34.AuditBatch34
+import WeilDefect.Generated.NF618W02Batch35.AuditBatch35
+import WeilDefect.Generated.NF618W02Batch36.AuditBatch36
+import WeilDefect.Generated.NF618W02Batch37.AuditBatch37
+import WeilDefect.Generated.NF618W02Batch38.AuditBatch38
+import WeilDefect.Generated.NF618W02Batch39.AuditBatch39
+#print axioms WeilDefect.nf618B25Slot00259Concrete
+#print axioms WeilDefect.nf618B26Slot00185Concrete
+#print axioms WeilDefect.nf618B27Slot00148Concrete
+#print axioms WeilDefect.nf618B28Slot00089Concrete
+#print axioms WeilDefect.nf618B29Slot00060Concrete
+#print axioms WeilDefect.nf618B30Slot00301Concrete
+#print axioms WeilDefect.nf618B31Slot00172Concrete
+#print axioms WeilDefect.nf618B32Slot00222Concrete
+#print axioms WeilDefect.nf618B33Slot00708Concrete
+#print axioms WeilDefect.nf618B34Slot00325Concrete
+#print axioms WeilDefect.nf618B35Slot00252Concrete
+#print axioms WeilDefect.nf618B36Slot00062Concrete
+#print axioms WeilDefect.nf618B37Slot00677Concrete
+#print axioms WeilDefect.nf618B38Slot00095Concrete
+#print axioms WeilDefect.nf618B39Slot00075Concrete
