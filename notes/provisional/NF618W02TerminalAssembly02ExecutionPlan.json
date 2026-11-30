@@ -1,0 +1,27 @@
+{
+  "schema": "NF618-W02-terminal-assembly02-execution-plan-v1",
+  "parent": "deed94fa2fb19afbbb12c8b57d85f4cb58147312",
+  "scope": "Restore exact 21 historical checkpoints in isolated pinned workspace, simultaneously import all checkpoint-covered historical individual routes, strict 21-target representative audit, exact historical/combined missing dependency census and conservative disk projection. No combined receiver rebuild, full W02+historical union, or universal dispatch.",
+  "authority": "Existing scoped universal release; Assembly01 accepted; bounded native PFA",
+  "expected": {
+    "historical_checkpoints": 21,
+    "checkpoint_sources": 4674,
+    "checkpoint_objects": 37392,
+    "uncompressed_bytes": 31545069739,
+    "historical_individual_tables": 2770,
+    "combined_tables": 3327,
+    "sample_audit_targets": 21
+  },
+  "resource_bounds": {
+    "native_threads": 1,
+    "minimum_initial_disk_GiB": 44,
+    "disk_floor_GiB": 12,
+    "memory_floor_MiB": 1536,
+    "import_timeout_seconds": 1200
+  },
+  "holds": {
+    "downstream_integration": true,
+    "global_promotion": true
+  },
+  "execution_status": "PREPARED_NOT_EXECUTED"
+}
