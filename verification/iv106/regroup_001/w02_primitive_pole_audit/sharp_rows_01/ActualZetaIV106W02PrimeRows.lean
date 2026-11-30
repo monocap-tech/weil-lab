@@ -47,8 +47,8 @@ theorem neutralIV106W02L_positive (b : Fin 110) :
 -- A direct finite sum identity links the executable row to the analytic sum.
 theorem neutralIV106W02L_sum (b : Fin 110) (t : Fin 15) :
     (∑ k : Fin 14, neutralIV106W02Lterm b t k) = neutralIV106W02Lrow b t := by
-  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, neutralIV106W02Lrow]
-  rfl
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, neutralIV106W02Lrow,
+    Nat.add_zero, Nat.zero_add, Nat.add_assoc] <;> rfl
 
 -- Kernel-checked exact integer arithmetic. No native_decide or external oracle.
 set_option maxRecDepth 8192 in
