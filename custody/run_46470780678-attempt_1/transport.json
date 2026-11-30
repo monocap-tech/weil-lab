@@ -1,0 +1,22 @@
+{
+  "activation": "5338157d70bb7aa06e3cb2fc53194611599fb3e8",
+  "archive_bytes": 1057701,
+  "archive_sha256": "05c99346c094ef69fe3a3e96758fa9c2e4cdc5d7d3e740eb2674c35fc0c7d04a",
+  "artifact_id": 15403506995,
+  "attempt": 1,
+  "parts": [
+    {
+      "bytes": 1057701,
+      "name": "part-00000.bin",
+      "sha256": "05c99346c094ef69fe3a3e96758fa9c2e4cdc5d7d3e740eb2674c35fc0c7d04a"
+    }
+  ],
+  "release_blob": "f88e9aefb07b8be8c15fd8915ad133b13daa61ba",
+  "replay_result": "failure",
+  "result": {
+    "new_admissions": 0,
+    "standing": "FAILED_DIAGNOSTIC_ONLY"
+  },
+  "run": 46470780678,
+  "schema": "nf618-takeoff02-transport-v1"
+}
