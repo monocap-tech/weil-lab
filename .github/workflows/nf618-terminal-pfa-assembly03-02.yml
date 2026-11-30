@@ -1,4 +1,4 @@
-name: NF618 terminal Assembly03 Takeoff02 native PFA
+name: NF618 terminal Assembly03 Takeoff02 native PFA R1
 # PFA only: reconstruct exact sources, authenticate predecessor import objects, and run an isolated import-only probe.
 on:
   push:
@@ -333,12 +333,13 @@ jobs:
           d=Path(sys.argv[1]);result=sys.argv[2]
           assert (d/'evidence.zip').stat().st_size<80*1024**2
           with zipfile.ZipFile(d/'evidence.zip') as z:
-              for n in ('summary.json','takeoff02-native-pfa-summary.json','selected-source-binding.json','predecessor-object-binding.json','original-audit-binding.json','resource-before.json','PreflightProbe.lean','preflight-probe.log'):
+              for n in ('summary.json','takeoff02-native-pfa-summary.json','selected-source-binding.json','predecessor-object-binding.json','predecessor-bootstrap-receipt.json','predecessor-bootstrap.log','original-audit-binding.json','resource-before.json','PreflightProbe.lean','preflight-probe.log'):
                   if n in z.namelist():(d/n).write_bytes(z.read(n))
               if result=='success':
                   a=json.loads((d/'takeoff02-native-pfa-summary.json').read_bytes())
                   assert a['status']=='PASS_NATIVE_PFA_IMPORT_AND_SOURCE_BINDING'
                   assert (a['source_modules'],a['predecessor_objects'],a['selected_modules'],a['original_audit_targets'])==(841,764,77,306)
+                  assert a['predecessor_bootstrap_replayed']==9
                   assert a['selected_compilation']==a['new_admissions']==0 and not a['universal_dispatch'] and not a['takeoff_eligible']
           PY
           printf 'result=%s\nmathematical_head=Batch39\nnew_admissions=0\nhold=unchanged\n' "$RESULT" > "$d/status.txt"
