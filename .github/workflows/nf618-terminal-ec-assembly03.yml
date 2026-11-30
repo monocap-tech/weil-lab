@@ -1,0 +1,80 @@
+name: NF618 terminal assembly03 EC residual inventory
+on:
+  push:
+    branches: [research/nf618-terminal-ec-assembly03]
+    paths: ['.github/workflows/nf618-terminal-ec-assembly03.yml']
+permissions:
+  contents: read
+concurrency:
+  group: nf618-terminal-ec-assembly03
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Exact source graph partition and archived object census (EC only)
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          cp scripts/local_replay/NF618TerminalAssembly03EC.py evidence/
+          python3 -m py_compile scripts/local_replay/NF618TerminalAssembly03EC.py
+          python3 scripts/local_replay/NF618TerminalAssembly03EC.py 2>&1 | tee evidence/ec.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nf618-terminal-ec-assembly03
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: replay
+    if: always() && needs.replay.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/nf618-terminal-ec-assembly03
+          fetch-depth: 1
+      - name: Preserve EC partition evidence and verify remote replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.replay.result }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="custody/run_$GITHUB_RUN_ID-attempt_$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$d"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="nf618-terminal-ec-assembly03" and .expired==false)] | if length==1 then .[0] else error("missing evidence") end' > "$d/metadata.json"
+          id=$(jq -er .id "$d/metadata.json")
+          hash=$(jq -er '.digest | sub("^sha256:";"")' "$d/metadata.json")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$d/evidence.zip"
+          echo "$hash  $d/evidence.zip" | sha256sum -c -
+          python3 -m zipfile -t "$d/evidence.zip"
+          python3 - "$d" "$RESULT" <<'PY'
+          import json,sys,zipfile
+          from pathlib import Path
+          d=Path(sys.argv[1]);result=sys.argv[2]
+          assert (d/'evidence.zip').stat().st_size<80*1024**2
+          with zipfile.ZipFile(d/'evidence.zip') as z:
+              for n in ('ec-state.json','ec-summary.json','residual-partition.json','w02-object-classes.json','historical-object-classes.json','historical-class-progress.json','combined-checkpoint-candidates.json','ec.log'):
+                  if n in z.namelist():(d/n).write_bytes(z.read(n))
+              if result=='success':
+                  a=json.loads((d/'ec-summary.json').read_bytes())
+                  assert a['status']=='ASSEMBLY03_EC_RESIDUAL_PARTITION_AND_ARCHIVE_CENSUS_PASS' and a['residual_modules']==9284 and not a['native_execution'] and not a['universal_dispatch'] and a['new_admissions']==0
+          PY
+          printf 'result=%s\nmathematical_head=Batch39\nnew_admissions=0\nhold=unchanged\n' "$RESULT" > "$d/status.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$d"
+          git commit -m 'NF618 preserve assembly03 EC partition and archive census evidence [skip ci]'
+          git push origin "HEAD:refs/heads/research/nf618-terminal-ec-assembly03"
+          git fetch --no-tags origin "research/nf618-terminal-ec-assembly03"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          git show "FETCH_HEAD:$d/evidence.zip" | sha256sum | grep -F "$hash"

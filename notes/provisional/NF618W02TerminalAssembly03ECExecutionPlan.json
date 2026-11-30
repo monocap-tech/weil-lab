@@ -1,0 +1,20 @@
+{
+  "schema": "NF618-W02-terminal-assembly03-EC-execution-plan-v1",
+  "parent": "a6d161c77e9c15a4ccc233fe82b5013e9e7aeef4",
+  "scope": "EC static only. Authenticate the accepted residual frontier and graph; disjoint dependency-first ownership partitions; measure exact archived object classes; recover NF701/NF703 candidate checkpoints from durable bytes, compare source bindings and record conditional coverage; no Lean, no compiled restoration.",
+  "candidate_artifacts": [
+    15144848365,
+    15141543134
+  ],
+  "expected": {
+    "residual_modules": 9284,
+    "w02_checkpoint_objects": 20904,
+    "historical_checkpoint_objects": 37392
+  },
+  "holds": {
+    "downstream_integration": true,
+    "global_promotion": true
+  },
+  "next": "Native PFA only after exact partition and candidate inventory evidence accepted. Retain 12 GiB disk floor.",
+  "execution_status": "PREPARED_NOT_EXECUTED"
+}
