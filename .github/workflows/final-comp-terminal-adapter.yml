@@ -1,0 +1,175 @@
+name: FINAL-COMP terminal diagonal adapter
+on:
+  push:
+    branches: [research/final-comp]
+    paths: [".github/workflows/final-comp-terminal-adapter.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: final-comp-terminal-adapter
+  cancel-in-progress: false
+jobs:
+  terminal-adapter:
+    if: github.repository == 'monocap-tech/weil-lab' && github.ref == 'refs/heads/research/final-comp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout isolated control
+        uses: actions/checkout@v4
+        with:
+          path: control
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Checkout exact original RETURN IV base
+        uses: actions/checkout@v4
+        with:
+          path: receiver
+          ref: f2e8ec89ae4bf8687a652b299b730d6d1baa43f7
+          fetch-depth: 1
+      - name: Authenticate control and fetch immutable suppliers
+        run: |
+          set -euo pipefail
+          C="$GITHUB_WORKSPACE/control/research/final-comp"
+          E="$RUNNER_TEMP/fc-evidence"
+          mkdir -p "$E"
+          printf '%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$E/execution.txt"
+          test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C receiver rev-parse HEAD)" = f2e8ec89ae4bf8687a652b299b730d6d1baa43f7
+          test "$(git hash-object "$C/EC_terminal_diagonal_manifest.json")" = d50795a60425e8a00af6d01eebeaa3592bd66efb
+          test "$(git hash-object "$C/TerminalDiagonalAdapter.lean.staged")" = 23f96e2c5d22cf65944ff31d912c7dcf3d1860d4
+          test "$(git hash-object "$C/assemble_terminal.py.staged")" = f2c1aa77202c7f678f76c3375599d3d62c738e28
+          test "$(git hash-object control/.github/workflows/final-comp-terminal-adapter.yml)" = "$(git hash-object "$C/final-comp-terminal-adapter.yml.staged")"
+          cp "$C/EC_terminal_diagonal_manifest.json" "$C/TerminalDiagonalAdapter.lean.staged" "$C/assemble_terminal.py.staged" "$C/final-comp-terminal-adapter.yml.staged" "$E/"
+          python3 - "$C/EC_terminal_diagonal_manifest.json" <<'PY' > "$E/refs.txt"
+          import json,re,sys
+          m=json.load(open(sys.argv[1]))
+          r=m["return_original"]
+          refs={r["ref"],r["base"],r["RECON"],m["iv_delta"]["ref"],*(p["ref"] for p in m["f08"]["copy_pins"])}
+          assert len(refs)==8 and all(re.fullmatch("[0-9a-f]{40}",x) for x in refs)
+          print("\n".join(sorted(refs)))
+          PY
+          while IFS= read -r ref; do
+            git -C receiver fetch --no-tags --depth=1 origin "$ref"
+            test "$(git -C receiver rev-parse "$ref^{commit}")" = "$ref"
+          done < "$E/refs.txt"
+          git -C receiver config --local --unset-all http.https://github.com/.extraheader || true
+          if git -C receiver config --local --name-only --get-regexp '^http\..*\.extraheader$'; then exit 1; fi
+          test -z "$(git -C receiver status --porcelain --untracked-files=all)"
+      - name: Source assembly gate
+        working-directory: receiver
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/fc-evidence"
+          python3 - "$E/assemble_terminal.py.staged" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1])
+          compile(p.read_bytes(),str(p),"exec")
+          PY
+          python3 "$E/assemble_terminal.py.staged" "$E/EC_terminal_diagonal_manifest.json" "$E/TerminalDiagonalAdapter.lean.staged" 2>&1 | tee "$E/assembly.log"
+          cp return108w-closure.json return109f-closure.json fc-terminal-source-closure.json "$E/"
+          python3 - "$E" <<'PY'
+          import json,pathlib,sys,hashlib
+          e=pathlib.Path(sys.argv[1])
+          m=json.loads((e/"EC_terminal_diagonal_manifest.json").read_text())
+          r=json.loads((e/"fc-terminal-source-closure.json").read_text())
+          assert r["standing"]=="SOURCE_ASSEMBLY_ONLY" and r["native_build_executed"] is False
+          assert r["union"][m["candidate"]["target"]]["blob"]==m["candidate"]["blob"]
+          assert r["return_supplier_count"]==314 and r["F08_reachable_project_paths"]>0
+          for p,v in r["union"].items():
+              b=pathlib.Path(p).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==v["blob"],p
+          (e/"source-gate.json").write_text(json.dumps({"complete":True,"project_paths":len(r["union"]),"native_build_executed":False})+"\n")
+          PY
+      - name: Resolve exact Lean and external package environment
+        working-directory: receiver
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/fc-evidence"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.34.0
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lake update 2>&1 | tee "$E/lake-update.log"
+          cp lake-manifest.json "$E/"
+          lean --version | tee "$E/lean-version.txt"
+          grep -F 'version 4.34.0' "$E/lean-version.txt"
+          grep -F '293d5d0c0c3f3dded4688b3ccd6a33939ac5102b' "$E/lean-version.txt"
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          expected={
+              "mathlib":"5ed2965256430c3649e86755f9576b54eca72435",
+              "plausible":"118aa17ee84656b8bd727fef7c458ee8c833385c",
+              "LeanSearchClient":"ddf04cf3949fa556442341e87d47f9f6e6074707",
+              "importGraph":"e928b72544873815af278d38681b31c0293588e3",
+              "proofwidgets":"106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+              "aesop":"355695d523e41d0554926416cba2a2b3544fbbc9",
+              "Qq":"6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+              "batteries":"f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+              "Cli":"e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"}
+          p=json.loads(pathlib.Path("lake-manifest.json").read_text())["packages"]
+          assert len(p)==len(expected) and {x["name"]:x["rev"] for x in p}==expected
+          for name,rev in expected.items():
+              assert subprocess.check_output(["git","-C",f".lake/packages/{name}","rev-parse","HEAD"],text=True).strip()==rev,name
+          print("PACKAGE PIN PASS 9/9")
+          PY
+          lake exe cache get 2>&1 | tee "$E/cache.log"
+      - name: Native adapter kernel gate
+        working-directory: receiver
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/fc-evidence"
+          test -s "$E/source-gate.json"
+          T=WeilDefect/FinalComp/TerminalDiagonalAdapter.lean
+          O=.lake/build/lib/lean/WeilDefect/FinalComp/TerminalDiagonalAdapter.olean
+          test "$(git hash-object "$T")" = 23f96e2c5d22cf65944ff31d912c7dcf3d1860d4
+          mkdir -p "$E"
+          touch "$E/build-start"
+          rm -f "$O"
+          lake build WeilDefect.FinalComp.TerminalDiagonalAdapter 2>&1 | tee "$E/build.log"
+          test -s "$O"
+          test "$O" -nt "$E/build-start"
+          sha256sum "$O" > "$E/olean.sha256"
+          printf '%s\n' 'import WeilDefect.FinalComp.TerminalDiagonalAdapter' '#print axioms WeilDefect.FinalComp.arithmeticForm_eq_native' '#print axioms WeilDefect.FinalComp.arithmeticNonneg_iff_native' '#print axioms WeilDefect.FinalComp.rh_of_cofinal_native_nonneg' > "$E/audit.lean"
+          lake env lean "$E/audit.lean" 2>&1 | tee "$E/axioms.log"
+          python3 - "$E" <<'PY'
+          import hashlib,json,pathlib,re,sys
+          e=pathlib.Path(sys.argv[1])
+          m=json.loads((e/"EC_terminal_diagonal_manifest.json").read_text())
+          closure=json.loads((e/"fc-terminal-source-closure.json").read_text())
+          allowed={"Classical.choice","Quot.sound","propext"}
+          expected=set(m["candidate"]["named_axioms"])
+          s=(e/"axioms.log").read_text()
+          pat=r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+          rows=list(re.finditer(pat,s))
+          assert len(rows)==3 and {r[1] for r in rows}==expected
+          assert not re.sub(pat,"",s).strip(),s
+          got={}
+          for r in rows:
+              ax={x.strip() for x in (r[2] or "").split(",") if x.strip()}
+              assert ax<=allowed,(r[1],ax)
+              got[r[1]]=sorted(ax)
+              print("NAMED",r[1],sorted(ax))
+          for p,v in closure["union"].items():
+              b=pathlib.Path(p).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==v["blob"],p
+          (e/"native-receipt.json").write_text(json.dumps({"complete":True,"scope":"conditional terminal adapter only","source_blob":m["candidate"]["blob"],"axioms":got,"RH_claim":False},indent=2)+"\n")
+          print("FC STRICT NAMED AXIOMS PASS 3/3")
+          PY
+      - name: Preserve evidence even on failure
+        if: always()
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/fc-evidence"
+          mkdir -p "$E"
+          cd "$E"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - name: Upload scoped receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-comp-terminal-adapter-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fc-evidence/
+          if-no-files-found: error
