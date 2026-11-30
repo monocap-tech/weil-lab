@@ -1,0 +1,57 @@
+{
+  "status": "STAGED_INFINITE_OFFBASE_RECIPROCAL",
+  "research": {
+    "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
+    "tree": "f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9",
+    "toolchain": "leanprover/lean4:v4.34.0",
+    "base_pins": {
+      "WeilDefect/Arithmetic/ActualZetaIV103OriginalSchwartzSpectralAttachment.lean": "51a58fff565bb27453ab19fe276d49621b951563",
+      "WeilDefect/Arithmetic/ActualZetaCanonicalNativeEnergy.lean": "bda93aa61bc6580197649833f30394aae943d910",
+      "WeilDefect/Arithmetic/ActualZetaLogCarrierSchwartzCompact.lean": "bd794a56aa9a4b203ad52002d98f6737a27017b7"
+    }
+  },
+  "historical_recipe": {
+    "ref": "b78fc2288cad43766f7375faabd471ce5d178357",
+    "path": ".github/workflows/iv106-c3b-actual-core.yml",
+    "sha": "14b84bc38544850e1723a877ede0bfc755319cb7"
+  },
+  "files": [
+    {
+      "ref": "46f78baf0ca10b77d0ce1c436845547f2d79e7cb",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/reciprocal_reserve_04/ActualZetaIV106W02ReciprocalReserve.lean",
+      "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ReciprocalReserve.lean",
+      "sha": "25c661ed7356cd8328b756b857abe7a6434fa408"
+    },
+    {
+      "ref": "64a3dd1607ff6afd38705921fa5eb26c9d85ec5b",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/infinite_reciprocal_03/ActualZetaIV106W02InfiniteReciprocal.lean",
+      "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02InfiniteReciprocal.lean",
+      "sha": "813aa1565dbe97a0b119f9f9bff4c3792bae32ed"
+    }
+  ],
+  "target": "WeilDefect/Arithmetic/ActualZetaIV106W02InfiniteReciprocal.lean",
+  "audit": [
+    "neutralIV106W02V_x",
+    "neutralIV106W02V_kernel_even",
+    "neutralIV106W02V_kernel",
+    "neutralIV106W02V_cauchy",
+    "neutralIV106W02V_energy",
+    "neutralIV106W02V_offbase"
+  ],
+  "counts": {
+    "files": 2,
+    "refs": 2,
+    "generated": 0
+  },
+  "static_checks": {
+    "reciprocal_custody": "df63d2463325f4dbb7e735d5840cecd31bec391d",
+    "reciprocal_run": 46485701211,
+    "added_source": "813aa1565dbe97a0b119f9f9bff4c3792bae32ed",
+    "scope": "two-sided infinite kernel upper bound, absolute convergence and infinite weighted Cauchy; off-base enumeration reindex, indicator ratio, base elimination and actual fiber attachment remain unpaid",
+    "collision_warning": "neutralIV106W02L_positive also exists in PrimeRows; keep standalone until a collision-safe namespace transplant is audited",
+    "prior_failure_run": 46489611023,
+    "prior_failure_custody": "7dbe988d846ae18573c50eaf9010cc1f2b89992e",
+    "original_preflight_failure_custody": "4212c0268ea0d03de5ce1980b32ac16401b7bb86",
+    "repair": "Delete only redundant line 59 rfl after rw closes goal; no statement changes"
+  }
+}
