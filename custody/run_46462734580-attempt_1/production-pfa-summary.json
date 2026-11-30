@@ -1,0 +1,39 @@
+{
+  "compiler_blob": "432b6baa61259b399680d2f34fdf2247a6d191fa",
+  "downstream_integration": "HELD",
+  "fixture_output_paths": [
+    "NF618PFAFixture/A.olean",
+    "NF618PFAFixture/B.olean"
+  ],
+  "global_promotion": "HELD",
+  "mathematical_head": "Batch39",
+  "new_admissions": 0,
+  "original_audit_targets": 306,
+  "predecessors": 764,
+  "production_compiler_invocations": 0,
+  "selected": 77,
+  "selected_compilation": 0,
+  "source_nodes": 841,
+  "standing": "PASS_PRODUCTION_PFA_ISOLATION_AND_CHECKPOINT_FIXTURES",
+  "takeoff_eligible": false,
+  "tests": [
+    "exact_frozen_compiler_blob",
+    "exact_audit_parser",
+    "reject_missing_audit",
+    "reject_duplicate_audit",
+    "reject_unapproved_axiom",
+    "reject_wrong_allowed_axiom",
+    "reject_existing_file",
+    "77_synthetic_object_checkpoint_roundtrip",
+    "reject_checkpoint_overwrite",
+    "reject_incomplete_checkpoint",
+    "reject_expired_checkpoint",
+    "reject_mutated_object",
+    "reject_expired_native_subprocess",
+    "reject_wrong_release_blob",
+    "reject_unreleased_production",
+    "isolated_predecessor_import_and_no_selected_output",
+    "native_two_module_isolated_direct_compile"
+  ],
+  "universal_dispatch": false
+}
