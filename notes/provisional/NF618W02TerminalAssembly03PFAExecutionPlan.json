@@ -1,0 +1,26 @@
+{
+  "schema": "NF618-W02-terminal-assembly03-PFA-execution-plan-v1",
+  "parent": "3b1765b18924b60be7f225f3f432b025bf707919",
+  "scope": "Controlled same-run full vs reduced restoration of exact W02 Batch25 and historical Batch24. Keep .olean and .olean.hash, retain all preexisting base objects; omit only hash-verified newly restored auxiliary sample objects in disposable workspace. Compare exact native audits; direct existing-source elaboration to isolated output. Census candidate transitive dependencies without native rebinding. No universal dispatch or Lake incremental equivalence claim.",
+  "expected": {
+    "sample_batches": [
+      24,
+      25
+    ],
+    "sample_objects": 4208,
+    "olean_family_objects": 1052,
+    "probe_imports": 112,
+    "audit_targets": 2
+  },
+  "resource_bounds": {
+    "native_threads": 1,
+    "disk_floor_GiB": 12,
+    "memory_floor_MiB": 1536,
+    "stage_timeout_seconds": 1200
+  },
+  "holds": {
+    "downstream_integration": true,
+    "global_promotion": true
+  },
+  "execution_status": "PREPARED_NOT_EXECUTED"
+}
