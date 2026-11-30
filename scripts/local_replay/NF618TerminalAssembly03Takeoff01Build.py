@@ -412,11 +412,41 @@ def build(work,E,P,graph,hi,wi,gitbytes,gitblob):
                     with z.open(unique(n)) as stream:need(digest_stream(stream)==h,'candidate member digest '+n)
                 need(json.loads(member('nf697-bank-binding.json'))==json.loads(binding),'candidate exact base binding')
                 sb=json.loads(member('source-binding.json'))
-                need(len(sb)==c['source_matches'],'candidate source census')
-                for p,h in sb.items():
-                    n=p[:-5].replace('/','.')
-                    need(p.endswith('.lean') and n in graph and graph[n]['sha256']==h and (live/p).is_file() and sha(live/p)==h,'candidate source identity '+p)
                 manifest_raw=member(mn);manifest=json.loads(manifest_raw);audit=json.loads(member(an))
+                # The source-binding inventory is broader than the active graph.
+                # Bind the exact producer manifest to the independently restored
+                # published source archive (authenticated by the outer source replay).
+                source_id={'nf701':15143077936,'nf703':15135606298}[stage]
+                source_prefix={'nf701':'WeilDefect/Generated/NF701Unified/','nf703':'WeilDefect/Generated/NF703Attachment/'}[stage]
+                with zipfile.ZipFile(work/'archives'/f'{source_id}.zip') as srczip:
+                    need(srczip.read(mn)==manifest_raw,'candidate published source manifest identity')
+                    for filename,digest in manifest['source_sha256'].items():
+                        need(Path(filename).name==filename and filename.endswith('.lean'),'producer manifest source path')
+                        p=source_prefix+filename
+                        need(sb.get(p)==digest and H(srczip.read(p))==digest,'candidate producer manifest source '+p)
+                active={};source_only={};rejected={}
+                for p,h in sb.items():
+                    pp=PurePosixPath(p)
+                    if not p.endswith('.lean') or pp.is_absolute() or '..' in pp.parts or not p.startswith('WeilDefect/Generated/') or not re.fullmatch('[0-9a-f]{64}',h):
+                        rejected[p]='invalid source binding path or digest';continue
+                    n=p[:-5].replace('/','.')
+                    if n in graph:
+                        if graph[n]['sha256']==h and (live/p).is_file() and sha(live/p)==h:
+                            active[n]=h
+                        else:rejected[p]='active graph or live source identity mismatch'
+                    else:
+                        # Producer-only sources must be present in the separately
+                        # reconstructed authenticated overlay, never inferred
+                        # from their name or merely trusted by their archive hash.
+                        q=work/p
+                        if q.is_file() and not q.is_symlink() and sha(q)==h:
+                            source_only[n]={'sha256':h,'path':p,'provenance':'INDEPENDENT_AUTHENTICATED_SOURCE_OVERLAY','in_published_receiver_manifest':p.startswith(source_prefix) and manifest['source_sha256'].get(pp.name)==h,'compiled_installation_authorized':False}
+                        else:rejected[p]='producer-only source absent or different in authenticated overlay'
+                write_json(stage+'-source-discrimination.json',{'source_binding_sha256':checks['source-binding.json'],'published_manifest_sha256':H(manifest_raw),'published_source_artifact':source_id,'archived_sources':len(sb),'active_graph_matches':len(active),'expected_active_graph_matches':c['source_matches'],'source_only':source_only,'rejected':rejected,'all_compiled_objects_must_be_graph_bound':True})
+                need(not rejected and len(active)==c['source_matches'] and len(active)+len(source_only)==len(sb),'candidate source discrimination')
+                need(covered<=set(active),'candidate residual source coverage')
+                need(not (set(source_only)&cl),'producer-only source in candidate dependency closure')
+                print(stage,'source discrimination',len(active),len(source_only),flush=True)
                 names=manifest['receiver_theorems' if stage=='nf701' else 'audit_names']
                 expected={('WeilDefect.'+n):v for n,v in audit['theorems'].items()}
                 need(len(names)==len(set(names))==c['producer_audit_targets'] and set(audit['theorems'])==set(names) and audit['manifest_sha256']==H(manifest_raw) and all(set(v)<={'propext','Classical.choice','Quot.sound'} for v in expected.values()),'candidate exact producer audit')
@@ -430,7 +460,7 @@ def build(work,E,P,graph,hi,wi,gitbytes,gitblob):
                         n=obj.name
                         need(obj.isfile() and safe_object(n) and n not in seen,'candidate object path')
                         mod=module(n);rel=mod.replace('.','/')+'.lean'
-                        need(rel in sb,'candidate foreign compiled object '+n)
+                        need(rel in sb and mod in active and mod not in source_only,'candidate foreign or producer-only compiled object '+n)
                         data=tar.extractfile(obj).read();need(len(data)==obj.size,'candidate object length')
                         dig=H(data);seen[n]={'sha256':dig,'bytes':obj.size}
                         q=classes.setdefault(kind(n),{'objects':0,'bytes':0});q['objects']+=1;q['bytes']+=obj.size

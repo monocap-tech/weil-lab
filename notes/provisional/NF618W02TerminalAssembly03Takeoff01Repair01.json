@@ -1,0 +1,24 @@
+{
+  "schema": "NF618-W02-terminal-assembly03-takeoff01-repair01-v1",
+  "parent": "d6fb73e3fc222695ca12c7e9c3981c2cf553d108",
+  "canonical_parent": "abf67a963840135d585132a31e37db7a27a4aa4f",
+  "failed_run": 46352947261,
+  "failure_summary_blob": "4fdcab677bdee840f7e51fba3e25d9888b4be97f",
+  "failure": "candidate source census: complete archived source binding incorrectly equated with active graph match population",
+  "repair": "Reconcile published source manifest byte-for-byte with independently authenticated producer source archive; classify active graph sources, separately verified source-only overlay entries and rejected sources; exact active count and complete source accounting; no producer-only compiled objects permitted. Persist exact source delta before census gate. All archive, object, overlap, native audit and resource guards retained.",
+  "source_artifacts": [
+    15143077936,
+    15135606298
+  ],
+  "discovered_graph_absences": [
+    "WeilDefect.Generated.NF701Unified.Audit",
+    "WeilDefect.Generated.NF703Attachment.AuditUnified"
+  ],
+  "exact_source_delta": "PENDING_EXECUTION",
+  "holds": {
+    "downstream_integration": true,
+    "global_promotion": true
+  },
+  "new_admissions": 0,
+  "execution_status": "PREPARED_NOT_EXECUTED"
+}

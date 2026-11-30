@@ -1,4 +1,4 @@
-name: NF618 terminal Assembly03 Takeoff01 candidate rebind
+name: NF618 terminal Assembly03 Takeoff01-R1 candidate rebind
 # Replay bounded reduced sample baseline; authenticate and natively rebind NF701/NF703.
 on:
   push:
@@ -351,7 +351,7 @@ jobs:
           d=Path(sys.argv[1]);result=sys.argv[2]
           assert (d/'evidence.zip').stat().st_size<80*1024**2
           with zipfile.ZipFile(d/'evidence.zip') as z:
-              for n in ('summary.json','takeoff-summary.json','candidate-rebind-progress.json','nf701-object-rebind.json','nf703-object-rebind.json','nf701-producer-audit.json','nf703-producer-audit.json','nf701-producer-manifest.json','nf703-producer-manifest.json','nf701-native-audit.lean','nf703-native-audit.lean','nf701-native.log','nf703-native.log','joint-native-audit.lean','joint-native.log'):
+              for n in ('summary.json','takeoff-summary.json','candidate-rebind-progress.json','nf701-object-rebind.json','nf703-object-rebind.json','nf701-source-discrimination.json','nf703-source-discrimination.json','nf701-producer-audit.json','nf703-producer-audit.json','nf701-producer-manifest.json','nf703-producer-manifest.json','nf701-native-audit.lean','nf703-native-audit.lean','nf701-native.log','nf703-native.log','joint-native-audit.lean','joint-native.log'):
                   if n in z.namelist():(d/n).write_bytes(z.read(n))
               if result=='success':
                   a=json.loads((d/'takeoff-summary.json').read_bytes())
