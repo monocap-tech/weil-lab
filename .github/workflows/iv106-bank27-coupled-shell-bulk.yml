@@ -1,0 +1,104 @@
+name: IV106 Bank 27 C27.06 resumable shell throughput wave
+
+on:
+  push:
+    branches:
+      - formalization/iv106-w02-primitive-pole-audit
+    paths:
+      - .github/workflows/iv106-bank27-coupled-shell-bulk.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iv106-bank27-formalization
+  cancel-in-progress: false
+
+jobs:
+  shell-bulk:
+    if: github.ref == 'refs/heads/formalization/iv106-w02-primitive-pole-audit'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      BANK: verification/iv106/regroup_001/w02_primitive_pole_audit/bank_27
+      BRANCH: formalization/iv106-w02-primitive-pole-audit
+      BASE: 9f3c9ce5ad2b7739ab21ce76e5043efbc78efc6f
+      STOP_EXCLUSIVE: '34'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-primitive-pole-audit
+          fetch-depth: 20
+      - name: Authenticate source, pilot and core custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/$BRANCH"
+          git merge-base --is-ancestor "$BASE" HEAD
+          test "$(git hash-object "$BANK/coupled_shell_bulk.py")" = 5bc4c9601ffce62d81fe968a711dab76093670a4
+          test "$(git hash-object "$BANK/coupled_shell_pilot_summary.json")" = e4ac18125634e2906add4c104d34848aaa6258fc
+          test "$(git hash-object "$BANK/coupled_shell_rows.py")" = fba7fb7d82804d409defff5bec9d241b4f005527
+          test "$(git hash-object "$BANK/coupled_shell_pilot_verify.py")" = 4161b1c0426e57f1d416bbd88cb4b6149ae78312
+          test "$(git hash-object "$BANK/finite_core_consolidation.json")" = 17d992136d049db8f72f81fc6124fb0c997ea1b2
+          test "$(git hash-object "$BANK/coarse_recovery_summary.json")" = 69b186abd2ac278cc3406485ff17bd406c248fc5
+          test "$(git hash-object "$BANK/core_vector_bulk_cursor.json")" = 132077f68927dbd995e842f69bc3a692cfa80e62
+          test "$(git hash-object "$BANK/refined_core_bulk_cursor.json")" = 514e46344190812b6575743935162c0fda506d86
+          test "$(git hash-object "$BANK/actions_repin_continue.py")" = a86c41f890897e2fbfc358c1ed764a4ac0e4f736
+          test "$(git hash-object .github/workflows/iv106-bank27-coupled-shell-pilot.yml)" = 9daa41cbef2a1b3d6f0bb9f0a3152227fba93de8
+          python3 -m venv "$RUNNER_TEMP/iv106-venv"
+          PY="$RUNNER_TEMP/iv106-venv/bin/python"
+          "$PY" -m pip install numpy==2.2.6
+          "$PY" -m py_compile "$BANK/coupled_shell_bulk.py" "$BANK/coupled_shell_rows.py" "$BANK/coupled_shell_pilot_verify.py"
+          "$PY" -c 'import ctypes,platform,numpy as np; from fractions import Fraction as F; T=np.longdouble; assert platform.machine()=="x86_64" and np.finfo(T).nmant==63 and np.finfo(T).maxexp==16384 and ctypes.CDLL(None).fegetround()==0; assert np.nextafter(T(0),T(1))>0 and np.finfo(T).tiny/T(2)>0 and (T(2)**-100).as_integer_ratio()==(1,2**100); assert 2*F(1,3)**81/(81*(1-F(1,9)))<F(1,2**100)'
+          "$PY" "$BANK/actions_repin_continue.py" verify
+          git diff --exit-code
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+      - name: Traverse bounded shell wave with independently verified durable checkpoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          PY="$RUNNER_TEMP/iv106-venv/bin/python"
+          TOOL="$BANK/coupled_shell_bulk.py"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for name in coarse refined; do
+            lo="$("$PY" "$TOOL" cursor "$name")"
+            stop="$STOP_EXCLUSIVE"
+            test "$lo" -ge 2 && test "$lo" -le "$stop" && test "$stop" -le 4096
+            while test "$lo" -lt "$stop"; do
+              hi=$((lo+16))
+              if test "$hi" -gt "$stop"; then hi="$stop"; fi
+              git fetch origin "$BRANCH"
+              test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+              echo "BEGIN_SHELL_RANGE=$name:$lo:$hi"
+              "$PY" -u "$TOOL" run "$name" "$lo" "$hi"
+              files=()
+              for ((a=lo; a<hi; a+=4)); do
+                b=$((a+4)); if test "$b" -gt "$hi"; then b="$hi"; fi
+                stem="$BANK/shell_${name}_${a}_${b}"
+                files+=("${stem}_receipt.json" "${stem}_rows.zip" "${stem}_verified.json")
+              done
+              files+=("$BANK/shell_${name}_bulk_${lo}_${hi}_summary.json" "$BANK/shell_${name}_bulk_cursor.json")
+              git add -- "${files[@]}"
+              git fetch origin "$BRANCH"
+              test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+              git commit -m "IV106 Bank27 C27.06 coupled shell $name $lo:$hi [finite sampled shell only]"
+              git push origin "HEAD:$BRANCH"
+              git fetch origin "$BRANCH"
+              test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+              for p in "${files[@]}"; do
+                test "$(git hash-object "$p")" = "$(git rev-parse "FETCH_HEAD:$p")"
+              done
+              test "$("$PY" "$TOOL" cursor "$name")" -eq "$hi"
+              echo "PASS_REMOTE_SHELL_CHECKPOINT=$name:$lo:$hi"
+              lo="$hi"
+            done
+          done
+          test "$(git hash-object "$BANK/core_vector_bulk_cursor.json")" = 132077f68927dbd995e842f69bc3a692cfa80e62
+          test "$(git hash-object "$BANK/refined_core_bulk_cursor.json")" = 514e46344190812b6575743935162c0fda506d86
+          echo "PASS_BOUNDED_SHELL_WAVE_END=$STOP_EXCLUSIVE"
+          echo 'HOLD_INFINITE_TAIL_CONTINUUM_PSD'
+          echo 'NO_PROPOSITION_PROMOTION'
