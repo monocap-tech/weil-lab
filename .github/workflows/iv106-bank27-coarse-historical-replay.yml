@@ -1,11 +1,6 @@
 name: IV106 Bank 27 bounded historical coarse replacement evidence
 
 on:
-  push:
-    branches:
-      - formalization/iv106-w02-primitive-pole-audit
-    paths:
-      - .github/workflows/iv106-bank27-coarse-historical-replay.yml
   workflow_dispatch:
 
 permissions:
