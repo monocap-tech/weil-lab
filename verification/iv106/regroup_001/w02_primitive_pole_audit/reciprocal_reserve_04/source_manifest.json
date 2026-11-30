@@ -1,0 +1,49 @@
+{
+  "status": "STAGED_ALGEBRAIC_RECIPROCAL_RESERVE_FINITE_CORE",
+  "research": {
+    "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
+    "tree": "f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9",
+    "toolchain": "leanprover/lean4:v4.34.0",
+    "base_pins": {
+      "WeilDefect/Arithmetic/ActualZetaIV103OriginalSchwartzSpectralAttachment.lean": "51a58fff565bb27453ab19fe276d49621b951563",
+      "WeilDefect/Arithmetic/ActualZetaCanonicalNativeEnergy.lean": "bda93aa61bc6580197649833f30394aae943d910",
+      "WeilDefect/Arithmetic/ActualZetaLogCarrierSchwartzCompact.lean": "bd794a56aa9a4b203ad52002d98f6737a27017b7"
+    }
+  },
+  "historical_recipe": {
+    "ref": "b78fc2288cad43766f7375faabd471ce5d178357",
+    "path": ".github/workflows/iv106-c3b-actual-core.yml",
+    "sha": "14b84bc38544850e1723a877ede0bfc755319cb7"
+  },
+  "files": [
+    {
+      "ref": "46f78baf0ca10b77d0ce1c436845547f2d79e7cb",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/reciprocal_reserve_04/ActualZetaIV106W02ReciprocalReserve.lean",
+      "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ReciprocalReserve.lean",
+      "sha": "25c661ed7356cd8328b756b857abe7a6434fa408"
+    }
+  ],
+  "target": "WeilDefect/Arithmetic/ActualZetaIV106W02ReciprocalReserve.lean",
+  "audit": [
+    "neutralIV106W02L_term",
+    "neutralIV106W02L_telescope",
+    "neutralIV106W02L_paired",
+    "neutralIV106W02L_positive",
+    "neutralIV106W02L_product",
+    "neutralIV106W02L_cauchy"
+  ],
+  "counts": {
+    "files": 1,
+    "refs": 1,
+    "generated": 0
+  },
+  "static_checks": {
+    "convergence_custody": "43d5615f23ee29459e4d50ea2e2a66700e9c0886",
+    "convergence_run": 46469677779,
+    "added_source": "25c661ed7356cd8328b756b857abe7a6434fa408",
+    "scope": "exact off-base kernel telescoping and weighted finite Cauchy-Schwarz; infinite summability and limit passage, f_k/f0=u/(u+k), base elimination and actual fiber attachment remain unpaid",
+    "prior_failure_run": 46485072236,
+    "prior_failure_custody": "d15e9630ec1d17a882867c39bc716deae0e4b77e",
+    "repair": "Both common denominator steps now succeed; replace incorrectly oriented mul_div_assoc rewrite with ring on returned scalar goals 1/d=(1/2)*(2/d) and reverse. No theorem statement changes."
+  }
+}
