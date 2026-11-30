@@ -19,18 +19,18 @@ jobs:
   bulk-refined:
     if: github.ref == 'refs/heads/formalization/iv106-w02-primitive-pole-audit'
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 300
     env:
       BANK: verification/iv106/regroup_001/w02_primitive_pole_audit/bank_27
       BRANCH: formalization/iv106-w02-primitive-pole-audit
-      BASE: fda055d5eaafbe4c276609e245e6678cd34e420a
-      STOP_EXCLUSIVE: '514'
+      BASE: 0cb8d752cdd89cb741d443c1a762179c4af4b567
+      STOP_EXCLUSIVE: '4096'
       PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: formalization/iv106-w02-primitive-pole-audit
-          fetch-depth: 20
+          fetch-depth: 0
       - name: Authenticate canonical R6 anchor, platform and R7 driver
         shell: bash
         run: |
@@ -63,7 +63,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           lo="$("$PY" "$TOOL" cursor)"
           stop="$STOP_EXCLUSIVE"
-          test "$lo" -ge 2 && test "$lo" -le "$stop" && test "$stop" -le 4096
+          test "$lo" -ge 514 && test "$lo" -le "$stop" && test "$stop" -eq 4096
           while test "$lo" -lt "$stop"; do
             hi=$((lo+64))
             if test "$hi" -gt "$stop"; then hi="$stop"; fi
@@ -100,7 +100,8 @@ jobs:
             lo="$hi"
           done
           test "$lo" -eq "$stop"
-          echo "PASS_BOUNDED_REFINED_WAVE_END=$stop"
+          "$PY" -c 'import json,sys; c=json.load(open(sys.argv[1])); assert c["status"]=="PASS_COMPLETE_REFINED" and c["next_refined_j"]==4096 and c["cumulative_refined"]==4097 and c["remaining_refined"]==0 and c["no_proposition_promotion"] is True' "$BANK/refined_core_bulk_cursor.json"
+          echo "PASS_COMPLETE_REFINED_TRAVERSAL"
           echo 'HOLD_COUPLED_SHELL_INFINITE_TAIL_CONTINUUM_PSD'
           echo 'NO_PROPOSITION_PROMOTION'
           git rev-parse HEAD
