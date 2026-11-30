@@ -71,7 +71,17 @@ def validate(z,activation,result):
     need(len(audit)==192 and set(audit)==set(p['audit']['theorems']) and all(set(v)==set(p['audit']['theorems'][k]) and set(v)<={'propext','Classical.choice','Quot.sound'} for k,v in audit.items()),'historical audit projection')
     a=j('wave01-broad-before.json');b=j('wave01-broad-after.json')
     sel={r['module'] for r in selected}
-    need(not sel&set(a['closure']) and set(a['closure'])<=(allowed|{'WeilDefect.Generated.NF691.OriginalLookup'}),'broad dependency scope')
+    historical='WeilDefect.Generated.NF691.OriginalLookup'
+    expected=set()
+    def visit(n):
+        if not n.startswith('WeilDefect.') or n in expected:return
+        need(n not in sel,'selected historical dependency')
+        expected.add(n)
+        imports=graph[n]['imports'] if n in graph else ['WeilDefect.Generated.NF690.Coverage','WeilDefect.Arithmetic.ActualZetaOriginalPhysicalBlockLocalLookup'] if n==historical else None
+        need(imports is not None,'unknown historical dependency')
+        for m in imports:visit(m)
+    for n in (historical,'WeilDefect.Generated.NF618HybridPilot.Amplitude'):visit(n)
+    need(a['closure']==sorted(expected),'broad dependency scope')
     need(b['changed']=={k:v for k,v in b['inventory'].items() if a['inventory'].get(k)!=v} and b['removed']==sorted(set(a['inventory'])-set(b['inventory']))==[],'broad inventory delta')
     for n in sel:
         stem=n.replace('.','/')
