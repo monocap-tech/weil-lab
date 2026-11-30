@@ -1,0 +1,37 @@
+{
+  "schema": "nf618-takeoff02-import-resolution-repair-v1",
+  "standing": "LOCALIZED_IMPORT_TREE_REPAIR_PFA_ONLY",
+  "parent": "d74dd5a2bc0ce83989f23a00ddd63218a12bbbce",
+  "failed": {
+    "run": 46470780678,
+    "replay_job": 142031723996,
+    "custody": "d74dd5a2bc0ce83989f23a00ddd63218a12bbbce",
+    "artifact": 15403506995,
+    "archive_sha256": "05c99346c094ef69fe3a3e96758fa9c2e4cdc5d7d3e740eb2674c35fc0c7d04a",
+    "first_module": "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalExactFourthRoot",
+    "missing_import": "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalSemanticEndpointCache",
+    "completed_selected": 0,
+    "prior_release_blob": "f88e9aefb07b8be8c15fd8915ad133b13daa61ba"
+  },
+  "diagnosis": "Exact native log reports absent dependency under new output root although predecessor probe passed. Split-root shared namespace shadowing hypothesis to be reproduced natively before acceptance.",
+  "repair": {
+    "old_compiler": "432b6baa61259b399680d2f34fdf2247a6d191fa",
+    "new_compiler": "018cb5dcb65ddfb5df6a0c138e1dfa7f069decd5",
+    "fixture_blob": "03a34332d81d62877d06ffdb9636b4971204e8aa",
+    "workflow_blob": "9f8398d76d291504a5c8be4cbc44d8f6551ed8e6",
+    "design": "Use predecessor directory as sole isolated project import root; compile selected modules there and copy only exact module-owned outputs into separate candidate export. Validate union inventory, collision protection, unchanged authenticated predecessor/source bytes and selected import/export equality. Checkpoint writer and mathematical sources unchanged.",
+    "native_tests": "Prior checkpoint and gate negatives, exact shared-namespace negative reproduction, two toy sources importing actual predecessor and each other with repaired helper, candidate-only export and duplicate compilation rejection. Zero selected production."
+  },
+  "control": {
+    "mathematical_head": "Batch39",
+    "uncovered_residual": 4248,
+    "selected": 77,
+    "conditional_remaining": 4171,
+    "new_admissions": 0,
+    "takeoff_eligible": false,
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "prior_release_reuse": false
+  },
+  "next": "Native import repair PFA result and independent postflight; repin driver, transport binding and new release separately before retry."
+}

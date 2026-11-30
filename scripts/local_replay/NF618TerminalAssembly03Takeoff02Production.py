@@ -142,7 +142,7 @@ def prepare(live, evidence, notes, bounded):
     need(paths.count(base.resolve()) == 1, "expected unique project import root")
     ext = [x for x in paths if x != base.resolve()]
     need(all(not (x/"WeilDefect").exists() for x in ext), "external project shadow")
-    search = os.pathsep.join(map(str,[output,predecessor]+ext))
+    search = os.pathsep.join(map(str,[predecessor]+ext))  # exactly one WeilDefect import root
     state = dict(live=live,stage=stage,predecessor=predecessor,output=output,logs=logs,
                  objects=objects,rows=rows,selected=selected,expected=expected,
                  roots=p["closure"]["roots"],sources=sources["sources"],search=search,bounded=bounded)
@@ -152,6 +152,7 @@ def prepare(live, evidence, notes, bounded):
     write_new(probe, "".join("import "+n+"\n" for n in sorted(set(roots)|external)).encode())
     bounded(["lake","env","env","LEAN_PATH="+search,"lean",str(probe)],live,logs/"isolated-predecessor-probe.log",AUDIT_TIMEOUT)
     check_unchanged(state)
+    check_import_inventory(state)
     write_new(stage/"isolated-preflight.json",canonical({"standing":"PASS_ISOLATED_PREDECESSOR_IMPORT_ONLY","selected_compilation":0,"new_admissions":0,"predecessors":764,"selected":77}))
     return state
 
@@ -164,6 +165,44 @@ def check_unchanged(s):
     for n,h in s["sources"].items():
         q=s["live"]/rel(n,".lean")
         need(regular(q) and sha(q)==h,"source drift "+n)
+
+def check_import_inventory(s):
+    """Only authenticated predecessors and already exported selected objects may resolve."""
+    pred = {str(rel(v["module"])) for v in s["objects"].values()}
+    exported = {str(q.relative_to(s["output"])) for q in s["output"].rglob("*") if q.is_file()}
+    need(not pred.intersection(exported), "predecessor/export overlap")
+    actual = {str(q.relative_to(s["predecessor"])) for q in s["predecessor"].rglob("*") if q.is_file()}
+    need(actual == pred | exported, "unified import inventory")
+    for n in exported:
+        a,b = s["predecessor"]/n,s["output"]/n
+        need(regular(a) and regular(b) and sha(a)==sha(b), "selected import/export drift "+n)
+
+def compile_one(s,n,source,log,seconds,root=None):
+    """Compile into the single import tree, export only new module-owned files."""
+    check_unchanged(s)
+    check_import_inventory(s)
+    need(n in s["selected"], "unselected module")
+    q=s["predecessor"]/rel(n)
+    q.parent.mkdir(parents=True,exist_ok=True)
+    need(not any(q.parent.glob(q.name+"*")), "selected import collision")
+    args=["lake","env","env","LEAN_PATH="+s["search"],"lean"]
+    if root is not None: args.append("--root="+str(root))
+    stat=s["bounded"](args+["-o",str(q),str(source)],s["live"],log,seconds)
+    need(regular(q) and q.stat().st_size>0,"missing compiled module "+n)
+    files=sorted(q.parent.glob(q.name+"*"))
+    need(all(regular(x) and x.stat().st_size>0 and (x==q or x.name.startswith(q.name+".")) for x in files),"invalid output")
+    inventory={}
+    for x in files:
+        path=str(x.relative_to(s["predecessor"]))
+        dest=s["output"]/path
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        with x.open("rb") as a,dest.open("xb") as b: shutil.copyfileobj(a,b)
+        x.chmod(0o444);dest.chmod(0o444)
+        need(sha(dest)==sha(x),"export copy digest")
+        inventory[path]={"sha256":sha(dest),"bytes":dest.stat().st_size}
+    check_unchanged(s)
+    check_import_inventory(s)
+    return stat,inventory
 
 def checkpoint(s, records, audit, resources, deadline):
     """Write a candidate-only reduced archive and exact digest receipt."""
@@ -230,18 +269,10 @@ def run(s, release_path, release_blob):
         n=row["module"]
         floors(s["live"],s["stage"])
         check_unchanged(s)
-        q=s["output"]/rel(n)
-        q.parent.mkdir(parents=True,exist_ok=True)
-        need(not q.exists(),"selected output collision")
         log=s["logs"]/("%03d.log"%i)
-        stat=s["bounded"](["lake","env","env","LEAN_PATH="+s["search"],"lean","-o",str(q),str(rel(n,".lean"))],
-                          s["live"],log,remaining(MODULE_TIMEOUT))
-        need(regular(q) and q.stat().st_size>0,"missing compiled module "+n)
-        files=sorted(q.parent.glob(q.name+"*"))
-        need(all(regular(x) and x.stat().st_size>0 for x in files),"invalid output")
+        stat,inventory=compile_one(s,n,rel(n,".lean"),log,remaining(MODULE_TIMEOUT))
         records.append({"module":n,"source_sha256":row["source"]["sha256"],"imports":row["source"]["imports"],
-                        "objects":{str(x.relative_to(s["output"])):{"sha256":sha(x),"bytes":x.stat().st_size} for x in files},
-                        "resources":stat,"log_sha256":sha(log)})
+                        "objects":inventory,"resources":stat,"log_sha256":sha(log)})
         check_unchanged(s)
         write_new(s["stage"]/("progress-%03d.json"%i),canonical(records[-1]))
     audit_src=s["stage"]/"ProductionAudit.lean"
@@ -251,6 +282,7 @@ def run(s, release_path, release_blob):
                        s["live"],s["logs"]/"production-audit.log",remaining(AUDIT_TIMEOUT))
     audit=parse_audit(s["logs"]/"production-audit.log",s["expected"])
     check_unchanged(s)
+    check_import_inventory(s)
     remaining(TOTAL_TIMEOUT)
     receipt=checkpoint(s,records,audit,stats,start+TOTAL_TIMEOUT)
     need(time.monotonic()-start<TOTAL_TIMEOUT,"aggregate checkpoint timeout; candidate not eligible")
