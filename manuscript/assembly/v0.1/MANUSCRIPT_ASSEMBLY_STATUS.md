@@ -2,7 +2,7 @@
 
 Status date: 2026-11-30
 
-This directory contains the paper-form assembly sequence MA00 through MA09 for *A Positivity Approach to the Riemann Hypothesis via the Original Weil Quadratic Form*.
+This directory contains the paper-form assembly sequence MA00 through MA10 for *A Positivity Approach to the Riemann Hypothesis via the Original Weil Quadratic Form*.
 
 ## Claim boundary
 
@@ -24,8 +24,9 @@ This directory contains the paper-form assembly sequence MA00 through MA09 for *
 - MA07: manuscript through Section 8
 - MA08: manuscript through Section 9
 - MA09: manuscript through Section 9 plus Appendix A on quantitative inequalities and certified constants
+- MA10: manuscript through Section 9 plus Appendices A and B on quantitative inequalities, computational certificates, and reproducibility
 
-The latest complete assembly in this directory is MA09.
+The latest complete assembly in this directory is MA10. Its Bank 27 checkpoint records the coarse grid complete at 4,097/4,097, with the refined grid, coupled shell, infinite tail, continuum sign, whole-bank PSD certificate, and proposition promotion still open.
 
 ## Custody rule
 
