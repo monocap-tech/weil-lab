@@ -11,8 +11,8 @@ theorem neutralIV106W02RC_reciprocal_mem {ι : Type*} (x : ι → ℝ) (a : ι �
     (ha : Summable (fun i => ‖a i‖^2)) :
     Summable (fun i => ‖a i‖^2/(x i)^2) := by
   apply Summable.of_nonneg_of_le (fun i => by positivity) (fun i => ?_) (ha.mul_left 4)
-  have h := (neutralIV106W02Rsv_positive _ (hx i)).2.le
-  unfold neutralIV106W02Lweight at h
+  have h := (neutralIV106W02Rsv_L_positive _ (hx i)).2.le
+  unfold neutralIV106W02Rsv_Lweight at h
   have h' : 1/(x i)^2 ≤ 4 := by linarith
   calc
     ‖a i‖^2/(x i)^2 = (1/(x i)^2)*‖a i‖^2 := by ring
@@ -22,13 +22,13 @@ theorem neutralIV106W02RC_reciprocal_mem {ι : Type*} (x : ι → ℝ) (a : ι �
 theorem neutralIV106W02RC_energy_split {ι : Type*} (x : ι → ℝ) (a : ι → ℂ)
     (hx : ∀ i, 1/2 < |x i|)
     (ha : Summable (fun i => ‖a i‖^2)) :
-    (∑' i, neutralIV106W02Lweight (x i)*‖a i‖^2) =
+    (∑' i, neutralIV106W02Rsv_Lweight (x i)*‖a i‖^2) =
       4*(∑' i, ‖a i‖^2) - ∑' i, ‖a i‖^2/(x i)^2 := by
   have hr := neutralIV106W02RC_reciprocal_mem x a hx ha
-  have he : (fun i => neutralIV106W02Lweight (x i)*‖a i‖^2) =
+  have he : (fun i => neutralIV106W02Rsv_Lweight (x i)*‖a i‖^2) =
       (fun i => 4*‖a i‖^2-‖a i‖^2/(x i)^2) := by
     funext i
-    unfold neutralIV106W02Lweight
+    unfold neutralIV106W02Rsv_Lweight
     ring
   rw [he,(ha.mul_left 4).tsum_sub hr,ha.tsum_mul_left]
 
@@ -39,7 +39,7 @@ theorem neutralIV106W02RC_dimensionless {ι : Type*} (u : ℝ)
     (hx : ∀ i, 1/2 < |x i|)
     (ha : Summable (fun i => ‖a i‖^2))
     (hb : (1/u^2-4)*‖a0‖^2 ≤
-      ∑' i, neutralIV106W02Lweight (x i)*‖a i‖^2) :
+      ∑' i, neutralIV106W02Rsv_Lweight (x i)*‖a i‖^2) :
     ‖a0‖^2/u^2 + (∑' i, ‖a i‖^2/(x i)^2) ≤
       4*(‖a0‖^2 + ∑' i, ‖a i‖^2) := by
   rw [neutralIV106W02RC_energy_split x a hx ha] at hb
@@ -65,7 +65,7 @@ theorem neutralIV106W02RC_scaled {ι : Type*} (h u : ℝ) (hh : h ≠ 0)
     (hx : ∀ i, 1/2 < |x i|)
     (ha : Summable (fun i => ‖a i‖^2))
     (hb : (1/u^2-4)*‖a0‖^2 ≤
-      ∑' i, neutralIV106W02Lweight (x i)*‖a i‖^2) :
+      ∑' i, neutralIV106W02Rsv_Lweight (x i)*‖a i‖^2) :
     ‖a0‖^2/(u/h)^2 + (∑' i, ‖a i‖^2/(x i/h)^2) ≤
       4*h^2*(‖a0‖^2 + ∑' i, ‖a i‖^2) := by
   have hr := neutralIV106W02RC_reciprocal_mem x a hx ha
