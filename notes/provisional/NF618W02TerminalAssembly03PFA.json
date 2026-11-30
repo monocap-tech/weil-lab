@@ -1,0 +1,152 @@
+{
+  "schema": "NF618-W02-terminal-assembly03-PFA-v1",
+  "parent": "3b1765b18924b60be7f225f3f432b025bf707919",
+  "scope": "Paired full/reduced restoration native PFA for historical Batch24 and W02 Batch25, isolated direct elaboration of exact existing source, static candidate transitive census; not Lake incremental equivalence, full union, or candidate native rebind.",
+  "accepted": {
+    "run": 46348895681,
+    "source": "cfa00ecca407c9ff85a5c1c756c84fdc51c57609",
+    "custody": "f2f279871a763f9bfabe7e30082c668f5acbd983",
+    "artifact": 15345294584,
+    "sha256": "7faabf8b8834a527b4bbb262f842e8806c8e1d800dc99b2ef1e98335c96e964f",
+    "archive_bytes": 1149645,
+    "archive_path": "custody/run_46348895681-attempt_1/evidence.zip",
+    "replay_job": 141617599826,
+    "custody_job": 141619694018,
+    "summary_blob": "b32237ad85efb7d5e7e50cd5bb566de0a0e8c8c6",
+    "policy_blob": "d3c241d53cc182e5f3a44afb2b2758da598e363a",
+    "probe_blob": "92208e7bda3cc51317a4df597d219fb88d4e50c5",
+    "full_log_blob": "0565ad84ce5a42ca14919b17fe774d11b49ee6a6",
+    "reduced_log_blob": "b7f46862885ac244f928647b1601edb56cc5ed0e",
+    "direct_log_blob": "3807dab3cc9f34c3dab87bfaf3ac829cba470295",
+    "candidate_census_blob": "cc85b6819005e2895d27b15026f4bde2f7d574c2",
+    "w02_reuse_blob": "bb0919b78990082e422fb1e10f826ed9409ad10a",
+    "historical_inventory_blob": "ae25fea70bcc1d64ba7aa924e461d486c67be407",
+    "metadata_blob": "5b28de50299026f8809bfba64c8ef2ea2412e943"
+  },
+  "observed": {
+    "status": "ASSEMBLY03_PFA_PAIRED_REDUCED_IMPORT_PASS",
+    "sample_batches": [
+      24,
+      25
+    ],
+    "sample_objects": 4208,
+    "sample_olean_family_objects": 1052,
+    "omitted_objects": 3156,
+    "retained_preexisting_auxiliary_objects": 0,
+    "removed_bytes": 3598064388,
+    "measured_disk_recovery_bytes": 3606609920,
+    "probe_imports": 112,
+    "sample_audit": {
+      "WeilDefect.nf618B25Slot00259Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00087Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "full_import": {
+      "seconds": 9.046,
+      "peak_process_group_rss_bytes": 8267030528,
+      "min_disk_free_bytes": 64404008960,
+      "cpu_affinity": [
+        0
+      ],
+      "lean_num_threads": 1
+    },
+    "reduced_import": {
+      "seconds": 5.024,
+      "peak_process_group_rss_bytes": 8098369536,
+      "min_disk_free_bytes": 68009979904,
+      "cpu_affinity": [
+        0
+      ],
+      "lean_num_threads": 1
+    },
+    "direct_elaboration": {
+      "seconds": 6.025,
+      "peak_process_group_rss_bytes": 8285544448,
+      "min_disk_free_bytes": 68009971712,
+      "cpu_affinity": [
+        0
+      ],
+      "lean_num_threads": 1
+    },
+    "direct_source": "WeilDefect/Generated/NF618HybridPilot/Slot00087.lean",
+    "direct_output_sha256": "3503ec40bdf08b6633a17915df5d60df84048c5506da1587c26d13a3ca4d05b2",
+    "candidate_transitive_census": [
+      {
+        "stage": "nf701",
+        "root": "WeilDefect.Generated.NF701Unified.Receiver",
+        "closure_modules": 2185,
+        "source_matched_residual_candidates": 1436,
+        "currently_present": 749,
+        "covered_but_not_installed": 1436,
+        "remaining_unbound_dependencies": [],
+        "standing": "STATIC_CLOSURE_CENSUS_NOT_NATIVE_REBOUND"
+      },
+      {
+        "stage": "nf703",
+        "root": "WeilDefect.Generated.NF703Attachment.Receiver",
+        "closure_modules": 4363,
+        "source_matched_residual_candidates": 3600,
+        "currently_present": 763,
+        "covered_but_not_installed": 3600,
+        "remaining_unbound_dependencies": [],
+        "standing": "STATIC_CLOSURE_CENSUS_NOT_NATIVE_REBOUND"
+      }
+    ],
+    "lake_incremental_rebuild_tested": false,
+    "candidate_native_rebind": false,
+    "universal_dispatch": false,
+    "new_admissions": 0
+  },
+  "independent_postflight": {
+    "sample_population": 4208,
+    "exact_w02_checkpoint_object_hash_matches": 2416,
+    "retained_olean_family": 1052,
+    "omitted_auxiliary": 3156,
+    "preexisting_auxiliary_removed": 0,
+    "distinct_probe_imports": 112,
+    "exact_prior_and_full_reduced_sample_audit_matches": 2,
+    "unapproved_axioms": 0,
+    "native_exit_statuses": [
+      0,
+      0,
+      0
+    ],
+    "resource_guard": "PASS",
+    "candidate_remaining_unbound_dependencies": {
+      "nf701": 0,
+      "nf703": 0
+    },
+    "metadata": "MATCH",
+    "remote_archive_replay": "PASS_BY_CUSTODY_RUNNER"
+  },
+  "standing": {
+    "mathematical_head": "Batch39",
+    "assembly01": "PASS",
+    "assembly02": "PASS_BOUNDED",
+    "assembly03_ec": "PASS_STATIC",
+    "assembly03_pfa": "PASS_BOUNDED_PAIRED_REDUCED_IMPORT_AND_DIRECT_ELABORATION",
+    "reduced_storage_policy": "ELIGIBLE_FOR_BOUNDED_NATIVE_DIRECT_LEAN_STAGE_ONLY",
+    "candidate_native_rebind": "READY_FOR_BOUNDED_TAKEOFF",
+    "residual_rebuild": "PENDING",
+    "universal_assembly": "AUTHORIZED",
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "new_admissions": 0
+  },
+  "limitations": [
+    "Two sampled checkpoint populations, not full union. Auxiliary objects omitted only in disposable workspace; full durable archives retained.",
+    "Exact W02 hashes independently compared; historical object byte verification and drift checks performed by runner, not independently rerun here.",
+    "Direct elaboration of one existing source returned success and recorded output digest; output binary itself not independently imported or compared to original compiled object.",
+    "No Lake incremental-build equivalence claim. Direct Lean mode requires exact dependency and source binding; no general permission for omission in other build modes.",
+    "NF701/NF703 zero remaining unbound modules is a static dependency census conditional on restoration; neither receiver was natively rebound here.",
+    "Observed timings are paired measurements, not evidence of a general speedup; cache warmth differs."
+  ],
+  "next": "Assembly03 Takeoff01: bounded native rebind NF701 and NF703 in pinned environment using authenticated original candidate archives, full object authentication with selective import-family materialization, exact source and dependency closure and strict receiver audit. Stop on first incompatibility; retain all original archives, 12 GiB disk and 1.5 GiB available memory guards, no universal dispatch or downstream integration. Independently postflight and preserve custody before residual builds."
+}
