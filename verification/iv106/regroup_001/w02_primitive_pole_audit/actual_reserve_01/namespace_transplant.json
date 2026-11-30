@@ -1,0 +1,53 @@
+{
+  "scope": "single declaration rename and all its uses; no changes to statements or tactics except the identifier",
+  "transforms": [
+    {
+      "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ReciprocalReserve.lean",
+      "original": {
+        "ref": "46f78baf0ca10b77d0ce1c436845547f2d79e7cb",
+        "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/reciprocal_reserve_04/ActualZetaIV106W02ReciprocalReserve.lean",
+        "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ReciprocalReserve.lean",
+        "sha": "25c661ed7356cd8328b756b857abe7a6434fa408"
+      },
+      "new": {
+        "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ReciprocalReserve.lean",
+        "ref": "56bde504a211fd2ed7639172d08f93d0bdad5cf2",
+        "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/actual_reserve_01/ActualZetaIV106W02ReciprocalReserve.lean",
+        "sha": "6a94e857e7c8677778a6d1c4d4e9f164c7bdfa8b"
+      },
+      "replacements": 4
+    },
+    {
+      "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02InfiniteReciprocal.lean",
+      "original": {
+        "ref": "64a3dd1607ff6afd38705921fa5eb26c9d85ec5b",
+        "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/infinite_reciprocal_03/ActualZetaIV106W02InfiniteReciprocal.lean",
+        "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02InfiniteReciprocal.lean",
+        "sha": "813aa1565dbe97a0b119f9f9bff4c3792bae32ed"
+      },
+      "new": {
+        "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02InfiniteReciprocal.lean",
+        "ref": "2a4ca779634a959ca1bc02d2ad2029d929d61653",
+        "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/actual_reserve_01/ActualZetaIV106W02InfiniteReciprocal.lean",
+        "sha": "7d9b9deba535f184ac57c4af170ee29519b6530a"
+      },
+      "replacements": 6
+    },
+    {
+      "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ReserveClosure.lean",
+      "original": {
+        "ref": "c4e6630b8291a65b25fc8605d92fd2038c7cd837",
+        "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/reserve_closure_01/ActualZetaIV106W02ReserveClosure.lean",
+        "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ReserveClosure.lean",
+        "sha": "2b1ff7e638113ed6e95567b70ccbc3f98abc8d68"
+      },
+      "new": {
+        "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ReserveClosure.lean",
+        "ref": "e08fb937c035b418e3bbea4e16398dc78816f697",
+        "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/actual_reserve_01/ActualZetaIV106W02ReserveClosure.lean",
+        "sha": "bfdfeb8e70d651702cfc1cbbb10994a4dcfd29b8"
+      },
+      "replacements": 1
+    }
+  ]
+}
