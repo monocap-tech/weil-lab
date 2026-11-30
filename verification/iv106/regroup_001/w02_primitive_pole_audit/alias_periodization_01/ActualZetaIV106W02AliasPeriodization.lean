@@ -7,7 +7,7 @@ import Mathlib.Tactic
 namespace WeilDefect
 noncomputable section
 open MeasureTheory Set
-open scoped ENNReal
+open scoped ENNReal Function
 
 def neutralIV106W02APbase : Set ℝ := Ioc (-(1/2):ℝ) (1/2)
 
