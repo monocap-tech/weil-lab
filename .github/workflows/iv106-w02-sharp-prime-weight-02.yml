@@ -1,0 +1,116 @@
+name: IV106 W02 Terminal II-A sharp prime weight 02
+on:
+  push:
+    branches: [formalization/iv106-w02-sharp-prime-admission]
+    paths:
+      - '.github/workflows/iv106-w02-sharp-prime-weight-02.yml'
+permissions:
+  contents: read
+concurrency:
+  group: iv106-w02-sharp-prime-admission
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: fee14359a4453018560a72cbd4e34988ac08d29b
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          path: research
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 99d3533c61c99ba25219caf6791f9704894cd1cd
+          path: rows
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_rows_01/evidence
+      - name: Authenticate candidate and predecessor evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          p=candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_weight_02
+          test "$(git hash-object "$p/source_manifest.json")" = 4512cfdbc05ff38d17e9a49ecb70a698b1399138
+          test "$(git hash-object "$p/preflight.py")" = 9e15a87e4546cb22040bc4487b283d9711fdb194
+          test "$(git hash-object "$p/run_audit.sh")" = 6504b3e38b4592454bc0e096d334bddcb6f4a1ce
+          test "$(git hash-object "$p/ActualZetaIV106W02PrimeWeight.lean")" = e2a14eb8a552626a48c757c5de0f06583d0f4044
+          printf '%s  %s\n' 05bc86b1123c015909573f67b2ff33a0f45a301ccdf81765c9997b4d2eb97dcb candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/gram_05/evidence/gram_run_46234790749.zip | sha256sum -c -
+          printf '%s  %s\n' 5f847f25e90857075d9cd90f9b75de4c89b030e06e3c27421972f6579f8bd5cf candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_prime_01/evidence/run_46406382005.zip | sha256sum -c -
+          printf '%s  %s\n' bdcb14387087642a70ca5486a732ac994dbbaa604071ace412081e824047dfff rows/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_rows_01/evidence/run_46407068538.zip | sha256sum -c -
+          a=candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_prime_01
+          test "$(git hash-object "$a/verify.mjs")" = 1835d9e0eec6c92c8c781a955cf7aeaa98295f87
+          test "$(git hash-object "$a/receipt.json")" = a2f92254d8d7e34433766306e16b80aa7a00391b
+          node "$a/verify.mjs" > evidence/exact_replay.json
+          cmp evidence/exact_replay.json "$a/receipt.json"
+          printf '%s  %s\n' 79a64ca5ed80ab825282be618e280833c1a8b821ae9762c09f3f89ba5e6d7d64 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_weight_01/evidence/run_46409929269.zip | sha256sum -c -
+          cp "$p/"* evidence/
+          printf 'workflow_head=%s\nrun_id=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
+      - name: Install pinned Lean toolchain
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/iv106-elan.sh
+          sh /tmp/iv106-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake --version
+      - name: Fresh build and strict named audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_weight_02
+          bash "$p/run_audit.sh" research "$p/source_manifest.json" evidence 2>&1 | tee evidence/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-sharp-prime-weight-02-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'skipped' && needs.native.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-sharp-prime-admission
+      - name: Preserve native result regardless of build outcome
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_weight_02/evidence"
+          mkdir -p "$d"
+          meta="$d/run_${GITHUB_RUN_ID}_artifact.json"
+          archive="$d/run_${GITHUB_RUN_ID}.zip"
+          status="$d/run_${GITHUB_RUN_ID}_status.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-sharp-prime-weight-02-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve sharp prime weight native evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
