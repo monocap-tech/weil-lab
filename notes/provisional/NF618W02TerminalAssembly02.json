@@ -1,0 +1,212 @@
+{
+  "schema": "NF618-W02-terminal-assembly02-v1",
+  "parent": "deed94fa2fb19afbbb12c8b57d85f4cb58147312",
+  "scope": "Bounded historical checkpoint union native importability for checkpoint-covered routes; exact remaining historical and combined receiver dependency census; no full union or universal dispatch.",
+  "accepted": {
+    "run": 46339033749,
+    "source": "bb1a53c2e42628e8dfcadd10c7d5ad7b8711fd3a",
+    "custody": "2d48deea5c0a91014cc10d22a31b72a593c9455b",
+    "artifact": 15340934942,
+    "sha256": "13b949abc1f14bdde0de362b210e6675dc535a7eb749fe3ba38e8103454fd4bc",
+    "archive_bytes": 1041305,
+    "archive_path": "custody/run_46339033749-attempt_1/evidence.zip",
+    "replay_job": 141586032647,
+    "custody_job": 141589997728,
+    "summary_blob": "6a89f0180b6411852f4cd80747139b0429a00bc3",
+    "inventory_blob": "709373893fc445c3571d7e6496f30918c69c4cfa",
+    "frontier_blob": "4bad14f3352a6235eca6d925f96535872d0b679b",
+    "probe_blob": "2c8b868a3e20acd692f92f72cf19594f6ff39fc0",
+    "native_log_blob": "c25ddfa79bdbca12e300e64684ff1c732e9fb941",
+    "metadata_blob": "43f2cfc234e828ff661d3dd3e3bfe7d87ff85c63",
+    "status_blob": "4adf49b352f3bcde788bd65d49afcbfd0761749e"
+  },
+  "observed": {
+    "status": "HISTORICAL_CHECKPOINT_UNION_NATIVE_IMPORT_PASS",
+    "checkpoints": 21,
+    "checkpoint_sources": 4674,
+    "compiled_objects": 37392,
+    "checkpoint_uncompressed_bytes": 31545069739,
+    "covered_individual_roots": 2364,
+    "historical_individual_tables": 2770,
+    "combined_tables": 3327,
+    "sample_audit": {
+      "WeilDefect.nf618PilotSlot00064Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00388Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00061Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00088Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00093Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00248Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00163Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00056Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00030Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00090Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00327Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00070Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00190Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00067Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00063Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00496Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00076Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00091Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00135Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00092Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf618PilotSlot00087Concrete": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "native_resources": {
+      "seconds": 11.06,
+      "peak_process_group_rss_bytes": 8734793728,
+      "min_disk_free_bytes": 35013148672,
+      "cpu_affinity": [
+        0
+      ],
+      "lean_num_threads": 1
+    },
+    "historical_missing_oleans": 653,
+    "combined_missing_oleans": 8632,
+    "distinct_missing_receiver_oleans": 9284,
+    "disk_before_restore_bytes": 68259020800,
+    "disk_after_import_bytes": 35013136384,
+    "historical_disk_delta_bytes": 33245884416,
+    "projected_w02_historical_union_free_bytes": 15254978560,
+    "projection_only": true,
+    "full_historical_union": false,
+    "combined_receiver_native": false,
+    "universal_dispatch": false,
+    "new_admissions": 0
+  },
+  "independent_postflight": {
+    "exact_accepted_historical_checkpoint_population": 21,
+    "checkpoint_source_inventory": 4674,
+    "checkpoint_object_inventory": 37392,
+    "distinct_import_modules": 2364,
+    "missing_probe_oleans": 0,
+    "exact_sample_audit_targets": 21,
+    "unapproved_axioms": 0,
+    "exit_status": 0,
+    "historical_route_census": 2770,
+    "missing_historical_individual_roots": 406,
+    "missing_groups": {
+      "mixed": 64,
+      "real": 1,
+      "batch00": 37,
+      "batch01": 69,
+      "batch02": 117,
+      "batch04": 118
+    },
+    "missing_historical_oleans": 653,
+    "missing_combined_oleans": 8632,
+    "distinct_missing_receiver_oleans": 9284,
+    "projected_headroom_above_disk_floor_bytes": 2370076672,
+    "resource_guard": "PASS_FOR_EXECUTED_STAGE",
+    "artifact_metadata": "MATCH",
+    "remote_archive_replay": "PASS_BY_CUSTODY_RUNNER"
+  },
+  "standing": {
+    "mathematical_head": "Batch39",
+    "bounded_native_batch_population": "15_OF_15_PASS",
+    "assembly01": "PASS",
+    "assembly02": "PASS_BOUNDED_HISTORICAL_CHECKPOINT_UNION",
+    "w02_union": "NATIVE_IMPORT_PASS",
+    "historical_checkpoint_union": "NATIVE_IMPORT_PASS",
+    "full_historical_union": "PENDING",
+    "combined_receiver": "UNCOMPILED_IN_TERMINAL_ENVIRONMENT",
+    "dispatch_source": "AUTHENTICATED_UNCOMPILED",
+    "universal_assembly": "AUTHORIZED",
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "new_admissions": 0
+  },
+  "limitations": [
+    "21-target representative audit only, not a full historical or universal strict audit.",
+    "406 historical individual roots and 9284 distinct historical/combined dependency modules lack oleans in this isolated workspace; these are compilation/restoration obligations, not newly missing mathematical admissions.",
+    "Full historical+W02 union and combined receiver importability are not established.",
+    "Projected 15.255 GB free for combined checkpoint restoration leaves only 2.370 GB above the 12 GiB safety floor, before remaining dependency builds; an unbounded full-object monolithic build is not justified.",
+    "Independent postflight reconciled evidence inventory, route census, import counts, probe and audit output, and artifact metadata; it did not independently rerun archive-byte extraction or reconstruct all historical source routes.",
+    "Restored checkpoints remain separately archived rather than consolidated into a new checkpoint."
+  ],
+  "next": "Assembly03 EC/PFA: partition exact historical and combined residual dependency frontier, distinguish recoverable compiled artifacts from required native rebuilds, and design resource-bounded checkpoint or import-only staging with exact source/object provenance. Execute first isolated residual tranche only after feasibility and source checks; no downstream integration."
+}
