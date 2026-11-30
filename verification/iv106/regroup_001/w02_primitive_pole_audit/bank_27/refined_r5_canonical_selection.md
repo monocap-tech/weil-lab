@@ -1,0 +1,15 @@
+# Bank27 R5 reconciliation / R6 canonical selection
+
+## Frozen predecessor
+R4 cache seal 26340ff92749050d5725ab25a2f7c5192b73cd80; manifest blob 8a76a74eea6e92e8652d41bb4caa301c168e11c4. Coarse cursor blob 132077f68927dbd995e842f69bc3a692cfa80e62: 4097/4097 coarse, 0/4097 refined. M32, BP=487/200, theta=2/5, Q8192, K256, Kouter2048, h=11/3325 unchanged.
+
+## Parallel installations
+The two R5 implementations share the pinned coarse vector arithmetic (376039cfe458b5e17b0300bbd34ceb00bbb8afc9), refined sealed archive, 14 clipping atoms, 64 rate moments, pole data, direct Fourier resonance receipts and signed Nyquist convention. The competing preflight 46477406219 reached its final branch-head equality guard after compile/load but failed owing to branch advancement; no receipt was committed. Preflight 46477533028 succeeded with all 45 arrays, 14 atoms, 64 moments and 45 direct/conjugated rectangles authenticated, zero core fibers. Neither constitutes certification of a core fiber.
+
+## Canonical selection
+Select refined_core_vector.py f30e944e0265e0969bfc954ca2cfe57c67cba9ba and refined_core_range_verify.py 9b5e28be84a2873b19ade82742e7549cc1a35340, exactly as successfully loaded in run 46477533028. This pair pins raw witness hashes in moment and resonance receipts; requires exact resonance key coverage; checks dyadic denominators and endpoint ordering, direct uncut resonant Z containment (6 coordinates), prior refined j=1 base intersection (9 coordinates) in both receiver and verifier, signed Nyquist, and exact half-grid weights. The alternative refined_vector.py bcb23c3d4cfcd10b3650e192449bc6f1bf57f9e5 and refined_vector_range_verify.py c6e81ca9cccf374e3bd3ff1690b6b8e5f779bdca remain historical inactive alternatives. Its exact zero g handling and sign-by-denominator implementation are reasonable optimization candidates but not adopted here: selected receiver retains outward enclosure of zero and sign-by-k, valid for all admitted signed base indices and nonzero k. No arithmetic changes to selected preflight-tested source. Both replace temporary nonresonant arithmetic in singular slots with pinned complete direct Fourier values before response assembly. No claim of independent proof of primitive enclosures or platform implementation.
+
+## Holds and authorized next scope
+Both preflight automatic triggers disabled; blobs 34de080c32411fac9cbc3f0c3142d5a229de44f8 and 2c8fe93ab46a05e24ae840d1c68a48ab522e3625. No active run at hold inspection. R6 only ranges [0,2) and [4096,4097), 3 fibers, 1539 aliases, 1560 exact containment checks, 1536 offbase positivity checks, 3 positive rank-one denominators, 6 resonant Z containments, 9 refined base intersections. Retain complete row archives and exact dyadic summaries. All three must pass before any pilot coverage admission. Endpoint j=4096 represents signed j=-4096. No shell, infinite tail, continuum sign, whole-bank PSD, proposition promotion or R7 bulk execution authorized.
+
+PASS_R5_CANONICAL_SELECTION; HOLD_R6_NUMERICAL_EXECUTION_PENDING_VERIFICATION; NO_PROPOSITION_PROMOTION.
