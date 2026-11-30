@@ -101,8 +101,7 @@ theorem neutralIV106W02L_cauchy {ι : Type*} (s : Finset ι)
     (fun i hi => by
       rw [norm_div,div_pow,Complex.norm_real,Real.norm_eq_abs,sq_abs,← mul_assoc,
         neutralIV106W02L_product _ (hx i hi)]
-      ring_nf
-      rfl)
+      ring_nf <;> rfl)
   calc
     _ ≤ (∑ i ∈ s, ‖a i/(x i:ℂ)‖)^2 := by
       gcongr
