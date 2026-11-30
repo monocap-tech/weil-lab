@@ -121,7 +121,7 @@ def verify():
         with tempfile.TemporaryDirectory(prefix="nf618-import-repair-fixture-",dir=live) as td:
             root=Path(td);src=root/"src";src.mkdir()
             out=root/"candidate-only";out.mkdir()
-            fixture=dict(state,output=out,selected=names)
+            native_fixture=dict(state,output=out,selected=names)
             paths=[src/p.rel(n,".lean") for n in names]
             paths[0].parent.mkdir(parents=True)
             paths[0].write_text("import "+prereq+"\nnamespace NF618ImportRepairFixture\ntheorem one : True := True.intro\nend NF618ImportRepairFixture\n")
@@ -135,14 +135,14 @@ def verify():
             owned=[]
             try:
                 for i,(n,path) in enumerate(zip(names,paths)):
-                    stat,inv=p.compile_one(fixture,n,path,report/("fixture-"+str(i)+".log"),120,root=src)
+                    stat,inv=p.compile_one(native_fixture,n,path,report/("fixture-"+str(i)+".log"),120,root=src)
                     owned.extend(inv)
                 sidecars=sorted(str(q.relative_to(out)) for q in out.rglob("*") if q.is_file())
                 p.need(sidecars==sorted(owned) and all(any(q==str(p.rel(n)) or q.startswith(str(p.rel(n))+".") for n in names) for q in sidecars),"fixture export membership")
-                p.check_import_inventory(fixture)
+                p.check_import_inventory(native_fixture)
                 tests.append("same_namespace_real_predecessor_and_selected_chain")
                 tests.append("candidate_only_export_and_predecessor_immutability")
-                tests.append(reject(lambda:p.compile_one(fixture,names[0],paths[0],report/"collision.log",120,root=src),"reject_selected_recompile_collision","selected import collision"))
+                tests.append(reject(lambda:p.compile_one(native_fixture,names[0],paths[0],report/"collision.log",120,root=src),"reject_selected_recompile_collision","selected import collision"))
             finally:
                 for n in names:
                     q=state["predecessor"]/p.rel(n)

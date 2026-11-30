@@ -1,4 +1,4 @@
-name: NF618 Takeoff02 import resolution repair PFA
+name: NF618 Takeoff02 import resolution repair PFA R1
 # PFA only: replay authenticated predecessor closure, test dormant production infrastructure; no selected compilation or release.
 on:
   push:
@@ -299,7 +299,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD:scripts/local_replay/NF618TerminalAssembly03Takeoff02Production.py)" = 018cb5dcb65ddfb5df6a0c138e1dfa7f069decd5
-          test "$(git rev-parse HEAD:scripts/local_replay/NF618TerminalAssembly03Takeoff02ImportRepairPFA.py)" = 03a34332d81d62877d06ffdb9636b4971204e8aa
+          test "$(git rev-parse HEAD:scripts/local_replay/NF618TerminalAssembly03Takeoff02ImportRepairPFA.py)" = c76f6317e0baa0c0aa04a2390195bf26dbf635a7
           cp scripts/local_replay/NF618TerminalAssembly03Takeoff02Production.py scripts/local_replay/NF618TerminalAssembly03Takeoff02ImportRepairPFA.py ../evidence/
           python3 -m py_compile scripts/local_replay/NF618TerminalAssembly03Takeoff02Production.py scripts/local_replay/NF618TerminalAssembly03Takeoff02ImportRepairPFA.py
           python3 scripts/local_replay/NF618TerminalAssembly03Takeoff02ImportRepairPFA.py 2>&1 | tee ../evidence/production-pfa.log

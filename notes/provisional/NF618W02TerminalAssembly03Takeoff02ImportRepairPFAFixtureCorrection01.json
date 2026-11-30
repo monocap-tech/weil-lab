@@ -1,0 +1,52 @@
+{
+  "schema": "nf618-import-repair-pfa-fixture-correction-v1",
+  "standing": "FIXTURE_LOCAL_NAME_COLLISION_CORRECTED_NATIVE_REPLAY_PENDING",
+  "parent": "0af4d30c4b79e6462e891d10b9795a08e05965ac",
+  "failed_run": 46476757239,
+  "failed_job": 142052888559,
+  "custody_job": 142057403489,
+  "failed_summary_blob": "8e1a61c6e1269e33ff98fd0892c6ca39b9ad21d1",
+  "artifact": 15406537416,
+  "artifact_sha256": "87f307f5eff4b9627ad76e4060cfed7b438becc5e366300130b9ced5e45e22e4",
+  "diagnosis": "Python local assignment fixture=dict(...) in verify shadows global fixture() used earlier, causing UnboundLocalError before any new import resolution test. Rename local state and its three uses only.",
+  "delta": [
+    {
+      "line": 124,
+      "old": "            fixture=dict(state,output=out,selected=names)",
+      "new": "            native_fixture=dict(state,output=out,selected=names)"
+    },
+    {
+      "line": 138,
+      "old": "                    stat,inv=p.compile_one(fixture,n,path,report/(\"fixture-\"+str(i)+\".log\"),120,root=src)",
+      "new": "                    stat,inv=p.compile_one(native_fixture,n,path,report/(\"fixture-\"+str(i)+\".log\"),120,root=src)"
+    },
+    {
+      "line": 142,
+      "old": "                p.check_import_inventory(fixture)",
+      "new": "                p.check_import_inventory(native_fixture)"
+    },
+    {
+      "line": 145,
+      "old": "                tests.append(reject(lambda:p.compile_one(fixture,names[0],paths[0],report/\"collision.log\",120,root=src),\"reject_selected_recompile_collision\",\"selected import collision\"))",
+      "new": "                tests.append(reject(lambda:p.compile_one(native_fixture,names[0],paths[0],report/\"collision.log\",120,root=src),\"reject_selected_recompile_collision\",\"selected import collision\"))"
+    }
+  ],
+  "compiler_blob": "018cb5dcb65ddfb5df6a0c138e1dfa7f069decd5",
+  "old_fixture_blob": "03a34332d81d62877d06ffdb9636b4971204e8aa",
+  "new_fixture_blob": "c76f6317e0baa0c0aa04a2390195bf26dbf635a7",
+  "old_workflow_blob": "9f8398d76d291504a5c8be4cbc44d8f6551ed8e6",
+  "new_workflow_blob": "62984abc248678bb327b26d5e2547940d7321d5f",
+  "native_predecessor_pfa": "PASS",
+  "import_repair_native_test": "NOT_REACHED",
+  "control": {
+    "mathematical_head": "Batch39",
+    "uncovered_residual": 4248,
+    "selected": 77,
+    "new_admissions": 0,
+    "selected_compilation": 0,
+    "takeoff_eligible": false,
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD"
+  },
+  "next": "Native same-namespace repair PFA result and independent postflight"
+}
