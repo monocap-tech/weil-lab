@@ -1,11 +1,6 @@
 name: IV106 Bank 27 C27.06 coupled shell endpoint pilot
 
 on:
-  push:
-    branches:
-      - formalization/iv106-w02-primitive-pole-audit
-    paths:
-      - .github/workflows/iv106-bank27-coupled-shell-pilot.yml
   workflow_dispatch:
 
 permissions:
