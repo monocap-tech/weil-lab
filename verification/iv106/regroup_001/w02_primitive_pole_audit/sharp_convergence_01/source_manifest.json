@@ -515,10 +515,10 @@
       "sha": "edfd6b6a555d86887b202a44f492497b0944bca1"
     },
     {
-      "ref": "d563f8f7e7dd14a82f7b380d3a99fc4de627e96e",
-      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_literal_01/ActualZetaIV106W02PrimeLiteral.lean",
+      "ref": "e0e205c60f3067aa47b957cd36038ab26fe33e33",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_literal_02/ActualZetaIV106W02PrimeLiteral.lean",
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02PrimeLiteral.lean",
-      "sha": "eafdc05a1505a4634db53823744aa3149535ba21"
+      "sha": "a1239cd603dc087a1d84e89e0cd847215b9dd2d4"
     },
     {
       "ref": "a3e4521570c14b3e03dc6180da80fa84a9bd402a",
@@ -580,16 +580,19 @@
         "native_status": "PASS"
       },
       {
-        "ref": "c4eb81cd05d27a1fc98c474f9027fe5b26045037",
-        "dir": "sharp_literal_01",
-        "manifest_blob": "fd874499c11e17f0e05976918cd0e2c21cf51e9e",
-        "native_status": "UNCONFIRMED"
+        "ref": "e471a49c69a48b248072faa556d7cd4f39fe5316",
+        "dir": "sharp_literal_02",
+        "manifest_blob": "f7eac5b93c31247deaccd04b91620a1824a91d5e",
+        "native_status": "UNCONFIRMED",
+        "supersedes_failed_run": 46460274553
       },
       {
-        "ref": "18ba0675eb4950c284ab34f8c2353ba935735cb7",
+        "ref": "f57ed842a29d25bbb00d177f1e26ad4aa704b724",
         "dir": "sharp_physical_row_01",
         "manifest_blob": "03cddebe29c03d44e8953d73b909fea6bb09034c",
-        "native_status": "UNCONFIRMED"
+        "native_status": "PASS",
+        "run_id": 46461800490,
+        "artifact_sha256": "a91352fbbfe9569c5963a7ccd77609d133928674a598b76433878d3c92c94d71"
       },
       {
         "ref": "1728b5afadf2e81f59a719966f892202f9d525d6",
