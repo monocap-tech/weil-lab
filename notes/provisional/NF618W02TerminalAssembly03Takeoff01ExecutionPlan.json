@@ -1,0 +1,27 @@
+{
+  "schema": "NF618-W02-terminal-assembly03-takeoff01-execution-plan-v1",
+  "parent": "abf67a963840135d585132a31e37db7a27a4aa4f",
+  "scope": "Bounded native rebind of exact NF701 and NF703 checkpoints. Reconstruct accepted representative PFA workspace, verify original producer archive and per-object inventory, select residual .olean and .olean.hash objects only, check existing import-family overlap identity, execute separate and joint strict receiver audit. No new admissions, universal dispatch, or Lake incremental rebuild.",
+  "expected": {
+    "candidate_artifacts": [
+      15144848365,
+      15141543134
+    ],
+    "residual_modules_rebound": 5036,
+    "remaining_uncovered": 4248,
+    "authenticated_candidate_object_instances": 42432,
+    "retained_import_objects": 10072,
+    "strict_audit_targets": 98
+  },
+  "resource_bounds": {
+    "native_threads": 1,
+    "disk_floor_GiB": 12,
+    "memory_floor_MiB": 1536,
+    "stage_timeout_seconds": 1200
+  },
+  "holds": {
+    "downstream_integration": true,
+    "global_promotion": true
+  },
+  "execution_status": "PREPARED_NOT_EXECUTED"
+}
