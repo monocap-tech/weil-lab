@@ -1,6 +1,11 @@
 name: IV106 Bank 27 resumable bulk coarse traversal
 
 on:
+  push:
+    branches:
+      - formalization/iv106-w02-primitive-pole-audit
+    paths:
+      - '.github/workflows/iv106-bank27-bulk-coarse.yml'
   workflow_dispatch:
     inputs:
       stop_exclusive:
@@ -28,11 +33,12 @@ jobs:
       BRANCH: formalization/iv106-w02-primitive-pole-audit
       BASE: 7962e6a8b86e864b38158f267f524781a55e4998
       PYTHONUNBUFFERED: '1'
+      STOP_EXCLUSIVE: '412'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: formalization/iv106-w02-primitive-pole-audit
-          fetch-depth: 0
+          fetch-depth: 20
 
       - name: Authenticate platform, branch, and fixed coarse receiver
         shell: bash
@@ -60,8 +66,8 @@ jobs:
           set -euo pipefail
           PY="$RUNNER_TEMP/iv106-venv/bin/python"
           TOOL="$BANK/bank27_bulk_coarse.py"
-          stop='${{ inputs.stop_exclusive }}'
-          test "$stop" -eq 4096
+          stop="$STOP_EXCLUSIVE"
+          test "$stop" -eq 412
           lo="$($PY "$TOOL" cursor)"
           test "$lo" -ge 348
           test "$lo" -le "$stop"
@@ -112,8 +118,9 @@ jobs:
             lo="$hi"
           done
 
-          test "$lo" -eq 4096
-          echo 'PASS_COMPLETE_COARSE_4097_OF_4097'
+          test "$lo" -eq "$stop"
+          echo 'PASS_CANARY_COARSE_348_412'
+          echo 'HOLD_BULK_COARSE_CONTINUATION'
           echo 'HOLD_REFINED_ENGINE_INSTALLATION'
           echo 'HOLD_COUPLED_SHELL_INFINITE_TAIL_CONTINUUM_PSD'
           echo 'NO_PROPOSITION_PROMOTION'
