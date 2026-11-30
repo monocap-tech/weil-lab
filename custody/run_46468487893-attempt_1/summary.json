@@ -1,0 +1,28 @@
+{
+  "fixture_only": true,
+  "new_admissions": 0,
+  "production_invocations": 0,
+  "selected_compilation": 0,
+  "standing": "PASS_TRANSPORT_PFA_LOCAL_FIXTURES",
+  "takeoff_eligible": false,
+  "tests": [
+    "reject_dormant_marker",
+    "reject_missing_live_release",
+    "isolated_fixture_gate_positive",
+    "reject_wrong_release_pin",
+    "reject_admission_permission",
+    "reject_wrong_order_release",
+    "reject_activation_drift",
+    "reject_transport_drift",
+    "synthetic_77_object_306_audit_verification",
+    "failure_with_complete_checkpoint_not_candidate",
+    "reject_log_drift",
+    "reject_archive_drift",
+    "reject_receipt_drift",
+    "reject_audit_log_drift",
+    "reject_admission_checkpoint",
+    "reject_checkpoint_order",
+    "reject_checkpoint_inventory",
+    "reject_checkpoint_audit"
+  ]
+}
