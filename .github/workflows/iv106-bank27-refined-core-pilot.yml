@@ -1,11 +1,6 @@
 name: IV106 Bank 27 canonical refined core pilot R6
 
 on:
-  push:
-    branches:
-      - formalization/iv106-w02-primitive-pole-audit
-    paths:
-      - .github/workflows/iv106-bank27-refined-core-pilot.yml
   workflow_dispatch:
 
 permissions:
