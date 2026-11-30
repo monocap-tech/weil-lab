@@ -1,0 +1,82 @@
+import WeilDefect.MasterReturn.LogCarrierTerminalImplication
+import WeilDefect.Generated.F08.OriginalArithmeticTransfer
+
+/-!
+FINAL-COMP EC candidate. Source-level composition only, not a kernel receipt.
+Place at WeilDefect/FinalComp/TerminalDiagonalAdapter.lean only in an
+authenticated combined checkout. Do not import from an upstream branch.
+-/
+namespace WeilDefect.FinalComp
+noncomputable section
+
+open MeasureTheory InnerProductSpace
+open scoped InnerProduct SchwartzMap
+open WeilDefect
+open WeilDefect.MasterReturn.LogCarrierClosedDomainCore
+open WeilDefect.MasterReturn.LogCarrierClosedDomainIdentity
+open WeilDefect.MasterReturn.LogCarrierFirstCrossing
+open WeilDefect.MasterReturn.LogCarrierTerminalImplication
+
+/-- RETURN's literal arithmetic diagonal equals IV's original native diagonal
+on the entire supported logarithmic carrier. No sign hypothesis. -/
+theorem arithmeticForm_eq_native (a : ℝ) (ha : 0 < a) :
+    ∀ g : NeutralLogHilbertCarrier a,
+      arithmeticForm a g =
+        (inner ℂ g (neutralActualZetaLogWeilFormOperator a g)).re := by
+  refine continuous_extension_unique a (f08_076_core a)
+    (f08_076_core_dense a ha) (arithmeticForm a)
+    (fun g : NeutralLogHilbertCarrier a =>
+      (inner ℂ g (neutralActualZetaLogWeilFormOperator a g)).re)
+    (arithmeticForm_continuous a) ?_ ?_
+  · have hi : Continuous (fun g : NeutralLogHilbertCarrier a =>
+        inner ℂ g (neutralActualZetaLogWeilFormOperator a g)) :=
+      (continuous_id : Continuous (fun g : NeutralLogHilbertCarrier a => g)).inner
+        (neutralActualZetaLogWeilFormOperator a).continuous
+    exact Complex.continuous_re.comp hi
+  · intro q hq
+    obtain ⟨s, _, hs, hp⟩ := hq
+    have hl : q = neutralIV102Lift a s hs :=
+      f08_076_lift_identification a q _ s hp (neutralIV102Lift_physical a s hs)
+    have hcore : arithmeticForm a q = (neutralIV101Mixed a s s).re := by
+      unfold arithmeticForm neutralIV101Mixed
+      rw [hp]
+    calc
+      arithmeticForm a q = (neutralIV101Mixed a s s).re := hcore
+      _ = (inner ℂ (neutralIV102Lift a s hs)
+          (neutralActualZetaLogWeilFormOperator a (neutralIV102Lift a s hs))).re :=
+        congrArg Complex.re (f08_077_originalAttachment_of_IV103 a ha.le s s hs hs)
+      _ = (inner ℂ q (neutralActualZetaLogWeilFormOperator a q)).re := by rw [← hl]
+
+/-- The exact receiving proposition on a positive aperture. -/
+theorem arithmeticNonneg_iff_native (a : ℝ) (ha : 0 < a) :
+    ArithmeticNonneg a ↔
+      ∀ g : NeutralLogHilbertCarrier a,
+        0 ≤ (inner ℂ g (neutralActualZetaLogWeilFormOperator a g)).re := by
+  constructor
+  · intro h g
+    rw [← arithmeticForm_eq_native a ha g]
+    exact h g
+  · intro h g
+    change 0 ≤ arithmeticForm a g
+    rw [arithmeticForm_eq_native a ha g]
+    exact h g
+
+/-- Conditional terminal from a cofinal family of complete IV native signs.
+No uniform positive margin, monotone sequence or finite-grid extrapolation. -/
+theorem rh_of_cofinal_native_nonneg (b : ℕ → ℝ)
+    (hb : ∀ n, 0 < b n)
+    (hcofinal : ∀ a : ℝ, ∃ n : ℕ, a ≤ b n)
+    (hnn : ∀ n, ∀ g : NeutralLogHilbertCarrier (b n),
+      0 ≤ (inner ℂ g (neutralActualZetaLogWeilFormOperator (b n) g)).re) :
+    RiemannHypothesis := by
+  apply global_nonneg_iff_rh.mp
+  intro a
+  obtain ⟨n, hn⟩ := hcofinal a
+  exact arithmeticNonneg_mono hn ((arithmeticNonneg_iff_native (b n) (hb n)).2 (hnn n))
+
+end
+end WeilDefect.FinalComp
+
+#print axioms WeilDefect.FinalComp.arithmeticForm_eq_native
+#print axioms WeilDefect.FinalComp.arithmeticNonneg_iff_native
+#print axioms WeilDefect.FinalComp.rh_of_cofinal_native_nonneg
