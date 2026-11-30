@@ -24,6 +24,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
+          ref: custody/iv106-bank27-actions-cache-recovery
       - name: Authenticate frozen source and reconstruct exact witness paths
         shell: bash
         env:
@@ -46,30 +47,35 @@ jobs:
           restore_blob 970de7940eeead9abbcedbd97dce632495f782d9 /mnt/data/bank17_inputs/IV106_Bank15_coarse_witness_transfer.txt
           python3 --version
           python3 -m py_compile "$BANK/actions_cache_recover.py"
-      - name: Regenerate and authenticate all historical packed arrays
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -u "$BANK/actions_cache_recover.py" recover
-          python3 -u "$BANK/actions_cache_recover.py" verify
-          git diff --exit-code
-      - name: Persist actual binaries in isolated Git custody branch
+      - name: Recover each case and immediately checkpoint actual binaries
         shell: bash
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/custody/iv106-bank27-actions-cache-recovery
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- "$BANK/coarse_cache_custody"
-          if ! git diff --cached --quiet; then
-            git commit -m 'IV106 Bank27 recover and authenticate 45 historical packed arrays [custody only]'
-            git push origin "HEAD:$GITHUB_REF"
-          fi
           git fetch origin "$GITHUB_REF"
           test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
-          for path in "$BANK/coarse_cache_custody/"*; do
-            test "$(git hash-object "$path")" = "$(git rev-parse "FETCH_HEAD:$path")"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          checkpoint() {
+            git add -- "$BANK/coarse_cache_custody"
+            if ! git diff --cached --quiet; then
+              git commit -m "$1"
+              git push origin "HEAD:$GITHUB_REF"
+            fi
+            git fetch origin "$GITHUB_REF"
+            test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+            for path in "$BANK/coarse_cache_custody/"*; do
+              test "$(git hash-object "$path")" = "$(git rev-parse "FETCH_HEAD:$path")"
+            done
+          }
+          for i in $(seq 0 14); do
+            python3 -u "$BANK/actions_cache_recover.py" recover-one "$i"
+            checkpoint "IV106 Bank27 authenticate and persist cache case index $i [custody only]"
+            echo "PASS_DURABLE_CASE_INDEX=$i"
           done
+          python3 -u "$BANK/actions_cache_recover.py" seal
+          python3 -u "$BANK/actions_cache_recover.py" verify
+          checkpoint 'IV106 Bank27 seal complete authenticated 45-array cache [custody only]'
           python3 -u "$BANK/actions_cache_recover.py" verify
           echo "PASS_GITHUB_BINARY_CUSTODY; HOLD_METADATA_REPIN; HOLD_TAKEOFF"
           git rev-parse HEAD
