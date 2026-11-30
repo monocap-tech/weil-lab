@@ -1,0 +1,21 @@
+{
+  "activation": "8c81b700445b32db2c9a79c7c8f768958ac15f94",
+  "archive_bytes": 1118845,
+  "archive_sha256": "6fa7532f13040f2c357213b34af105fa5f7459bb75b1904a21ea9e225b47f61a",
+  "artifact_id": 15430184757,
+  "attempt": 1,
+  "parts": [
+    {
+      "bytes": 1118845,
+      "name": "part-00000.bin",
+      "sha256": "6fa7532f13040f2c357213b34af105fa5f7459bb75b1904a21ea9e225b47f61a"
+    }
+  ],
+  "replay_result": "failure",
+  "result": {
+    "new_admissions": 0,
+    "standing": "FAILED_DIAGNOSTIC_ONLY"
+  },
+  "run": 46528933671,
+  "schema": "nf618-wave01-pfa-transport-v1"
+}
