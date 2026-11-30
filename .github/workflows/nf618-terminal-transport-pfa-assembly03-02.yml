@@ -1,0 +1,67 @@
+name: NF618 Takeoff02 transport PFA fixtures only
+on:
+  push:
+    branches: [research/nf618-terminal-ec-assembly03-02]
+    paths: ['.github/workflows/nf618-terminal-transport-pfa-assembly03-02.yml']
+permissions:
+  contents: read
+concurrency:
+  group: nf618-terminal-pfa-assembly03-02
+  cancel-in-progress: false
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify pins and run synthetic checks
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:scripts/local_replay/NF618TerminalAssembly03Takeoff02TransportPFA.py)" = 4602543e7dd91d69cdfbacc7b4c9945d4cca6dc4
+          test "$(git rev-parse HEAD:scripts/local_replay/NF618TerminalAssembly03Takeoff02Driver.py)" = 3bbc6337efa087ead81600c170d3365e2ad6a2ac
+          test "$(git rev-parse HEAD:scripts/local_replay/NF618TerminalAssembly03Takeoff02Transport.py)" = bb1120dfe1bac6499c9ee230941b4e519987657b
+          test "$(git rev-parse HEAD:notes/provisional/NF618Takeoff02ProductionWorkflow.yml.in)" = 6d43169f8b84194a9b666e1ed204c2e9b02a8a8b
+          python3 -m py_compile scripts/local_replay/NF618TerminalAssembly03Takeoff02{Driver,Transport,TransportPFA}.py
+          python3 scripts/local_replay/NF618TerminalAssembly03Takeoff02TransportPFA.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nf618-transport-pfa-fixture-only
+          path: transport-pfa-evidence/
+          compression-level: 0
+          if-no-files-found: error
+  custody:
+    needs: fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/nf618-terminal-ec-assembly03-02
+      - name: Verify and preserve diagnostic-only multipart fixture
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="custody/run_$GITHUB_RUN_ID-attempt_$GITHUB_RUN_ATTEMPT"
+          mkdir "$d"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="nf618-transport-pfa-fixture-only" and .expired==false)] | if length==1 then .[0] else error("missing fixture") end' > "$d/metadata.json"
+          id=$(jq -er .id "$d/metadata.json")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/fixture.zip"
+          python3 scripts/local_replay/NF618TerminalAssembly03Takeoff02Transport.py pack "$d" --archive "$RUNNER_TEMP/fixture.zip" --plan notes/provisional/NF618W02TerminalAssembly03Takeoff02PFA_STATIC.json --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --activation "$GITHUB_SHA" --release FIXTURE_ONLY_NO_RELEASE --result failure
+          jq -e '.result.standing=="FAILED_DIAGNOSTIC_ONLY" and (.parts|length)==2' "$d/transport.json"
+          unzip -p "$RUNNER_TEMP/fixture.zip" summary.json > "$d/summary.json"
+          jq -e '.standing=="PASS_TRANSPORT_PFA_LOCAL_FIXTURES" and .fixture_only and .selected_compilation==0 and .production_invocations==0 and .new_admissions==0 and (.takeoff_eligible|not)' "$d/summary.json"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$d"
+          git commit -m 'NF618 preserve nonproduction transport PFA fixture [skip ci]'
+          git push origin "HEAD:refs/heads/research/nf618-terminal-ec-assembly03-02"
+          git fetch --no-tags origin research/nf618-terminal-ec-assembly03-02
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          mkdir "$RUNNER_TEMP/remote"
+          git archive FETCH_HEAD "$d" | tar -x -C "$RUNNER_TEMP/remote"
+          python3 scripts/local_replay/NF618TerminalAssembly03Takeoff02Transport.py verify "$RUNNER_TEMP/remote/$d"

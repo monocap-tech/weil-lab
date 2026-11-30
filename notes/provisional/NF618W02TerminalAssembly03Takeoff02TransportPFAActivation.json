@@ -1,0 +1,18 @@
+{
+  "schema": "nf618-transport-pfa-activation-v1",
+  "parent": "4cc48019210b6794e645a16ad70307400eae5920",
+  "freeze_blob": "f549c0602af946026c945721b6b003b155264ec7",
+  "fixture_blob": "4602543e7dd91d69cdfbacc7b4c9945d4cca6dc4",
+  "workflow_blob": "e07248b4669f275afaa023574e3620c1c97e58fb",
+  "scope": "Synthetic gate and candidate-shape validation plus actual two-part remote diagnostic-only transport. No live release, no selected compilation, no production invocation, no admission.",
+  "control": {
+    "mathematical_head": "Batch39",
+    "uncovered_residual": 4248,
+    "selected": 77,
+    "new_admissions": 0,
+    "takeoff_eligible": false,
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD"
+  },
+  "next": "Fetch native fixture and remote transport results; independently postflight before release."
+}
