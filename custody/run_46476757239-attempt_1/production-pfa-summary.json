@@ -1,0 +1,20 @@
+{
+  "downstream_integration": "HELD",
+  "error": "cannot access local variable 'fixture' where it is not associated with a value",
+  "global_promotion": "HELD",
+  "mathematical_head": "Batch39",
+  "new_admissions": 0,
+  "selected_compilation": 0,
+  "standing": "BLOCKED_PRODUCTION_PFA",
+  "takeoff_eligible": false,
+  "tests": [
+    "exact_frozen_compiler_blob",
+    "exact_audit_parser",
+    "reject_missing_audit",
+    "reject_duplicate_audit",
+    "reject_unapproved_axiom",
+    "reject_wrong_allowed_axiom",
+    "reject_existing_file"
+  ],
+  "universal_dispatch": false
+}
