@@ -1,0 +1,73 @@
+{
+  "schema": "nf618-takeoff02-transport-independent-postflight-v1",
+  "standing": "PASS_INDEPENDENT_TRANSPORT_PFA_POSTFLIGHT_EVIDENCE",
+  "parent": "642d65d830b8e57860f00f038e12c0492abf2d94",
+  "activation": "de70914f46597e57647bb18076a0e4b52af59800",
+  "run": 46468487893,
+  "fixture_job": 142023595170,
+  "custody_job": 142023887000,
+  "pins": {
+    "freeze": "f549c0602af946026c945721b6b003b155264ec7",
+    "production_pfa_postflight": "4615bb9a0e2cc0c7e512e642386b10c3cae50508",
+    "driver": "3bbc6337efa087ead81600c170d3365e2ad6a2ac",
+    "transport": "bb1120dfe1bac6499c9ee230941b4e519987657b",
+    "template": "6d43169f8b84194a9b666e1ed204c2e9b02a8a8b",
+    "fixture": "4602543e7dd91d69cdfbacc7b4c9945d4cca6dc4",
+    "workflow": "e07248b4669f275afaa023574e3620c1c97e58fb",
+    "activation_record": "6e386b42e9d58e4e457534d21d76b6d4c38b6140",
+    "summary": "dcee323b4325ebfa1ec638ed53d628f815dd5f56",
+    "metadata": "8f293ab0e3f10203cf8dce2e6a3c1909819b6009",
+    "transport_receipt": "b5e065c682742b458a5d1864f30994a915353840"
+  },
+  "artifact": {
+    "id": 15402701632,
+    "bytes": 36401269,
+    "sha256": "2817372757d679290583f361d9e53d05793101c6e72b1f66fbc010cea1508511",
+    "parts": [
+      {
+        "name": "part-00000.bin",
+        "bytes": 33554432,
+        "blob": "3825a175c2629a42eb82b45fb80300c9c500323b",
+        "sha256": "086c7ff52d5282ce9e822a857dd158dc1ee08f07730fcb0d288d2a341fce2a1e"
+      },
+      {
+        "name": "part-00001.bin",
+        "bytes": 2846837,
+        "blob": "80c812b65bcb83059969b40881830457cd19c364",
+        "sha256": "3d6ad0f2516f8b73588c4267b7057eb873815c0a3dfc291c16a6469928209ff4"
+      }
+    ]
+  },
+  "checks": {
+    "both_jobs_success": true,
+    "exact_reported_fixture_test_membership": 18,
+    "fixture_source_binding": true,
+    "freeze_activation_binding": true,
+    "artifact_metadata_binding": true,
+    "partition_order_and_sizes": true,
+    "remote_git_tree_membership": 2,
+    "matching_pre_and_post_remote_reassembly_log_receipts": 2,
+    "diagnostic_only_classification": true,
+    "selected_compilation": 0,
+    "production_invocations": 0,
+    "new_admissions": 0
+  },
+  "limitations": [
+    "Independent reconciliation of exact source, receipts, Git tree entries and native logs; binary partitions not independently downloaded and hashed in this pass.",
+    "Remote multipart transfer exercised diagnostic fixture bytes, not a Lean candidate. Candidate shape checks used synthetic objects and audit text.",
+    "Production release not created and actual production budget adequacy remains unestablished."
+  ],
+  "control": {
+    "mathematical_head": "Batch39",
+    "uncovered_residual": 4248,
+    "selected": 77,
+    "conditional_remaining": 4171,
+    "new_admissions": 0,
+    "release_issued": false,
+    "takeoff_eligible": false,
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "global_merge": "HELD"
+  },
+  "next": "TAKEOFF_02_SCOPED_PRODUCTION_RELEASE_AND_ACTIVATION"
+}
