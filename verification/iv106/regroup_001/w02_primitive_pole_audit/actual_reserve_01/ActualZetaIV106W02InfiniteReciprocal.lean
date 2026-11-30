@@ -26,35 +26,35 @@ theorem neutralIV106W02V_x (u : ℝ) (hl : -(1/2)<u) (hr : u<1/2)
     rwa [abs_neg,abs_of_pos (by linarith)]
 
 theorem neutralIV106W02V_kernel_even (x : ℝ) :
-    neutralIV106W02Lkernel (-x) = neutralIV106W02Lkernel x := by
-  unfold neutralIV106W02Lkernel
+    neutralIV106W02Rsv_Lkernel (-x) = neutralIV106W02Rsv_Lkernel x := by
+  unfold neutralIV106W02Rsv_Lkernel
   rw [neg_sq]
 
 -- The exact two-ladder estimate yields a genuine summable kernel.
 theorem neutralIV106W02V_kernel (u : ℝ) (hl : -(1/2)<u) (hr : u<1/2) :
-    Summable (fun i => neutralIV106W02Lkernel (neutralIV106W02Vx u i)) ∧
-      (∑' i, neutralIV106W02Lkernel (neutralIV106W02Vx u i)) ≤ 1/(1-4*u^2) := by
-  let P : ℕ → ℝ := fun n => neutralIV106W02Lkernel (u+(n:ℝ)+1)
-  let M : ℕ → ℝ := fun n => neutralIV106W02Lkernel (-u+(n:ℝ)+1)
+    Summable (fun i => neutralIV106W02Rsv_Lkernel (neutralIV106W02Vx u i)) ∧
+      (∑' i, neutralIV106W02Rsv_Lkernel (neutralIV106W02Vx u i)) ≤ 1/(1-4*u^2) := by
+  let P : ℕ → ℝ := fun n => neutralIV106W02Rsv_Lkernel (u+(n:ℝ)+1)
+  let M : ℕ → ℝ := fun n => neutralIV106W02Rsv_Lkernel (-u+(n:ℝ)+1)
   have hp (n : ℕ) : 0 ≤ P n :=
-    (neutralIV106W02Rsv_positive _ (neutralIV106W02V_x u hl hr (Sum.inl n))).1.le
+    (neutralIV106W02Rsv_L_positive _ (neutralIV106W02V_x u hl hr (Sum.inl n))).1.le
   have hm (n : ℕ) : 0 ≤ M n := by
-    have h := (neutralIV106W02Rsv_positive _ (neutralIV106W02V_x u hl hr (Sum.inr n))).1.le
-    change 0 ≤ neutralIV106W02Lkernel (-(-u+(n:ℝ)+1)) at h
+    have h := (neutralIV106W02Rsv_L_positive _ (neutralIV106W02V_x u hl hr (Sum.inr n))).1.le
+    change 0 ≤ neutralIV106W02Rsv_Lkernel (-(-u+(n:ℝ)+1)) at h
     rwa [neutralIV106W02V_kernel_even] at h
   have hpair (N : ℕ) :
       (∑ n ∈ Finset.range N, (P n+M n)) ≤ 1/(1-4*u^2) :=
-    neutralIV106W02L_paired u hl hr N
+    neutralIV106W02Rsv_L_paired u hl hr N
   have hboth := summable_of_sum_range_le (fun n => add_nonneg (hp n) (hm n)) hpair
   have hP : Summable P := Summable.of_nonneg_of_le hp
     (fun n => le_add_of_nonneg_right (hm n)) hboth
   have hM : Summable M := Summable.of_nonneg_of_le hm
     (fun n => le_add_of_nonneg_left (hp n)) hboth
-  let Z : ℕ ⊕ ℕ → ℝ := fun i => neutralIV106W02Lkernel (neutralIV106W02Vx u i)
+  let Z : ℕ ⊕ ℕ → ℝ := fun i => neutralIV106W02Rsv_Lkernel (neutralIV106W02Vx u i)
   have hZP : Z ∘ Sum.inl = P := rfl
   have hZM : Z ∘ Sum.inr = M := by
     funext n
-    change neutralIV106W02Lkernel (-(-u+(n:ℝ)+1)) = M n
+    change neutralIV106W02Rsv_Lkernel (-(-u+(n:ℝ)+1)) = M n
     rw [neutralIV106W02V_kernel_even]
   have hZ : HasSum Z ((∑' n, P n)+(∑' n, M n)) := by
     apply HasSum.sum
@@ -72,18 +72,18 @@ theorem neutralIV106W02V_kernel (u : ℝ) (hl : -(1/2)<u) (hr : u<1/2) :
 -- substitutes for an infinite maximum.
 theorem neutralIV106W02V_cauchy {ι : Type*} (x : ι → ℝ) (a : ι → ℂ)
     (hx : ∀ i, 1/2 < |x i|)
-    (hZ : Summable (fun i => neutralIV106W02Lkernel (x i)))
-    (hE : Summable (fun i => neutralIV106W02Lweight (x i)*‖a i‖^2)) :
+    (hZ : Summable (fun i => neutralIV106W02Rsv_Lkernel (x i)))
+    (hE : Summable (fun i => neutralIV106W02Rsv_Lweight (x i)*‖a i‖^2)) :
     Summable (fun i => ‖a i/(x i:ℂ)‖) ∧
       ‖∑' i, a i/(x i:ℂ)‖^2 ≤
-        (∑' i, neutralIV106W02Lkernel (x i)) *
-        (∑' i, neutralIV106W02Lweight (x i)*‖a i‖^2) := by
-  let Z : ι → ℝ := fun i => neutralIV106W02Lkernel (x i)
-  let E : ι → ℝ := fun i => neutralIV106W02Lweight (x i)*‖a i‖^2
+        (∑' i, neutralIV106W02Rsv_Lkernel (x i)) *
+        (∑' i, neutralIV106W02Rsv_Lweight (x i)*‖a i‖^2) := by
+  let Z : ι → ℝ := fun i => neutralIV106W02Rsv_Lkernel (x i)
+  let E : ι → ℝ := fun i => neutralIV106W02Rsv_Lweight (x i)*‖a i‖^2
   let r : ι → ℝ := fun i => ‖a i/(x i:ℂ)‖
-  have hz (i : ι) : 0 ≤ Z i := (neutralIV106W02Rsv_positive _ (hx i)).1.le
+  have hz (i : ι) : 0 ≤ Z i := (neutralIV106W02Rsv_L_positive _ (hx i)).1.le
   have he (i : ι) : 0 ≤ E i :=
-    mul_nonneg (neutralIV106W02Rsv_positive _ (hx i)).2.le (sq_nonneg _)
+    mul_nonneg (neutralIV106W02Rsv_L_positive _ (hx i)).2.le (sq_nonneg _)
   have hZ0 : 0 ≤ ∑' i, Z i := tsum_nonneg hz
   have hE0 : 0 ≤ ∑' i, E i := tsum_nonneg he
   let B : ℝ := (∑' i, Z i)*(∑' i, E i)
@@ -95,7 +95,7 @@ theorem neutralIV106W02V_cauchy {ι : Type*} (x : ι → ℝ) (a : ι → ℂ)
       (fun i _ => by
         dsimp [r,Z,E]
         rw [norm_div,div_pow,Complex.norm_real,Real.norm_eq_abs,sq_abs,← mul_assoc,
-          neutralIV106W02L_product _ (hx i)]
+          neutralIV106W02Rsv_L_product _ (hx i)]
         ring_nf <;> rfl)
     refine hc.trans ?_
     exact mul_le_mul
@@ -121,12 +121,12 @@ theorem neutralIV106W02V_cauchy {ι : Type*} (x : ι → ℝ) (a : ι → ℂ)
 theorem neutralIV106W02V_energy {ι : Type*} (x : ι → ℝ) (a : ι → ℂ)
     (hx : ∀ i, 1/2 < |x i|)
     (ha : Summable (fun i => ‖a i‖^2)) :
-    Summable (fun i => neutralIV106W02Lweight (x i)*‖a i‖^2) := by
+    Summable (fun i => neutralIV106W02Rsv_Lweight (x i)*‖a i‖^2) := by
   apply Summable.of_nonneg_of_le
-    (fun i => mul_nonneg (neutralIV106W02Rsv_positive _ (hx i)).2.le (sq_nonneg _))
+    (fun i => mul_nonneg (neutralIV106W02Rsv_L_positive _ (hx i)).2.le (sq_nonneg _))
     (fun i => ?_) (ha.mul_left 4)
   apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
-  unfold neutralIV106W02Lweight
+  unfold neutralIV106W02Rsv_Lweight
   have h : 0 ≤ 1/(x i)^2 := by positivity
   linarith
 
@@ -135,13 +135,13 @@ theorem neutralIV106W02V_offbase (u : ℝ) (hl : -(1/2)<u) (hr : u<1/2)
     Summable (fun i => ‖a i/(neutralIV106W02Vx u i:ℂ)‖) ∧
       ‖∑' i, a i/(neutralIV106W02Vx u i:ℂ)‖^2 ≤
         (1/(1-4*u^2)) *
-          (∑' i, neutralIV106W02Lweight (neutralIV106W02Vx u i)*‖a i‖^2) := by
+          (∑' i, neutralIV106W02Rsv_Lweight (neutralIV106W02Vx u i)*‖a i‖^2) := by
   have hz := neutralIV106W02V_kernel u hl hr
   have he := neutralIV106W02V_energy _ a (neutralIV106W02V_x u hl hr) ha
   have hc := neutralIV106W02V_cauchy _ a (neutralIV106W02V_x u hl hr) hz.1 he
   refine ⟨hc.1, hc.2.trans (mul_le_mul_of_nonneg_right hz.2 ?_)⟩
   exact tsum_nonneg fun i => mul_nonneg
-    (neutralIV106W02Rsv_positive _ (neutralIV106W02V_x u hl hr i)).2.le (sq_nonneg _)
+    (neutralIV106W02Rsv_L_positive _ (neutralIV106W02V_x u hl hr i)).2.le (sq_nonneg _)
 
 #print axioms neutralIV106W02V_x
 #print axioms neutralIV106W02V_kernel_even
