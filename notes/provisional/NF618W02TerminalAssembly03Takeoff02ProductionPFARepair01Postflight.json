@@ -1,0 +1,82 @@
+{
+  "schema": "nf618-takeoff02-production-pfa-independent-postflight-v1",
+  "standing": "PASS_INDEPENDENT_PRODUCTION_PFA_REPAIR01_POSTFLIGHT_EVIDENCE",
+  "parent": "afa51c0544374dc5beb2610f8562884ba041a463",
+  "activation": "aec68e05b318e88a80be2f91bcae7fc3d4a7145d",
+  "run": 46462734580,
+  "replay_job": 142003056322,
+  "custody_job": 142008221543,
+  "artifact": {
+    "id": 15399798443,
+    "bytes": 1067145,
+    "sha256": "d86b0dd10748f107db528ff03a3cb6c754ca57004e8f52614094e1823548bd16"
+  },
+  "pins": {
+    "compiler": "432b6baa61259b399680d2f34fdf2247a6d191fa",
+    "fixture": "f3a564dcb828e556f928332517b31d8cc3f811e4",
+    "workflow": "ee20ffe792427704e7ec299595b4da20404f4928",
+    "repair": "e11d82c2aea1ff342e30768c3770169f91f3fbe9",
+    "production_summary": "70fb90ac1962d52895747adac674e06be0fe3a35",
+    "native_summary": "3c2b84e25840f8415d459a75d114de45af1a84fd",
+    "metadata": "b9899ab226b3fe7dbc2457db8d1a99ccc9cd9927",
+    "status": "4adf49b352f3bcde788bd65d49afcbfd0761749e",
+    "isolated_summary": "916fb04718c64688c427db26cebdb09a86f5fa53",
+    "isolated_probe": "6734e9bb506e75e633980b112f940e5df0cae2a2",
+    "isolated_log": "acd21ca76b68e9b5843b5e9599f0232a8c84f8c1",
+    "fixture_a_log": "162d145df3abb74601e05460c2253ae622dbd6af",
+    "fixture_b_log": "6c3292d8ac56853f10cbefb031bb1bd3ad9a1c42",
+    "plan": "05e1389ed2dc28fe254ace314ef1b61fd361cad3",
+    "source": "a85cc24fa1ddb194bd51faa4e4b179f4d7554ec5",
+    "objects": "c587f500deb00d67b47f6e14569c61467e962a52",
+    "audit": "8aa071080fa56fc2a4ae4ecc82377d01cf0c0a5e",
+    "graph": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0"
+  },
+  "independent_checks": {
+    "workflow_and_both_jobs_success": true,
+    "prior_receipt_identity": 3,
+    "source_hash_rows": 841,
+    "predecessor_object_membership": 764,
+    "predecessor_import_closure": true,
+    "selected_topological_order": 77,
+    "selected_predecessor_disjoint": true,
+    "independently_derived_probe_imports": 19,
+    "original_audit_unique_names": 306,
+    "allowed_axiom_sets": true,
+    "native_fixture_tests_reported": 17,
+    "isolated_probe_exit": 0,
+    "fixture_a_exit": 0,
+    "fixture_b_exit": 0,
+    "remote_digest_verified_in_custody_job": true
+  },
+  "observed": {
+    "isolated_probe_seconds": 5.4,
+    "isolated_probe_max_rss_kib": 7081352,
+    "fixture_a_seconds": 1.17,
+    "fixture_b_seconds": 1.02,
+    "fixture_outputs": [
+      "NF618PFAFixture/A.olean",
+      "NF618PFAFixture/B.olean"
+    ],
+    "native_preflight_peak_process_group_rss_bytes": 8109125632
+  },
+  "limitations": [
+    "Independent receipt and log review; no independent rerun of Lean or extraction and hashing of the full remote ZIP in this pass.",
+    "Fixture behavior and isolated import pass do not establish resource sufficiency or mathematical correctness of uncompiled selected sources.",
+    "Actual production workflow, release binding and transport of candidate archive remain to be frozen and tested; no release or admission."
+  ],
+  "control": {
+    "mathematical_head": "Batch39",
+    "uncovered_residual": 4248,
+    "selected": 77,
+    "conditional_remaining": 4171,
+    "selected_compilation": 0,
+    "production_compiler_invocations": 0,
+    "new_admissions": 0,
+    "takeoff_eligible": false,
+    "universal_dispatch": false,
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "global_merge": "HELD"
+  },
+  "next": "TAKEOFF_02_PRODUCTION_WORKFLOW_AND_CUSTODY_TRANSPORT_FREEZE"
+}
