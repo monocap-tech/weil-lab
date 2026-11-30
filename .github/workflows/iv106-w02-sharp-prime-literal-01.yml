@@ -1,0 +1,111 @@
+name: IV106 W02 Terminal II-A sharp prime literal 01
+on:
+  push:
+    branches: [formalization/iv106-w02-sharp-prime-overlap]
+    paths:
+      - '.github/workflows/iv106-w02-sharp-prime-literal-01.yml'
+permissions:
+  contents: read
+concurrency:
+  group: iv106-w02-sharp-prime-overlap
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6289e9ca62071a43b999eca79eab8c77a6431201
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          path: research
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ee719cc406d89671021d3d0a490d3ae0c713ba83
+          path: weights
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_weight_integrable_01/evidence
+      - name: Authenticate candidate and predecessor evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          p=candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_literal_01
+          test "$(git hash-object "$p/source_manifest.json")" = fd874499c11e17f0e05976918cd0e2c21cf51e9e
+          test "$(git hash-object "$p/preflight.py")" = 5fbf1bd81a35b19ac25bb30ffc5f9b120b190abe
+          test "$(git hash-object "$p/run_audit.sh")" = ef684a49f788a47785c507deaf24e3e5f5da6b67
+          test "$(git hash-object "$p/ActualZetaIV106W02PrimeLiteral.lean")" = eafdc05a1505a4634db53823744aa3149535ba21
+          printf '%s  %s\n' 05bc86b1123c015909573f67b2ff33a0f45a301ccdf81765c9997b4d2eb97dcb candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/gram_05/evidence/gram_run_46234790749.zip | sha256sum -c -
+          printf '%s  %s\n' c837ae0ccf389d351062bae06e246931fcedcbdc45ba065ce4daf14bea74cdd7 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_overlap_01/evidence/run_46407610021.zip | sha256sum -c -
+          printf '%s  %s\n' 81fe900239c8fab1ba9aff32fa05992c590dfe976d7b29d7f80468f730f4efe4 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_overlap_02/evidence/run_46411172575.zip | sha256sum -c -
+          printf '%s  %s\n' ff17fd560bf9e9d4597a640984267647fed0cc59b92cd17eecdc1e337d12b32e weights/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_weight_integrable_01/evidence/run_46410736961.zip | sha256sum -c -
+          cp "$p/"* evidence/
+          printf 'workflow_head=%s\nrun_id=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
+      - name: Install pinned Lean toolchain
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/iv106-elan.sh
+          sh /tmp/iv106-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake --version
+      - name: Fresh build and strict named audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_literal_01
+          bash "$p/run_audit.sh" research "$p/source_manifest.json" evidence 2>&1 | tee evidence/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-sharp-prime-literal-01-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'skipped' && needs.native.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-sharp-prime-overlap
+      - name: Preserve native result regardless of build outcome
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_literal_01/evidence"
+          mkdir -p "$d"
+          meta="$d/run_${GITHUB_RUN_ID}_artifact.json"
+          archive="$d/run_${GITHUB_RUN_ID}.zip"
+          status="$d/run_${GITHUB_RUN_ID}_status.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-sharp-prime-literal-01-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve literal seven-prime native evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
