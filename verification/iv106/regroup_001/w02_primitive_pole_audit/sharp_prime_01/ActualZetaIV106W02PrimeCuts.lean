@@ -45,8 +45,8 @@ theorem neutralIV106W02K_log_lower :
 -- suffices to prove precisely the same cut ordering.
 set_option maxHeartbeats 4000000 in
 theorem neutralIV106W02K_brackets (i : Fin 14) :
-    neutralIV106W02Klo i < neutralIV106W02Kcut i ∧
-    neutralIV106W02Kcut i < neutralIV106W02Klo i + (1/1000000:ℝ) := by
+    neutralIV106W02Klo i ≤ neutralIV106W02Kcut i ∧
+    neutralIV106W02Kcut i ≤ neutralIV106W02Klo i + (1/1000000:ℝ) := by
   obtain ⟨l2,l3,l5,l7⟩ := neutralIV106W02K_log_lower
   obtain ⟨u2,u3,u5,u7⟩ := neutralIV106E4Log_upper
   obtain ⟨e4,e8,e9⟩ := neutralIV106E7Lags
@@ -60,9 +60,9 @@ theorem neutralIV106W02K_floors (i : Fin 14) :
     (neutralIV106W02Kfloor i : ℝ) < neutralIV106W02Kshift i ∧
     neutralIV106W02Kshift i < (neutralIV106W02Kfloor i : ℝ) + 1 := by
   have h := neutralIV106W02K_brackets i
-  have hlo : 0 ≤ neutralIV106W02Klo i := by
+  have hlo : 0 < neutralIV106W02Klo i := by
     fin_cases i <;> norm_num [neutralIV106W02Klo]
-  have hhi : neutralIV106W02Klo i + (1/1000000:ℝ) ≤ 1 := by
+  have hhi : neutralIV106W02Klo i + (1/1000000:ℝ) < 1 := by
     fin_cases i <;> norm_num [neutralIV106W02Klo]
   unfold neutralIV106W02Kcut at h
   exact ⟨by linarith only [h.2,hhi], by linarith only [h.1,hlo]⟩
@@ -72,10 +72,10 @@ theorem neutralIV106W02K_adjacent (i : Fin 13) :
     neutralIV106W02Kcut i.castSucc < neutralIV106W02Kcut i.succ := by
   have h := (neutralIV106W02K_brackets i.castSucc).2
   have h' := (neutralIV106W02K_brackets i.succ).1
-  have hsep : neutralIV106W02Klo i.castSucc + (1/1000000:ℝ) ≤
+  have hsep : neutralIV106W02Klo i.castSucc + (1/1000000:ℝ) <
       neutralIV106W02Klo i.succ := by
     fin_cases i <;> norm_num [neutralIV106W02Klo, Fin.castSucc, Fin.succ]
-  exact h.trans_le (hsep.trans h'.le)
+  exact h.trans_lt (hsep.trans_le h')
 
 #print axioms neutralIV106W02K_log_lower
 #print axioms neutralIV106W02K_brackets
