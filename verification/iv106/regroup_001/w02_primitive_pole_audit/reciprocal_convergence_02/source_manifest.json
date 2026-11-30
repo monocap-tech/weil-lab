@@ -1,0 +1,84 @@
+{
+  "status": "STAGED_SHARP_RECIPROCAL_CONVERGENCE",
+  "research": {
+    "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
+    "tree": "f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9",
+    "toolchain": "leanprover/lean4:v4.34.0",
+    "base_pins": {
+      "WeilDefect/Arithmetic/ActualZetaIV103OriginalSchwartzSpectralAttachment.lean": "51a58fff565bb27453ab19fe276d49621b951563",
+      "WeilDefect/Arithmetic/ActualZetaCanonicalNativeEnergy.lean": "bda93aa61bc6580197649833f30394aae943d910",
+      "WeilDefect/Arithmetic/ActualZetaLogCarrierSchwartzCompact.lean": "bd794a56aa9a4b203ad52002d98f6737a27017b7"
+    }
+  },
+  "historical_recipe": {
+    "ref": "b78fc2288cad43766f7375faabd471ce5d178357",
+    "path": ".github/workflows/iv106-c3b-actual-core.yml",
+    "sha": "14b84bc38544850e1723a877ede0bfc755319cb7"
+  },
+  "files": [
+    {
+      "ref": "46f78baf0ca10b77d0ce1c436845547f2d79e7cb",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/reciprocal_reserve_04/ActualZetaIV106W02ReciprocalReserve.lean",
+      "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ReciprocalReserve.lean",
+      "sha": "25c661ed7356cd8328b756b857abe7a6434fa408"
+    },
+    {
+      "ref": "64a3dd1607ff6afd38705921fa5eb26c9d85ec5b",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/infinite_reciprocal_03/ActualZetaIV106W02InfiniteReciprocal.lean",
+      "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02InfiniteReciprocal.lean",
+      "sha": "813aa1565dbe97a0b119f9f9bff4c3792bae32ed"
+    },
+    {
+      "ref": "4d21c6a1f479abdad64de6a9faba0ccb29ba9c7b",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/fiber_parseval_03/ActualZetaIV106W02FiberParseval.lean",
+      "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02FiberParseval.lean",
+      "sha": "012be6bc48e1f63c02d58fc31223e7dd4d249caa"
+    },
+    {
+      "ref": "3f71b53ae2c8aa2cdcdba8777e0a7386c2333878",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/indicator_ratio_01/ActualZetaIV106W02IndicatorRatio.lean",
+      "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02IndicatorRatio.lean",
+      "sha": "e3130af90e9f577110732a18734c64c76adf588e"
+    },
+    {
+      "ref": "f41970cff9ae7ec3d15a18a2795bddce9915763c",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/base_elimination_02/ActualZetaIV106W02BaseElimination.lean",
+      "sha": "5cbf504a70c9096ea4ab7355ddb84aba63ce1203",
+      "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02BaseElimination.lean"
+    },
+    {
+      "ref": "c4e6630b8291a65b25fc8605d92fd2038c7cd837",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/reserve_closure_01/ActualZetaIV106W02ReserveClosure.lean",
+      "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ReserveClosure.lean",
+      "sha": "2b1ff7e638113ed6e95567b70ccbc3f98abc8d68"
+    },
+    {
+      "ref": "98f109185592903fc78e403d1964682bc6333979",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/reciprocal_convergence_02/ActualZetaIV106W02ReciprocalConvergence.lean",
+      "sha": "5f7b1d218c1bf1acc0bf6355dec9e798c88acc8c",
+      "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ReciprocalConvergence.lean"
+    }
+  ],
+  "target": "WeilDefect/Arithmetic/ActualZetaIV106W02ReciprocalConvergence.lean",
+  "audit": [
+    "neutralIV106W02RConv_mem",
+    "neutralIV106W02RConv_scaled_mem",
+    "neutralIV106W02RConv_scaled",
+    "neutralIV106W02RConv_cell"
+  ],
+  "counts": {
+    "files": 7,
+    "refs": 7,
+    "generated": 0
+  },
+  "static_checks": {
+    "base_elimination_custody": "ebaabe33c837596bddf56a9a296ccee450ef267e",
+    "reserve_closure_custody": "7073ea4d8918129e6de2fc2134f25f5f1ab6e355",
+    "added_source": "5f7b1d218c1bf1acc0bf6355dec9e798c88acc8c",
+    "scope": "Complete integer alias series summability and physical sharp reserve on arbitrary constrained square-summable fibers; actual synthesis attachment remains separate",
+    "collision_warning": "standalone only; L_positive collision with PrimeRows must resolve before actual carrier attachment",
+    "prior_failure_run": 46510139937,
+    "prior_failure_custody": "9e1b73acae2133e8489b54bd3baf2f2f1bd9f230",
+    "repair": "Replace unknown summable_of_finite identifier with pinned Mathlib Summable.of_finite; no mathematical statement change."
+  }
+}
