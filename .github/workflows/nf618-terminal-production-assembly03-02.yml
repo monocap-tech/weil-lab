@@ -23,7 +23,7 @@ jobs:
       - name: Verify separately accepted release before restoration
         working-directory: control
         env:
-          RELEASE_BLOB: f88e9aefb07b8be8c15fd8915ad133b13daa61ba
+          RELEASE_BLOB: 261f57e838a64f45d2bdadd57c304db630617d4c
         run: |
           set -euo pipefail
           python3 scripts/local_replay/NF618TerminalAssembly03Takeoff02Driver.py gate "$RELEASE_BLOB"

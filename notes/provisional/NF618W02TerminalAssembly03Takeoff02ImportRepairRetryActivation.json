@@ -1,0 +1,41 @@
+{
+  "schema": "nf618-takeoff02-import-repair-retry-activation-v1",
+  "standing": "SCOPED_RETRY_RELEASE_REPINNED",
+  "parent": "22357a450b11bd6e7f53bf0a960f03bc95e5053a",
+  "previous_release": "432b6baa61259b399680d2f34fdf2247a6d191fa",
+  "previous_release_blob": "f88e9aefb07b8be8c15fd8915ad133b13daa61ba",
+  "previous_run": 46470780678,
+  "repair_postflight_blob": "e43eb75cd57bffb1b1349d7c00df903b35a30ad2",
+  "compiler_blob": "018cb5dcb65ddfb5df6a0c138e1dfa7f069decd5",
+  "compiler_sha256": "3413a46c77082bc6f6e5a1b02441c197690c7a9163b83cb2c58c34f480b8525a",
+  "driver_before": "3bbc6337efa087ead81600c170d3365e2ad6a2ac",
+  "driver_after": "ac30526bc0205d6c6050f0076e7d6c06418bcfc2",
+  "template_blob": "6d43169f8b84194a9b666e1ed204c2e9b02a8a8b",
+  "transport_blob": "bb1120dfe1bac6499c9ee230941b4e519987657b",
+  "release_blob": "261f57e838a64f45d2bdadd57c304db630617d4c",
+  "workflow_blob": "d053639975c84e0207d9eb6cf672e905f1ac918f",
+  "checks": {
+    "unchanged_selected_order": 77,
+    "unchanged_checkpoint_writer": true,
+    "unchanged_transport": true,
+    "unchanged_workflow_template": true,
+    "driver_production_body_unchanged": true,
+    "repair_postflight_gate_added": true,
+    "previous_release_rejected": true
+  },
+  "control": {
+    "mathematical_head": "Batch39",
+    "uncovered_residual": 4248,
+    "selected": 77,
+    "conditional_remaining": 4171,
+    "new_admissions": 0,
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "global_merge": "HELD",
+    "selected_compilation": 0,
+    "production_result": "PENDING"
+  },
+  "limitations": [
+    "Repinned driver gate has not yet been run; actual workflow checks it before input reconstruction. Native same-namespace fixture tests do not certify residual sources or full resource sufficiency."
+  ]
+}

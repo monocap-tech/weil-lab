@@ -2,16 +2,16 @@
   "schema": "nf618-takeoff02-scoped-production-release-v1",
   "standing": "PASS_TAKEOFF02_PRODUCTION_RELEASE",
   "parent": "00e138cdfc5c3c02258f3dbd62e5fdcc60bd27be",
-  "release_parent": "634f8088cb87559484c570494c470ba085e7ae26",
+  "release_parent": "22357a450b11bd6e7f53bf0a960f03bc95e5053a",
   "plan_blob": "05e1389ed2dc28fe254ace314ef1b61fd361cad3",
   "graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0",
   "production_pfa_postflight_blob": "4615bb9a0e2cc0c7e512e642386b10c3cae50508",
   "transport_pfa_postflight_blob": "5f13a1a25a5c88a67786abbf4c233c0e681a2efa",
   "workflow_transport_freeze_blob": "f549c0602af946026c945721b6b003b155264ec7",
   "custody_hold_blob": "70d3cda2327515d188f9ec9cb9551b6c72a5a4d4",
-  "compiler_blob": "432b6baa61259b399680d2f34fdf2247a6d191fa",
-  "compiler_sha256": "fe7fa0bdc32ddcf371fc7c29ad6f40ae1d795584096aa98112c81385759a0709",
-  "driver_blob": "3bbc6337efa087ead81600c170d3365e2ad6a2ac",
+  "compiler_blob": "018cb5dcb65ddfb5df6a0c138e1dfa7f069decd5",
+  "compiler_sha256": "3413a46c77082bc6f6e5a1b02441c197690c7a9163b83cb2c58c34f480b8525a",
+  "driver_blob": "ac30526bc0205d6c6050f0076e7d6c06418bcfc2",
   "transport_blob": "bb1120dfe1bac6499c9ee230941b4e519987657b",
   "template_blob": "6d43169f8b84194a9b666e1ed204c2e9b02a8a8b",
   "selected_order": [
@@ -96,7 +96,7 @@
   "allow_selected_compilation": true,
   "allow_universal_dispatch": false,
   "allow_admission": false,
-  "scope": "Exactly one bounded Takeoff02 attempt using frozen 77-module schedule, strict 306-target audit, isolated compilation and candidate-only evidence transport. No downstream theorem dispatch, integration, promotion, merge or admission.",
+  "scope": "One bounded Takeoff02 retry, identical 77-module order and 306-target audit, repaired single project import root, candidate-only export. No admission, integration, promotion, merge or universal dispatch.",
   "control": {
     "mathematical_head": "Batch39",
     "uncovered_residual": 4248,
@@ -113,5 +113,8 @@
     "transport_ceiling_bytes": 1073741824,
     "part_bytes": 33554432
   },
-  "next": "Fetch actual production and custody outcome; independently postflight before any acceptance."
+  "next": "Fetch repaired native production and custody outcome; independently postflight before acceptance.",
+  "import_repair_postflight_blob": "e43eb75cd57bffb1b1349d7c00df903b35a30ad2",
+  "supersedes_release_blob": "f88e9aefb07b8be8c15fd8915ad133b13daa61ba",
+  "attempt": "import_repair_retry_01"
 }

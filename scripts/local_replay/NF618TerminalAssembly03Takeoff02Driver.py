@@ -4,7 +4,9 @@ from pathlib import Path
 import NF618TerminalAssembly03Takeoff02Production as p
 
 POST = "4615bb9a0e2cc0c7e512e642386b10c3cae50508"
-COMPILER = "432b6baa61259b399680d2f34fdf2247a6d191fa"
+COMPILER = "018cb5dcb65ddfb5df6a0c138e1dfa7f069decd5"
+IMPORT_REPAIR_POST = "e43eb75cd57bffb1b1349d7c00df903b35a30ad2"
+SUPERSEDED_RELEASE = "f88e9aefb07b8be8c15fd8915ad133b13daa61ba"
 RELEASE = "notes/provisional/NF618W02TerminalAssembly03Takeoff02ProductionRelease.json"
 TEMPLATE = "notes/provisional/NF618Takeoff02ProductionWorkflow.yml.in"
 ACTIVE = ".github/workflows/nf618-terminal-production-assembly03-02.yml"
@@ -21,6 +23,12 @@ def gate(control, pin):
     p.need(r["production_pfa_postflight_blob"]==POST,"release postflight pin")
     post=control/"notes/provisional/NF618W02TerminalAssembly03Takeoff02ProductionPFARepair01Postflight.json"
     p.need(p.blob(post.read_bytes())==POST and p.load(post)["standing"]=="PASS_INDEPENDENT_PRODUCTION_PFA_REPAIR01_POSTFLIGHT_EVIDENCE","accepted postflight")
+    repair=control/"notes/provisional/NF618W02TerminalAssembly03Takeoff02ImportRepairPFAPostflight.json"
+    p.need(r["import_repair_postflight_blob"]==IMPORT_REPAIR_POST and p.blob(repair.read_bytes())==IMPORT_REPAIR_POST,"import repair postflight identity")
+    accepted=p.load(repair)
+    p.need(accepted["standing"]=="PASS_INDEPENDENT_IMPORT_REPAIR_PFA_POSTFLIGHT_EVIDENCE" and accepted["pins"]["compiler"]==COMPILER,"import repair acceptance")
+    p.need(r["supersedes_release_blob"]==SUPERSEDED_RELEASE and pin!=SUPERSEDED_RELEASE,"superseded release")
+    p.need(r["compiler_blob"]==COMPILER,"released compiler blob")
     p.need(p.blob(Path(p.__file__).read_bytes())==COMPILER and r["compiler_sha256"]==p.sha(Path(p.__file__)),"compiler identity")
     for key,path in (("driver_blob",DRIVER),("transport_blob",TRANSPORT),("template_blob",TEMPLATE)):
         p.need(p.blob((control/path).read_bytes())==r[key],key)
