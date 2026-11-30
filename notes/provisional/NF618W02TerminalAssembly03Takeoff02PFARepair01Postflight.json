@@ -1,0 +1,105 @@
+{
+  "schema": "NF618-terminal-assembly03-takeoff02-native-pfa-postflight-v1",
+  "standing": "PASS_INDEPENDENT_NATIVE_PFA_REPAIR01_POSTFLIGHT_EVIDENCE",
+  "scope": "Independent cross-check of frozen static plan, native receipts, prior accepted digest receipts, execution logs and remote custody. No fresh Lean execution, production compilation, checkpoint or mathematical admission.",
+  "parent": "0dc40ccf674ac999f2371b4ebc18f13be042918e",
+  "run": 46403981482,
+  "jobs": {
+    "replay": 141797398101,
+    "custody": 141800819701
+  },
+  "activation": "14d5de373f0332854f18874e76ad461d5e4387f1",
+  "artifact": {
+    "id": 15371583096,
+    "sha256": "c72c4e85b2c276c2ab63a44b7c514c246ccafa3664addfca2e88ed844e1a0877",
+    "remote_custody_verified_by_completed_job": true
+  },
+  "pins": {
+    "static_plan": "05e1389ed2dc28fe254ace314ef1b61fd361cad3",
+    "graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0",
+    "native_summary": "b233fe58440be349b6f83d70997605576fc0f4ae",
+    "source_binding": "a85cc24fa1ddb194bd51faa4e4b179f4d7554ec5",
+    "object_binding": "c587f500deb00d67b47f6e14569c61467e962a52",
+    "bootstrap_receipt": "e044b74aaa810b89090e5ae37b47b00645249e57",
+    "original_audit_binding": "8aa071080fa56fc2a4ae4ecc82377d01cf0c0a5e",
+    "nf701_prior_receipt": "3e6af63c2dca1c4b46e3c4a0feed416cf825fd64",
+    "nf703_prior_receipt": "75f4fb635903f389080d6401a65814d6d135c107",
+    "probe_source": "6734e9bb506e75e633980b112f940e5df0cae2a2",
+    "probe_log": "953b3cd409adc4db945944cb106dabe1ce0f8db7",
+    "bootstrap_log": "10197cb7e4a59843810dec5cdd0dbad001ac2b26",
+    "custody_hold": "70d3cda2327515d188f9ec9cb9551b6c72a5a4d4"
+  },
+  "checks": {
+    "full_graph_report": {
+      "modules": 17373,
+      "missing": 0,
+      "conflicts": 0,
+      "digest_agrees_with_plan": true
+    },
+    "source_receipt_exact_plan_matches": 841,
+    "predecessor_census": {
+      "base_archive": 613,
+      "common_archive": 142,
+      "prior_bootstrap": 9,
+      "total": 764
+    },
+    "predecessor_import_closure": true,
+    "selected_dependency_order_valid": true,
+    "selected_disjoint_from_predecessors": true,
+    "bootstrap_digest_matches_both_prior_receipts": 9,
+    "existing_objects_no_drift": 755,
+    "original_audit_exact_names": {
+      "mixed": 261,
+      "real": 6,
+      "fourth_root": 39,
+      "total": 306
+    },
+    "original_audit_axiom_allowlist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "probe_roots_exactly_derived": true,
+    "probe_selected_imports": 0,
+    "probe_exit": 0,
+    "bootstrap_exit": 0,
+    "selected_compilation": 0
+  },
+  "resources": {
+    "bootstrap": {
+      "seconds": 130.506,
+      "peak_process_group_rss_bytes": 8335753216
+    },
+    "probe": {
+      "seconds": 4.014,
+      "peak_process_group_rss_bytes": 8216481792
+    },
+    "before_disk_free_bytes": 72227938304,
+    "after_disk_free_bytes": 72227909632,
+    "before_memory_available_bytes": 15093100544,
+    "after_memory_available_bytes": 15043919872,
+    "lean_num_threads": 1,
+    "cpu_affinity": [
+      0
+    ]
+  },
+  "control": {
+    "mathematical_head": "Batch39",
+    "uncovered_residual": 4248,
+    "selected": 77,
+    "conditional_remaining_if_admitted": 4171,
+    "new_admissions": 0,
+    "production_compiler_freeze": "PENDING",
+    "checkpoint_writer_freeze": "PENDING",
+    "takeoff_eligible": false,
+    "universal_dispatch": false,
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "global_merge": "HELD"
+  },
+  "limitations": [
+    "Receipt-level independent audit; no fresh native execution or byte-level independent extraction of predecessor binaries or full graph archive in this pass.",
+    "No production compiler/checkpoint-writer certification or resource extrapolation from import probe."
+  ],
+  "next": "Freeze actual guarded production compiler and checkpoint writer with exact 77-module order, resource/time limits, isolated outputs, no overwrite, strict audit and custody contract; verify before Takeoff02."
+}
