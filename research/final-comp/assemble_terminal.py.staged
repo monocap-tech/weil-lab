@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Dormant FINAL-COMP source assembly candidate. No Lean or Actions dispatch.
+Usage: python assemble_terminal.py MANIFEST ADAPTER
+Run only in a fresh isolated checkout of the exact RETURN IV base, with all
+manifest source commits already fetched. Never run in a production worktree.
+"""
+import ast
+import hashlib
+import json
+import pathlib as P
+import re
+import subprocess as S
+import sys
+import tempfile
+
+def git(*args):
+    return S.check_output(["git", *args])
+
+def blob(b):
+    return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+
+def read(ref, path, expected=None):
+    data = git("show", ref+":"+path)
+    if expected is not None:
+        assert blob(data)==expected, (ref,path,blob(data),expected)
+    return data
+
+def tree(ref):
+    out={}
+    for line in git("ls-tree","-r","-z",ref).split(b"\0"):
+        if not line: continue
+        header,path=line.split(b"\t",1)
+        mode,kind,sha=header.decode().split()
+        if kind=="blob":
+            out[path.decode()]=(mode,sha)
+    return out
+
+def install(path,data):
+    p=P.Path(path)
+    if p.exists():
+        assert p.is_file() and not p.is_symlink() and p.read_bytes()==data, ("collision",path)
+    else:
+        p.parent.mkdir(parents=True,exist_ok=True)
+        p.write_bytes(data)
+    assert p.read_bytes()==data,path
+
+def imports(data):
+    # Match the inherited RETURN visitor's nested-comment convention.
+    src=data.decode("utf-8")
+    clean=[]; depth=0; i=0
+    while i<len(src):
+        if src.startswith("/-",i):
+            depth+=1; i+=2
+        elif depth and src.startswith("-/",i):
+            depth-=1; i+=2
+        elif not depth and src.startswith("--",i):
+            n=src.find("\n",i); i=len(src) if n<0 else n
+        else:
+            if not depth or src[i]=="\n": clean.append(src[i])
+            i+=1
+    assert depth==0
+    for line in "".join(clean).splitlines():
+        m=re.match(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(.+?)\s*$",line)
+        if m:
+            for module in m[1].split():
+                assert re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'.]*",module),line
+                yield module
+
+def main():
+    assert __debug__ and len(sys.argv)==3
+    m=json.loads(P.Path(sys.argv[1]).read_text())
+    adapter=P.Path(sys.argv[2]).read_bytes()
+    assert blob(adapter)==m["candidate"]["blob"]
+    r=m["return_original"]; d=m["iv_delta"]; f=m["f08"]
+    base=r["base"]; ret=r["ref"]; rec=r["RECON"]; iv=d["ref"]
+    assert git("rev-parse","HEAD").decode().strip()==base
+    assert not git("status","--porcelain","--untracked-files=all").strip(), "dirty checkout"
+    assert git("rev-parse","--show-toplevel").decode().strip()==str(P.Path.cwd())
+    old,new,rt=tree(base),tree(iv),tree(rec)
+    assert all(new.get(p)==v for p,v in old.items()),"IV base not byte-preserved"
+    delta={e["path"]:e["blob"] for e in d["files"]}
+    assert len(delta)==12
+    assert {p for p in new.keys()-old.keys() if p.endswith(".lean")}==set(delta)
+    for p,sha in delta.items():
+        assert new[p]==("100644",sha),p
+    for p in ("lean-toolchain","lakefile.toml"):
+        assert old[p]==new[p]==rt[p],p
+    # Validate every new input before the original assembler is invoked.
+    overlay={}
+    for p,sha in delta.items():
+        overlay[p]=read(iv,p,sha)
+    assert len(f["copy_pins"])==40
+    for e in f["copy_pins"]:
+        p=e["target"]
+        assert p not in overlay and p not in old and p not in new and p not in rt,p
+        overlay[p]=read(e["ref"],e["source"],e["blob"])
+    assert len(overlay)==52
+    # Use original RETURN transport and assembler without semantic rewriting.
+    audit=read(ret,"research/return109l/audit_l.py",r["audit_l_blob"])
+    assignments={}
+    for node in ast.parse(audit).body:
+        if isinstance(node,ast.Assign) and len(node.targets)==1 and isinstance(node.targets[0],ast.Name):
+            name=node.targets[0].id
+            if name in ("SUPPLIERS","SOURCES","RECON"):
+                assignments[name]=ast.literal_eval(node.value)
+    assert assignments["RECON"]==rec
+    assert len(assignments["SUPPLIERS"])==6 and len(assignments["SOURCES"])==7
+    l={}
+    for p,sha in assignments["SUPPLIERS"]: l[p]=read(rec,p,sha)
+    for name,sha in assignments["SOURCES"]:
+        p="WeilDefect/MasterReturn/"+name+".lean"
+        assert p not in l
+        l[p]=read(ret,"research/return109l/"+name+".lean",sha)
+    assert not set(l)&set(overlay)
+    with tempfile.TemporaryDirectory(prefix="fc-transport-") as tmp:
+        t=P.Path(tmp)
+        inputs={
+          "transport.py":r["transport_blob"],
+          "prepare_f_assembly.py":r["f_generator_blob"],
+          "bundle-1.json":"73d36661cad391259c2b5b70fb2cbf132a068c43",
+          "bundle-2.json":"0fd3b3ae938d1d20177e0b47ef0e93a3963df1f1",
+          "bundle-3.json":"7b02a6a21ab94659a12698e9b2ad669e28269620",
+          "audit_f_stage.py":"026bad6e94006c3705b9944ec2fcf5eb09616497",
+          "test_f6r.py":"73fe3934d514f970380b364c0086d5dc6945ea8b"}
+        for name,sha in inputs.items():
+            (t/name).write_bytes(read(ret,"research/return109f/"+name,sha))
+        basepy=t/"base.py"
+        basepy.write_bytes(read(ret,"research/return108w/assemble_closure.py",r["base_assembler_blob"]))
+        assembled=t/"assembled.py"; plan=t/"plan.json"
+        S.run([sys.executable,str(t/"transport.py"),str(basepy),str(assembled),str(plan)],check=True)
+        S.run([sys.executable,str(t/"test_f6r.py")],check=True)
+        S.run([sys.executable,str(assembled)],check=True)
+    closure=json.loads(P.Path("return109f-closure.json").read_text())
+    assert closure["supplier_count"]==314 and len(closure["staged"])==16
+    for p,e in closure["staged"].items():
+        assert blob(P.Path(p).read_bytes())==e["blob"],p
+    for p,data in l.items(): install(p,data)
+    # Before adding F08, recursively check its project imports against the exact
+    # F08/IV103 tree or its 40 overlays. This refuses a repaired RETURN file if
+    # it also lies on the F08 import path and has changed bytes.
+    seen=set(); active=set(); ext=set()
+    def check_f08(p):
+        if p in seen: return
+        assert p not in active,("import cycle",p)
+        active.add(p)
+        if p in overlay: data=overlay[p]
+        else:
+            assert p in new and new[p][0]=="100644",("missing F08 dependency",p)
+            data=read(iv,p,new[p][1])
+            assert P.Path(p).is_file() and P.Path(p).read_bytes()==data,("F08 shared source changed",p)
+        for mod in imports(data):
+            q=mod.replace(".","/")+".lean"
+            if q in new or q in overlay or mod.startswith(("WeilDefect.","Zeta23.")) or mod in ("WeilDefect","Zeta23"):
+                check_f08(q)
+            else: ext.add(mod)
+        active.remove(p); seen.add(p)
+    f08root="WeilDefect/Generated/F08/OriginalArithmeticTransfer.lean"
+    check_f08(f08root)
+    for p,data in overlay.items(): install(p,data)
+    target=m["candidate"]["target"]
+    assert not P.Path(target).exists()
+    install(target,adapter)
+    # Actual assembled union closure; external imports remain package-audit
+    # prerequisites, not presumed available based on their names.
+    union={}; visiting=set(); external=set()
+    def walk(p):
+        if p in union: return
+        assert p not in visiting,("import cycle",p)
+        visiting.add(p)
+        fp=P.Path(p)
+        assert fp.is_file() and not fp.is_symlink(),("missing union source",p)
+        data=fp.read_bytes(); deps=[]
+        for mod in imports(data):
+            q=mod.replace(".","/")+".lean"
+            if P.Path(q).is_file() or mod.startswith(("WeilDefect.","Zeta23.")) or mod in ("WeilDefect","Zeta23"):
+                walk(q); deps.append(q)
+            else: external.add(mod)
+        union[p]={"blob":blob(data),"imports":deps}
+        visiting.remove(p)
+    walk(target)
+    for p,data in overlay.items(): assert P.Path(p).read_bytes()==data,p
+    for p,data in l.items(): assert P.Path(p).read_bytes()==data,p
+    assert blob(P.Path(target).read_bytes())==m["candidate"]["blob"]
+    out={"standing":"SOURCE_ASSEMBLY_ONLY","return_supplier_count":314,
+         "F08_reachable_project_paths":len(seen),"union":union,
+         "external_imports":sorted(external),"mathlib_required":m["mathlib"],
+         "lean_required":m["lean"],"native_build_executed":False}
+    P.Path("fc-terminal-source-closure.json").write_text(json.dumps(out,indent=2,sort_keys=True)+"\n")
+    print("FC SOURCE ASSEMBLY PASS",len(union),"reachable project files")
+
+if __name__=="__main__": main()
