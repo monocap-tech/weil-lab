@@ -1,0 +1,23 @@
+# FINAL-COMP Control — certified terminal adapter
+Date: 2026-11-29 Pacific (native completion 2026-11-30T04:17:47Z).
+Parent custody 3ee0d088b05ce05d693553913f84f0e8c466c0d3.
+Disposition: PASS_CONTROL_CONDITIONAL_TERMINAL_ADAPTER. Scope: isolated FINAL-COMP consumer acceptance, not master adoption or global positivity.
+
+## Native receipt
+Run 46350039736, attempt 1, job 141621215182, activation 7420fe5ab9a4b3b3961ea8c05e54ce14c809b24a, success. Actual logs report FC SOURCE ASSEMBLY PASS 482, PACKAGE PIN PASS 9/9, build completed successfully (9405 jobs), FC STRICT NAMED AXIOMS PASS 3/3. Artifact 15347051335, 105604 bytes, published SHA256 41f125ebc2d7223d6f4a79ca8985342c5de504d82af6e00b85f6a68816b908c5, expiration 2027-02-28T03:55:34Z.
+
+## Independent archive reconciliation
+Downloaded exact ZIP, recomputed length and SHA256: MATCH. ZIP CRC test PASS. 22 unique members, SHA256SUMS covers exactly all 21 other members; 21/21 member hashes independently recomputed. Initial local audit guessed 21 total members incorrectly; corrected to observed 22 and checked full inventory without omission. Frozen input Git blob hashes independently recomputed 4/4:
+- manifest d50795a60425e8a00af6d01eebeaa3592bd66efb
+- adapter 23f96e2c5d22cf65944ff31d912c7dcf3d1860d4
+- assembler f2c1aa77202c7f678f76c3375599d3d62c738e28
+- workflow 6b51540bd3065901b7fd3d36960b8330101f4a8f
+Execution.txt matches source/run/attempt. Source gate complete, recorded 482 reachable project paths, 391 F08-reachable, 202 external import names. Independently traversed archived graph from exact adapter root: 482/482 reachable, no missing project edges. 52/52 IV/F08 overlay pins match union, 16/16 F generated module pins, 31/31 F supplier delta pins, all 314/314 inherited supplier entries reconcile after applying the authenticated recorded proof-only repair hashes. Four repaired RECON blobs: V10B5d d06756496539c38ccb0544bc614f2aa4407f9efc; V10B6a 748ced0b77421d539ce5d91b2a2013c2e8640751; V10B6c e33cd9339536760ec9de32dd75881b34e9c4e7ad; V10B6d f8e69526e37176afc2c652bd687f810000221d3e. E6 generated attachment blob 67fc9656ae64efc72b084634e5ecee10b54aa2c8 matches. No unexplained supplier discrepancy. Package manifest revisions 9/9 match. Actual compiler 4.34.0 commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b. Native receipt complete=true, RH_claim=false, exact source blob; three exact names, each standard-only propext, Classical.choice, Quot.sound. Archived fresh olean hash c56dd603e86e6d24884d9f75c1928656940202ca1d2f176e6972f1e036fe61e7 is recorded, not independently recomputed because actual olean bytes not included. Archive includes source manifests and logs, not all 482 assembled source bytes; reconciliation checks their recorded hashes against supplier receipts, not independent rehash of each underlying file. Native runner executed those byte checks. No local Lean replay, per venue priority. Build log has harmless unused change tactic warning; Actions Node20 deprecation warning. Preserve archive before expiry if permanent binary custody required; this commit is durable text receipt, not ZIP storage.
+
+## Accepted exact scope
+WeilDefect.FinalComp.arithmeticForm_eq_native: for a>0 and every g:NeutralLogHilbertCarrier a, arithmeticForm a g = (inner ℂ g (neutralActualZetaLogWeilFormOperator a g)).re. No sign hypothesis.
+WeilDefect.FinalComp.arithmeticNonneg_iff_native: for a>0, ArithmeticNonneg a iff every g in that carrier has nonnegative native real diagonal.
+WeilDefect.FinalComp.rh_of_cofinal_native_nonneg: b:Nat→Real, (forall n, 0<b n), (forall a:Real, exists n, a<=b n), (forall n and g:NeutralLogHilbertCarrier (b n), native real diagonal >=0) imply RiemannHypothesis.
+These are actual kernel-certified declarations, accepted here only at the pinned combined source and environment. The third theorem retains every sign premise. No assertion of a supplied cofinal family of signs or universal neutral exclusion; no fixed-window or finite-bank extrapolation. No RH claim. This pays the FC-02 representation interface within the FINAL-COMP branch and provides the conditional FC-08 receiving terminal. FC-07 remains open; FC-03/04 source-domain and positivity work stays under native IV/NF ownership. Global proof status and upstream native ledgers unchanged. No new execution or upstream changes.
+
+Next FC-C-PASS-SUPPLIER-COVERAGE: reverse census of the remaining precise cofinal positivity/neutral exclusion obligation against native suppliers, localize the first missing coverage theorem; preserve alternative OR route, no new numerical bank or independent mathematical investigation by default. Master/adoption handoff subject to native acceptance controls.
