@@ -1,0 +1,78 @@
+name: IV106 Bank 27 refined receiver installation preflight
+on:
+  push:
+    branches:
+      - formalization/iv106-w02-primitive-pole-audit
+    paths:
+      - .github/workflows/iv106-bank27-refined-receiver-preflight.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: iv106-bank27-formalization
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.ref == 'refs/heads/formalization/iv106-w02-primitive-pole-audit'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BANK: verification/iv106/regroup_001/w02_primitive_pole_audit/bank_27
+      BRANCH: formalization/iv106-w02-primitive-pole-audit
+      BASE: f434f8a48e9b2c03be9fde95d8cd134542199777
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-primitive-pole-audit
+          fetch-depth: 20
+      - name: Compile and authenticate refined receiver without executing core fibers
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/$BRANCH"
+          git merge-base --is-ancestor "$BASE" HEAD
+          test "$(git hash-object "$BANK/refined_vector.py")" = bcb23c3d4cfcd10b3650e192449bc6f1bf57f9e5
+          test "$(git hash-object "$BANK/refined_vector_range_verify.py")" = c6e81ca9cccf374e3bd3ff1690b6b8e5f779bdca
+          test "$(git hash-object "$BANK/refined_cache_custody/recovery_manifest.json")" = 8a76a74eea6e92e8652d41bb4caa301c168e11c4
+          test "$(git hash-object "$BANK/core_vector_bulk_cursor.json")" = 132077f68927dbd995e842f69bc3a692cfa80e62
+          test "$(git hash-object .github/workflows/iv106-bank27-refined-cache-seal.yml)" = e80c187658f6de33469b74eb93f2364f73c2e282
+          python3 -m venv "$RUNNER_TEMP/iv106-venv"
+          PY="$RUNNER_TEMP/iv106-venv/bin/python"
+          "$PY" -m pip install numpy==2.2.6
+          "$PY" -c 'import ctypes,platform,numpy as np; from fractions import Fraction as F; T=np.longdouble; assert platform.machine()=="x86_64" and np.finfo(T).nmant==63 and np.finfo(T).maxexp==16384 and ctypes.CDLL(None).fegetround()==0; assert np.nextafter(T(0),T(1))>0 and np.finfo(T).tiny/T(2)>0 and (T(2)**-100).as_integer_ratio()==(1,2**100); assert 2*F(1,3)**81/(81*(1-F(1,9)))<F(1,2**100)'
+          "$PY" -m py_compile "$BANK/refined_vector.py" "$BANK/refined_vector_range_verify.py"
+          "$PY" "$BANK/refined_vector.py" --preflight > "$RUNNER_TEMP/refined_receiver_load.json"
+          "$PY" - "$RUNNER_TEMP/refined_receiver_load.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert r==dict(status="PASS_REFINED_RECEIVER_LOAD",arrays=45,resonance_rectangles=45,moments=64,core_fibers_executed=0)
+          PY
+          test -z "$(find "$BANK" -maxdepth 1 -name 'refined_vector_rows_*.zip' -print)"
+          git diff --exit-code
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          "$PY" - "$BANK" <<'PY'
+          import json,sys
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          r=dict(status="PASS_R5_REFINED_RECEIVER_PREFLIGHT",receiver_blob="bcb23c3d4cfcd10b3650e192449bc6f1bf57f9e5",verifier_blob="c6e81ca9cccf374e3bd3ff1690b6b8e5f779bdca",manifest_blob="8a76a74eea6e92e8652d41bb4caa301c168e11c4",arrays_authenticated=45,moments=64,resonance_rectangles=45,platform_checks="PASS",runtime_compilation="PASS",core_fibers_executed=0,remaining_refined=4097,no_proposition_promotion=True,holds=["R6_ENDPOINT_AND_INTERIOR_PILOT","R7_BULK_REFINED","COUPLED_SHELL","INFINITE_TAIL","CONTINUUM_SIGN","WHOLE_BANK_PSD"])
+          p=root/"refined_receiver_preflight.json"
+          raw=(json.dumps(r,sort_keys=True,separators=(",",":"))+"\n").encode()
+          if p.exists(): assert p.read_bytes()==raw
+          else: p.write_bytes(raw)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          p="$BANK/refined_receiver_preflight.json"
+          git add -- "$p"
+          if ! git diff --cached --quiet; then
+            git commit -m 'IV106 Bank27 R5 refined receiver preflight [zero core execution]'
+            git push origin "HEAD:$BRANCH"
+          fi
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git hash-object "$p")" = "$(git rev-parse "FETCH_HEAD:$p")"
+          echo 'PASS_R5_REFINED_RECEIVER_PREFLIGHT'
+          echo 'HOLD_R6_CORE_PILOT'
+          echo 'NO_PROPOSITION_PROMOTION'
