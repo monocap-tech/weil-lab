@@ -19,7 +19,7 @@ for name,sha in m['research']['base_pins'].items():
     assert blob((root/name).read_bytes())==sha, name
 files=m['files']
 assert len(files)==m['counts']['files']==2
-assert len(set(x['ref'] for x in files))==m['counts']['refs']==1
+assert len(set(x['ref'] for x in files))==m['counts']['refs']==2
 assert len(set(x['dest'] for x in files))==len(files)
 assert sum(x['dest'].startswith('WeilDefect/Generated/F08/') for x in files)==0
 assert all(not (root/x['dest']).exists() for x in files)
