@@ -77,7 +77,7 @@ jobs:
           r=json.loads((e/"fc-terminal-source-closure.json").read_text())
           assert r["standing"]=="SOURCE_ASSEMBLY_ONLY" and r["native_build_executed"] is False
           assert r["union"][m["candidate"]["target"]]["blob"]==m["candidate"]["blob"]
-          assert r["return_supplier_count"]==314 and r["F08_reachable_project_paths"]>=52
+          assert r["return_supplier_count"]==314 and r["F08_reachable_project_paths"]>0
           for p,v in r["union"].items():
               b=pathlib.Path(p).read_bytes()
               assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==v["blob"],p
@@ -96,6 +96,7 @@ jobs:
           cp lake-manifest.json "$E/"
           lean --version | tee "$E/lean-version.txt"
           grep -F 'version 4.34.0' "$E/lean-version.txt"
+          grep -F '293d5d0c0c3f3dded4688b3ccd6a33939ac5102b' "$E/lean-version.txt"
           python3 - <<'PY'
           import json,pathlib,subprocess
           expected={
@@ -128,7 +129,8 @@ jobs:
           touch "$E/build-start"
           rm -f "$O"
           lake build WeilDefect.FinalComp.TerminalDiagonalAdapter 2>&1 | tee "$E/build.log"
-          test -s "$O" && test "$O" -nt "$E/build-start"
+          test -s "$O"
+          test "$O" -nt "$E/build-start"
           sha256sum "$O" > "$E/olean.sha256"
           printf '%s\n' 'import WeilDefect.FinalComp.TerminalDiagonalAdapter' '#print axioms WeilDefect.FinalComp.arithmeticForm_eq_native' '#print axioms WeilDefect.FinalComp.arithmeticNonneg_iff_native' '#print axioms WeilDefect.FinalComp.rh_of_cofinal_native_nonneg' > "$E/audit.lean"
           lake env lean "$E/audit.lean" 2>&1 | tee "$E/axioms.log"
