@@ -1,0 +1,99 @@
+{
+  "schema": "nf618-terminal-assembly-takeoff03-archive-discrimination-v1",
+  "standing": "LOCALIZED_NO_COMPATIBLE_COMPILED_ARCHIVE_LOCATED",
+  "parent": "975aa2a24cda433ab94fbcb578c22844828a9d36",
+  "graph_sha256": "2a94becec01db6d4f73db58c6c07219c9d27a6b5e970d311a42cdc30040e17f0",
+  "scope": "Read-only archive reconnaissance, not proof replay or module admission.",
+  "historical_runs": [
+    {
+      "stage": "NF696",
+      "run": 45756287642,
+      "workflow_commit": "427eab07ea6c9c41453f018b04087a261a856dd5",
+      "workflow": ".github/workflows/nf692-nf696-concrete-receiver.yml",
+      "source_artifact": 15087489586,
+      "source_sha256": "a377f525f763dc09ace2402f705c773417d55e86eb42f0b6d054a3e7aff5bca0",
+      "evidence_artifact": 15089991892,
+      "evidence_sha256": "76ae7188e0e6938b00a43e50e23a137edaf115867ef240be9f3119d15c6ce794",
+      "compiled_export": false
+    },
+    {
+      "stage": "NF698",
+      "run": 45746566013,
+      "workflow_commit": "9a92621d2feea0681dc6f612a828377fc01adf49",
+      "workflow": ".github/workflows/nf698-nf705-unified-receiver.yml",
+      "source_artifact": 15084125240,
+      "source_sha256": "5ecdd6e9cccf16359cdc1bdcffbe415256b3b03b5a3066009fa0a44fcffc2513",
+      "evidence_artifact": 15087287089,
+      "evidence_sha256": "65ad9f3d1b00f26db4ed334cca49796771a0235716092705ffc6eb96f1264be2",
+      "compiled_export": false
+    }
+  ],
+  "downstream": {
+    "stage": "NF690 combined receiver",
+    "run": 45880626067,
+    "workflow_commit": "6b4842fd0805815d12a65568821f0f14b4081d8b",
+    "workflow": ".github/workflows/nf690-combined-certified-receiver.yml",
+    "rebuild_lines": [
+      771,
+      774
+    ],
+    "source_artifact": 15147925501,
+    "evidence_artifact": 15153250890,
+    "compiled_export": false,
+    "scope": "Successful historical rebuild of both receivers; workflow exports only source/evidence."
+  },
+  "existing_candidate_census": {
+    "commit": "d503930f6d76367706234bb44f20c714c15d9072",
+    "path": "custody/run_46344450373-attempt_1/ec-summary.json",
+    "nf701": {
+      "artifact": 15144848365,
+      "export_stages": [
+        "NF632",
+        "NF693",
+        "NF701",
+        "NF701Unified"
+      ]
+    },
+    "nf703": {
+      "artifact": 15141543134,
+      "export_stages": [
+        "NF632",
+        "NF703",
+        "NF703Attachment"
+      ]
+    },
+    "nf696_candidate_modules": 0,
+    "nf698_candidate_modules": 0
+  },
+  "residual_by_namespace": {
+    "NF618HybridPilot": 586,
+    "NF684": 82,
+    "NF685": 87,
+    "NF686": 157,
+    "NF689": 275,
+    "NF692": 307,
+    "NF696": 144,
+    "NF696Concrete": 56,
+    "NF698": 1287,
+    "NF698Tail": 516,
+    "NF705": 537,
+    "NF698Unified": 136,
+    "NF690Combined": 1
+  },
+  "control": {
+    "accepted": 5113,
+    "residual": 4171,
+    "new_admissions": 0,
+    "native_execution": false,
+    "universal_dispatch": false,
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD"
+  },
+  "limitations": [
+    "Repository-wide Actions artifact listing endpoint rejected; no exhaustive negative claim about all caches or other branches.",
+    "Full dependency graph response was incomplete; no topological schedule claimed.",
+    "No independent archive byte authentication, native replay or new compiled-object acceptance."
+  ],
+  "disposition": "Do not spend further compute on the original source/evidence-only artifact recovery path. Prepare bounded dependency-first recompilation from frozen source graph; retain authenticated archive discovery as an opportunistic fallback before each wave.",
+  "next": "TAKEOFF_03_EC_DEPENDENCY_FIRST_RESIDUAL_COMPILATION_PLAN"
+}
