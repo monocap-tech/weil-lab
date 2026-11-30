@@ -1,0 +1,92 @@
+name: IV106 Bank 27 refined cache one-case pilot
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iv106-bank27-formalization
+  cancel-in-progress: false
+
+jobs:
+  refined-cache-pilot:
+    if: github.ref == 'refs/heads/formalization/iv106-w02-primitive-pole-audit'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      BANK: verification/iv106/regroup_001/w02_primitive_pole_audit/bank_27
+      BRANCH: formalization/iv106-w02-primitive-pole-audit
+      BASE: 09c2c808f213ed99547ea359cef5f8d3d9a36174
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-primitive-pole-audit
+          fetch-depth: 0
+      - name: Authenticate dormant adapter and frozen refined inputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/$BRANCH"
+          git merge-base --is-ancestor "$BASE" HEAD
+          test "$(git hash-object "$BANK/refined_cache_regen.py")" = e7f93fd34ed0e238dc7dd42cc5a57e4397a86129
+          test "$(git hash-object .github/workflows/iv106-bank27-bulk-coarse.yml)" = 882b64df2db4146948432ddafa8b3f8ebcb9f84c
+          python3 -c 'import json,sys; s=json.load(open(sys.argv[1])); assert s["status"]=="PASS_COMPLETE_COARSE" and s["cumulative_coarse"]==4097 and s["remaining_coarse"]==0 and s["remaining_refined"]==4097 and s["no_proposition_promotion"] is True' "$BANK/core_vector_bulk_cursor.json"
+          sudo install -d -o "$(id -u)" -g "$(id -g)" /mnt/data/bank27 /mnt/data/bank17_inputs
+          restore_blob() {
+            local sha="$1" dest="$2"
+            if git cat-file -e "$sha^{blob}" 2>/dev/null; then
+              git cat-file blob "$sha" > "$dest"
+            else
+              gh api "repos/$GITHUB_REPOSITORY/git/blobs/$sha" --jq .content | base64 -d > "$dest"
+            fi
+            test "$(git hash-object "$dest")" = "$sha"
+          }
+          restore_blob 0f03d1d21a2def4c987c981a27f479876015bc40 /mnt/data/bank27/IV106_Bank24_refined_M32.b64.txt
+          restore_blob effe9a7df9ea4ba09226494231a8a0dfc29b2227 /mnt/data/bank17_inputs/IV106_Bank15_refined_witness_transfer.txt
+          python3 -m py_compile "$BANK/refined_cache_regen.py"
+          python3 "$BANK/refined_cache_regen.py" plan
+          git diff --exit-code
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+      - name: Authenticate and persist only the refined uncut case
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIR="$BANK/refined_cache_custody"
+          mkdir -p "$DIR"
+          test ! -e "$DIR/recovery_manifest.json"
+          python3 -u "$BANK/refined_cache_regen.py" pilot > "$RUNNER_TEMP/refined-pilot.json"
+          python3 - "$RUNNER_TEMP/refined-pilot.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert r["status"]=="PASS_REFINED_CACHE_CASE" and r["index"]==0 and r["record"]["clip"]==0 and len(r["record"]["arrays"])==3 and r["core_fibers_executed"]==0
+          PY
+          cp "$RUNNER_TEMP/refined-pilot.json" "$DIR/pilot_receipt.json"
+          test "$(find "$DIR" -maxdepth 1 -name 'clip_*.zip' | wc -l)" -eq 1
+          test -f "$DIR/clip_0.zip"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$DIR/clip_0.zip" "$DIR/pilot_receipt.json"
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          if ! git diff --cached --quiet; then
+            git commit -m 'IV106 Bank27 persist refined uncut FFT pilot [custody only]'
+            git push origin "HEAD:$BRANCH"
+          fi
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          for p in "$DIR/clip_0.zip" "$DIR/pilot_receipt.json"; do
+            test "$(git hash-object "$p")" = "$(git rev-parse "FETCH_HEAD:$p")"
+          done
+          python3 -u "$BANK/refined_cache_regen.py" pilot > "$RUNNER_TEMP/refined-pilot-recheck.json"
+          cmp "$DIR/pilot_receipt.json" "$RUNNER_TEMP/refined-pilot-recheck.json"
+          echo 'PASS_REFINED_UNCUT_CACHE_PILOT'
+          echo 'HOLD_REMAINING_14_CACHE_CASES'
+          echo 'HOLD_REFINED_CORE_EXECUTION'
+          echo 'NO_PROPOSITION_PROMOTION'
+          git rev-parse HEAD
