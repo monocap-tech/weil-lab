@@ -1,0 +1,100 @@
+name: IV106 Bank 27 bounded historical coarse replacement evidence
+
+on:
+  push:
+    branches:
+      - formalization/iv106-w02-primitive-pole-audit
+    paths:
+      - .github/workflows/iv106-bank27-coarse-historical-replay.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iv106-bank27-formalization
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/formalization/iv106-w02-primitive-pole-audit'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BANK: verification/iv106/regroup_001/w02_primitive_pole_audit/bank_27
+      BRANCH: formalization/iv106-w02-primitive-pole-audit
+      BASE: 27666f4242ca8d6713f05d642ab15d333f6613cf
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-primitive-pole-audit
+          fetch-depth: 20
+      - name: Authenticate frozen certificate, source and historical cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$BASE" HEAD
+          test "$(git hash-object "$BANK/finite_core_consolidation.json")" = 17d992136d049db8f72f81fc6124fb0c997ea1b2
+          test "$(git hash-object "$BANK/coarse_recovery_vector.py")" = a57f67ccd454821c9841e42d0ddecc0cd0c2ccd8
+          test "$(git hash-object "$BANK/coarse_recovery_verify.py")" = 2c11d6ee2e2cb06c3c76e9299caa0576bb397de4
+          test "$(git hash-object "$BANK/coarse_recovery_driver.py")" = a7aa5878a39218dab49c34b6222bc79b021de20a
+          test "$(git hash-object "$BANK/actions_repin_continue.py")" = a86c41f890897e2fbfc358c1ed764a4ac0e4f736
+          test "$(git hash-object "$BANK/core_vector_bulk_cursor.json")" = 132077f68927dbd995e842f69bc3a692cfa80e62
+          test "$(git hash-object "$BANK/refined_core_bulk_cursor.json")" = 514e46344190812b6575743935162c0fda506d86
+          test "$(git hash-object .github/workflows/iv106-bank27-finite-core-consolidate.yml)" = 7d53b47fc753aa8d1fcabcd3ad73b90c15f7503a
+          test "$(git hash-object .github/workflows/iv106-bank27-bulk-refined.yml)" = cd55ec8c0e48a02d798ae063ac096552d59a00b4
+          test "$(git hash-object .github/workflows/iv106-bank27-bulk-coarse.yml)" = 882b64df2db4146948432ddafa8b3f8ebcb9f84c
+          python3 -m venv "$RUNNER_TEMP/iv106-venv"
+          PY="$RUNNER_TEMP/iv106-venv/bin/python"
+          "$PY" -m pip install numpy==2.2.6
+          "$PY" -m py_compile "$BANK/coarse_recovery_vector.py" "$BANK/coarse_recovery_verify.py" "$BANK/coarse_recovery_driver.py"
+          "$PY" -c 'import ctypes,platform,numpy as np; from fractions import Fraction as F; T=np.longdouble; assert platform.machine()=="x86_64" and np.finfo(T).nmant==63 and np.finfo(T).maxexp==16384 and ctypes.CDLL(None).fegetround()==0; assert np.nextafter(T(0),T(1))>0 and np.finfo(T).tiny/T(2)>0 and (T(2)**-100).as_integer_ratio()==(1,2**100); assert 2*F(1,3)**81/(81*(1-F(1,9)))<F(1,2**100)'
+          "$PY" "$BANK/actions_repin_continue.py" verify
+          git diff --exit-code
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+      - name: Regenerate only the 157 historical fibers and verify intervals
+        shell: bash
+        run: |
+          set -euo pipefail
+          PY="$RUNNER_TEMP/iv106-venv/bin/python"
+          "$PY" -u "$BANK/coarse_recovery_driver.py"
+          "$PY" - "$BANK/coarse_recovery_summary.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert r['status']=='PASS_COARSE_HISTORICAL_REPLACEMENT_EVIDENCE'
+          assert r['covered']==list(range(156))+[4096] and r['coarse_replayed']==157 and r['refined_replayed']==0
+          assert r['exact_interval_containment_checks']==157*520 and r['historical_aggregate_intersections']==157*7
+          assert r['coarse_raw_archive_gap_after_replay']==0 and len(r['ranges'])==11
+          assert r['old_zip_identity_claimed'] is False and r['no_proposition_promotion'] is True
+          PY
+      - name: Atomically admit replacement evidence without replacing historical objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          PY="$RUNNER_TEMP/iv106-venv/bin/python"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          files=("$BANK/coarse_recovery_summary.json")
+          for range in '0 12' '12 28' '28 44' '44 60' '60 76' '76 92' '92 108' '108 124' '124 140' '140 156' '4096 4097'; do
+            read -r a b <<< "$range"
+            files+=("$BANK/coarse_recovery_${a}_${b}.json" "$BANK/coarse_recovery_rows_${a}_${b}.zip" "$BANK/coarse_recovery_verified_${a}_${b}.json")
+          done
+          test "${#files[@]}" -eq 34
+          git add -- "${files[@]}"
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          git commit -m 'IV106 Bank27 replace missing historical coarse row evidence with verified replay [no proposition promotion]'
+          git push origin "HEAD:$BRANCH"
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          for p in "${files[@]}"; do
+            test "$(git hash-object "$p")" = "$(git rev-parse "FETCH_HEAD:$p")"
+          done
+          test "$(git hash-object "$BANK/finite_core_consolidation.json")" = 17d992136d049db8f72f81fc6124fb0c997ea1b2
+          test "$(git hash-object "$BANK/core_vector_bulk_cursor.json")" = 132077f68927dbd995e842f69bc3a692cfa80e62
+          test "$(git hash-object "$BANK/refined_core_bulk_cursor.json")" = 514e46344190812b6575743935162c0fda506d86
+          echo 'PASS_COARSE_HISTORICAL_REPLACEMENT_EVIDENCE'
+          echo 'HOLD_COUPLED_SHELL'
+          echo 'NO_PROPOSITION_PROMOTION'
