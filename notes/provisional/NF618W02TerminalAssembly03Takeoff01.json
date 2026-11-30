@@ -1,0 +1,1159 @@
+{
+  "schema": "NF618-W02-terminal-assembly03-takeoff01-v1",
+  "parent": "abf67a963840135d585132a31e37db7a27a4aa4f",
+  "scope": "Bounded reduced-storage native rebinding of NF701 and NF703 original compiled receiver archives, individual and joint strict audits. No universal dispatch, new table admission, downstream integration, or Lake incremental rebuild.",
+  "accepted": {
+    "run": 46354154194,
+    "source": "52ca815e2d7e72f73b033e89e6314bde4e7ef31f",
+    "custody": "0c569adeb7f6ac99f2b10bbd38a7b1080224e7f4",
+    "artifact": 15348500928,
+    "sha256": "f47eed6ce22e4c1b6126507bfb9b7b3c490523c7650ac8df088f6e35f9db79a4",
+    "archive_bytes": 3557492,
+    "archive_path": "custody/run_46354154194-attempt_1/evidence.zip",
+    "archive_blob": "8056c425d1ae3770139383bf624ee402fe11b47d",
+    "replay_job": 141634233459,
+    "custody_job": 141637679596,
+    "summary_blob": "7c5566fd7528d10b8770a7ecffd60276a15518e0",
+    "progress_blob": "19fce8e1327ab35824ac66efff9e785593bb9bab",
+    "joint_probe_blob": "2a4cf9c0851360bbfd409e4da17e1c42e63fbabc",
+    "joint_log_blob": "1dfbbabeefc3007d36af583728e0b60e49240a5d",
+    "metadata_blob": "7b35010b9a1a163b88fcd06762f426614fc31fef",
+    "receivers": {
+      "nf701": {
+        "object_inventory_blob": "3e6af63c2dca1c4b46e3c4a0feed416cf825fd64",
+        "source_discrimination_blob": "06bead36ea38113031945bc1b3ad744b0fe86371",
+        "producer_manifest_blob": "867b2f4efb45580fc87cf3387303d08e6436fd26",
+        "producer_audit_blob": "d20cba024bba55c6f511d4852b8654191f41862b",
+        "native_probe_blob": "3ede581d40fddbe76c1cf87ca12f54305a0c2cb3",
+        "native_log_blob": "b9c8a37d346dcf4b544de4d439c562ff6a748fe6"
+      },
+      "nf703": {
+        "object_inventory_blob": "75f4fb635903f389080d6401a65814d6d135c107",
+        "source_discrimination_blob": "e55da7afedd757da65d0ea74d392889645e07ced",
+        "producer_manifest_blob": "9dcee8d253a7f4ea63c1ff8b69b00f030a22499f",
+        "producer_audit_blob": "88b11698abd69c0c097a8e5512ddd4b12cc6e021",
+        "native_probe_blob": "0cd950458b55a72343eff4388ed08b4e88df95fb",
+        "native_log_blob": "7b9b2df31ca5306dbe8479dbd20bb9460c03bde0"
+      }
+    }
+  },
+  "failed_predecessor": {
+    "run": 46352947261,
+    "source": "9ee66b8b8a1241c822ca57c11fccb1efe1cde333",
+    "custody": "d6fb73e3fc222695ca12c7e9c3981c2cf553d108",
+    "cause": "Complete source binding census includes authenticated producer-only audit sources; repaired by explicit graph/producer-only/rejected discrimination."
+  },
+  "observed": {
+    "authenticated_candidate_object_instances": 42432,
+    "candidate_native_rebind": true,
+    "candidate_receivers": [
+      {
+        "artifact": 15144848365,
+        "audit": {
+          "WeilDefect.nf701UnifiedLeaf000Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf001Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf002Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf003Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf004Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf005Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf006Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf007Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf008Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf009Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf010Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf011Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf012Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf013Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf014Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf015Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf016Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf017Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf018Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf019Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf020Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf021Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf022Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf023Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf024Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf025Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf026Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf027Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf028Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf029Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf030Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf031Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf032Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf033Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf034Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf035Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf036Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf037Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf038Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf039Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf040Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf041Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf042Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf043Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf044Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf045Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf046Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf047Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf048Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf049Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf050Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf051Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf052Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf053Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf054Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf055Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf056Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf057Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf058Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf059Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf060Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf061Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf062Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf063Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf064Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf065Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf066Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf067Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf068Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf069Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf070Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedLeaf071Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedSound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedStage00Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedStage01Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedStage02Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedStage03Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedStage04Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf701UnifiedStage05Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "authenticated_objects": 12504,
+        "closure_modules": 2185,
+        "existing_import_overlap_matches": 254,
+        "omitted_objects": 9632,
+        "preexisting_closure_modules": 749,
+        "residual_modules_rebound": 1436,
+        "resources": {
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1,
+          "min_disk_free_bytes": 66992168960,
+          "peak_process_group_rss_bytes": 8020148224,
+          "seconds": 6.026
+        },
+        "retained_import_bytes": 119175472,
+        "retained_import_objects": 2872,
+        "root": "WeilDefect.Generated.NF701Unified.Receiver",
+        "stage": "nf701",
+        "status": "NATIVE_REBIND_PASS"
+      },
+      {
+        "artifact": 15141543134,
+        "audit": {
+          "WeilDefect.nf703AttachmentPair00Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair01Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair02Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair03Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair04Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair05Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair06Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair07Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair08Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair09Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair10Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair11Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair12Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair13Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair14Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair15Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair16Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentPair17Sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "WeilDefect.nf703AttachmentSound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "authenticated_objects": 29928,
+        "closure_modules": 4363,
+        "existing_import_overlap_matches": 282,
+        "omitted_objects": 22728,
+        "preexisting_closure_modules": 763,
+        "residual_modules_rebound": 3600,
+        "resources": {
+          "cpu_affinity": [
+            0
+          ],
+          "lean_num_threads": 1,
+          "min_disk_free_bytes": 64987553792,
+          "peak_process_group_rss_bytes": 8532492288,
+          "seconds": 6.028
+        },
+        "retained_import_bytes": 296120480,
+        "retained_import_objects": 7200,
+        "root": "WeilDefect.Generated.NF703Attachment.Receiver",
+        "stage": "nf703",
+        "status": "NATIVE_REBIND_PASS"
+      }
+    ],
+    "disk_after_candidates": 66046042112,
+    "disk_before_candidates": 68007219200,
+    "joint_audit": {
+      "WeilDefect.nf701UnifiedLeaf000Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf001Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf002Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf003Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf004Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf005Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf006Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf007Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf008Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf009Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf010Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf011Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf012Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf013Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf014Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf015Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf016Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf017Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf018Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf019Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf020Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf021Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf022Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf023Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf024Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf025Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf026Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf027Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf028Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf029Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf030Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf031Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf032Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf033Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf034Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf035Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf036Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf037Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf038Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf039Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf040Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf041Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf042Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf043Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf044Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf045Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf046Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf047Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf048Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf049Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf050Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf051Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf052Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf053Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf054Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf055Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf056Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf057Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf058Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf059Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf060Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf061Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf062Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf063Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf064Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf065Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf066Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf067Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf068Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf069Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf070Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedLeaf071Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedSound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedStage00Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedStage01Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedStage02Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedStage03Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedStage04Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf701UnifiedStage05Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair00Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair01Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair02Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair03Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair04Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair05Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair06Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair07Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair08Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair09Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair10Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair11Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair12Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair13Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair14Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair15Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair16Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentPair17Sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "WeilDefect.nf703AttachmentSound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "joint_resources": {
+      "cpu_affinity": [
+        0
+      ],
+      "lean_num_threads": 1,
+      "min_disk_free_bytes": 66046042112,
+      "peak_process_group_rss_bytes": 8496967680,
+      "seconds": 7.03
+    },
+    "lake_incremental_rebuild_tested": false,
+    "new_admissions": 0,
+    "remaining_uncovered_residual_modules": 4248,
+    "residual_modules_rebound": 5036,
+    "retained_candidate_import_bytes": 415295952,
+    "retained_candidate_import_objects": 10072,
+    "sample_reduced_import_replayed": true,
+    "status": "ASSEMBLY03_TAKEOFF01_CANDIDATE_NATIVE_REBIND_PASS",
+    "strict_candidate_audit_targets": 98,
+    "universal_dispatch": false
+  },
+  "independent_postflight": {
+    "exact_candidate_object_inventory_instances": 42432,
+    "exact_selected_import_objects": 10072,
+    "omitted_object_instances": 32360,
+    "source_only_manifest_bound": {
+      "nf701": 1,
+      "nf703": 187
+    },
+    "rejected_sources": 0,
+    "producer_only_compiled_objects": 0,
+    "exact_residual_candidate_object_sizes": "PASS",
+    "selected_digest_matches_authenticated_inventory": "PASS",
+    "disjoint_selected_object_paths": "PASS",
+    "exact_object_class_census": "PASS",
+    "closure_census": "PASS",
+    "individual_strict_audit_targets": {
+      "nf701": 79,
+      "nf703": 19
+    },
+    "joint_strict_audit_targets": 98,
+    "unapproved_axioms": 0,
+    "exact_producer_individual_joint_audit_agreement": "PASS",
+    "native_exit_statuses": [
+      0,
+      0,
+      0
+    ],
+    "resource_guard": "PASS",
+    "metadata": "MATCH",
+    "remote_archive_replay": "PASS_BY_CUSTODY_RUNNER"
+  },
+  "standing": {
+    "mathematical_head": "Batch39",
+    "assembly01": "PASS",
+    "assembly02": "PASS_BOUNDED",
+    "assembly03_ec": "PASS_STATIC",
+    "assembly03_pfa": "PASS_BOUNDED",
+    "assembly03_takeoff01": "PASS_BOUNDED_NATIVE_REBIND",
+    "candidate_native_rebind": "NF701_NF703_PASS_JOINT",
+    "residual_modules_rebound": 5036,
+    "remaining_uncovered_residual_modules": 4248,
+    "reduced_storage_policy": "PRODUCTION_VALIDATED_BOUNDED_DIRECT_LEAN",
+    "universal_assembly": "AUTHORIZED",
+    "downstream_integration": "HELD",
+    "global_promotion": "HELD",
+    "new_admissions": 0
+  },
+  "limitations": [
+    "Independent postflight retrieved both full object receipts by exact Git blob and reconciled object paths, sizes, reported hashes, source-only manifest bindings and all native audit outputs. It did not independently rerun original binary extraction or Lean.",
+    "Original candidate archives remain durable; no separate consolidated compiled union was archived.",
+    "Native compatibility applies to the tested receivers and environment. Full historical/W02/candidate union and Lake incremental rebuild are not certified.",
+    "4,248 modules remain uncovered by inspected candidates, not necessarily all requiring recompilation."
+  ],
+  "next": "Assembly03 Takeoff02 EC/PFA: select exact mixed/real/fourth-root residual closure and discriminate further recoverable archives for NF696/NF698 and historical groups; prepare bounded dependency-first direct Lean compilation or authenticated reuse with exact source/import bindings, strict audit and durable reduced checkpoint publication. Do not initiate unbounded residual builds or universal dispatch before the next bounded plan is verified."
+}
