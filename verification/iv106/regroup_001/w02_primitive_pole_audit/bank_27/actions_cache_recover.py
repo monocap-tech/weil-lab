@@ -47,11 +47,17 @@ def verify_archive(path, clip, entries):
 if __name__ == "__main__":
     require(sys.flags.optimize == 0, "assertions must be enabled")
     mode = sys.argv[1]
-    require(mode in ("recover", "verify"), "mode")
+    require(mode in ("recover", "recover-one", "seal", "verify"), "mode")
+    if mode == "recover-one":
+        require(len(sys.argv) == 3 and 0 <= int(sys.argv[2]) < len(manifest), "case index")
+        selected = [(int(sys.argv[2]), manifest[int(sys.argv[2])])]
+    else:
+        require(len(sys.argv) == 2, "unexpected argument")
+        selected = list(enumerate(manifest))
     records = []
-    for i, (clip, original_metadata_sha, entries) in enumerate(manifest):
+    for i, (clip, original_metadata_sha, entries) in selected:
         path = out / f"clip_{clip}.zip"
-        if mode == "recover" and not path.exists():
+        if mode in ("recover", "recover-one") and not path.exists():
             # Each case has a bounded independent output; no modification to the FFT.
             subprocess.run([sys.executable, str(root / "core_chunk_regen.py"), str(i), str(i+1)], check=True)
             meta = json.loads((arrays / f"{clip}.json").read_bytes())
@@ -75,10 +81,13 @@ if __name__ == "__main__":
         record["historical_metadata_sha256"] = original_metadata_sha
         records.append(record)
         print(f"PASS clip={clip} arrays=3 sha256={record['sha256']}", flush=True)
+    if mode == "recover-one":
+        print("PASS_CASE_READY_FOR_DURABLE_COMMIT", flush=True)
+        sys.exit(0)
     receipt = {"status": "PASS_45_HISTORICAL_PACKED_ARRAYS", "base": base, "original_summary_blob": pins["core_chunk_summary.json"], "cases": 15, "arrays": 45, "raw_bytes": 471859200, "archives": records, "metadata_status": "HOLD_METADATA_REPIN", "execution_status": "HOLD_TAKEOFF", "next_coarse_j": 156, "retained_certified_fibers": 157}
     raw = (json.dumps(receipt, sort_keys=True, indent=2)+"\n").encode()
     target = out / "recovery_manifest.json"
-    if mode == "recover":
+    if mode in ("recover", "seal"):
         target.write_bytes(raw)
     else:
         require(target.read_bytes() == raw, "manifest readback")
