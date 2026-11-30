@@ -1,5 +1,7 @@
 # Agent entrypoint — Weil-Lab
 
+**Current programme restart:** Read the [dated cross-repository coordination and receiving-contract guide](https://github.com/monocap-tech/weil-lab/blob/main/docs/PROGRAM_RESTART.md) first for active IV/NF/ALP/RETURN/RECON/FINAL-COMP work. It identifies the remaining global sign gap, scoped completed terminals, owner responsibilities, and applicable governance. It is a navigation guide, not a native admission or new execution authorization. Reconcile moving refs and native receipts before acting.
+
 This is a provider-neutral restart guide. Mathematical authority remains in this repository. Read [Theorem Ledger](docs/THEOREM_LEDGER.md), [Dependency Audit](docs/DEPENDENCY_AUDIT.md), [Imported Source Pins](docs/IMPORTED_SOURCE_PINS.md), [Proof Status](docs/PROOF_STATUS.md), and [Lean Status](docs/LEAN_STATUS.md) for their stated scopes. The default README summarizes Horizon 1; active NF, IV, F08, formalization, and other branches require separate live reconciliation.
 
 The dated [three-repository current situation](https://github.com/monocap-tech/provenance/blob/main/CURRENT_SITUATION.md) is a navigation index when private provenance access is available. Check its observation and reviewed-standing timestamps, then verify the exact native evidence here. If it is stale or inaccessible, record that and proceed from this repository's live refs and governing ledger.
