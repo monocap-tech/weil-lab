@@ -1,0 +1,26 @@
+{
+  "activation": "543bdfe2507ac2d085e07801719437dd6917e7d2",
+  "archive_bytes": 3905664,
+  "archive_sha256": "498766b60d49024b45ec3226d1f0c46da78766faa9b66a2c699ad07befc34810",
+  "artifact_id": 15414312243,
+  "attempt": 1,
+  "parts": [
+    {
+      "bytes": 3905664,
+      "name": "part-00000.bin",
+      "sha256": "498766b60d49024b45ec3226d1f0c46da78766faa9b66a2c699ad07befc34810"
+    }
+  ],
+  "release_blob": "261f57e838a64f45d2bdadd57c304db630617d4c",
+  "replay_result": "success",
+  "result": {
+    "archive_sha256": "95b15b935afa5d8795e33ad5e5e250ebad18f68e383a41a6fbafb020b565210d",
+    "audit_targets": 306,
+    "checkpoint_sha256": "21dae50c7e2233d7d55dfd03e830a048632c9de8534cfbd79a29d7cca639dfd9",
+    "modules": 77,
+    "new_admissions": 0,
+    "standing": "CANDIDATE_TRANSPORT_VERIFIED_PENDING_INDEPENDENT_POSTFLIGHT"
+  },
+  "run": 46492137443,
+  "schema": "nf618-takeoff02-transport-v1"
+}
