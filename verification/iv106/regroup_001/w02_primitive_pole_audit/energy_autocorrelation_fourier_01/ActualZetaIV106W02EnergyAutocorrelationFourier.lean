@@ -17,14 +17,14 @@ theorem neutralIV106W02EAF_mixed (a : ℝ) (f g : RealComplexL2) (ξ : ℝ) :
 
 theorem neutralIV106W02EAF_diagonal (a : ℝ) (f : RealComplexL2) (ξ : ℝ) :
     (𝓕 (neutralWindowCorrelation a f f)) ξ =
-      (‖(𝓕 (neutralWindowRepresentative a f)) ξ‖^2 : ℝ) := by
+      ((‖(𝓕 (neutralWindowRepresentative a f)) ξ‖^2 : ℝ):ℂ) := by
   rw [neutralIV106W02EAF_mixed, mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq]
 
 -- A supported physical L2 representative has the same literal pointwise Fourier samples.
 theorem neutralIV106W02EAF_supported (a : ℝ) (f : RealComplexL2)
     (hf : neutralWindowRepresentative a f =ᵐ[volume] (f : ℝ → ℂ)) (ξ : ℝ) :
     (𝓕 (neutralWindowCorrelation a f f)) ξ =
-      (‖(𝓕 (f : ℝ → ℂ)) ξ‖^2 : ℝ) := by
+      ((‖(𝓕 (f : ℝ → ℂ)) ξ‖^2 : ℝ):ℂ) := by
   rw [neutralIV106W02EAF_diagonal, Real.fourier_congr_ae hf ξ]
 
 #print axioms neutralIV106W02EAF_mixed
