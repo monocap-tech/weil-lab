@@ -15,7 +15,6 @@ theorem neutralIV106W02EPA_lattice (L : ℝ) (hL : 0 < L) (n : ℤ) :
     unfold neutralIV106W02EPA_omega
     push_cast
     field_simp
-    <;> ring
   rw [he, ← Int.cast_neg, Complex.exp_int_mul, Complex.exp_two_pi_mul_I]
   simp
 
@@ -41,7 +40,7 @@ theorem neutralIV106W02EPA_rational (lam w L : ℝ)
   push_cast at hsc ⊢
   field_simp
   ring_nf
-  simp [Complex.I_sq] <;> ring
+  simp [Complex.I_sq]
 
 #print axioms neutralIV106W02EPA_lattice
 #print axioms neutralIV106W02EPA_rational
