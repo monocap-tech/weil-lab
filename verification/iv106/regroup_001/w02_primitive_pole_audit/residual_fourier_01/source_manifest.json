@@ -1,5 +1,5 @@
 {
-  "status": "STAGED_WAIT_EX02_CP01_NATIVE_ADMISSION",
+  "status": "STAGED_WAIT_EXTERIOR_NATIVE_ADMISSION",
   "research": {
     "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
     "tree": "f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9",
@@ -647,9 +647,9 @@
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ExteriorFourier.lean"
     },
     {
-      "ref": "a93720d4e8384562ce329a9e5812e8ab344812fb",
-      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/clipped_prime_01/ActualZetaIV106W02ClippedPrime.lean",
-      "sha": "cb812ca52085510222e21a3de5158be649c163a3",
+      "ref": "15542af7721cfb37c7a5229123acfbb3f9c8dd3d",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/clipped_prime_02/ActualZetaIV106W02ClippedPrime.lean",
+      "sha": "d29e2c013b3304c7eed627a90ae2432e85021b11",
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ClippedPrime.lean"
     },
     {
@@ -689,10 +689,10 @@
         "status": "PENDING"
       },
       {
-        "module": "clipped_prime_01",
-        "ref": "8f9a20354b13a113b1afe7a376031ecc6f734b61",
-        "run": 46569019100,
-        "status": "PENDING"
+        "module": "clipped_prime_02",
+        "ref": "0274d003f49701099b6c63e3098c6d299fe9c02e",
+        "run": 46572300876,
+        "status": "PASS_13_OF_13"
       }
     ],
     "added_source": "2bf672b2107d7a4f380d4cb7cb194d189725b537"
