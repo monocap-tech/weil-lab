@@ -59,10 +59,16 @@ classification:
   arxiv: ["math.NT","math.FA"]
   msc2020: ["11M26","47A10"]
 status:
-  scope: "Horizon 1 only: 39 stable theorem/reduction IDs (WD-T01–WD-T39), seven sharpness examples (WD-X01–WD-X07), and five scope guards. All IDs and formal statuses are defined in docs/PUBLIC_VERIFICATION_MATRIX.md and docs/LEAN_STATUS.md. Many results are conditional or are formal deductions from explicit imported premises. AZ-NEXTJET-LOC, C-ACTUAL-KPH-FLOOR, AZ-FIN-WEIL-NULL-EXTENSION, and RH remain outside the completed scope."
-  sorry_count: 0
+  scope: "This Palomar Comparator configuration selects only WD-T17, an abstract fixed finite negative-sector critical dichotomy. The repository contains other Horizon-1 results and verification files, but they are not selected by comparator.json. The actual-zeta interfaces and RH remain outside this result."
+  sorry_count: 1
   sorry_in_definitions: 0
   main_results:
+    -
+      declaration: "PalomarWD.fixed_sector_critical_dichotomy"
+      file: "Solution.lean"
+      sorry_count: 0
+      lean_certification: "PENDING-COMPARATOR"
+      note: "Comparator selects the independently stated Challenge theorem; the one intentional sorry is its Challenge placeholder, not a Solution proof."
     -
       declaration: "WeilDefect.wd_t27_universal_inverse_square_isBigO"
       file: "WeilDefect/RationalResponse.lean"
@@ -115,6 +121,12 @@ alignment:
   namespace: "WeilDefect"
   authoritative_records: ["docs/THEOREM_LEDGER.md","docs/PUBLIC_VERIFICATION_MATRIX.md","docs/LEAN_STATUS.md","docs/IMPORTED_SOURCE_PINS.md"]
   statements:
+    -
+      source: "WD-T17 — fixed finite negative-sector critical dichotomy"
+      lean: "PalomarWD.fixed_sector_critical_dichotomy"
+      module: "Challenge.lean / Solution.lean"
+      status: "pending-comparator"
+      note: "Abstract monotone closed-subspace Hilbert theorem; not an actual Weil-form positivity statement."
     -
       source: "WD-T27 — inverse-square asymptotic"
       lean: "WeilDefect.wd_t27_universal_inverse_square_isBigO"
