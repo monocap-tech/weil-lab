@@ -1,5 +1,5 @@
 {
-  "status": "STAGED_WAIT_EXTERIOR_NATIVE_ADMISSION",
+  "status": "STAGED_PREDECESSORS_ADMITTED",
   "research": {
     "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
     "tree": "f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9",
@@ -641,9 +641,9 @@
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02PhysicalResidual.lean"
     },
     {
-      "ref": "90c41811bb210cb5d74a901804a499ca387c0e25",
-      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/exterior_fourier_02/ActualZetaIV106W02ExteriorFourier.lean",
-      "sha": "499f2d216cb281985c75c04a8b1b8219686cb1f4",
+      "ref": "4567289ba52b9c11d72f32858a419f1bc6b9971d",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/exterior_fourier_04/ActualZetaIV106W02ExteriorFourier.lean",
+      "sha": "9a7e518d97b671ab1942b8b106b780202a661597",
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ExteriorFourier.lean"
     },
     {
@@ -683,10 +683,10 @@
     "physical_residual_custody": "0687d1c6c361654e3dbd42fac9c260f37193a0fe",
     "predecessors": [
       {
-        "module": "exterior_fourier_02",
-        "ref": "1c51d682eaef9a3f4ef6f72a6b65c4f9f97bf2d3",
-        "run": 46569133988,
-        "status": "PENDING"
+        "module": "exterior_fourier_04",
+        "ref": "6c958af412159a28328bc4dc78045247089ef7da",
+        "run": 46575071452,
+        "status": "PASS_20_OF_20"
       },
       {
         "module": "clipped_prime_02",
