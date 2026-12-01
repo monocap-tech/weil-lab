@@ -1,4 +1,7 @@
-import WeilDefect.Generated.F08.OriginalSmoothedWindowNativeFourier
+module
+public import WeilDefect.Generated.F08.OriginalSmoothedWindowNativeFourier
+
+public section
 
 namespace WeilDefect
 noncomputable section
