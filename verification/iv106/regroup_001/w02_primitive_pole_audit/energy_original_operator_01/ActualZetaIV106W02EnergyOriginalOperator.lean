@@ -21,7 +21,8 @@ theorem neutralIV106W02EOO_canonical (a : ℝ)
       (neutralActualZetaLogWeilFormOperator a
         (neutralCanonicalToLogHilbert f))).re =
       neutralIV106W02ECN_energy a f.val := by
-  rw [neutralIV106W02EOO_operator, neutralLogPhysical_weighted]
+  rw [neutralIV106W02EOO_operator]
+  exact congrArg (neutralIV106W02ECN_energy a) (neutralLogPhysical_weighted f)
 
 -- Recover the actual original IV101 signed form on its smooth core.
 -- No pointwise smoothness of a piecewise M32 profile is assumed.
