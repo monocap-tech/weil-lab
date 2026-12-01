@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.WeakDual
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib
 
-public section
+@[expose] public section
 
 namespace WeilDefect.WDT16
 
