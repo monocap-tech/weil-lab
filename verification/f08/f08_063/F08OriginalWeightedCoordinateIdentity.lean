@@ -1,7 +1,10 @@
-import WeilDefect.Generated.F08.NativeLogDilationFactor
-import WeilDefect.Generated.F08.LogDilationFixedVectorCorrection
-import WeilDefect.Generated.F08.NativeFrequencyDilation
-import WeilDefect.Morphology.NeutralLogHilbertCarrier
+module
+public import WeilDefect.Generated.F08.NativeLogDilationFactor
+public import WeilDefect.Generated.F08.LogDilationFixedVectorCorrection
+public import WeilDefect.Generated.F08.NativeFrequencyDilation
+public import WeilDefect.Morphology.NeutralLogHilbertCarrier
+
+public section
 
 namespace WeilDefect
 noncomputable section
