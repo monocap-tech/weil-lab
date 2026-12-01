@@ -1,0 +1,47 @@
+{
+  "status": "STAGED_ALIAS_PERIODIZATION_04",
+  "research": {
+    "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
+    "tree": "f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9",
+    "toolchain": "leanprover/lean4:v4.34.0",
+    "base_pins": {
+      "WeilDefect/Arithmetic/ActualZetaIV103OriginalSchwartzSpectralAttachment.lean": "51a58fff565bb27453ab19fe276d49621b951563",
+      "WeilDefect/Arithmetic/ActualZetaCanonicalNativeEnergy.lean": "bda93aa61bc6580197649833f30394aae943d910",
+      "WeilDefect/Arithmetic/ActualZetaLogCarrierSchwartzCompact.lean": "bd794a56aa9a4b203ad52002d98f6737a27017b7"
+    }
+  },
+  "historical_recipe": {
+    "ref": "b78fc2288cad43766f7375faabd471ce5d178357",
+    "path": ".github/workflows/iv106-c3b-actual-core.yml",
+    "sha": "14b84bc38544850e1723a877ede0bfc755319cb7"
+  },
+  "files": [
+    {
+      "ref": "799b785e906a52b552a534cc8f87ced7888364b4",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/alias_periodization_04/ActualZetaIV106W02AliasPeriodization.lean",
+      "sha": "262bd9b82044269bdf3affdf6f4bf2951bbeca20",
+      "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02AliasPeriodization.lean"
+    }
+  ],
+  "target": "WeilDefect/Arithmetic/ActualZetaIV106W02AliasPeriodization.lean",
+  "audit": [
+    "neutralIV106W02AP_cover",
+    "neutralIV106W02AP_disjoint",
+    "neutralIV106W02AP_preimage",
+    "neutralIV106W02AP_jacobian",
+    "neutralIV106W02AP_cell_integral",
+    "neutralIV106W02AP_tonelli"
+  ],
+  "counts": {
+    "files": 1,
+    "refs": 1,
+    "generated": 0
+  },
+  "static_checks": {
+    "added_source": "262bd9b82044269bdf3affdf6f4bf2951bbeca20",
+    "scope": "standalone nonnegative measurable frequency periodization, exact half-open partition and h Jacobian; actual a.e. measurable density and real integral conversion remain separate; no positivity promotion",
+    "prior_failure_run": 46536387106,
+    "prior_failure_custody": "bcace0dd950c69861a13c65ea1bdbb759eb471f6",
+    "repair": "Explicit measurable cell family and fixed volume measure; calc via lintegral_iUnion rather than rewriting an unfolded cell. Mathematical statement unchanged."
+  }
+}
