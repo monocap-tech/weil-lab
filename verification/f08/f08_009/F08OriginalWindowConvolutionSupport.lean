@@ -1,5 +1,8 @@
-import WeilDefect.Arithmetic.ActualZetaCorrelationFourierAgreement
-import Mathlib.Analysis.Fourier.Convolution
+module
+public import WeilDefect.Arithmetic.ActualZetaCorrelationFourierAgreement
+public import Mathlib.Analysis.Fourier.Convolution
+
+public section
 
 namespace WeilDefect
 noncomputable section
