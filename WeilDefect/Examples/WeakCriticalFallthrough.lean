@@ -1,6 +1,9 @@
-import WeilDefect.Filtration.FiniteNegativeSector
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Tactic
+module
+public import WeilDefect.Filtration.FiniteNegativeSector
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Tactic
+
+public section
 
 namespace WeilDefect
 
