@@ -1,7 +1,10 @@
-import WeilDefect.Generated.F08.OriginalLogCorrectedDilationConvergence
-import WeilDefect.Generated.F08.OriginalNativePhysicalFourierIdentity
-import WeilDefect.Generated.F08.OriginalWeightedCoordinateIdentity
-import WeilDefect.Generated.F08.OriginalFormDomainEnergyReceiver
+module
+public import WeilDefect.Generated.F08.OriginalLogCorrectedDilationConvergence
+public import WeilDefect.Generated.F08.OriginalNativePhysicalFourierIdentity
+public import WeilDefect.Generated.F08.OriginalWeightedCoordinateIdentity
+public import WeilDefect.Generated.F08.OriginalFormDomainEnergyReceiver
+
+public section
 
 namespace WeilDefect
 noncomputable section
