@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Fourier.PoissonSummation
+import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.Tactic
 
 namespace WeilDefect
@@ -27,7 +28,7 @@ theorem neutralIV106W02EPS_unit (A : ℝ → ℂ) (R : ℝ)
   rw [h]
   apply tsum_congr
   intro n
-  rw [AddCircle.fourier_coe_apply]
+  rw [fourier_coe_apply]
   norm_num
 
 -- Exact scaling of the ordinary Fourier integral, including the Jacobian.
@@ -44,8 +45,8 @@ theorem neutralIV106W02EPS_scale (A : ℝ → ℂ) (L u : ℝ) (hL : 0 < L) :
       <;> ring
     rw [hh]
   simp_rw [he]
-  rw [MeasureTheory.integral_comp_mul_left g hL.ne']
-  simp [abs_of_pos hL, Complex.real_smul]
+  rw [MeasureTheory.Measure.integral_comp_mul_left g L]
+  simp [g, abs_of_pos hL, abs_of_nonneg (inv_nonneg.mpr hL.le), Complex.real_smul]
 
 -- Return to the physical lattice; no Fourier uniqueness premise is added.
 theorem neutralIV106W02EPS_periodic (A : ℝ → ℂ) (R L : ℝ)
@@ -56,13 +57,13 @@ theorem neutralIV106W02EPS_periodic (A : ℝ → ℂ) (R L : ℝ)
       ∑' n : ℤ, (L:ℂ)⁻¹*(𝓕 A) ((n:ℝ)/L) *
         Complex.exp (2*(Real.pi:ℂ)*Complex.I*(n:ℂ)*((t/L:ℝ):ℂ)) := by
   let B : ℝ → ℂ := fun x => A (L*x)
-  have hb : Continuous B := hc.comp (by dsimp; fun_prop)
+  have hb : Continuous B := hc.comp (continuous_const.mul continuous_id)
   have hB (x : ℝ) (hx : x ∉ Icc (-(R/L)) (R/L)) : B x = 0 := by
     apply hA
     intro hh
     apply hx
     constructor
-    · rw [neg_div]
+    · rw [← neg_div]
       apply (div_le_iff₀ hL).2
       linarith [hh.1]
     · apply (le_div_iff₀ hL).2
