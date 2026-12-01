@@ -26,8 +26,8 @@ theorem neutralIV106W02EWC_gamma_bound :
       _ = |(neutralIV106W02EWC_G xi-W)+W| := by ring_nf
       _ ≤ |neutralIV106W02EWC_G xi-W|+|W| := abs_add_le _ _
       _ ≤ _ := by
-      rw [abs_of_nonneg (show 0 ≤ W by linarith)]
-      exact add_le_add (h xi) le_rfl
+        rw [abs_of_nonneg (show 0 ≤ W by linarith)]
+        exact add_le_add (h xi) le_rfl
   calc
     _ ≤ |neutralIV106W02EWC_G xi|+|neutralIV106W02EWC_G 0| := abs_sub _ _
     _ ≤ C+W+|neutralIV106W02EWC_G 0| := add_le_add hG le_rfl
