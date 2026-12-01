@@ -1,0 +1,8 @@
+# IV106 — resolvent pairing 01
+Standing: analytic derivation, native image-pair candidate only.
+Let f be the literal supported L² profile in [-a,a], F its ordinary Fourier transform, and A(t)=∫conj(f(x))f(x+t) dx. Let L>2a, λ>0, k(t)=exp(-λ|t|), K(t)=Σ_r k(t+rL), R(ξ)=2λ/(λ²+(2πξ)²).
+For the full energy, use the existing ordinary Fourier transform of A, namely |F|². The continuous pairing ∫ R(ξ)|F(ξ)|² dξ equals ∫ A(t)k(t)dt by Fourier inversion of k and Fubini: R integrable, A integrable, and the Fourier transform sign is harmless since R is even. The actual inversion hypothesis and unperiodized kernel transform must still be proved natively.
+The periodic coefficient identity gives K(t)=Σ_n (R(n/L)/L) exp(2πint/L) by absolute coefficient summability (O(n^-2)), continuity of the periodization, and uniqueness. The series is uniformly absolutely convergent. Pairing it with A (which is L¹) gives ∫ A(t)K(t)dt=(1/L)Σ_n R(n/L)|F(-n/L)|². Reindex n↦−n using evenness of R; no evenness of |F|² is assumed for complex f. This periodic kernel reconstruction is still a native obligation.
+For |t|≤2a<L, the admitted geometric formula gives K(t)-k(t)=(exp(-λt)+exp(λt))/(exp(λL)-1). Outside that interval A=0. The exact existing all-complex compact correlation transform yields ∫A(t)exp(st)dt=conj(m_{-s})m_s, where m_s=∫_{-a}^a f(x)exp(sx)dx. Summing s=±λ gives 2 Re(conj(m_{-λ})m_λ), not a squared magnitude. Thus
+(1/L)Σ_n R(n/L)|F(n/L)|² − ∫R(ξ)|F(ξ)|²dξ = 2 Re(conj(m_{-λ})m_λ)/(exp(λL)-1).
+The native candidate in this directory establishes the literal cross-moment integral only. No finite-grid or weighted-digamma convergence, continuum dual quadrature, witness sign or whole-bank PSD is asserted.
