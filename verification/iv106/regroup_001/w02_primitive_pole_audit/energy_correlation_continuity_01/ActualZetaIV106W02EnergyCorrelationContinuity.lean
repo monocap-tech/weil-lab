@@ -11,8 +11,8 @@ open scoped ComplexConjugate ENNReal
 -- assume that the zero-extended physical profile is pointwise continuous.
 theorem neutralIV106W02ECC_translate (f : RealComplexL2) :
     Continuous (fun t : ℝ => DomAddAct.mk (-t) +ᵥ f) := by
-  letI : Fact (1 ≤ (2:ℝ≥0∞)) := ⟨by norm_num⟩
-  letI : Fact ((2:ℝ≥0∞) ≠ ⊤) := ⟨by norm_num⟩
+  let : Fact (1 ≤ (2:ℝ≥0∞)) := ⟨by norm_num⟩
+  let : Fact ((2:ℝ≥0∞) ≠ ⊤) := ⟨by norm_num⟩
   exact (DomAddAct.continuous_mk.comp continuous_neg).vadd continuous_const
 
 theorem neutralIV106W02ECC_inner (f g : RealComplexL2) :
