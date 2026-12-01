@@ -74,7 +74,7 @@ jobs:
             verification/iv106/regroup_001/w02_primitive_pole_audit/reciprocal_convergence_02/evidence
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: dc8f56f71ce1342c31b501366154c1ef88ffa440
+          ref: 75892a21f2c887c00f741ba76fbecd69949f485e
           path: assembly
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -102,10 +102,10 @@ jobs:
           set -euo pipefail
           mkdir -p evidence
           p=assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/residual_fourier_01
-          test "$(git hash-object "$p/source_manifest.json")" = 5363f58272957ec2c1d52b74ccd8695ebc5abcd9
+          test "$(git hash-object "$p/source_manifest.json")" = c6a05d31f7164b1c77476da6634604e16a5a2e70
           test "$(git hash-object "$p/preflight.py")" = 6623e538bb3c16f1c6f1659e59d6d8520733ac8e
           test "$(git hash-object "$p/run_audit.sh")" = 87a9cdfa81773eaf916e9983f458f53abf8d171d
-          test "$(git hash-object "$p/ActualZetaIV106W02ResidualFourier.lean")" = 2bf672b2107d7a4f380d4cb7cb194d189725b537
+          test "$(git hash-object "$p/ActualZetaIV106W02ResidualFourier.lean")" = b9850b482f92f120d533e9f73b4fadb380db8828
           printf '%s  %s\n' 05bc86b1123c015909573f67b2ff33a0f45a301ccdf81765c9997b4d2eb97dcb candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/gram_05/evidence/gram_run_46234790749.zip | sha256sum -c -
           printf '%s  %s\n' 257beefec74e4dcac195e3684bf085aecf266dc248cc4b33fed9b26f1d746a43 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/weighted_01/evidence/run_46353354704.zip | sha256sum -c -
           printf '%s  %s\n' a3b16233d790a08c760e306c33637492fdb6ac384eed7167792b89ff857e4afb candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/weighted_02/evidence/run_46357251193.zip | sha256sum -c -
@@ -131,7 +131,7 @@ jobs:
           grep -qx 'native_result=success' exterior/verification/iv106/regroup_001/w02_primitive_pole_audit/exterior_fourier_04/evidence/run_46575071452_status.txt
           printf '%s  %s\n' d0cebd4b768d97997ca8620a4c7cf79642ea6b190f502fe7ce35b4dfef1f8d7f clipped/verification/iv106/regroup_001/w02_primitive_pole_audit/clipped_prime_02/evidence/run_46572300876.zip | sha256sum -c -
           grep -qx 'native_result=success' clipped/verification/iv106/regroup_001/w02_primitive_pole_audit/clipped_prime_02/evidence/run_46572300876_status.txt
-          cp "$p/"* evidence/
+          cp "$p/source_manifest.json" "$p/preflight.py" "$p/run_audit.sh" "$p/ActualZetaIV106W02ResidualFourier.lean" evidence/
           printf 'workflow_head=%s\nrun_id=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
       - name: Install pinned Lean toolchain
         working-directory: research
