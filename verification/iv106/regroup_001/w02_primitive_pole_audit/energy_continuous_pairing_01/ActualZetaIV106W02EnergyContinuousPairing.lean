@@ -20,7 +20,6 @@ theorem neutralIV106W02ECP_R_integrable (lam : ℝ) (hlam : 0 < lam) :
   have h1 : 0 < lam^2+(2*Real.pi*x)^2 := by positivity
   have h2 : 0 < 1+(2*Real.pi/lam*x)^2 := by positivity
   field_simp
-  <;> ring
 
 theorem neutralIV106W02ECP_transform_integrable (lam : ℝ) (hlam : 0 < lam) :
     Integrable (𝓕 (neutralIV106W02EKT_kernel lam)) := by
