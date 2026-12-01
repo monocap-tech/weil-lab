@@ -1,9 +1,12 @@
-import WeilDefect.Filtration.FiniteNegativeSector
-import WeilDefect.PairGeometry
-import WeilDefect.RationalResponse
-import WeilDefect.Arithmetic.FarTail
-import WeilDefect.Arithmetic.NextJet
-import WeilDefect.Arithmetic.Coadaptation
+module
+public import WeilDefect.Filtration.FiniteNegativeSector
+public import WeilDefect.PairGeometry
+public import WeilDefect.RationalResponse
+public import WeilDefect.Arithmetic.FarTail
+public import WeilDefect.Arithmetic.NextJet
+public import WeilDefect.Arithmetic.Coadaptation
+
+public section
 
 namespace WeilDefect
 
