@@ -1,5 +1,8 @@
-import WeilDefect.Screening.ResidualBudget
-import Mathlib
+module
+public import WeilDefect.Screening.ResidualBudget
+public import Mathlib
+
+public section
 
 namespace WeilDefect.WDT12
 
