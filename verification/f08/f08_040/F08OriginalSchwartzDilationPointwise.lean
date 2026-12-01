@@ -1,5 +1,8 @@
-import WeilDefect.Generated.F08.NativeFrequencyDilation
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+module
+public import WeilDefect.Generated.F08.NativeFrequencyDilation
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+
+public section
 
 namespace WeilDefect
 noncomputable section
