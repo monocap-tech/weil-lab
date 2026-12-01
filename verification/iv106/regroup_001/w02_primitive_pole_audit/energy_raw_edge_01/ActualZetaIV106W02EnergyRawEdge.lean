@@ -12,7 +12,9 @@ theorem neutralIV106W02ERE_product (a lam : ℝ) (m n : ℂ) :
     (conj ((Real.exp (-lam*a):ℂ)*m)*
       ((Real.exp (-lam*a):ℂ)*n)).re =
         Real.exp (-lam*a)^2*(conj m*n).re := by
-  simp [Complex.mul_re,Complex.mul_im]
+  let q : ℝ := Real.exp (-lam*a)
+  change (conj ((q:ℂ)*m)*((q:ℂ)*n)).re = q^2*(conj m*n).re
+  simp only [Complex.mul_re,Complex.mul_im,Complex.conj_re,Complex.conj_im,Complex.ofReal_re,Complex.ofReal_im]
   ring
 
 theorem neutralIV106W02ERE_scale (a lam L x : ℝ)
