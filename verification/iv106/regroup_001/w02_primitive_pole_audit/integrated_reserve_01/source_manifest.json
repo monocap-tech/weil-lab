@@ -1,5 +1,5 @@
 {
-  "status": "STAGED_WAIT_AP04_NATIVE_ADMISSION",
+  "status": "READY_NATIVE_ALL_THREE_PREDECESSORS_PASS",
   "research": {
     "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
     "tree": "f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9",
@@ -684,7 +684,8 @@
         "sha": "262bd9b82044269bdf3affdf6f4bf2951bbeca20",
         "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02AliasPeriodization.lean"
       },
-      "standing": "PENDING_NATIVE_ADMISSION"
+      "standing": "6/6 PASS",
+      "custody": "5671ff361d9b80ed70df2f9f7be0626b418ecf99"
     },
     "added_source": "364c4c6929b2e7111a8f52b02eaf32d08094a73f"
   }
