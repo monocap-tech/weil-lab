@@ -1,5 +1,8 @@
-import Mathlib.Analysis.Normed.Lp.lpHolder
-import Mathlib.Tactic
+module
+public import Mathlib.Analysis.Normed.Lp.lpHolder
+public import Mathlib.Tactic
+
+public section
 
 namespace WeilDefect
 
