@@ -22,5 +22,10 @@ jobs:
           auto-config: false
       - name: Build Challenge and Solution
         run: lake build Challenge Solution
-      - name: Run Comparator
-        run: lake comparator comparator.json
+      - name: Install Comparator sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Run Comparator with bundled independent kernels
+        run: bash ./scripts/verify-comparator.sh
