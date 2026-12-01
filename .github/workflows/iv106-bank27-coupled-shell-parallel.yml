@@ -193,7 +193,7 @@ jobs:
             (cd "$BANK" && python3 coupled_shell_parallel.py fanin "$RUNNER_TEMP/readback" > "$RUNNER_TEMP/final.json")
             jq -e '.status == "PASS_C27_06_COMPLETE_SAMPLED_FINITE_SHELL" and .combined_coverage == 8194 and .no_proposition_promotion == true and (.packages | length) >= 16' "$RUNNER_TEMP/final.json"
           fi
-      - uses: actions/upload-artifact@ea165f8d65b6e75b69c5f8b7db13fca2be46d3c
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: c27-06-final-sampled-shell-receipt
           path: ${{ runner.temp }}/final.json
