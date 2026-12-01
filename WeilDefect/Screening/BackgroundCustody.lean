@@ -1,7 +1,10 @@
-import WeilDefect.Screening.Quadratic
-import WeilDefect.Screening.DefectIndex
-import WeilDefect.Screening.Douglas
-import Mathlib
+module
+public import WeilDefect.Screening.Quadratic
+public import WeilDefect.Screening.DefectIndex
+public import WeilDefect.Screening.Douglas
+public import Mathlib
+
+public section
 
 namespace WeilDefect.WDT07
 
