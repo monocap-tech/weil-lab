@@ -1,6 +1,6 @@
 {
-  "status": "STAGED_NOT_DISPATCHED",
-  "reason": "Only Infinite Energy Limit lacks confirmed native admission and custody. Its workflow reads a scalar predecessor status at a source checkout where the path returns 404. Await execution recovery before any mutation of that active branch. Joint dispatch remains held.",
+  "status": "ALL_DIRECT_PREDECESSORS_ADMITTED_NATIVE_PREFLIGHT_REQUIRED",
+  "reason": "Seven direct predecessor admissions confirmed. The isolated infinite limit recovery supersedes the original candidate source for this assembly only. Native preflight must authenticate all exact sources and archives and traverse the import graph before build.",
   "candidate": {
     "ref": "8c68a9e2884ec560a84b70ace254ca9e2f05cf1d",
     "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_joint_gamma_01/ActualZetaIV106W02EnergyJointGamma.lean",
@@ -35,11 +35,22 @@
       }
     },
     {
-      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_infinite_limit_01/ActualZetaIV106W02EnergyInfiniteLimit.lean",
-      "ref": "7c1ef286979294e9bcc7a5a9d66e2205e3ac5205",
-      "blob": "d259ff3c945e1f0f33b3f04c87a0a02c88b27ee4",
-      "status": "pending",
-      "targets": 2
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_infinite_limit_recovery_01/ActualZetaIV106W02EnergyInfiniteLimit.lean",
+      "ref": "9ccab22af11fd4a55cb0261e776497f42cf5826d",
+      "blob": "a2212ef9c7f3a607dd9f49714618ee6a9f8fa631",
+      "status": "admitted",
+      "targets": 2,
+      "evidence": {
+        "run": 46723722477,
+        "sha256": "d6dd3373d5a248061946a6e0c0a6b1d2b7dc5e1ddd517049a0e03cfe80db789a"
+      },
+      "supersedes": {
+        "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_infinite_limit_01/ActualZetaIV106W02EnergyInfiniteLimit.lean",
+        "ref": "7c1ef286979294e9bcc7a5a9d66e2205e3ac5205",
+        "blob": "d259ff3c945e1f0f33b3f04c87a0a02c88b27ee4",
+        "status": "pending",
+        "targets": 2
+      }
     },
     {
       "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_raw_image_series_01/ActualZetaIV106W02EnergyRawImageSeries.lean",
@@ -93,5 +104,5 @@
     }
   ],
   "scope": "Exact windowed M32 spectral gamma difference with full signed raw image series. Generic theorem retains centered weighted finiteness; literal M32 theorem discharges it. No prime or original Weil form attachment, no numerical positivity, no fixed witness receipt.",
-  "next": "Resolve infinite-limit execution and predecessor checkout authentication; reconcile its exact source and archive before releasing joint gamma."
+  "next": "Dispatch joint gamma with mandatory preflight and strict named native audit."
 }
