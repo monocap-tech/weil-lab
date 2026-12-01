@@ -1,6 +1,9 @@
-import WeilDefect.Filtration.CriticalDichotomy
-import WeilDefect.Screening.DefectIndex
-import Mathlib
+module
+public import WeilDefect.Filtration.CriticalDichotomy
+public import WeilDefect.Screening.DefectIndex
+public import Mathlib
+
+public section
 
 namespace WeilDefect.WDT18
 
