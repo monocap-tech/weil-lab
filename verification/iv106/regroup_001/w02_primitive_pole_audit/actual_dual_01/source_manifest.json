@@ -1,5 +1,5 @@
 {
-  "status": "STAGED_WAIT_INTEGER_GRAPH_02_NATIVE_ADMISSION",
+  "status": "READY_ALL_NATIVE_PREDECESSORS_ADMITTED",
   "research": {
     "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
     "tree": "f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9",
@@ -717,8 +717,8 @@
       },
       {
         "module": "integer_graph_02",
-        "ref": "56eaece15d539571fbf8ec9e35c211ba802e1979",
-        "status": "PENDING_NATIVE",
+        "ref": "d7a98d02584dd56f2a105e2830ea356f90f3a627",
+        "status": "PASS_10_OF_10",
         "run": 46563971784,
         "target": {
           "ref": "5f92d145a89f2865190b1fcd76e67de61f07aa54",
