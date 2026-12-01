@@ -242,54 +242,7 @@ jobs:
               assert f.is_file(),name
               pending.extend(imp.replace('.','/')+'.lean' for imp in re.findall(r'^\s*import\s+(WeilDefect\.[\w.]+)',f.read_text(),re.M))
           names=['neutralIV106W02EMO_'+s for s in ['cont','attach','exact','error','lower','positive']]
-          assert re.findall(r'^#print axioms (\w+)\s*
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: iv106-energy-m32-operator-01-evidence
-          path: evidence/
-          if-no-files-found: error
-  custody:
-    needs: native
-    if: always() && needs.native.result != 'skipped' && needs.native.result != 'cancelled'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: formalization/iv106-w02-residual-fourier
-      - name: Preserve native result regardless of build outcome
-        env:
-          GH_TOKEN: ${{ github.token }}
-          NATIVE_RESULT: ${{ needs.native.result }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          d="verification/iv106/regroup_001/w02_primitive_pole_audit/energy_m32_operator_01/evidence"
-          mkdir -p "$d"
-          meta="$d/run_${GITHUB_RUN_ID}_artifact.json"
-          archive="$d/run_${GITHUB_RUN_ID}.zip"
-          status="$d/run_${GITHUB_RUN_ID}_status.txt"
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-energy-m32-operator-01-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
-          id=$(jq -er .id "$meta")
-          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
-          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
-          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
-          python3 -m zipfile -t "$archive"
-          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- "$meta" "$archive" "$status"
-          git commit -m 'IV106 preserve joint M32 operator composition evidence'
-          git push origin "HEAD:$GITHUB_REF"
-          git fetch origin "$GITHUB_REF"
-          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
-          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
-,(root/target).read_text(),re.M)==names
+          assert re.findall(r'^#print axioms (\w+)\s*$',(root/target).read_text(),re.M)==names
           (p/'reachable_project_sources.json').write_text(json.dumps(sorted(seen),indent=2)+'\n')
           (p/'expected_names.json').write_text(json.dumps(names,indent=2)+'\n')
           (p/'audit.lean').write_text('import WeilDefect.Arithmetic.ActualZetaIV106W02EnergyM32Operator\n'+'\n'.join('#print axioms WeilDefect.'+n for n in names)+'\n')
