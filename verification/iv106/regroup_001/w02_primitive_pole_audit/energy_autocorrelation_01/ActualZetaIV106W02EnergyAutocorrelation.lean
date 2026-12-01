@@ -22,7 +22,12 @@ theorem neutralIV106W02EA_support (f : ℝ → ℂ) (a t x : ℝ)
 theorem neutralIV106W02EA_image_gap (a L t : ℝ) (hL : 0 < L)
     (ht : 2*a+|t| < L) (r : ℤ) (hr : r ≠ 0) :
     2*a < |t+(r:ℝ)*L| := by
-  have hi : 1 ≤ |r| := by omega
+  have hi : 1 ≤ |r| := by
+    by_cases h : 0 ≤ r
+    · rw [abs_of_nonneg h]
+      omega
+    · rw [abs_of_neg (lt_of_not_ge h)]
+      omega
   have hir : (1:ℝ) ≤ |(r:ℝ)| := by exact_mod_cast hi
   have hmul : L ≤ |(r:ℝ)*L| := by
     rw [abs_mul, abs_of_pos hL]
