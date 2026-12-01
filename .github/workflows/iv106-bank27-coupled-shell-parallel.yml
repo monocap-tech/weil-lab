@@ -16,9 +16,9 @@ on:
         required: false
         type: string
       expected_head:
-        description: 'Reviewed target-branch predecessor'
+        description: 'Reviewed IV106 controller head'
         required: true
-        default: 816d2766f20db5af08506755e528a90345d409d2
+        default: e4d9c14af4ac78be66faa7518c87b8cf1b97e698
         type: string
 
 permissions:
@@ -42,6 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: formalization/iv106-w02-primitive-pole-audit
           fetch-depth: 20
       - name: Authenticate source and exact remaining ranges
         env:
@@ -50,11 +51,10 @@ jobs:
         run: |
           set -euo pipefail
           test "${{ github.repository }}" = monocap-tech/weil-lab
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git merge-base --is-ancestor "${{ inputs.expected_head }}" HEAD
-          test "${{ inputs.expected_head }}" = 816d2766f20db5af08506755e528a90345d409d2
           git fetch origin "$TARGET_BRANCH"
-          test "$(git rev-parse FETCH_HEAD)" = "${{ inputs.expected_head }}"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git rev-parse HEAD)" = "${{ inputs.expected_head }}"
+          git merge-base --is-ancestor 816d2766f20db5af08506755e528a90345d409d2 HEAD
           python3 -m py_compile "$BANK/coupled_shell_parallel.py"
           (cd "$BANK" && python3 coupled_shell_parallel.py preflight > "$RUNNER_TEMP/preflight.json")
           jq -e '.no_dispatch == true and .no_proposition_promotion == true and .new_fibers == 8124' "$RUNNER_TEMP/preflight.json"
@@ -95,6 +95,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: formalization/iv106-w02-primitive-pole-audit
           fetch-depth: 20
       - name: Prepare pinned Python receiver
         env:
@@ -102,10 +103,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git merge-base --is-ancestor "${{ inputs.expected_head }}" HEAD
           git fetch origin "$TARGET_BRANCH"
-          test "$(git rev-parse FETCH_HEAD)" = "${{ inputs.expected_head }}"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git rev-parse HEAD)" = "${{ inputs.expected_head }}"
+          git merge-base --is-ancestor 816d2766f20db5af08506755e528a90345d409d2 HEAD
           python3 -m venv "$RUNNER_TEMP/iv106-venv"
           PY="$RUNNER_TEMP/iv106-venv/bin/python"
           "$PY" -m pip install numpy==2.2.6
@@ -165,6 +166,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: formalization/iv106-w02-primitive-pole-audit
           fetch-depth: 20
       - name: Download and independently authenticate every package
         env:
@@ -172,9 +174,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git merge-base --is-ancestor "${{ inputs.expected_head }}" HEAD
           git fetch origin "$TARGET_BRANCH"
-          test "$(git rev-parse FETCH_HEAD)" = "${{ inputs.expected_head }}"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git rev-parse HEAD)" = "${{ inputs.expected_head }}"
+          git merge-base --is-ancestor 816d2766f20db5af08506755e528a90345d409d2 HEAD
           mkdir -p "$RUNNER_TEMP/readback"
           gh release download "${{ inputs.release_tag }}" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/readback" --pattern 'c27-06-*'
           if test "${{ inputs.mode }}" = pilot; then
