@@ -7,6 +7,10 @@ on:
     paths:
       - .github/workflows/pal-01-apply-f08-reconciliation.yml
 
+  pull_request:
+    paths:
+      - .github/workflows/pal-01-apply-f08-reconciliation.yml
+
 permissions:
   contents: write
 
@@ -42,11 +46,15 @@ jobs:
                   already.append(path)
                   continue
               path.write_text(text.replace(anchor, anchor + step, 1))
-          if len(paths) != 35 or len(already) != 1:
+          if len(paths) != 35 or len(already) not in (1, 35):
               raise SystemExit(f"expected 35 original producer jobs with one already ported; got {len(paths)} and {len(already)}")
           print(f"Updated {len(paths) - len(already)} frozen producer workflows")
           PY
           git diff --check
+          if git diff --quiet; then
+            echo 'All 35 workflows already reconciled'
+            exit 0
+          fi
           git add .github/workflows/f08-*-kernel.yml
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
