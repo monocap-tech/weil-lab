@@ -1,4 +1,7 @@
-import WeilDefect.Generated.F08.NativeFrequencyDilationIsometry
+module
+public import WeilDefect.Generated.F08.NativeFrequencyDilationIsometry
+
+public section
 
 namespace WeilDefect
 noncomputable section
