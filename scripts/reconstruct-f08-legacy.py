@@ -14,17 +14,17 @@ import sys
 
 
 def git_blob_sha(data: bytes) -> str:
-    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
 
 def legacy_source(source: bytes) -> bytes:
-    if not source.startswith(b"module\\n"):
+    if not source.startswith(b"module\n"):
         raise ValueError("missing PAL-01 module header")
-    body = source[len(b"module\\n"):]
+    body = source[len(b"module\n"):]
     body, imports = re.subn(rb"(?m)^public import ", b"import ", body)
     if not imports:
         raise ValueError("missing public imports")
-    markers = (b"\\npublic section\\n", b"\\n@[expose] public section\\n")
+    markers = (b"\npublic section\n", b"\n@[expose] public section\n")
     occurrences = sum(body.count(marker) for marker in markers)
     if occurrences != 1:
         raise ValueError(f"expected one public section, found {occurrences}")
@@ -44,7 +44,7 @@ def main() -> None:
         raise SystemExit(f"expected 35 pinned F08 sources, found {len(pins)}")
     restored = []
     for relative, expected in sorted(pins.items()):
-        if not re.fullmatch(r"verification/f08/f08_[0-9]{3}/[A-Za-z0-9_]+\\.lean", relative):
+        if not re.fullmatch(r"verification/f08/f08_[0-9]{3}/[A-Za-z0-9_]+\.lean", relative):
             raise SystemExit(f"unexpected source path: {relative}")
         path = root / relative
         try:
