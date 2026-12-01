@@ -1,0 +1,122 @@
+name: IV106 W02 Terminal II-A.3 Actual centered digamma series 01
+on:
+  push:
+    branches: [formalization/iv106-w02-energy-image]
+    paths:
+      - '.github/workflows/iv106-w02-energy-actual-digamma-01.yml'
+permissions:
+  contents: read
+concurrency:
+  group: iv106-w02-energy-image
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: bd084bb773e5474d8d6a551f1cfbd89ea3dcf7f1
+          path: assembly
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          path: research
+          persist-credentials: false
+      - name: Authenticate exact source and scalar predecessor
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git -C research rev-parse HEAD)" = 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          test "$(git -C research rev-parse 'HEAD^{tree}')" = f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9
+          test "$(cat research/lean-toolchain)" = leanprover/lean4:v4.34.0
+          test "$(git hash-object assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_actual_digamma_01/ActualZetaIV106W02EnergyActualDigamma.lean)" = cec3f45b0fdce7ac44068fa640f2951e1c76a0d3
+          printf '%s  %s\n' e0779f8f31ef8acd94669f4ecc04a20d6337d9049857eecb9c0f6bc116a38760 assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_image_01/evidence/run_46575848816.zip | sha256sum -c -
+          grep -qx 'native_result=success' assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_image_01/evidence/run_46575848816_status.txt
+          cp assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_actual_digamma_01/ActualZetaIV106W02EnergyActualDigamma.lean evidence/
+          test "$(git hash-object assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_digamma_limit_01/ActualZetaIV106W02EnergyDigammaLimit.lean)" = 62bd2c95994bc17d9d081b7a2223b209f20221ce
+          printf '%s  %s\n' 6934487fd6b2b967eba51d7996bf7cb2f25af66d59649a07689794dc3489deb2 assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_digamma_limit_01/evidence/run_46594564673.zip | sha256sum -c -
+          grep -qx 'native_result=success' assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_digamma_limit_01/evidence/run_46594564673_status.txt
+          cp assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_digamma_limit_01/ActualZetaIV106W02EnergyDigammaLimit.lean research/WeilDefect/Arithmetic/
+          cp evidence/ActualZetaIV106W02EnergyActualDigamma.lean research/
+          if grep -En '\b(sorry|admit|axiom)\b' evidence/ActualZetaIV106W02EnergyActualDigamma.lean; then exit 1; fi
+          printf 'workflow_head=%s\nrun_id=%s\nsource_commit=bd084bb773e5474d8d6a551f1cfbd89ea3dcf7f1\nsource_blob=cec3f45b0fdce7ac44068fa640f2951e1c76a0d3\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
+      - name: Install pinned Lean toolchain
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/iv106-elan.sh
+          sh /tmp/iv106-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fresh standalone kernel build and strict named audit
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee ../evidence/lean-version.txt
+          lake exe cache get 2>&1 | tee ../evidence/cache.log
+          lake build WeilDefect.Arithmetic.ActualZetaIV106W02EnergyDigammaLimit WeilDefect.Arithmetic.ActualZetaNativeLogBounds WeilDefect.External.Zeta23.Theorems.Thm_Zeta23_DigammaSeries_hasSum_digamma_series 2>&1 | tee ../evidence/predecessor-build.log
+          lake env lean -o ../evidence/ActualZetaIV106W02EnergyActualDigamma.olean ActualZetaIV106W02EnergyActualDigamma.lean 2>&1 | tee ../evidence/axioms.log
+          test -s ../evidence/ActualZetaIV106W02EnergyActualDigamma.olean
+          cp lake-manifest.json ../evidence/
+          python3 - <<'PY'
+          import pathlib,re
+          p=pathlib.Path('../evidence')
+          s=(p/'axioms.log').read_text()
+          pattern=r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]"
+          ms=list(re.finditer(pattern,s,re.S))
+          assert len(ms)==5 and not re.sub(pattern,'',s,flags=re.S).strip()
+          assert {m[1] for m in ms}=={'neutralIV106W02EAD_quarter_mem','neutralIV106W02EAD_centered_reciprocal','neutralIV106W02EAD_term','neutralIV106W02EAD_hasSum','neutralIV106W02EAD_nonneg'}
+          assert all({x.strip() for x in m[2].split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'} for m in ms)
+          print('STRICT NAMED AXIOMS PASS 5/5')
+          PY
+          (cd ../evidence && sha256sum ActualZetaIV106W02EnergyActualDigamma.lean ActualZetaIV106W02EnergyActualDigamma.olean > sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-energy-actual-digamma-01-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'skipped' && needs.native.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-energy-image
+      - name: Preserve native result regardless of build outcome
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="verification/iv106/regroup_001/w02_primitive_pole_audit/energy_actual_digamma_01/evidence"
+          mkdir -p "$d"
+          meta="$d/run_${GITHUB_RUN_ID}_artifact.json"
+          archive="$d/run_${GITHUB_RUN_ID}.zip"
+          status="$d/run_${GITHUB_RUN_ID}_status.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-energy-actual-digamma-01-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve actual centered digamma series evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
