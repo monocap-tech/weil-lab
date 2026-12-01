@@ -1,5 +1,8 @@
-import WeilDefect.Filtration.FiniteNegativeSector
-import Mathlib
+module
+public import WeilDefect.Filtration.FiniteNegativeSector
+public import Mathlib
+
+public section
 
 namespace WeilDefect.WDT17
 
