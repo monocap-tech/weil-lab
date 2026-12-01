@@ -25,10 +25,12 @@ theorem neutralIV106W02EWC_gamma_bound :
     calc
       _ = |(neutralIV106W02EWC_G xi-W)+W| := by ring_nf
       _ ≤ |neutralIV106W02EWC_G xi-W|+|W| := abs_add_le _ _
-      _ ≤ _ := by rw [abs_of_nonneg (by linarith)]; exact add_le_add_right (h xi) _
+      _ ≤ _ := by
+      rw [abs_of_nonneg (show 0 ≤ W by linarith)]
+      exact add_le_add (h xi) le_rfl
   calc
     _ ≤ |neutralIV106W02EWC_G xi|+|neutralIV106W02EWC_G 0| := abs_sub _ _
-    _ ≤ C+W+|neutralIV106W02EWC_G 0| := add_le_add_right hG _
+    _ ≤ C+W+|neutralIV106W02EWC_G 0| := add_le_add hG le_rfl
     _ ≤ D*W^2 := by
       dsimp [D]
       have hw2 : W ≤ W^2 := by nlinarith [mul_nonneg (sub_nonneg.mpr hW) (show 0 ≤ W by linarith)]
@@ -112,13 +114,13 @@ theorem neutralIV106W02EWC_weighted (F : ℝ → ℂ) (hF : Continuous F)
   · apply (hi.const_mul D).mono'
     · exact (hGc.sub continuous_const).aestronglyMeasurable.mul (hF.norm.pow 2).aestronglyMeasurable
     · filter_upwards [] with xi
-      rw [Real.norm_eq_abs,abs_mul,abs_of_nonneg (sq_nonneg _)]
+      rw [Real.norm_eq_abs,abs_mul,abs_of_nonneg (sq_nonneg (‖F xi‖))]
       exact (mul_le_mul_of_nonneg_right (hg xi) (sq_nonneg _)).trans_eq (mul_assoc _ _ _)
   · let B := D*((4*Real.exp 1^(1/4:ℝ))^2*C^2)
     apply Summable.of_norm_bounded
       ((neutralIV106W02EWC_lattice_envelope L hL).mul_left B)
     intro n
-    rw [Real.norm_eq_abs,abs_abs,abs_mul,abs_of_nonneg (sq_nonneg _)]
+    rw [Real.norm_eq_abs,abs_abs,abs_mul,abs_of_nonneg (sq_nonneg (‖F ((n:ℝ)/L)‖))]
     calc
       _ ≤ D*(logarithmicFourierWeight ((n:ℝ)/L)^2*‖F ((n:ℝ)/L)‖^2) := by
         rw [← mul_assoc]
