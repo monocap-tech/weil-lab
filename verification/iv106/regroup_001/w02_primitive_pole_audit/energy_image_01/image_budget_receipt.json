@@ -1,0 +1,39 @@
+{
+  "status": "PASS_EXACT_RATIONAL_HIGHER_IMAGE_BUDGET_CONDITIONAL_ON_PINNED_ENDPOINT_AND_ANALYTIC_IMAGE_IDENTITY",
+  "source_ref": "816d2766f20db5af08506755e528a90345d409d2",
+  "endpoint_blob": "23fc2d6f30d37b2be3af1ac6852aab204cc14333",
+  "checks": [
+    {
+      "name": "coarse",
+      "raw_hashes": [
+        "74908d19ccb71c3d752798958bda14b7708f3c396347037ae7b972d7cb9b5797",
+        "56ffeea6bfc18e76e58c52f6c2c68495d5f70898225b16e04c75530b932a3246"
+      ],
+      "endpoint_bound": "3/2",
+      "derivative_bound": "40",
+      "L1_bound": "22/5"
+    },
+    {
+      "name": "refined",
+      "raw_hashes": [
+        "e2d8f12d5b8a2cb8bc118f7b0f613cb2aac2d27748c0a9c4daa9d81749fbe6a3",
+        "dbdd5aaafe1cbd51a3082edd3dd115e411fa086aa1eea4172832864fb58a0ae0"
+      ],
+      "endpoint_bound": "3/2",
+      "derivative_bound": "40",
+      "L1_bound": "22/5"
+    }
+  ],
+  "period": "90112/3325",
+  "gap": "82797/3325",
+  "majorant_numerator": "968000000000000000000000000000000000000000000000000000000000000000000",
+  "majorant_denominator": "13607043579900102918759225374828250625047523146480352763350594578413771358980492532608743833225",
+  "strict_upper": "1/10^25",
+  "approximation_for_display": 7.113962664379933e-26,
+  "excludes": [
+    "finite energy sample truncation",
+    "dual quadrature",
+    "native periodization",
+    "continuum sign"
+  ]
+}
