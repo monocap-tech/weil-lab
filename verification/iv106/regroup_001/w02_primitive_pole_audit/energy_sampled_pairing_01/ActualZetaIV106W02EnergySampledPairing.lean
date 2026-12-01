@@ -24,7 +24,7 @@ theorem neutralIV106W02ESP_interchange (A : ℝ → ℂ) (hA : Integrable A)
       ∑' n : ℤ, c n*(𝓕 A) (-((n:ℝ)/L)) := by
   let F : ℤ → ℝ → ℂ := fun n t => c n*(neutralIV106W02ESP_phase L n t*A t)
   have hnorm (n : ℤ) (t : ℝ) : ‖F n t‖ = ‖c n‖*‖A t‖ := by
-    simp [F,norm_mul,neutralIV106W02ESP_phase_norm]
+    simp [F,neutralIV106W02ESP_phase_norm]
   have hi (n : ℤ) : Integrable (F n) := by
     have hp : Continuous (neutralIV106W02ESP_phase L n) := by
       unfold neutralIV106W02ESP_phase
