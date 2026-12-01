@@ -21,7 +21,10 @@ theorem neutralIV106W02QTL_prime (ξ : ℝ) :
       rw [Complex.norm_real,Real.norm_eq_abs]
     _ ≤ ∑ i : Fin 7, (2:ℝ)*neutralIV106W02P7upper i := by
       rw [he]
-      apply (norm_sum_le _ _).trans
+      apply (norm_sum_le (s := Finset.univ) (f := fun i : Fin 7 =>
+        (neutralIV106W02P7c i:ℂ)*
+          (neutralIV106W02EPR_phase (neutralIV106W02P7s i) ξ+
+           neutralIV106W02EPR_phase (-neutralIV106W02P7s i) ξ))).trans
       apply Finset.sum_le_sum
       intro i _
       rw [norm_mul,Complex.norm_real,Real.norm_eq_abs,
@@ -78,11 +81,25 @@ theorem neutralIV106W02QTL_gamma (ξ : ℝ) (hr : 2048 ≤ |ξ|) :
   have hl := Real.log_le_log (by positivity : 0 < Real.pi*2048) hnorm
   rw [Real.log_mul Real.pi_pos.ne' (by norm_num : (2048:ℝ) ≠ 0)] at hl
   have hlog2 : (2:ℝ)/3 ≤ Real.log 2 := by
-    first
-    | linarith [Real.log_two_gt_d9]
-    | have h := Real.log_two_gt_d9
-      norm_num at h
+    have hstep (n : ℕ) :
+        1/((n:ℝ)+17) ≤ Real.log ((n:ℝ)+17)-Real.log ((n:ℝ)+16) := by
+      have h := Real.log_le_sub_one_of_pos
+        (show 0 < ((n:ℝ)+16)/((n:ℝ)+17) by positivity)
+      rw [Real.log_div (by positivity) (by positivity)] at h
+      have he : ((n:ℝ)+16)/((n:ℝ)+17)-1 = -(1/((n:ℝ)+17)) := by
+        field_simp
+        <;> ring
+      rw [he] at h
       linarith
+    have hsum := Finset.sum_le_sum (s := Finset.range 16) (fun n _ => hstep n)
+    have h32 : Real.log 32 = 5*Real.log 2 := by
+      rw [show (32:ℝ)=2^5 by norm_num,Real.log_pow]
+      norm_num
+    have h16 : Real.log 16 = 4*Real.log 2 := by
+      rw [show (16:ℝ)=2^4 by norm_num,Real.log_pow]
+      norm_num
+    norm_num [Finset.sum_range_succ] at hsum
+    linarith
   have hlog : (22:ℝ)/3 ≤ Real.log 2048 := by
     rw [show (2048:ℝ) = 2^11 by norm_num,Real.log_pow]
     norm_num
@@ -128,7 +145,7 @@ theorem neutralIV106W02QTL_tail (f : RealComplexL2) (k : ℤ)
     linarith
   have hs := neutralIV106W02QTL_symbol _ hr
   have hw : 0 ≤ neutralIV106W02EJG_W f ((k:ℝ)/neutralIV106W02EI_L) := by
-    unfold neutralIV106W02EJG_W neutralIV106W02EMR_W
+    unfold neutralIV106W02EJG_W neutralIV106W02ECF_W
     positivity
   exact mul_nonneg (mul_nonneg (inv_nonneg.mpr hL.le) hw) (by linarith)
 
