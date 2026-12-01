@@ -1,5 +1,5 @@
 {
-  "status": "STAGED_REPAIR_NOT_DISPATCHED",
+  "status": "ISOLATED_RECOVERY_AUTHORIZED_FOR_DISPATCH",
   "original_dispatch": "7c1ef286979294e9bcc7a5a9d66e2205e3ac5205",
   "source_blob": "d259ff3c945e1f0f33b3f04c87a0a02c88b27ee4",
   "defect": "The original workflow authenticates the scalar predecessor in the immutable candidate checkout, where the required status path returned HTTP 404. An immutable workflow cannot acquire that path by waiting. No conclusion is asserted for the original run because its run ID and custody outcome are not visible.",
@@ -9,5 +9,9 @@
     "run": 46575848816,
     "sha256": "e0779f8f31ef8acd94669f4ecc04a20d6337d9049857eecb9c0f6bc116a38760"
   },
-  "release_condition": "Recover original run conclusion and any diagnostic custody; reconcile further mathematical failures before replacing the live workflow. Do not mutate the active continuum-receiver branch on unconfirmed execution status."
+  "release_condition": "Strict 2/2 named axiom pass and successful separate custody; reconcile exact admitted source with joint gamma manifest. Original outcome remains unknown and must not be fabricated.",
+  "decision": "The original immutable checkout is reverified missing its required scalar status path. Waiting cannot remedy that defect. Preserve the original branch and any original execution evidence in place. Run the identical mathematical source with corrected predecessor authentication on the idle joint-assembly branch, with separate evidence custody. This supersedes only the earlier procedural hold on a separate recovery dispatch; it does not release the original branch or the joint gamma admission gate.",
+  "recovery_branch": "formalization/iv106-w02-energy-correlation-continuity",
+  "recovery_workflow": ".github/workflows/iv106-w02-energy-infinite-limit-recovery-01.yml",
+  "recovery_evidence": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_infinite_limit_recovery_01/evidence"
 }
