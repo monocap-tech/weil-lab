@@ -1,6 +1,9 @@
-import WeilDefect.Morphology.NeutralCanonicalFormDomain
-import Mathlib.Analysis.Normed.Lp.SmoothApprox
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+module
+public import WeilDefect.Morphology.NeutralCanonicalFormDomain
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+
+public section
 
 namespace WeilDefect
 noncomputable section
