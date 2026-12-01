@@ -210,15 +210,15 @@ theorem neutralIV106W02RF_fourier (v : neutralIV106W02IH)
         neutralLogMoment (11/10:ℝ) (1/2) v*neutralIV106W02RF_pole (-(1/2)) ξ+
         neutralLogMoment (11/10:ℝ) (-(1/2)) v*neutralIV106W02RF_pole (1/2) ξ+
         neutralIV106W02RF_edge_formula f ξ := by ring
-    _ = _ := by rw [hc]; rfl
+    _ = _ := by rw [hc]
 
 -- The literal formula is itself a genuine L2 representative.
 theorem neutralIV106W02RF_formula_mem (v : neutralIV106W02IH)
     (hv : MemLp (neutralIV106W02PR_log v) 2 volume)
     (hf : Integrable (neutralLogPhysical v.val : ℝ → ℂ)) :
     MemLp (neutralIV106W02RF_formula v) 2 volume :=
-  (show MemLp ((𝓕 (neutralIV106W02RF_vector v hv) : RealComplexL2) : ℝ → ℂ) 2 volume from
-    Lp.memLp _).congr (neutralIV106W02RF_fourier v hv hf)
+  MemLp.congr (Lp.memLp (𝓕 (neutralIV106W02RF_vector v hv) : RealComplexL2))
+    (neutralIV106W02RF_fourier v hv hf)
 
 #print axioms neutralIV106W02RF_add
 #print axioms neutralIV106W02RF_smul
