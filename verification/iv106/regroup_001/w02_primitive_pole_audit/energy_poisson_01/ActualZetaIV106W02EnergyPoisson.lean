@@ -42,11 +42,11 @@ theorem neutralIV106W02EPS_scale (A : ℝ → ℂ) (L u : ℝ) (hL : 0 < L) :
     dsimp [g]
     have hh : -2*Real.pi*(L*x)*(u/L) = -2*Real.pi*x*u := by
       field_simp
-      <;> ring
+
     rw [hh]
   simp_rw [he]
   rw [MeasureTheory.Measure.integral_comp_mul_left g L]
-  simp [g, abs_of_pos hL, abs_of_nonneg (inv_nonneg.mpr hL.le), Complex.real_smul]
+  simp [g, abs_of_nonneg (inv_nonneg.mpr hL.le), Complex.real_smul]
 
 -- Return to the physical lattice; no Fourier uniqueness premise is added.
 theorem neutralIV106W02EPS_periodic (A : ℝ → ℂ) (R L : ℝ)
@@ -77,7 +77,7 @@ theorem neutralIV106W02EPS_periodic (A : ℝ → ℂ) (R L : ℝ)
     dsimp [B]
     congr 1
     field_simp
-    <;> ring
+
   simpa only [hpoint,hscale] using hh
 
 #print axioms neutralIV106W02EPS_decay
