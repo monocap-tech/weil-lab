@@ -1,6 +1,6 @@
 {
   "status": "STAGED_NOT_DISPATCHED",
-  "reason": "Two direct predecessors (raw image series and infinite limit) lack confirmed strict native admission and custody. Do not dispatch or promote until both are admitted and the complete transitive source graph is authenticated.",
+  "reason": "Only Infinite Energy Limit lacks confirmed native admission and custody. Its workflow reads a scalar predecessor status at a source checkout where the path returns 404. Await execution recovery before any mutation of that active branch. Joint dispatch remains held.",
   "candidate": {
     "ref": "8c68a9e2884ec560a84b70ace254ca9e2f05cf1d",
     "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_joint_gamma_01/ActualZetaIV106W02EnergyJointGamma.lean",
@@ -43,16 +43,20 @@
     },
     {
       "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_raw_image_series_01/ActualZetaIV106W02EnergyRawImageSeries.lean",
-      "ref": "d53de8a3a6c6ae92181789aad2a4428fcf8042b8",
+      "ref": "18dee21f17c8c67bd3767618533826b4dbbea89f",
       "blob": "0c56bb56f244d404a07a12e3408b8f768eace4fd",
-      "status": "pending",
+      "status": "admitted",
       "targets": 7,
       "failed_evidence": {
         "ref": "923565ca55ec82fbc6aa61db04b2784fa3a3a8a3",
         "run": 46709069115,
         "diagnostic": "zeroth-rate let binder not reduced before denominator rewrite"
       },
-      "repair_dispatch": "4a06b7d88cfb67478d1a011c0c7181340d4b1399"
+      "repair_dispatch": "4a06b7d88cfb67478d1a011c0c7181340d4b1399",
+      "evidence": {
+        "run": 46713281256,
+        "sha256": "8c9a90326fbcf1cdfacf85c7a82d867184bd282c9363caeae82bdcc84a683374"
+      }
     },
     {
       "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_mass_receiver_01/ActualZetaIV106W02EnergyMassReceiver.lean",
@@ -89,5 +93,5 @@
     }
   ],
   "scope": "Exact windowed M32 spectral gamma difference with full signed raw image series. Generic theorem retains centered weighted finiteness; literal M32 theorem discharges it. No prime or original Weil form attachment, no numerical positivity, no fixed witness receipt.",
-  "next": "Recover two pending admissions and reconcile transitive source manifest before dispatch."
+  "next": "Resolve infinite-limit execution and predecessor checkout authentication; reconcile its exact source and archive before releasing joint gamma."
 }
