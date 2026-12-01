@@ -1,0 +1,41 @@
+{
+  "status": "STAGED_NOT_DISPATCHED",
+  "candidate": {
+    "ref": "9eaad126e2de8384dbef84f562690a0f150ed4ca",
+    "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_m32_operator_01/ActualZetaIV106W02EnergyM32Operator.lean",
+    "blob": "5de4ef1ca66dd087939eea329bce0072f4072914",
+    "targets": [
+      "neutralIV106W02EMO_cont",
+      "neutralIV106W02EMO_attach",
+      "neutralIV106W02EMO_exact",
+      "neutralIV106W02EMO_error",
+      "neutralIV106W02EMO_lower",
+      "neutralIV106W02EMO_positive"
+    ]
+  },
+  "direct_dependencies": [
+    {
+      "ref": "b5bd916fe1ffea3f317158d50922b85ebee57200",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_signed_identity_01/ActualZetaIV106W02EnergySignedIdentity.lean",
+      "blob": "6d7ba9dff7bdcc3b4638b009f31702605ca142d1",
+      "status": "pending",
+      "targets": 7
+    },
+    {
+      "ref": "11c582e1d5c5258148b698bf4a73064b856c30e1",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_original_operator_01/ActualZetaIV106W02EnergyOriginalOperator.lean",
+      "blob": "f30756a2e981cd3ec0d20e6b184fc327b246742e",
+      "status": "pending",
+      "targets": 3
+    }
+  ],
+  "additional_admitted": {
+    "ref": "a800105f14176b11397b7a68334de6f375ff9afd",
+    "blob": "12f42bbe6a0aada485d29f97761a31132b443dcb",
+    "run": 46729165495,
+    "sha256": "135a1678d0fc2ebc9c9d494ce49018b90c66f0a7a9253dfd3bf17d5e4b8dcf4c",
+    "targets": 5
+  },
+  "scope": "Exact original native operator quadratic on literal M32 carrier, full infinite lattice corrected pole and higher image remainder, conditional sign transfer. Fixed witness mass and full lattice lower bound must be separately certified; no finite FFT equality, no global positivity or RH conclusion.",
+  "next": "Confirm ESI and EOO native admissions, repin exact sources and add both archives, preserve all inherited historical authentication, execute transitive preflight and strict six-target audit."
+}
