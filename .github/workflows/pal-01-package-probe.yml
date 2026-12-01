@@ -17,18 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Bootstrap the missing manifest: elan installs before lean-action's manifest check.
       - uses: leanprover/lean-action@v1
-        continue-on-error: true
         with:
           auto-config: false
-          use-mathlib-cache: false
-      - name: Resolve pinned dependencies
-        run: |
-          lake update
-          echo "MANIFEST_BEGIN"
-          base64 -w0 lake-manifest.json
-          echo
-          echo "MANIFEST_END"
-      - name: Build WDT17 source module
-        run: lake build WeilDefect.Filtration.CriticalDichotomy
+      - name: Build Challenge and Solution
+        run: lake build Challenge Solution
+      - name: Run Comparator
+        run: lake comparator comparator.json
