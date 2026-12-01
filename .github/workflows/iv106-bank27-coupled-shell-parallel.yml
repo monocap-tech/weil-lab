@@ -18,7 +18,7 @@ on:
       expected_head:
         description: 'Reviewed IV106 controller head'
         required: true
-        default: ef8d790acfde1e5776f8e70c291c3eb14fbd7794
+        default: 2986d817d74af5eb99e27e84eb2947ddbaa5f683
         type: string
 
 permissions:
