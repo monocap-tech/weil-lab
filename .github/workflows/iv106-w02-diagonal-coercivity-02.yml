@@ -21,6 +21,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             verification/iv106/regroup_001/w02_primitive_pole_audit/diagonal_coercivity_02
+            verification/iv106/regroup_001/w02_primitive_pole_audit/diagonal_coercivity_01/evidence
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
