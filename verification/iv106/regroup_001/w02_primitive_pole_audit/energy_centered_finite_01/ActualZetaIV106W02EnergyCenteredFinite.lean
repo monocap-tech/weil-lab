@@ -64,7 +64,7 @@ theorem neutralIV106W02ECF_R_summable (a lam L : ℝ) (f : RealComplexL2)
 -- energies only after discharging the summability of the actual series.
 theorem neutralIV106W02ECF_real_resolvent (a lam L : ℝ) (f : RealComplexL2)
     (hlam : 0 < lam) (hL : 0 < L) (hgap : 2*a < L)
-    (hC : Integrable (neutralIV106W02ECF_W a f))
+    (_hC : Integrable (neutralIV106W02ECF_W a f))
     (hS : Summable (fun n : ℤ => neutralIV106W02ECF_W a f ((n:ℝ)/L))) :
     (∑' n : ℤ, L⁻¹*neutralIV106W02ECF_W a f ((n:ℝ)/L)*
       neutralIV106W02ECF_R lam ((n:ℝ)/L)) -
