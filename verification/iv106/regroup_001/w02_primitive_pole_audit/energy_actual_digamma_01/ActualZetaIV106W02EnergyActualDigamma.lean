@@ -72,7 +72,7 @@ theorem neutralIV106W02EAD_term (j : ℕ) (xi : ℝ) :
     Complex.I_re,Complex.I_im,Complex.ofReal_re,Complex.ofReal_im]
   norm_num
   change u⁻¹-u/(u*u+(Real.pi*xi)*(Real.pi*xi)) = _
-  field_simp [hu.ne',hd.ne'] <;> ring
+  field_simp [hu.ne',hd.ne']
 
 theorem neutralIV106W02EAD_hasSum (xi : ℝ) :
     HasSum (fun j : ℕ =>
