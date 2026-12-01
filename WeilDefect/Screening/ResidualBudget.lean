@@ -1,8 +1,11 @@
-import WeilDefect.Screening.BackgroundCustody
-import WeilDefect.Screening.Douglas
-import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
-import Mathlib.Analysis.InnerProductSpace.StarOrder
-import Mathlib
+module
+public import WeilDefect.Screening.BackgroundCustody
+public import WeilDefect.Screening.Douglas
+public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+public import Mathlib.Analysis.InnerProductSpace.StarOrder
+public import Mathlib
+
+public section
 
 namespace WeilDefect.WDT10
 
