@@ -32,6 +32,25 @@ class ParallelControllerTest(unittest.TestCase):
             "c27-06-816d2766f20d-refined-0542-0558.zip",
         )
 
+    def test_controller_producer_is_bound_to_exact_script_digest(self):
+        for producer, digest in controller.PRIOR_CONTROLLER_SCRIPT_SHA256S.items():
+            controller.validate_controller_identity(producer, digest)
+            for other_digest in controller.PRIOR_CONTROLLER_SCRIPT_SHA256S.values():
+                if other_digest != digest:
+                    with self.assertRaises(AssertionError):
+                        controller.validate_controller_identity(producer, other_digest)
+
+        with self.assertRaises(AssertionError):
+            controller.validate_controller_identity(
+                "unknown-producer",
+                next(iter(controller.PRIOR_CONTROLLER_SCRIPT_SHA256S.values())),
+            )
+
+    def test_current_controller_identity_is_bound_to_current_script(self):
+        controller.validate_controller_identity(
+            controller.CONTROLLER_COMMIT, controller.sha256(controller.__file__)
+        )
+
     def test_source_preflight(self):
         result = controller.preflight()
         self.assertEqual(result["status"], "PASS_C27_06_PARALLEL_CONTROLLER_PREFLIGHT")
