@@ -1,0 +1,197 @@
+name: IV106 W02 Terminal II-A.3 Finite centered gamma energy 01
+on:
+  push:
+    branches: [formalization/iv106-w02-energy-autocorrelation-fourier]
+    paths:
+      - '.github/workflows/iv106-w02-energy-centered-finite-01.yml'
+permissions:
+  contents: read
+concurrency:
+  group: iv106-w02-energy-autocorrelation-fourier
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8e2b38b8d64e1dcae9d21491b02fd0044b0aa106
+          path: assembly
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: cabbf9d3f75ef12e8759f86919e2689c5179c9dc
+          path: continuous
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 96cc55d57ff921d5392a6f7a4d6e92d9bd5cf0ea
+          path: sampled
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c0e227542b9355fab951c4da7021800eba8c63f4
+          path: poisson
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 1e585c3184b0b7582339fe21c67a4b13269e166a
+          path: periodization
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: b68176346f45e80ccbaf5a8c3c326588ce91b586
+          path: fourier
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8524f540e428c538aecfb02e9db1f783a1c27995
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 159478517ce9274701ae50fb8bac2bb17edd8183
+          path: limitcustody
+          persist-credentials: false
+      - name: Authenticate exact source and scalar predecessor
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git -C research rev-parse HEAD)" = 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          test "$(git -C research rev-parse 'HEAD^{tree}')" = f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9
+          test "$(cat research/lean-toolchain)" = leanprover/lean4:v4.34.0
+          test "$(git hash-object candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_centered_finite_01/ActualZetaIV106W02EnergyCenteredFinite.lean)" = 16a41bc21e2bce1be8b9a4fc08773d8725524da3
+          printf '%s  %s\n' e0779f8f31ef8acd94669f4ecc04a20d6337d9049857eecb9c0f6bc116a38760 assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_image_01/evidence/run_46575848816.zip | sha256sum -c -
+          grep -qx 'native_result=success' assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_image_01/evidence/run_46575848816_status.txt
+          cp candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_centered_finite_01/ActualZetaIV106W02EnergyCenteredFinite.lean evidence/
+          test "$(git hash-object assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_resolvent_pairing_01/ActualZetaIV106W02EnergyResolventPairing.lean)" = c7ea75e1ed9c3a4975c5257cb7718a162820c1c0
+          printf '%s  %s\n' fb5f10d6d4da08ac7cf4b801e2c9b71d78d7f54d16889982b7fd645541c21df3 assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_resolvent_pairing_01/evidence/run_46591946296.zip | sha256sum -c -
+          grep -qx 'native_result=success' assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_resolvent_pairing_01/evidence/run_46591946296_status.txt
+          cp assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_resolvent_pairing_01/ActualZetaIV106W02EnergyResolventPairing.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object continuous/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_continuous_pairing_01/ActualZetaIV106W02EnergyContinuousPairing.lean)" = c85b10787e57738d4fb1dc229c69ed4f0f7c951e
+          printf '%s  %s\n' d454957559fa50dec6dd6b64a183d01d4ed28e1ed29d0426e76ba5bcca22195d continuous/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_continuous_pairing_01/evidence/run_46676360407.zip | sha256sum -c -
+          grep -qx 'native_result=success' continuous/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_continuous_pairing_01/evidence/run_46676360407_status.txt
+          cp continuous/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_continuous_pairing_01/ActualZetaIV106W02EnergyContinuousPairing.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object continuous/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_transform_01/ActualZetaIV106W02EnergyKernelTransform.lean)" = 3f5e0beb623722d7f1887c2b06050811e8cf43e3
+          printf '%s  %s\n' 975e988bfa8ce9d742c1c7991de419c67ffdcb77801b93189c06d4a0a8bdba8a continuous/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_transform_01/evidence/run_46644261973.zip | sha256sum -c -
+          grep -qx 'native_result=success' continuous/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_transform_01/evidence/run_46644261973_status.txt
+          cp continuous/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_transform_01/ActualZetaIV106W02EnergyKernelTransform.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object sampled/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_sampled_pairing_01/ActualZetaIV106W02EnergySampledPairing.lean)" = d8827e27eb089a6212ba2fcb87c5b5763ae23c3a
+          printf '%s  %s\n' c1461b08f2948f5081370e71f777084579931a363676516eaa18ab7adac4e539 sampled/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_sampled_pairing_01/evidence/run_46676383600.zip | sha256sum -c -
+          grep -qx 'native_result=success' sampled/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_sampled_pairing_01/evidence/run_46676383600_status.txt
+          cp sampled/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_sampled_pairing_01/ActualZetaIV106W02EnergySampledPairing.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object sampled/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_reconstruction_01/ActualZetaIV106W02EnergyKernelReconstruction.lean)" = 618fcac74e56ae6c615e1dc550b12d4c718ee9e3
+          printf '%s  %s\n' 9ec1ecd0041bdc131b14dc196d48ae22adc4761570eb9d94adc31aef08457614 sampled/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_reconstruction_01/evidence/run_46658963897.zip | sha256sum -c -
+          grep -qx 'native_result=success' sampled/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_reconstruction_01/evidence/run_46658963897_status.txt
+          cp sampled/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_reconstruction_01/ActualZetaIV106W02EnergyKernelReconstruction.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object sampled/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_decay_01/ActualZetaIV106W02EnergyKernelDecay.lean)" = 480d67412eaabc59ef4528622613d3603adb91d7
+          printf '%s  %s\n' 82b637e268628ff75df02f7f8b14e56c2b1e4f2febb89c6ecc5c2fc560f0391e sampled/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_decay_01/evidence/run_46655614962.zip | sha256sum -c -
+          grep -qx 'native_result=success' sampled/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_decay_01/evidence/run_46655614962_status.txt
+          cp sampled/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_decay_01/ActualZetaIV106W02EnergyKernelDecay.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object poisson/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_poisson_01/ActualZetaIV106W02EnergyPoisson.lean)" = 1a28394a3a6f5edf7c424fb2d8b8bd07d493aa39
+          printf '%s  %s\n' 1d24c38196d23e3aa8796f253fbef2860aafe5773e81dbd2bb0cb3da23771283 poisson/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_poisson_01/evidence/run_46591679875.zip | sha256sum -c -
+          grep -qx 'native_result=success' poisson/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_poisson_01/evidence/run_46591679875_status.txt
+          cp poisson/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_poisson_01/ActualZetaIV106W02EnergyPoisson.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object periodization/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_periodization_01/ActualZetaIV106W02EnergyPeriodization.lean)" = f061cd1a29e19e55328b4a764d2b410f1b034d95
+          printf '%s  %s\n' 9220ed5d3d893bd6c328d66472df34b6cf494587c81b2fcfd7401c787fd890f5 periodization/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_periodization_01/evidence/run_46581339092.zip | sha256sum -c -
+          grep -qx 'native_result=success' periodization/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_periodization_01/evidence/run_46581339092_status.txt
+          cp periodization/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_periodization_01/ActualZetaIV106W02EnergyPeriodization.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object fourier/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_autocorrelation_fourier_01/ActualZetaIV106W02EnergyAutocorrelationFourier.lean)" = c956d655b84308fc3fe3aa28ce6b8bdc4445351f
+          printf '%s  %s\n' 4bca0108e6a7a9ed257e73f6b998fde707ff67e8d77c2cb243ca30d581369bdf fourier/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_autocorrelation_fourier_01/evidence/run_46586770549.zip | sha256sum -c -
+          grep -qx 'native_result=success' fourier/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_autocorrelation_fourier_01/evidence/run_46586770549_status.txt
+          cp fourier/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_autocorrelation_fourier_01/ActualZetaIV106W02EnergyAutocorrelationFourier.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_resolvent_difference_01/ActualZetaIV106W02EnergyResolventDifference.lean)" = 40ffebed65e4708b086e0580ec81b0963bf7e808
+          printf '%s  %s\n' 17b8ee24a8c99b131ff7ab48f2097a923ce812f475ade1260d5dd877a4fcabf6 assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_resolvent_difference_01/evidence/run_46690956627.zip | sha256sum -c -
+          grep -qx 'native_result=success' assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_resolvent_difference_01/evidence/run_46690956627_status.txt
+          cp assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_resolvent_difference_01/ActualZetaIV106W02EnergyResolventDifference.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object limitcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_digamma_limit_01/ActualZetaIV106W02EnergyDigammaLimit.lean)" = 62bd2c95994bc17d9d081b7a2223b209f20221ce
+          printf '%s  %s\n' 6934487fd6b2b967eba51d7996bf7cb2f25af66d59649a07689794dc3489deb2 limitcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_digamma_limit_01/evidence/run_46594564673.zip | sha256sum -c -
+          grep -qx 'native_result=success' limitcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_digamma_limit_01/evidence/run_46594564673_status.txt
+          cp limitcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_digamma_limit_01/ActualZetaIV106W02EnergyDigammaLimit.lean research/WeilDefect/Arithmetic/
+          cp evidence/ActualZetaIV106W02EnergyCenteredFinite.lean research/
+          if grep -En '\b(sorry|admit|axiom)\b' evidence/ActualZetaIV106W02EnergyCenteredFinite.lean; then exit 1; fi
+          printf 'workflow_head=%s\nrun_id=%s\nsource_commit=8524f540e428c538aecfb02e9db1f783a1c27995\nsource_blob=16a41bc21e2bce1be8b9a4fc08773d8725524da3\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
+      - name: Install pinned Lean toolchain
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/iv106-elan.sh
+          sh /tmp/iv106-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fresh standalone kernel build and strict named audit
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee ../evidence/lean-version.txt
+          lake exe cache get 2>&1 | tee ../evidence/cache.log
+          lake build WeilDefect.Arithmetic.ActualZetaIV106W02EnergyResolventPairing WeilDefect.Arithmetic.ActualZetaIV106W02EnergyContinuousPairing WeilDefect.Arithmetic.ActualZetaIV106W02EnergyKernelTransform WeilDefect.Arithmetic.ActualZetaIV106W02EnergySampledPairing WeilDefect.Arithmetic.ActualZetaIV106W02EnergyKernelReconstruction WeilDefect.Arithmetic.ActualZetaIV106W02EnergyKernelDecay WeilDefect.Arithmetic.ActualZetaIV106W02EnergyPoisson WeilDefect.Arithmetic.ActualZetaIV106W02EnergyPeriodization WeilDefect.Arithmetic.ActualZetaIV106W02EnergyAutocorrelationFourier WeilDefect.Arithmetic.ActualZetaIV106W02EnergyResolventDifference WeilDefect.Arithmetic.ActualZetaIV106W02EnergyDigammaLimit 2>&1 | tee ../evidence/predecessor-build.log
+          lake env lean -o ../evidence/ActualZetaIV106W02EnergyCenteredFinite.olean ActualZetaIV106W02EnergyCenteredFinite.lean 2>&1 | tee ../evidence/axioms.log
+          test -s ../evidence/ActualZetaIV106W02EnergyCenteredFinite.olean
+          cp lake-manifest.json ../evidence/
+          python3 - <<'PY'
+          import pathlib,re
+          p=pathlib.Path('../evidence')
+          s=(p/'axioms.log').read_text()
+          pattern=r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]"
+          ms=list(re.finditer(pattern,s,re.S))
+          assert len(ms)==6 and not re.sub(pattern,'',s,flags=re.S).strip()
+          assert {m[1] for m in ms}=={'neutralIV106W02ECF_R_bound','neutralIV106W02ECF_R_integrable','neutralIV106W02ECF_R_summable','neutralIV106W02ECF_real_resolvent','neutralIV106W02ECF_bracket','neutralIV106W02ECF_finite'}
+          assert all({x.strip() for x in m[2].split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'} for m in ms)
+          print('STRICT NAMED AXIOMS PASS 6/6')
+          PY
+          (cd ../evidence && sha256sum ActualZetaIV106W02EnergyCenteredFinite.lean ActualZetaIV106W02EnergyCenteredFinite.olean > sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-energy-centered-finite-01-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'skipped' && needs.native.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-energy-autocorrelation-fourier
+      - name: Preserve native result regardless of build outcome
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="verification/iv106/regroup_001/w02_primitive_pole_audit/energy_centered_finite_01/evidence"
+          mkdir -p "$d"
+          meta="$d/run_${GITHUB_RUN_ID}_artifact.json"
+          archive="$d/run_${GITHUB_RUN_ID}.zip"
+          status="$d/run_${GITHUB_RUN_ID}_status.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-energy-centered-finite-01-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve finite centered gamma energy evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
