@@ -1,5 +1,8 @@
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Tactic
+module
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Tactic
+
+public section
 
 namespace WeilDefect
 
