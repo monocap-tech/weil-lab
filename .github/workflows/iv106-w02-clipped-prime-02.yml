@@ -1,0 +1,181 @@
+name: IV106 W02 Terminal II-A.3 Clipped prime 02
+on:
+  push:
+    branches: [formalization/iv106-w02-clipped-prime]
+    paths:
+      - '.github/workflows/iv106-w02-clipped-prime-02.yml'
+permissions:
+  contents: read
+concurrency:
+  group: iv106-w02-clipped-prime
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 281c0c2a1bef7ef769c4e47c7e8df5c8d09899a7
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          path: research
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 41257449162b610f4cfee1200ee025b27ae53fb8
+          path: predecessor0
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_literal_02/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: f57ed842a29d25bbb00d177f1e26ad4aa704b724
+          path: predecessor1
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_physical_row_01/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 58ccd06e4cf7e76a5f521679f643a64f8e7ad199
+          path: predecessor2
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/closed_01/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6cee444d20737dc07caa3091b8c262a36883f928
+          path: predecessor3
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/prime_continuity_01/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 568871a605da74daf37c9095e52c901104fca61f
+          path: transport
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/fiber_transport_02/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 797c6314d78e4fdad1f418d688085f581eac3cc3
+          path: parseval
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/fiber_parseval_03/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c77846f5ce266b9620f57b6cca439059573adbe7
+          path: reciprocal
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/reciprocal_convergence_02/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: faed6715e02b7b1c4d0ef0984cdbcff064a9a147
+          path: assembly
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 0687d1c6c361654e3dbd42fac9c260f37193a0fe
+          path: physical
+          persist-credentials: false
+      - name: Authenticate candidate and predecessor evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          p=assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/clipped_prime_02
+          test "$(git hash-object "$p/source_manifest.json")" = eff1325ff96f630cc8fc4dad55a2182dad6b0ef5
+          test "$(git hash-object "$p/preflight.py")" = 333589d2fb125556e3751536846b7f2594a45c14
+          test "$(git hash-object "$p/run_audit.sh")" = d19d77bb8ec49ae2ab33b18942564b0be562ec88
+          test "$(git hash-object "$p/ActualZetaIV106W02ClippedPrime.lean")" = d29e2c013b3304c7eed627a90ae2432e85021b11
+          printf '%s  %s\n' 05bc86b1123c015909573f67b2ff33a0f45a301ccdf81765c9997b4d2eb97dcb candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/gram_05/evidence/gram_run_46234790749.zip | sha256sum -c -
+          printf '%s  %s\n' 257beefec74e4dcac195e3684bf085aecf266dc248cc4b33fed9b26f1d746a43 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/weighted_01/evidence/run_46353354704.zip | sha256sum -c -
+          printf '%s  %s\n' a3b16233d790a08c760e306c33637492fdb6ac384eed7167792b89ff857e4afb candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/weighted_02/evidence/run_46357251193.zip | sha256sum -c -
+          printf '%s  %s\n' ddbd3fa1e3c2526a37344cd2344dc940fdd2e1ba1b1ae528c9dd609feedaee58 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/fourier_01/evidence/run_46404163371.zip | sha256sum -c -
+          printf '%s  %s\n' de0a5a59432783cd0ffaaba62924989c2151e246b53d64f20c186eafdb802329 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/fourier_02/evidence/run_46408183399.zip | sha256sum -c -
+          printf '%s  %s\n' cd7ad03ec2e9830c8e9eba5cd4c70c40f754aaec8c791484049740eb14b4d58d candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/fourier_03/evidence/run_46456106126.zip | sha256sum -c -
+          printf '%s  %s\n' 67dd4c276e140269411ef3771d1d17b2bd7a53e5c1b98d9e268201bfe228f998 predecessor0/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_literal_02/evidence/run_46465521892.zip | sha256sum -c -
+          printf '%s  %s\n' a91352fbbfe9569c5963a7ccd77609d133928674a598b76433878d3c92c94d71 predecessor1/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_physical_row_01/evidence/run_46461800490.zip | sha256sum -c -
+          printf '%s  %s\n' 45afab5866e67a12e6f09a95ddd8e45d1548cecdb7453c217e44d3d996ba59fc predecessor2/verification/iv106/regroup_001/w02_primitive_pole_audit/closed_01/evidence/run_46462326334.zip | sha256sum -c -
+          printf '%s  %s\n' add72251f90277626e470281ef7507c8d42b194a005996426c6217466c27d039 predecessor3/verification/iv106/regroup_001/w02_primitive_pole_audit/prime_continuity_01/evidence/run_46463259238.zip | sha256sum -c -
+          printf '%s  %s\n' 92b1bf7ff4f28d8588e98b9e8863b28ed47b24e3de2c4b5f6c59fb858995fd5e candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_convergence_01/evidence/run_46469677779.zip | sha256sum -c -
+          printf '%s  %s\n' 52b0e9ebcfabcda184fd23cfd2bf19dc08aaf23d0b97a157c1456dab6c1fc5ba candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/fiber_coefficients_01/evidence/run_46477920509.zip | sha256sum -c -
+          printf '%s  %s\n' 33eabd3d7455ae4d17924d5002f0a915a0619c46e60309f796ea9f5c3bf02cce transport/verification/iv106/regroup_001/w02_primitive_pole_audit/fiber_transport_02/evidence/run_46477465747.zip | sha256sum -c -
+          printf '%s  %s\n' 80e121ca8ea205e5e7362215cdb6fb15bbfb72d145be690a924dce43b9c6aeaa candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/synthesis_attachment_01/evidence/run_46482443737.zip | sha256sum -c -
+          printf '%s  %s\n' 14b6ad864377c4f7c0e001f7a0975fca6385fd6343870728dfab059664a09fc1 parseval/verification/iv106/regroup_001/w02_primitive_pole_audit/fiber_parseval_03/evidence/run_46482782248.zip | sha256sum -c -
+          printf '%s  %s\n' 555a50bc61f111f40550ad929bd2a941829626ee6a71015127fb2b781d3ad697 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/fiber_constraint_01/evidence/run_46487507394.zip | sha256sum -c -
+          printf '%s  %s\n' c99143d4a788848688384f7c53bb2c65581b8cb2d83d9f26e5b340056adf7d54 reciprocal/verification/iv106/regroup_001/w02_primitive_pole_audit/reciprocal_convergence_02/evidence/run_46514932944.zip | sha256sum -c -
+          printf '%s  %s\n' f114d0a04876f679af7e6188a501bcf3884d6fe57c1f746e8aca3d952da4ee70 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/actual_reserve_01/evidence/run_46519351857.zip | sha256sum -c -
+          printf '%s  %s\n' d8e3598ee813bc2e594df60bc33b3b45c75d6e06dc689e7ccc03407fb89d7000 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/fourier_representative_01/evidence/run_46529398574.zip | sha256sum -c -
+          printf '%s  %s\n' ecd32893d770c2db6c868b3dd73b40d7dbc6c18213fdd6c5cd7a1efadaf16cd1 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/fourier_representative_02/evidence/run_46536370222.zip | sha256sum -c -
+          printf '%s  %s\n' 6b94c0529ee9a3743ee5e0fcd745b87cf1761fb9e6f0da5beb052760a50dbc06 physical/verification/iv106/regroup_001/w02_primitive_pole_audit/physical_residual_01/evidence/run_46558511760.zip | sha256sum -c -
+          printf '%s  %s\n' bad431001c0faf96f48d1c160809739233fb3ba25dc5b953153e0d14ad23fdd9 assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/clipped_prime_01/evidence/run_46569019100.zip | sha256sum -c -
+          cp "$p/"* evidence/
+          printf 'workflow_head=%s\nrun_id=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
+      - name: Install pinned Lean toolchain
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/iv106-elan.sh
+          sh /tmp/iv106-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake --version
+      - name: Fresh build and strict named audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/clipped_prime_02
+          bash "$p/run_audit.sh" research "$p/source_manifest.json" evidence 2>&1 | tee evidence/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-clipped-prime-02-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'skipped' && needs.native.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-clipped-prime
+      - name: Preserve native result regardless of build outcome
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="verification/iv106/regroup_001/w02_primitive_pole_audit/clipped_prime_02/evidence"
+          mkdir -p "$d"
+          meta="$d/run_${GITHUB_RUN_ID}_artifact.json"
+          archive="$d/run_${GITHUB_RUN_ID}.zip"
+          status="$d/run_${GITHUB_RUN_ID}_status.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-clipped-prime-02-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve clipped prime native evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
