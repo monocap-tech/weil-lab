@@ -1,0 +1,54 @@
+name: PAL-01 reconcile frozen F08 producer workflows
+
+on:
+  push:
+    branches:
+      - research/pal-01-wdt17-challenge-draft
+    paths:
+      - .github/workflows/pal-01-apply-f08-reconciliation.yml
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: github.repository == 'monocap-tech/weil-lab'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/pal-01-wdt17-challenge-draft
+      - name: Add checked reconstruction to original F08 producer jobs
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          anchor = "          path: candidate\n"
+          step = (
+              "      - name: Restore exact original F08 sources from PAL-01 module ports\n"
+              "        if: github.head_ref == 'research/pal-01-wdt17-challenge-draft'\n"
+              "        run: python3 candidate/scripts/reconstruct-f08-legacy.py candidate\n"
+          )
+          paths = []
+          already = []
+          for path in sorted(Path(".github/workflows").glob("f08-*-kernel.yml")):
+              text = path.read_text()
+              if "candidate/verification/f08/" not in text:
+                  continue
+              if text.count(anchor) != 1:
+                  raise SystemExit(f"{path}: expected one candidate checkout")
+              paths.append(path)
+              if step in text:
+                  already.append(path)
+                  continue
+              path.write_text(text.replace(anchor, anchor + step, 1))
+          if len(paths) != 35 or len(already) != 1:
+              raise SystemExit(f"expected 35 original producer jobs with one already ported; got {len(paths)} and {len(already)}")
+          print(f"Updated {len(paths) - len(already)} frozen producer workflows")
+          PY
+          git diff --check
+          git add .github/workflows/f08-*-kernel.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Reconcile frozen F08 producers with verified module ports'
+          git push origin HEAD:research/pal-01-wdt17-challenge-draft
