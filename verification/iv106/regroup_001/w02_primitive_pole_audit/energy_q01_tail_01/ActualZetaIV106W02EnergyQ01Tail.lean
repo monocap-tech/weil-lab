@@ -137,11 +137,14 @@ theorem neutralIV106W02QTL_tail (f : RealComplexL2) (k : ℤ)
       omega
     · rw [abs_of_nonpos (le_of_not_ge h)]
       omega
-  have hc : (55504:ℝ) ≤ (|k|:ℤ) := by exact_mod_cast ha
-  have hr : (2048:ℝ) ≤ |(k:ℝ)/neutralIV106W02EI_L| := by
-    rw [abs_div,abs_of_pos hL,le_div_iff₀ hL,← Int.cast_abs]
+  have hc : (55504:ℝ) ≤ |(k:ℝ)| := by
+    rw [← Int.cast_abs]
+    exact_mod_cast ha
+  have hcut : (2048:ℝ)*neutralIV106W02EI_L ≤ 55504 := by
     norm_num [neutralIV106W02EI_L]
-    linarith
+  have hr : (2048:ℝ) ≤ |(k:ℝ)/neutralIV106W02EI_L| := by
+    rw [abs_div,abs_of_pos hL,le_div_iff₀ hL]
+    exact hcut.trans hc
   have hs := neutralIV106W02QTL_symbol _ hr
   have hw : 0 ≤ neutralIV106W02EJG_W f ((k:ℝ)/neutralIV106W02EI_L) := by
     unfold neutralIV106W02EJG_W neutralIV106W02ECF_W
@@ -157,6 +160,7 @@ theorem neutralIV106W02QTL_lower (f : RealComplexL2)
   exact hs.sum_le_tsum _ (fun k hk => neutralIV106W02QTL_tail f k hk)
 
 -- No numerical premise is discharged by this finite receiver.
+set_option maxRecDepth 8192 in
 theorem neutralIV106W02QTL_positive (A B C D : Fin 665 → ℝ)
     (Q : neutralIV106W02M32Index → ℝ) (b : ℝ)
     (hM : neutralIV106W02EMS_mass (11/10) (neutralIV106W02M32L2 A B C D Q) ≤ 22/5)
@@ -165,10 +169,19 @@ theorem neutralIV106W02QTL_positive (A B C D : Fin 665 → ℝ)
       (1-Real.exp (-neutralIV106W02EI_L/2)))
     (hp : (1:ℝ)/10^25 ≤ b) :
     0 < neutralIV106W02EMO_form A B C D Q := by
-  apply neutralIV106W02EMO_positive A B C D Q b hM _ hp
-  unfold neutralIV106W02EMO_base
-  exact hb.trans (add_le_add_right
-    (neutralIV106W02QTL_lower _ (neutralIV106W02EJG_m32_finite A B C D Q)) _)
+  let f := neutralIV106W02M32L2 A B C D Q
+  let p : ℝ := 2*neutralIV106W02ERIS_x f/(1-Real.exp (-neutralIV106W02EI_L/2))
+  have hfin : neutralIV106W02EJG_finite f :=
+    neutralIV106W02EJG_m32_finite A B C D Q
+  have hgrid : neutralIV106W02QTL_finite f ≤ neutralIV106W02ESI_grid f :=
+    neutralIV106W02QTL_lower f hfin
+  have hb' : b ≤ neutralIV106W02QTL_finite f+p := hb
+  have hsum : neutralIV106W02QTL_finite f+p ≤ neutralIV106W02ESI_grid f+p :=
+    add_le_add_right hgrid p
+  have hbase : b ≤ neutralIV106W02EMO_base f := by
+    change b ≤ neutralIV106W02ESI_grid f+p
+    exact le_trans hb' hsum
+  exact neutralIV106W02EMO_positive A B C D Q b hM hbase hp
 
 #print axioms neutralIV106W02QTL_prime
 #print axioms neutralIV106W02QTL_gamma
