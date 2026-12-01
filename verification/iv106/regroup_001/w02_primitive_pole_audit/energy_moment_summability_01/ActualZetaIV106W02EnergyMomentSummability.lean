@@ -107,7 +107,7 @@ theorem neutralIV106W02EMS_pole (L x : ℝ) (hL : 0 < L) :
   rw [show -L/2 = -(L/2) by ring,Real.exp_neg]
   rw [Real.exp_neg] at hq
   field_simp [hd,he0,hq]
-  <;> ring
+  ring
 
 #print axioms neutralIV106W02EMS_edge_bound
 #print axioms neutralIV106W02EMS_product_bound
