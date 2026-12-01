@@ -1,5 +1,8 @@
-import WeilDefect.Generated.F08.OriginalNativeL2StrongContinuity
-import WeilDefect.Generated.F08.LogDilationFixedVectorCorrection
+module
+public import WeilDefect.Generated.F08.OriginalNativeL2StrongContinuity
+public import WeilDefect.Generated.F08.LogDilationFixedVectorCorrection
+
+public section
 
 namespace WeilDefect
 noncomputable section
