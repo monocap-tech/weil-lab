@@ -56,7 +56,7 @@ theorem neutralIV106W02CR_signed (m : ℝ → ℝ) (hm : Integrable m) :
     (hpi.sub hni).congr hmass.symm
   refine ⟨hs,hi,?_⟩
   rw [integral_congr_ae hmass]
-  change (∫ u, (neutralIV106W02CV_mass p-neutralIV106W02CV_mass n) u ∂neutralIV106W02CVμ) = _
+  change (∫ u, neutralIV106W02CV_mass p u-neutralIV106W02CV_mass n u ∂neutralIV106W02CVμ) = _
   rw [integral_sub hpi hni,hpe,hne,he,integral_sub hp hn]
   ring
 
@@ -132,7 +132,7 @@ theorem neutralIV106W02CR_mixed_sum (a V : ℤ → ℂ)
   simp only [RCLike.inner_apply'] at hs
   change Summable (fun k => conj (a k)*V k) at hs
   refine ⟨hs,?_⟩
-  exact ((RCLike.reCLM (𝕜 := ℂ)).map_tsum hs).symm
+  exact ((Complex.reCLM).map_tsum hs).symm
 
 def neutralIV106W02CR_U (V : RealComplexL2) : ℝ :=
   (11/3325:ℝ)⁻¹*
@@ -153,7 +153,7 @@ theorem neutralIV106W02CR_variational (q : neutralIV106W02IK) (V : RealComplexL2
   let e : ℝ → ℝ := fun ξ => neutralIV106W02Jdiagonal ξ*neutralIV106E10Density q.val ξ
   have hmix : Integrable (fun ξ => conj (F ξ)*W ξ) := by
     simpa only [RCLike.inner_apply'] using (L2.integrable_inner (𝕜 := ℂ) F W)
-  have hm : Integrable m := (RCLike.reCLM (𝕜 := ℂ)).integrable_comp hmix
+  have hm : Integrable m := (Complex.reCLM).integrable_comp hmix
   have he : Integrable e := neutralIV106W02CR_energy_integrable q
   obtain ⟨hms,hmi,hmp⟩ := neutralIV106W02CR_signed m hm
   obtain ⟨hes,hei,hep⟩ := neutralIV106W02CR_signed e he
@@ -194,8 +194,6 @@ theorem neutralIV106W02CR_variational (q : neutralIV106W02IK) (V : RealComplexL2
   have hlin : (∫ u, (2*neutralIV106W02CV_mass m u-neutralIV106W02CV_mass e u)
       ∂neutralIV106W02CVμ) =
       2*(11/3325:ℝ)*(∫ ξ, m ξ)-(11/3325:ℝ)*(∫ ξ, e ξ) := by
-    rw [show (fun u => 2*neutralIV106W02CV_mass m u-neutralIV106W02CV_mass e u) =
-      (fun u => 2*neutralIV106W02CV_mass m u)-neutralIV106W02CV_mass e by rfl]
     rw [integral_sub (hmi.const_mul 2) hei,integral_const_mul,hmp,hep]
     ring
   change (∫ u, (2*neutralIV106W02CV_mass m u-neutralIV106W02CV_mass e u)
@@ -203,6 +201,7 @@ theorem neutralIV106W02CR_variational (q : neutralIV106W02IK) (V : RealComplexL2
   rw [hlin] at hle
   have hphys : (∫ ξ, m ξ) = (inner ℂ (neutralLogPhysical q.val.val) V).re := by
     change (∫ ξ, (conj (F ξ)*W ξ).re) = _
+    change (∫ ξ, RCLike.re (conj (F ξ)*W ξ)) = _
     rw [integral_re hmix,← (Lp.fourierTransformₗᵢ ℝ ℂ).inner_map_map
       (neutralLogPhysical q.val.val) V,L2.inner_def]
     simp only [RCLike.inner_apply']
