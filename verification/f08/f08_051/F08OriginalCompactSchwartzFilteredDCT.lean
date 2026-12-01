@@ -1,6 +1,9 @@
-import WeilDefect.Generated.F08.OriginalSchwartzIntegrableSquareEnvelope
-import WeilDefect.Generated.F08.OriginalSchwartzDilationPointwise
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+public import WeilDefect.Generated.F08.OriginalSchwartzIntegrableSquareEnvelope
+public import WeilDefect.Generated.F08.OriginalSchwartzDilationPointwise
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+public section
 
 namespace WeilDefect
 noncomputable section
