@@ -1,5 +1,5 @@
 {
-  "status": "STAGED_WAIT_WN02_NATIVE_ADMISSION",
+  "status": "READY_NATIVE_WN03_ADMITTED",
   "research": {
     "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
     "tree": "f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9",
@@ -635,9 +635,9 @@
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02FourierRepresentative.lean"
     },
     {
-      "ref": "e3ec4ae3ae9cb79c37eced80fe1519ef0b295b5e",
-      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/weighted_normalization_02/ActualZetaIV106W02WeightedNormalization.lean",
-      "sha": "f2801987bf0a5c7cf198c90ad354cb2c2f045da4",
+      "ref": "c3548d759e5160d35d6aeef41588ab055d2dba51",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/weighted_normalization_03/ActualZetaIV106W02WeightedNormalization.lean",
+      "sha": "804b119537a61abd589b45ff5202188c72ad7b50",
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02WeightedNormalization.lean"
     },
     {
@@ -668,8 +668,10 @@
   "static_checks": {
     "scope": "Actual exact integer fiber reconstruction, indicator ratio and both directions of constrained graph with HasSum. No actual diagonal or inverse admission.",
     "fourier_representative_custody": "281c0c2a1bef7ef769c4e47c7e8df5c8d09899a7",
-    "weighted_normalization_candidate": "b4870afafd3c065bd7c540552ffbc24c53a73d28",
-    "weighted_normalization_standing": "PENDING_NATIVE_ADMISSION",
-    "added_source": "30c3412053b38bd72061f670e2f3bc76631582aa"
+    "weighted_normalization_candidate": "5f448a517f523f1be1ccdd0a2881bc8137347fde",
+    "weighted_normalization_standing": "STRICT 13/13 PASS",
+    "added_source": "30c3412053b38bd72061f670e2f3bc76631582aa",
+    "weighted_normalization_custody": "e64d04d60e837f0bcfed0168b021b09b86d77255",
+    "weighted_normalization_run": 46556988492
   }
 }
