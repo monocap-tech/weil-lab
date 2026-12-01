@@ -3,7 +3,7 @@ public import WeilDefect.Screening.FinitePositiveShadows
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib
 
-public section
+@[expose] public section
 
 namespace WeilDefect.WDT15
 
