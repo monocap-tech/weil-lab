@@ -1,0 +1,40 @@
+{
+  "status": "STAGED_NOT_DISPATCHED",
+  "candidate": {
+    "ref": "0b763d4ceee9e4e0538448c4790977167994d2b7",
+    "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_signed_identity_01/ActualZetaIV106W02EnergySignedIdentity.lean",
+    "blob": "6d7ba9dff7bdcc3b4638b009f31702605ca142d1",
+    "targets": [
+      "neutralIV106W02ESI_period",
+      "neutralIV106W02ESI_gamma_finite",
+      "neutralIV106W02ESI_signed_finite",
+      "neutralIV106W02ESI_exact",
+      "neutralIV106W02ESI_m32",
+      "neutralIV106W02ESI_m32_error",
+      "neutralIV106W02ESI_m32_pole"
+    ]
+  },
+  "direct_dependencies": [
+    {
+      "ref": "0a8629ce2ca99864ea8027278f885e2d86e0cb29",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_joint_gamma_01/ActualZetaIV106W02EnergyJointGamma.lean",
+      "blob": "ad27a3ec0313abeacff6db6eacf5cafa5c6eb8c8",
+      "status": "pending",
+      "targets": 3
+    },
+    {
+      "ref": "1bd3ab5961d6923efba3a190e7b66a31cafc9df4",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_real_signed_01/ActualZetaIV106W02EnergyRealSigned.lean",
+      "blob": "2ccdab643711600c610e165d3e84fd80924033f7",
+      "status": "admitted",
+      "targets": 4,
+      "evidence": {
+        "run": 46714778050,
+        "sha256": "5170ab89a1671d8690664852bf502057668e868f4fa1a5aaff5a2f1ff9b98d39"
+      }
+    }
+  ],
+  "base_import": "WeilDefect.Arithmetic.ActualZetaCorrelationPoles at frozen research commit",
+  "scope": "M32 signed spectral continuum energy including original pole, exact full infinite sampled lattice and conditional higher-image remainder. No finite FFT truncation or numerical positivity, no original zero-form identity or RH conclusion.",
+  "next": "Reconcile joint gamma native admission, all changed source pins and evidence. Add inherited historical archive authentication from both predecessor workflows; run full transitive preflight and strict audit."
+}
