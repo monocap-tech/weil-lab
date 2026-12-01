@@ -1,7 +1,10 @@
-import WeilDefect.Generated.F08.OriginalCompactSchwartzFilteredDCT
-import WeilDefect.Generated.F08.OriginalNativeL2SquareIntegral
-import WeilDefect.Generated.F08.CompactSchwartzNativeL2Dense
-import WeilDefect.Generated.F08.NativeL2ContinuityDenseTransfer
+module
+public import WeilDefect.Generated.F08.OriginalCompactSchwartzFilteredDCT
+public import WeilDefect.Generated.F08.OriginalNativeL2SquareIntegral
+public import WeilDefect.Generated.F08.CompactSchwartzNativeL2Dense
+public import WeilDefect.Generated.F08.NativeL2ContinuityDenseTransfer
+
+public section
 
 namespace WeilDefect
 noncomputable section
