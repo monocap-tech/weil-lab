@@ -1,5 +1,8 @@
-import WeilDefect.Generated.F08.ActualMollifierWeightedDCT
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+public import WeilDefect.Generated.F08.ActualMollifierWeightedDCT
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+public section
 
 namespace WeilDefect
 noncomputable section
