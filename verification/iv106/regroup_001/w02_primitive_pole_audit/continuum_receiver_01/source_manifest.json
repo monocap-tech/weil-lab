@@ -1,5 +1,5 @@
 {
-  "status": "STAGED_WAIT_CONTINUUM_DUAL_NATIVE",
+  "status": "STAGED_PREDECESSOR_ADMITTED",
   "research": {
     "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
     "tree": "f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9",
@@ -683,9 +683,9 @@
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02IntegratedReserve.lean"
     },
     {
-      "ref": "de09ad5e033e67526f5959bf0a8338ee4743f3fa",
+      "ref": "632b76731f14307ad7ac33317aff4e2a8d165dcf",
       "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/continuum_dual_01/ActualZetaIV106W02ContinuumDual.lean",
-      "sha": "6c54c66981674f6cc61357ed09a0ddb0adff3c46",
+      "sha": "afae84f2f04f525ceb5b082dcf5c31a1d6d17605",
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ContinuumDual.lean"
     },
     {
@@ -714,9 +714,10 @@
   },
   "static_checks": {
     "scope": "Signed real alias transport, cell-origin gauge, genuine mixed complex series, integrated variational upper bound, physical Schur receiver. Generic exact L2 residual pairing premise; no bank sign, selector or numeric certification.",
-    "continuum_dual_candidate": "f6dc08f0bb10cc1887cecd6aa71745d93056ac21",
-    "continuum_dual_run": 46572744694,
-    "continuum_dual_standing": "PENDING",
-    "added_source": "2e648de7766a9ad8461e90c48bfa01ce0b08312e"
+    "continuum_dual_candidate": "632b76731f14307ad7ac33317aff4e2a8d165dcf",
+    "continuum_dual_run": 46581314733,
+    "continuum_dual_standing": "PASS_9_OF_9",
+    "added_source": "2e648de7766a9ad8461e90c48bfa01ce0b08312e",
+    "continuum_dual_custody": "07289be093a6515e7e974f3922c7acf92fdf0e85"
   }
 }
