@@ -13,8 +13,9 @@ theorem neutralIV106W02EKD_exp (lam : ℝ) (hlam : 0 < lam) :
       (fun x : ℝ => |x| ^ (-(2:ℝ))) := by
   have h := (isLittleO_exp_neg_mul_rpow_atTop hlam (-2)).isBigO
   have ht : Tendsto (fun x : ℝ => |x|) (cocompact ℝ) atTop := by
-    simpa only [Real.norm_eq_abs] using
-      (tendsto_norm_cocompact_atTop : Tendsto (fun x : ℝ => ‖x‖) (cocompact ℝ) atTop)
+    have he : (fun x : ℝ => |x|) = (norm : ℝ → ℝ) := funext fun x => (Real.norm_eq_abs x).symm
+    rw [he]
+    exact tendsto_norm_cocompact_atTop
   have h' := h.comp_tendsto ht
   obtain ⟨C,hC,hbound⟩ := h'.exists_pos
   apply Asymptotics.IsBigO.of_bound C
@@ -54,7 +55,6 @@ theorem neutralIV106W02EKD_lattice (lam L : ℝ) (hlam : 0 < lam) (hL : 0 < L) :
       rw [Real.rpow_neg (abs_nonneg _),Real.rpow_two, sq_abs]
       dsimp [c]
       field_simp
-      <;> ring
 
 #print axioms neutralIV106W02EKD_exp
 #print axioms neutralIV106W02EKD_rational_bound
