@@ -1,5 +1,5 @@
 {
-  "status": "STAGED_CONDITIONAL_WAIT_NATIVE_PREDECESSORS",
+  "status": "STAGED_WAIT_INTEGER_GRAPH_02_NATIVE_ADMISSION",
   "research": {
     "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
     "tree": "f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9",
@@ -641,21 +641,21 @@
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02WeightedNormalization.lean"
     },
     {
-      "ref": "b7c2bd9e46bab740f391babc38811dc7e7143887",
-      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/integer_graph_01/ActualZetaIV106W02IntegerGraph.lean",
-      "sha": "30c3412053b38bd72061f670e2f3bc76631582aa",
+      "ref": "5f92d145a89f2865190b1fcd76e67de61f07aa54",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/integer_graph_02/ActualZetaIV106W02IntegerGraph.lean",
+      "sha": "46b858fd9d2896deb620f5943c9cc91b840f8132",
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02IntegerGraph.lean"
     },
     {
-      "ref": "335403d2afac3d2f40113601983efc8fb753fd57",
-      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/diagonal_coercivity_01/ActualZetaIV106W02DiagonalCoercivity.lean",
-      "sha": "5801c2baaf40981acfd058b428213392ff49fb97",
+      "ref": "483dc7c6c1f3c5055ca9c8632f22b6f19b49fd3e",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/diagonal_coercivity_02/ActualZetaIV106W02DiagonalCoercivity.lean",
+      "sha": "07e42696c6ed46f8028d1c7aa902085219d9c753",
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02DiagonalCoercivity.lean"
     },
     {
-      "ref": "ca0e9e94b76a30e31330df5b37f09139b7d3e59e",
-      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/rank_one_dual_03/ActualZetaIV106W02RankOneDual.lean",
-      "sha": "3cc65e4b7a7a02806bf91ec0b641517f3b18252c",
+      "ref": "0936f348ea7ec42a27b9425e85f3dea515a0ad2e",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/rank_one_dual_04/ActualZetaIV106W02RankOneDual.lean",
+      "sha": "acd07f7e726286062900a737dd79dde6a94467b4",
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02RankOneDual.lean"
     },
     {
@@ -688,14 +688,46 @@
   },
   "static_checks": {
     "scope": "Exact actual integer constrained weighted dual; uniform denominator, reverse reconstruction, attained supremum and majorant. No continuum sign.",
-    "diagonal_candidate": "2f9a9cb41ae3422b76329b33df5410c65920625d",
-    "diagonal_standing": "FAILED_RUN_46554526077_REPAIR_REQUIRED",
-    "weighted_normalization_candidate": "5f448a517f523f1be1ccdd0a2881bc8137347fde",
-    "weighted_normalization_standing": "WN03_PENDING",
-    "rank_one_candidate": "daaaa218278bf3d161bdf51e3292983a0f8d5985",
-    "rank_one_standing": "RD03_PENDING",
-    "integer_graph_candidate": "9441d8ab75ee088cbea19d3886f5190836c80581",
-    "integer_graph_standing": "STAGED_WAIT_NATIVE_ADMISSION",
+    "weighted_normalization_standing": "STRICT 13/13 PASS",
+    "weighted_normalization_custody": "e64d04d60e837f0bcfed0168b021b09b86d77255",
+    "updated_predecessors": [
+      {
+        "module": "diagonal_coercivity_02",
+        "ref": "875f5b48e46d1560897cce3e4af5bd2fc705d4ec",
+        "status": "PASS_7_OF_7",
+        "run": 46560980704,
+        "target": {
+          "ref": "483dc7c6c1f3c5055ca9c8632f22b6f19b49fd3e",
+          "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/diagonal_coercivity_02/ActualZetaIV106W02DiagonalCoercivity.lean",
+          "sha": "07e42696c6ed46f8028d1c7aa902085219d9c753",
+          "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02DiagonalCoercivity.lean"
+        }
+      },
+      {
+        "module": "rank_one_dual_04",
+        "ref": "e8825bdeb417400dd0c53de947d74e1b57e4b810",
+        "status": "PASS_10_OF_10",
+        "run": 46557515805,
+        "target": {
+          "ref": "0936f348ea7ec42a27b9425e85f3dea515a0ad2e",
+          "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/rank_one_dual_04/ActualZetaIV106W02RankOneDual.lean",
+          "sha": "acd07f7e726286062900a737dd79dde6a94467b4",
+          "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02RankOneDual.lean"
+        }
+      },
+      {
+        "module": "integer_graph_02",
+        "ref": "56eaece15d539571fbf8ec9e35c211ba802e1979",
+        "status": "PENDING_NATIVE",
+        "run": 46563971784,
+        "target": {
+          "ref": "5f92d145a89f2865190b1fcd76e67de61f07aa54",
+          "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/integer_graph_02/ActualZetaIV106W02IntegerGraph.lean",
+          "sha": "46b858fd9d2896deb620f5943c9cc91b840f8132",
+          "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02IntegerGraph.lean"
+        }
+      }
+    ],
     "added_source": "b5cd9fbac2224317aaa1b2825a4d4e81d7238e0c"
   }
 }
