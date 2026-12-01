@@ -2,7 +2,7 @@ module
 public import WeilDefect.Filtration.FiniteNegativeSector
 public import Mathlib
 
-public section
+@[expose] public section
 
 namespace WeilDefect.WDT17
 
