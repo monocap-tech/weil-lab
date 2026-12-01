@@ -1,0 +1,130 @@
+name: IV106 W02 Actual integrated reserve 01
+on:
+  push:
+    branches: [formalization/iv106-w02-analytic-theorems]
+    paths:
+      - '.github/workflows/iv106-w02-integrated-reserve-01.yml'
+permissions:
+  contents: read
+concurrency:
+  group: iv106-w02-reciprocal-reserve
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 2ff89e2741ca5fdc92aac12bdb85adaedd362db6
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/integrated_reserve_01
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          path: research
+          persist-credentials: true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 281c0c2a1bef7ef769c4e47c7e8df5c8d09899a7
+          path: fr
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/fourier_representative_02/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 0b45fd1f92aaa2d967db0d46125769336b930f36
+          path: ir
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/integrated_receiver_03/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5671ff361d9b80ed70df2f9f7be0626b418ecf99
+          path: ap
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/alias_periodization_04/evidence
+      - name: Authenticate candidate and direct predecessor evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          p=candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/integrated_reserve_01
+          test "$(git hash-object "$p/source_manifest.json")" = 32701021b9ee6e4c0bce60a10176fe7d052d8dea
+          test "$(git hash-object "$p/preflight.py")" = 2a7dd859b782952822e055d77b4a694b5885bcb9
+          test "$(git hash-object "$p/run_audit.sh")" = 8c186d7240f4647a528fa1a95543e90f354e3cdd
+          test "$(git hash-object "$p/ActualZetaIV106W02IntegratedReserve.lean")" = 364c4c6929b2e7111a8f52b02eaf32d08094a73f
+          grep -Fx 'native_result=success' fr/verification/iv106/regroup_001/w02_primitive_pole_audit/fourier_representative_02/evidence/run_46536370222_status.txt
+          printf '%s  %s\n' ecd32893d770c2db6c868b3dd73b40d7dbc6c18213fdd6c5cd7a1efadaf16cd1 fr/verification/iv106/regroup_001/w02_primitive_pole_audit/fourier_representative_02/evidence/run_46536370222.zip | sha256sum -c -
+          grep -Fx 'native_result=success' ir/verification/iv106/regroup_001/w02_primitive_pole_audit/integrated_receiver_03/evidence/run_46536218003_status.txt
+          printf '%s  %s\n' da9f2a03e844c615f35cf3226f76a9b1d7c1fd90cf142495ae1887541773f3ab ir/verification/iv106/regroup_001/w02_primitive_pole_audit/integrated_receiver_03/evidence/run_46536218003.zip | sha256sum -c -
+          grep -Fx 'native_result=success' ap/verification/iv106/regroup_001/w02_primitive_pole_audit/alias_periodization_04/evidence/run_46549886378_status.txt
+          printf '%s  %s\n' 6d887a0252d87b2533dde92bb8da52f3d47bd195b29ca56c78402b6bc4ea40f6 ap/verification/iv106/regroup_001/w02_primitive_pole_audit/alias_periodization_04/evidence/run_46549886378.zip | sha256sum -c -
+          cp "$p/"* evidence/
+          printf 'workflow_head=%s\nrun_id=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
+      - name: Install pinned Lean toolchain
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/iv106-elan.sh
+          sh /tmp/iv106-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake --version
+      - name: Fresh build and strict named audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/integrated_reserve_01
+          bash "$p/run_audit.sh" research "$p/source_manifest.json" evidence 2>&1 | tee evidence/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-integrated-reserve-01-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'skipped' && needs.native.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-analytic-theorems
+      - name: Preserve native result regardless of build outcome
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="verification/iv106/regroup_001/w02_primitive_pole_audit/integrated_reserve_01/evidence"
+          mkdir -p "$d"
+          meta="$d/run_${GITHUB_RUN_ID}_artifact.json"
+          archive="$d/run_${GITHUB_RUN_ID}.zip"
+          status="$d/run_${GITHUB_RUN_ID}_status.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-integrated-reserve-01-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve integrated reserve native evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
