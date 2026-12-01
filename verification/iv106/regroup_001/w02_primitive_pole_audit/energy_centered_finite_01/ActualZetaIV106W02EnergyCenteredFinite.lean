@@ -40,6 +40,7 @@ theorem neutralIV106W02ECF_R_integrable (a lam : ℝ) (f : RealComplexL2)
   filter_upwards [] with xi
   have hw : 0 ≤ neutralIV106W02ECF_W a f xi := sq_nonneg _
   have hr := neutralIV106W02ECF_R_bound lam xi hlam
+  change ‖neutralIV106W02ECF_W a f xi*neutralIV106W02ECF_R lam xi‖ ≤ _
   rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg hw hr.1)]
   simpa only [mul_comm] using mul_le_mul_of_nonneg_left hr.2 hw
 
@@ -95,7 +96,7 @@ theorem neutralIV106W02ECF_real_resolvent (a lam L : ℝ) (f : RealComplexL2)
       (Complex.exp ((lam:ℂ)*(L:ℂ))-1) := by
     unfold neutralIV106W02ECF_image
     push_cast
-    rw [Complex.ofReal_exp]
+    rfl
   rw [← hi,← Complex.ofReal_sub] at h
   exact Complex.ofReal_injective h
 
