@@ -1,7 +1,10 @@
-import WeilDefect.Generated.F08.NativeFrequencyDilation
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+module
+public import WeilDefect.Generated.F08.NativeFrequencyDilation
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+
+public section
 
 namespace WeilDefect
 noncomputable section
