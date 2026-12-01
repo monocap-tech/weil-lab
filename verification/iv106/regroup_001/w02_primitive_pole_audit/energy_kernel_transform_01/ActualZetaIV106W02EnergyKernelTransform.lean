@@ -78,7 +78,8 @@ theorem neutralIV106W02EKT_fourier (lam ξ : ℝ) (hlam : 0 < lam) :
   dsimp [p,q]
   rw [integral_exp_mul_complex_Ioi hr,integral_exp_mul_complex_Iic hl]
   simp only [Complex.ofReal_zero,mul_zero,Complex.exp_zero]
-  rw [show -(lam:ℂ)-z = -((lam:ℂ)+z) by ring,div_neg,neg_neg]
+  rw [show -(lam:ℂ)-z = -((lam:ℂ)+z) by ring,div_neg]
+  simp only [neg_div,neg_neg]
   have hplus : (lam:ℂ)+z ≠ 0 := by
     intro h
     have h' := congrArg Complex.re h
