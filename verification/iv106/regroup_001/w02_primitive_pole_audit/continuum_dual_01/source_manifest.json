@@ -1,5 +1,5 @@
 {
-  "status": "READY_CONTINUUM_DUAL_NATIVE",
+  "status": "REPAIR_STAGED_AFTER_NATIVE_FAILURE",
   "research": {
     "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
     "tree": "f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9",
@@ -683,9 +683,9 @@
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02IntegratedReserve.lean"
     },
     {
-      "ref": "de09ad5e033e67526f5959bf0a8338ee4743f3fa",
+      "ref": "632b76731f14307ad7ac33317aff4e2a8d165dcf",
       "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/continuum_dual_01/ActualZetaIV106W02ContinuumDual.lean",
-      "sha": "6c54c66981674f6cc61357ed09a0ddb0adff3c46",
+      "sha": "afae84f2f04f525ceb5b082dcf5c31a1d6d17605",
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ContinuumDual.lean"
     }
   ],
@@ -712,6 +712,6 @@
     "actual_dual_run": 46568566694,
     "integrated_reserve_custody": "e6ac40a2fde6ff936a8ae3b5514299dbff357f79",
     "integrated_reserve_run": 46564030715,
-    "added_source": "6c54c66981674f6cc61357ed09a0ddb0adff3c46"
+    "added_source": "afae84f2f04f525ceb5b082dcf5c31a1d6d17605"
   }
 }
