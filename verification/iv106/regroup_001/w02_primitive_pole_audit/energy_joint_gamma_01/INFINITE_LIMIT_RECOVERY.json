@@ -1,0 +1,13 @@
+{
+  "status": "STAGED_REPAIR_NOT_DISPATCHED",
+  "original_dispatch": "7c1ef286979294e9bcc7a5a9d66e2205e3ac5205",
+  "source_blob": "d259ff3c945e1f0f33b3f04c87a0a02c88b27ee4",
+  "defect": "The original workflow authenticates the scalar predecessor in the immutable candidate checkout, where the required status path returned HTTP 404. An immutable workflow cannot acquire that path by waiting. No conclusion is asserted for the original run because its run ID and custody outcome are not visible.",
+  "repair": "Separate immutable scalar-custody checkout; redirect both scalar evidence archive and status authentication to that checkout. No theorem statements changed.",
+  "scalar_predecessor": {
+    "ref": "60390fc704cbd5d001ef308616b7862514009192",
+    "run": 46575848816,
+    "sha256": "e0779f8f31ef8acd94669f4ecc04a20d6337d9049857eecb9c0f6bc116a38760"
+  },
+  "release_condition": "Recover original run conclusion and any diagnostic custody; reconcile further mathematical failures before replacing the live workflow. Do not mutate the active continuum-receiver branch on unconfirmed execution status."
+}
