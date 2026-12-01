@@ -57,7 +57,9 @@ theorem neutralIV106W02CR_signed (m : ℝ → ℝ) (hm : Integrable m) :
   refine ⟨hs,hi,?_⟩
   rw [integral_congr_ae hmass]
   change (∫ u, neutralIV106W02CV_mass p u-neutralIV106W02CV_mass n u ∂neutralIV106W02CVμ) = _
-  rw [integral_sub hpi hni,hpe,hne,he,integral_sub hp hn]
+  rw [integral_sub hpi hni,hpe,hne,he]
+  change _ = (11/3325:ℝ)*(∫ ξ, p ξ-n ξ)
+  rw [integral_sub hp hn]
   ring
 
 def neutralIV106W02CR_phase (ξ : ℝ) : ℂ :=
@@ -205,6 +207,7 @@ theorem neutralIV106W02CR_variational (q : neutralIV106W02IK) (V : RealComplexL2
     rw [integral_re hmix,← (Lp.fourierTransformₗᵢ ℝ ℂ).inner_map_map
       (neutralLogPhysical q.val.val) V,L2.inner_def]
     simp only [RCLike.inner_apply']
+    rfl
   rw [hphys] at hle
   unfold neutralIV106W02CR_U
   change _ ≤ (11/3325:ℝ)⁻¹*∫ u, neutralIV106W02CV_value G u ∂neutralIV106W02CVμ
