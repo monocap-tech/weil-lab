@@ -1,0 +1,32 @@
+name: PAL-01 Lean package probe
+
+on:
+  push:
+    branches:
+      - research/pal-01-wdt17-challenge-draft
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: false
+      - name: Resolve pinned dependencies
+        run: |
+          lake update
+          echo "MANIFEST_BEGIN"
+          base64 -w0 lake-manifest.json
+          echo
+          echo "MANIFEST_END"
+      - name: Build WDT17 source module
+        run: lake build WeilDefect.Filtration.CriticalDichotomy
