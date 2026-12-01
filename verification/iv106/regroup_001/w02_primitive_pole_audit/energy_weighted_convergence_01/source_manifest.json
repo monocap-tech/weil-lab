@@ -1,5 +1,5 @@
 {
-  "status": "WEIGHTED_CONVERGENCE_02_STAGED",
+  "status": "REPAIR_STAGED",
   "research": {
     "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
     "tree": "f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9",
@@ -647,9 +647,9 @@
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02M32Regularity.lean"
     },
     {
-      "ref": "06c91c418dab7939b95482439504e660c66c451b",
+      "ref": "f4d8a99cd97fc2885759935ee9f19628ebc88509",
       "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_weighted_convergence_01/ActualZetaIV106W02EnergyWeightedConvergence.lean",
-      "sha": "d42debacd9d6cf2cdabffa2e5fe00de4411bb408",
+      "sha": "8fa17dc3453818b276081b40dd68c93ddd28a10b",
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02EnergyWeightedConvergence.lean"
     }
   ],
@@ -672,6 +672,6 @@
       "ref": "9aef0ff8491030678eca5cb91893e8fce1ea3507",
       "run": 46571332038
     },
-    "added_source": "d42debacd9d6cf2cdabffa2e5fe00de4411bb408"
+    "added_source": "8fa17dc3453818b276081b40dd68c93ddd28a10b"
   }
 }
