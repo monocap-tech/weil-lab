@@ -1,6 +1,9 @@
-import WeilDefect.Filtration.FiniteNegativeSector
-import Mathlib.Analysis.Normed.Lp.lpSpace
-import Mathlib.Tactic
+module
+public import WeilDefect.Filtration.FiniteNegativeSector
+public import Mathlib.Analysis.Normed.Lp.lpSpace
+public import Mathlib.Tactic
+
+public section
 
 namespace WeilDefect
 
