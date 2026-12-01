@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - research/pal-01-wdt17-challenge-draft
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
