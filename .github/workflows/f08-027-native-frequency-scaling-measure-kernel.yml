@@ -16,6 +16,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: candidate
+      - name: Restore exact original F08 sources from PAL-01 module ports
+        if: github.head_ref == 'research/pal-01-wdt17-challenge-draft'
+        run: python3 candidate/scripts/reconstruct-f08-legacy.py candidate
       - name: Checkout pinned IV023 original research
         uses: actions/checkout@v4
         with:
