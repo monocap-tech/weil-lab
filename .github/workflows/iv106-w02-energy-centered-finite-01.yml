@@ -51,7 +51,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: c01974ea6bca2f16be9e7baf398f7ca9d89fde1b
+          ref: 1a4f9ddba68d4afb47ac9689bc96f2811d4c9f32
           path: candidate
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -67,7 +67,7 @@ jobs:
           test "$(git -C research rev-parse HEAD)" = 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
           test "$(git -C research rev-parse 'HEAD^{tree}')" = f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9
           test "$(cat research/lean-toolchain)" = leanprover/lean4:v4.34.0
-          test "$(git hash-object candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_centered_finite_01/ActualZetaIV106W02EnergyCenteredFinite.lean)" = b911092b1fc2a4f1407fbfc262e4d2491cff432f
+          test "$(git hash-object candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_centered_finite_01/ActualZetaIV106W02EnergyCenteredFinite.lean)" = 5fa1edceb49633e28ca92b48067063694c463fbd
           printf '%s  %s\n' e0779f8f31ef8acd94669f4ecc04a20d6337d9049857eecb9c0f6bc116a38760 assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_image_01/evidence/run_46575848816.zip | sha256sum -c -
           grep -qx 'native_result=success' assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_image_01/evidence/run_46575848816_status.txt
           cp candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_centered_finite_01/ActualZetaIV106W02EnergyCenteredFinite.lean evidence/
@@ -117,7 +117,7 @@ jobs:
           cp limitcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_digamma_limit_01/ActualZetaIV106W02EnergyDigammaLimit.lean research/WeilDefect/Arithmetic/
           cp evidence/ActualZetaIV106W02EnergyCenteredFinite.lean research/
           if grep -En '\b(sorry|admit|axiom)\b' evidence/ActualZetaIV106W02EnergyCenteredFinite.lean; then exit 1; fi
-          printf 'workflow_head=%s\nrun_id=%s\nsource_commit=c01974ea6bca2f16be9e7baf398f7ca9d89fde1b\nsource_blob=b911092b1fc2a4f1407fbfc262e4d2491cff432f\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
+          printf 'workflow_head=%s\nrun_id=%s\nsource_commit=1a4f9ddba68d4afb47ac9689bc96f2811d4c9f32\nsource_blob=5fa1edceb49633e28ca92b48067063694c463fbd\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
       - name: Install pinned Lean toolchain
         working-directory: research
         shell: bash
