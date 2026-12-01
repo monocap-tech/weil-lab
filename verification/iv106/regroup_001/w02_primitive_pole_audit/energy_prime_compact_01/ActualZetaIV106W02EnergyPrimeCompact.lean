@@ -84,7 +84,7 @@ theorem neutralIV106W02EPCP_exact (f : RealComplexL2) :
   change (∫ ξ, A ξ*neutralIV106W02EPCP_P ξ) =
     ∑' n : ℤ, (L:ℂ)⁻¹*A ((n:ℝ)/L)*neutralIV106W02EPCP_P ((n:ℝ)/L)
   simp_rw [hleft,hright]
-  rw [integral_finsetSum (fun i _ => hg i),Summable.tsum_finsetSum (fun i _ => hk i)]
+  rw [integral_finsetSum Finset.univ (fun i _ => hg i),Summable.tsum_finsetSum (fun i _ => hk i)]
   have hgi (i : Fin 7) : (∫ ξ, g i ξ) =
       c i*((∫ ξ, A ξ*neutralIV106W02EPR_phase (s i) ξ)+
       (∫ ξ, A ξ*neutralIV106W02EPR_phase (-s i) ξ)) := by
