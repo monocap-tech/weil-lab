@@ -54,7 +54,6 @@ theorem neutralIV106W02EKC_coefficient (lam L : ℝ) (hlam : 0 < lam)
       Complex.exp (-(neutralIV106W02EPA_omega L n:ℂ)*Complex.I*(t:ℂ)) = _
     rw [show -(neutralIV106W02EPA_omega L n:ℂ)*Complex.I = -z by simp [z]]
     rw [mul_assoc,add_mul,mul_assoc,hl,hr]
-    rfl
   have hf : IntervalIntegrable f volume 0 L :=
     (by dsimp [f]; fun_prop : Continuous f).intervalIntegrable _ _
   have hg : IntervalIntegrable g volume 0 L :=
