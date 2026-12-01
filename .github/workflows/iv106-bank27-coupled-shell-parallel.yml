@@ -18,7 +18,7 @@ on:
       expected_head:
         description: 'Reviewed IV106 controller head'
         required: true
-        default: 70a6918ed0660112662007d60755c2e9957c7176
+        default: ef8d790acfde1e5776f8e70c291c3eb14fbd7794
         type: string
 
 permissions:
@@ -111,6 +111,10 @@ jobs:
           PY="$RUNNER_TEMP/iv106-venv/bin/python"
           "$PY" -m pip install numpy==2.2.6
           "$PY" -m py_compile "$BANK/coupled_shell_parallel.py" "$BANK/coupled_shell_bulk.py" "$BANK/coupled_shell_rows.py" "$BANK/coupled_shell_pilot_verify.py"
+          if test "${{ matrix.witness }}" = coarse; then
+            "$PY" "$BANK/actions_repin_continue.py" verify
+            test "$(find "$BANK/core_chunk_arrays" -type f | wc -l)" -eq 60
+          fi
       - name: Restore validated package prefix
         env:
           GH_TOKEN: ${{ github.token }}
@@ -118,7 +122,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/packages"
-          prefix="c27-06-$(printf '%s' "${{ inputs.expected_head }}" | cut -c1-12)-${{ matrix.witness }}-"
+          source_commit="$(cd "$BANK" && python3 -c 'import coupled_shell_parallel as c; print(c.SOURCE_COMMIT)')"
+          test "$source_commit" = 816d2766f20db5af08506755e528a90345d409d2
+          prefix="c27-06-$(printf '%s' "$source_commit" | cut -c1-12)-${{ matrix.witness }}-"
           matches="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets -q ".assets[].name | select(startswith(\"$prefix\"))")"
           if test -n "$matches"; then
             gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/packages" --pattern "${prefix}*"
