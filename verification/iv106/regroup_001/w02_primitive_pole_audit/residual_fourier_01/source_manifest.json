@@ -1,5 +1,5 @@
 {
-  "status": "REPAIR_02_STAGED",
+  "status": "REPAIR_03_STAGED",
   "research": {
     "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
     "tree": "f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9",
@@ -653,9 +653,9 @@
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ClippedPrime.lean"
     },
     {
-      "ref": "ba83ea78ce5816054ed27616050f5b9e102c122a",
+      "ref": "4d72a1db96a55d6769b198f812d32526a7c4f24a",
       "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/residual_fourier_01/ActualZetaIV106W02ResidualFourier.lean",
-      "sha": "b9850b482f92f120d533e9f73b4fadb380db8828",
+      "sha": "d9898a5f73e36248d3a0a7ae97fc1b40b82663c0",
       "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02ResidualFourier.lean"
     }
   ],
@@ -695,6 +695,6 @@
         "status": "PASS_13_OF_13"
       }
     ],
-    "added_source": "b9850b482f92f120d533e9f73b4fadb380db8828"
+    "added_source": "d9898a5f73e36248d3a0a7ae97fc1b40b82663c0"
   }
 }
