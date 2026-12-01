@@ -54,9 +54,15 @@ theorem neutralIV106W02EP_images (lam L t : ℝ)
       ((Real.exp (-lam*t)+Real.exp (lam*t))*Real.exp (-lam*L))*
         (1-Real.exp (-lam*L))⁻¹ =
       (Real.exp (-lam*t)+Real.exp (lam*t))/(Real.exp (lam*L)-1) := by
-    field_simp
-    nlinarith only [hrec, congrArg
-      (fun z : ℝ => (Real.exp (-lam*t)+Real.exp (lam*t))*z) hrec]
+    have hcross : Real.exp (-lam*L)*(Real.exp (lam*L)-1) =
+        1-Real.exp (-lam*L) := by
+      rw [mul_sub, hrec, mul_one]
+    have hratio : Real.exp (-lam*L)*(1-Real.exp (-lam*L))⁻¹ =
+        (Real.exp (lam*L)-1)⁻¹ := by
+      rw [← div_eq_mul_inv, ← one_div]
+      apply (div_eq_div_iff hden' hden).2
+      simpa only [one_mul] using hcross
+    rw [mul_assoc, hratio, div_eq_mul_inv]
   rw [heq] at hs
   simpa only [neutralIV106W02EP_pair lam L t hL ht] using hs
 
