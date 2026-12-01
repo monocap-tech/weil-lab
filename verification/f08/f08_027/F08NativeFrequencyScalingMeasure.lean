@@ -1,6 +1,9 @@
-import WeilDefect.Morphology.NeutralCanonicalFormDomain
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
+public import WeilDefect.Morphology.NeutralCanonicalFormDomain
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+
+public section
 
 namespace WeilDefect
 noncomputable section
