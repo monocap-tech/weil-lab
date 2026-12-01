@@ -1,0 +1,75 @@
+{
+  "status": "STAGED_NOT_DISPATCHED",
+  "reason": "Five direct predecessor modules lack confirmed successful strict native audit and custody. Do not dispatch or promote until all are admitted, exact source pins reconciled and full transitive overlay graph authenticated.",
+  "candidate": {
+    "ref": "8c68a9e2884ec560a84b70ace254ca9e2f05cf1d",
+    "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_joint_gamma_01/ActualZetaIV106W02EnergyJointGamma.lean",
+    "blob": "ad27a3ec0313abeacff6db6eacf5cafa5c6eb8c8",
+    "targets": [
+      "neutralIV106W02EJG_m32_finite",
+      "neutralIV106W02EJG_exact",
+      "neutralIV106W02EJG_m32"
+    ]
+  },
+  "direct_dependencies": [
+    {
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_gamma_specialization_01/ActualZetaIV106W02EnergyGammaSpecialization.lean",
+      "ref": "c9cf50eff094c70f1b1fe02974b875edd081ea51",
+      "blob": "f8ba514f7beabd62a9b20e44346dedfa0e7c5623",
+      "status": "pending",
+      "targets": 5
+    },
+    {
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_centered_finite_01/ActualZetaIV106W02EnergyCenteredFinite.lean",
+      "ref": "48428fba26efb3e314e0e62f7678b7d57d9af00e",
+      "blob": "5fa1edceb49633e28ca92b48067063694c463fbd",
+      "status": "pending",
+      "targets": 6
+    },
+    {
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_infinite_limit_01/ActualZetaIV106W02EnergyInfiniteLimit.lean",
+      "ref": "7c1ef286979294e9bcc7a5a9d66e2205e3ac5205",
+      "blob": "d259ff3c945e1f0f33b3f04c87a0a02c88b27ee4",
+      "status": "pending",
+      "targets": 2
+    },
+    {
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_raw_image_series_01/ActualZetaIV106W02EnergyRawImageSeries.lean",
+      "ref": "a55f464ec9c43e48f9340a0c6f45db8ea2e2d05a",
+      "blob": "0248c5539eadc7f3ca7e388185df16fac7fbbb9d",
+      "status": "pending",
+      "targets": 7
+    },
+    {
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_mass_receiver_01/ActualZetaIV106W02EnergyMassReceiver.lean",
+      "ref": "8fa960abee08eb4e4ccb077e5dce7902298898af",
+      "blob": "aae5736d6046951ef3e4a95ffdac219454d6c203",
+      "status": "admitted",
+      "targets": 3,
+      "evidence": {
+        "run": 46704667853,
+        "sha256": "9d9e783710f83008d829bff3d48d88c36be6746335db191761ebf24ecde3c967"
+      }
+    },
+    {
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_weighted_convergence_01/ActualZetaIV106W02EnergyWeightedConvergence.lean",
+      "ref": "aacad1abda055a08381bb274dd59e7cbb6ae479b",
+      "blob": "8fa17dc3453818b276081b40dd68c93ddd28a10b",
+      "status": "admitted",
+      "targets": 5,
+      "evidence": {
+        "run": 46703669412,
+        "sha256": "b5b820ff258c65c6202e2c4fc0d4ac736eece5fca4ccff7b1d2e3d9c74137061"
+      }
+    },
+    {
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_m32_carrier_identification_01/ActualZetaIV106W02EnergyM32CarrierIdentification.lean",
+      "ref": "a6ca614eb7a4ad8fc1409c962520dfa7528efa70",
+      "blob": "64a5f96b3f9d90efc25994bb878d4a3e49ff11e2",
+      "status": "pending",
+      "targets": 5
+    }
+  ],
+  "scope": "Exact windowed M32 spectral gamma difference with full signed raw image series. Generic theorem retains centered weighted finiteness; literal M32 theorem discharges it. No prime or original Weil form attachment, no numerical positivity, no fixed witness receipt.",
+  "next": "Recover five pending admissions, reconcile any repairs, construct and authenticate complete native overlay manifest and workflow before dispatch."
+}
