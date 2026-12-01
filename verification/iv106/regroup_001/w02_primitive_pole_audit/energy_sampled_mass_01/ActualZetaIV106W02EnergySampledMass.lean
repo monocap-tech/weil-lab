@@ -24,7 +24,7 @@ theorem neutralIV106W02ESM_coeff (f : ℝ → ℂ) (a b : ℝ) (hab : a < b)
     · rw [indicator_of_mem h, fourier_coe_apply]
       congr 1
       push_cast
-      ring
+      ring_nf
     · simp [h,hx h]
   rw [he]
   simp [Complex.real_smul, one_div]
