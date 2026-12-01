@@ -51,7 +51,7 @@ theorem neutralIV106W02ESM_mass (f : ℝ → ℂ) (a b : ℝ) (hab : a < b)
   have hh := h.mul_left ((b-a)^2)
   have he : (b-a)^2*((b-a)⁻¹)^2 = 1 := by
     rw [← mul_pow, mul_inv_cancel₀ hL.ne', one_pow]
-  have hr : (b-a)^2*((b-a)⁻¹*(∫ x : ℝ, ‖f x‖^2)) =
+  have hr : (b-a)^2*(b-a)⁻¹*(∫ x : ℝ, ‖f x‖^2) =
       (b-a)*(∫ x : ℝ, ‖f x‖^2) := by
     field_simp
   simp only [← mul_assoc,he,one_mul] at hh
