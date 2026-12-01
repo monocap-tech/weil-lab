@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: a0cd6cc6a48109ca5abb274df544699c2901dbfa
+          ref: f6c0e5e2974fd9e5c10d696d0b851d8d6ac43116
           path: assembly
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -32,13 +32,13 @@ jobs:
           test "$(git -C research rev-parse HEAD)" = 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
           test "$(git -C research rev-parse 'HEAD^{tree}')" = f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9
           test "$(cat research/lean-toolchain)" = leanprover/lean4:v4.34.0
-          test "$(git hash-object assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_sampled_mass_01/ActualZetaIV106W02EnergySampledMass.lean)" = 6e5594cc4177158a3befe87fe4fa5c603595c92a
+          test "$(git hash-object assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_sampled_mass_01/ActualZetaIV106W02EnergySampledMass.lean)" = eec55b7c5bdccbcf3c266f2045fee4c6bd8b040e
           printf '%s  %s\n' e0779f8f31ef8acd94669f4ecc04a20d6337d9049857eecb9c0f6bc116a38760 assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_image_01/evidence/run_46575848816.zip | sha256sum -c -
           grep -qx 'native_result=success' assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_image_01/evidence/run_46575848816_status.txt
           cp assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_sampled_mass_01/ActualZetaIV106W02EnergySampledMass.lean evidence/
           cp evidence/ActualZetaIV106W02EnergySampledMass.lean research/
           if grep -En '\b(sorry|admit|axiom)\b' evidence/ActualZetaIV106W02EnergySampledMass.lean; then exit 1; fi
-          printf 'workflow_head=%s\nrun_id=%s\nsource_commit=a0cd6cc6a48109ca5abb274df544699c2901dbfa\nsource_blob=6e5594cc4177158a3befe87fe4fa5c603595c92a\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
+          printf 'workflow_head=%s\nrun_id=%s\nsource_commit=f6c0e5e2974fd9e5c10d696d0b851d8d6ac43116\nsource_blob=eec55b7c5bdccbcf3c266f2045fee4c6bd8b040e\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
       - name: Install pinned Lean toolchain
         working-directory: research
         shell: bash
