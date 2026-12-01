@@ -2,27 +2,27 @@
 # Metadata snapshot for Weil-Lab Horizon 1. Audit ledgers remain authoritative.
 version: "v0.4"
 project:
-  name: "Weil Defect — Horizon 1"
-  description: "Formalized independent Weil-defect calculus, spectral screening, zeta-Weil residue and finite-window reductions, and conditional negative/neutral/noncompact defect morphologies. The completed Horizon-1 package does not prove the Riemann Hypothesis or discharge its open actual-zeta interfaces."
-  authors: ["monocap-tech"]
-  responsible_maintainers: ["monocap-tech"]
+  name: "Finite negative-sector critical dichotomy (WD-T17)"
+  description: "A normalized critical sequence in monotone closed Hilbert subspaces with a fixed finite-dimensional negative coordinate sector admits a compactness subsequence whose nonzero right-limit coefficient has exactly one of two outcomes: neutral attainment with strong convergence, or strict negative fall-through from loss of positive-coordinate mass. This is an abstract coefficient-space theorem (WD-T17), not an actual Weil-positivity or Riemann Hypothesis result."
+  authors: ["Monocap Tech research team"]
+  responsible_maintainers: ["Monocap Tech research team"]
   license: "Apache-2.0"
 sources:
   -
-    title: "Weil Defect: Independent Weil-Defect Theory (Horizon 1)"
-    authors: ["monocap-tech"]
+    title: "Finite negative-sector critical dichotomy (WD-T17)"
+    authors: ["Monocap Tech research team"]
     id: "https://github.com/monocap-tech/weil-lab/blob/main/docs/WEIL_DEFECT_MANUSCRIPT.md"
     type: "original-proof"
-    location: "Horizon-1 manuscript and theorem inventory WD-T01–WD-T39"
+    location: "WD-T17 theorem and fixed finite-sector compactness proof"
     relationship: "other"
     note: "Original project development, not a transcription of a single previously published proof. The formalization contains original structural reductions and conditional theorems; separate externally imported premises are enumerated below."
   -
     title: "On majorization, factorization, and range inclusion of operators on Hilbert space"
     authors: ["R. G. Douglas"]
     id: "doi:10.1090/S0002-9939-1966-0203464-1"
-    type: "article"
+    type: "paper"
     location: "Theorem 1"
-    relationship: "adapts"
+    relationship: "background"
     note: "EXT-1; explicit input to WD-T02 and downstream screening results. Source theorem is not claimed as independently reconstructed in Lean."
   -
     title: "Remarks on Weil's quadratic functional in the theory of prime numbers, I"
@@ -30,7 +30,7 @@ sources:
     id: "https://www.bdim.eu/item?id=RLIN_2000_9_11_3_183_0"
     type: "article"
     location: "Theorem 8 and Lemma 10"
-    relationship: "adapts"
+    relationship: "background"
     note: "EXT-2A and EXT-2B: finite negative index and multiplicity/nullity; imported mathematical premises, distinct from the project's proved specializations."
   -
     title: "The Theory of the Riemann Zeta-function, second edition"
@@ -38,7 +38,7 @@ sources:
     id: "Titchmarsh–Heath-Brown, The Theory of the Riemann Zeta-function, 2nd ed. (1986)"
     type: "book"
     location: "Chapter IX, Theorem 9.2"
-    relationship: "adapts"
+    relationship: "background"
     note: "EXT-3; unit-height zero-count estimate used in the Hilbert–Schmidt and far-tail statements."
   -
     title: "Weil positivity in compact windows: a finite reduction, certified two-sided bounds, and a Landau–Widom decay law"
@@ -46,14 +46,14 @@ sources:
     id: "arXiv:2608.24827v2"
     type: "article"
     location: "Equations (2)–(3)"
-    relationship: "adapts"
+    relationship: "background"
     note: "EXT-4; compact-window explicit formula and finite prime-power translation convention. No endorsement by source author is asserted."
   -
     title: "NIST Digital Library of Mathematical Functions"
     id: "https://dlmf.nist.gov/5.11.E2"
-    type: "web post"
+    type: "other"
     location: "§5.11(i), equation 5.11.2"
-    relationship: "adapts"
+    relationship: "background"
     note: "EXT-5; digamma asymptotic used in the logarithmic-order compact-window analysis."
 classification:
   arxiv: ["math.NT","math.FA"]
