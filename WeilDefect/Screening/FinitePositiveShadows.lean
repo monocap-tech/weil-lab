@@ -1,5 +1,8 @@
-import WeilDefect.Screening.ShortedCovariance
-import Mathlib
+module
+public import WeilDefect.Screening.ShortedCovariance
+public import Mathlib
+
+public section
 
 namespace WeilDefect.WDT14
 
