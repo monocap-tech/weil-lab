@@ -1,0 +1,144 @@
+name: IV106 W02 Terminal II-A.3 Sampled spectral resolvent pairing 01
+on:
+  push:
+    branches: [formalization/iv106-w02-energy-image]
+    paths:
+      - '.github/workflows/iv106-w02-energy-sampled-pairing-01.yml'
+permissions:
+  contents: read
+concurrency:
+  group: iv106-w02-energy-image
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 3bcbb0c14f099c23b9102239cb66741d2788ec35
+          path: assembly
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 85c48fb248d94904596a89dd0daa3e72f6098f50
+          path: kernel
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c0e227542b9355fab951c4da7021800eba8c63f4
+          path: poisson
+          persist-credentials: false
+      - name: Authenticate exact source and scalar predecessor
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git -C research rev-parse HEAD)" = 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          test "$(git -C research rev-parse 'HEAD^{tree}')" = f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9
+          test "$(cat research/lean-toolchain)" = leanprover/lean4:v4.34.0
+          test "$(git hash-object assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_sampled_pairing_01/ActualZetaIV106W02EnergySampledPairing.lean)" = 867d5cda19930ea83156159a6e9d39b3e3228e5c
+          printf '%s  %s\n' e0779f8f31ef8acd94669f4ecc04a20d6337d9049857eecb9c0f6bc116a38760 assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_image_01/evidence/run_46575848816.zip | sha256sum -c -
+          grep -qx 'native_result=success' assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_image_01/evidence/run_46575848816_status.txt
+          cp assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_sampled_pairing_01/ActualZetaIV106W02EnergySampledPairing.lean evidence/
+          test "$(git hash-object assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_decay_01/ActualZetaIV106W02EnergyKernelDecay.lean)" = 480d67412eaabc59ef4528622613d3603adb91d7
+          printf '%s  %s\n' 82b637e268628ff75df02f7f8b14e56c2b1e4f2febb89c6ecc5c2fc560f0391e assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_decay_01/evidence/run_46655614962.zip | sha256sum -c -
+          grep -qx 'native_result=success' assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_decay_01/evidence/run_46655614962_status.txt
+          cp assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_decay_01/ActualZetaIV106W02EnergyKernelDecay.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object kernel/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_transform_01/ActualZetaIV106W02EnergyKernelTransform.lean)" = 3f5e0beb623722d7f1887c2b06050811e8cf43e3
+          printf '%s  %s\n' 975e988bfa8ce9d742c1c7991de419c67ffdcb77801b93189c06d4a0a8bdba8a kernel/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_transform_01/evidence/run_46644261973.zip | sha256sum -c -
+          grep -qx 'native_result=success' kernel/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_transform_01/evidence/run_46644261973_status.txt
+          cp kernel/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_transform_01/ActualZetaIV106W02EnergyKernelTransform.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object poisson/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_poisson_01/ActualZetaIV106W02EnergyPoisson.lean)" = 1a28394a3a6f5edf7c424fb2d8b8bd07d493aa39
+          printf '%s  %s\n' 1d24c38196d23e3aa8796f253fbef2860aafe5773e81dbd2bb0cb3da23771283 poisson/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_poisson_01/evidence/run_46591679875.zip | sha256sum -c -
+          grep -qx 'native_result=success' poisson/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_poisson_01/evidence/run_46591679875_status.txt
+          cp poisson/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_poisson_01/ActualZetaIV106W02EnergyPoisson.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_reconstruction_01/ActualZetaIV106W02EnergyKernelReconstruction.lean)" = 618fcac74e56ae6c615e1dc550b12d4c718ee9e3
+          printf '%s  %s\n' 9ec1ecd0041bdc131b14dc196d48ae22adc4761570eb9d94adc31aef08457614 assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_reconstruction_01/evidence/run_46658963897.zip | sha256sum -c -
+          grep -qx 'native_result=success' assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_reconstruction_01/evidence/run_46658963897_status.txt
+          cp assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_kernel_reconstruction_01/ActualZetaIV106W02EnergyKernelReconstruction.lean research/WeilDefect/Arithmetic/
+          cp evidence/ActualZetaIV106W02EnergySampledPairing.lean research/
+          if grep -En '\b(sorry|admit|axiom)\b' evidence/ActualZetaIV106W02EnergySampledPairing.lean; then exit 1; fi
+          printf 'workflow_head=%s\nrun_id=%s\nsource_commit=3bcbb0c14f099c23b9102239cb66741d2788ec35\nsource_blob=867d5cda19930ea83156159a6e9d39b3e3228e5c\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
+      - name: Install pinned Lean toolchain
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/iv106-elan.sh
+          sh /tmp/iv106-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fresh standalone kernel build and strict named audit
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee ../evidence/lean-version.txt
+          lake exe cache get 2>&1 | tee ../evidence/cache.log
+          lake build WeilDefect.Arithmetic.ActualZetaIV106W02EnergyKernelDecay WeilDefect.Arithmetic.ActualZetaIV106W02EnergyKernelTransform WeilDefect.Arithmetic.ActualZetaIV106W02EnergyPoisson WeilDefect.Arithmetic.ActualZetaIV106W02EnergyKernelReconstruction 2>&1 | tee ../evidence/predecessor-build.log
+          lake env lean -o ../evidence/ActualZetaIV106W02EnergySampledPairing.olean ActualZetaIV106W02EnergySampledPairing.lean 2>&1 | tee ../evidence/axioms.log
+          test -s ../evidence/ActualZetaIV106W02EnergySampledPairing.olean
+          cp lake-manifest.json ../evidence/
+          python3 - <<'PY'
+          import pathlib,re
+          p=pathlib.Path('../evidence')
+          s=(p/'axioms.log').read_text()
+          pattern=r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]"
+          ms=list(re.finditer(pattern,s,re.S))
+          assert len(ms)==3 and not re.sub(pattern,'',s,flags=re.S).strip()
+          assert {m[1] for m in ms}=={'neutralIV106W02ESP_phase_norm','neutralIV106W02ESP_interchange','neutralIV106W02ESP_pair'}
+          assert all({x.strip() for x in m[2].split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'} for m in ms)
+          print('STRICT NAMED AXIOMS PASS 3/3')
+          PY
+          (cd ../evidence && sha256sum ActualZetaIV106W02EnergySampledPairing.lean ActualZetaIV106W02EnergySampledPairing.olean > sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-energy-sampled-pairing-01-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'skipped' && needs.native.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-energy-image
+      - name: Preserve native result regardless of build outcome
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="verification/iv106/regroup_001/w02_primitive_pole_audit/energy_sampled_pairing_01/evidence"
+          mkdir -p "$d"
+          meta="$d/run_${GITHUB_RUN_ID}_artifact.json"
+          archive="$d/run_${GITHUB_RUN_ID}.zip"
+          status="$d/run_${GITHUB_RUN_ID}_status.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-energy-sampled-pairing-01-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve sampled spectral pairing evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
