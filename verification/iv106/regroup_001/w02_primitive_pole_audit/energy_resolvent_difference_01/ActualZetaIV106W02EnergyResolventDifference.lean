@@ -51,7 +51,8 @@ theorem neutralIV106W02ERD_split_real (lam L t : ℝ)
       Real.exp (-lam*|t+((n:ℝ)+1)*L|)+Real.exp (-lam*|t-((n:ℝ)+1)*L|) := by
     dsimp [k]
     push_cast
-    congr 2 <;> ring
+    congr 2
+    all_goals ring_nf
   change (∑' r : ℤ, k r) = _
   rw [tsum_of_add_one_of_neg_add_one hs1 hs2]
   have ha := hs1.tsum_add hs2
@@ -120,6 +121,7 @@ theorem neutralIV106W02ERD_physical (a lam L : ℝ) (f : RealComplexL2)
   have hi : Integrable (fun t => A t*k t) := by
     apply hA.norm.mono' (hA.aestronglyMeasurable.mul hk.aestronglyMeasurable)
     filter_upwards [] with t
+    change ‖A t*k t‖ ≤ ‖A t‖
     rw [norm_mul]
     have hk1 : ‖k t‖ ≤ 1 := by
       dsimp [k,neutralIV106W02EKT_kernel]
@@ -130,7 +132,10 @@ theorem neutralIV106W02ERD_physical (a lam L : ℝ) (f : RealComplexL2)
     have h := ((neutralIV106W02ERP_twist_integrable a (-lam) f).add
       (neutralIV106W02ERP_twist_integrable a lam f)).div_const
       (Complex.exp ((lam:ℂ)*(L:ℂ))-1)
-    simpa only [A,J,Pi.add_apply,Complex.ofReal_neg,mul_add,mul_div_assoc] using h
+    apply h.congr
+    filter_upwards [] with t
+    change (A t*Complex.exp (((-lam:ℝ):ℂ)*(t:ℂ))+A t*Complex.exp ((lam:ℂ)*(t:ℂ)))/(Complex.exp ((lam:ℂ)*(L:ℂ))-1) = A t*J t
+    simp only [J,Complex.ofReal_neg,mul_add,← mul_div_assoc]
   have he : (fun t => A t*(∑' r : ℤ, k (t+(r:ℝ)*L))) =ᵐ[volume]
       (fun t => A t*k t+A t*J t) := by
     filter_upwards [] with t
