@@ -1,5 +1,8 @@
-import Mathlib
-import WeilDefect.ProblemOneIndependence
+module
+public import Mathlib
+public import WeilDefect.ProblemOneIndependence
+
+public section
 
 namespace WeilDefect
 
