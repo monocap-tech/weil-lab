@@ -214,6 +214,36 @@ theorem neutralIV106W02AD_attained (hu : u ≠ 0)
     unfold neutralIV106W02AD_objective neutralIV106W02AD_value
     rw [neutralIV106W02AD_pair u hl hr V hV y,neutralIV106W02AD_energy]
     exact hy
+-- The exact attained value has a global integrable-envelope candidate.
+theorem neutralIV106W02AD_majorant (hu : u ≠ 0)
+    (V : ℤ → ℂ) (hV : Summable (fun k : ℤ => ‖V k‖^2)) :
+    0 ≤ neutralIV106W02AD_value u hl hr V hV ∧
+      neutralIV106W02AD_value u hl hr V hV ≤
+        (3/2:ℝ)*(∑' k : ℤ, ‖V k‖^2) := by
+  have hpos : 0 < neutralIV106W02RD_delta (neutralIV106W02AD_D u 0)
+    (neutralIV106W02AD_w u hl hr) :=
+    lt_of_lt_of_le (by norm_num : (0:ℝ)<2/35) (neutralIV106W02AD_denominator u hl hr hu)
+  have h := neutralIV106W02RD_attained (neutralIV106W02AD_D u 0)
+    (neutralIV106W02AD_w u hl hr) (neutralIV106W02AD_beta u hl hr V hV) hpos
+  constructor
+  · have h0 := h.1 0
+    simpa [neutralIV106W02RD_L,neutralIV106W02AD_value] using h0
+  · obtain ⟨y,hy⟩ := h.2
+    have hp : conj (neutralIV106W02AD_base u hl hr y)*V 0+
+        inner ℂ (neutralIV106W02AD_off u hl hr y) (neutralIV106W02IG_off V hV) =
+        inner ℂ y (neutralIV106W02AD_beta u hl hr V hV) :=
+      neutralIV106W02WN_beta_pair _ _ _ _ _ _ _ _
+    have hm := neutralIV106W02WN_majorant (neutralIV106W02AD_base u hl hr y) (V 0)
+      (neutralIV106W02AD_off u hl hr y) (neutralIV106W02IG_off V hV)
+      (neutralIV106W02RD_L (neutralIV106W02AD_D u 0) (neutralIV106W02AD_w u hl hr) y)
+      (neutralIV106W02AD_coercivity u hl hr hu y)
+    rw [hp,hy] at hm
+    rw [neutralIV106W02Z_split _ hV]
+    have hmV := neutralIV106W02WN_mass (neutralIV106W02IG_off V hV)
+    change ‖neutralIV106W02IG_off V hV‖^2 = ∑' i, ‖V (neutralIV106W02Zk i)‖^2 at hmV
+    rw [← hmV]
+    exact hm
+
 end
 
 #print axioms neutralIV106W02AD_off_lower
@@ -228,5 +258,6 @@ end
 #print axioms neutralIV106W02AD_pair
 #print axioms neutralIV106W02AD_surj
 #print axioms neutralIV106W02AD_attained
+#print axioms neutralIV106W02AD_majorant
 end
 end WeilDefect
