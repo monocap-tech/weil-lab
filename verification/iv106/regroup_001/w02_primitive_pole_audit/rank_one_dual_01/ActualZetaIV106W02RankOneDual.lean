@@ -17,12 +17,12 @@ theorem neutralIV106W02RD_floor (D t : ℝ) (ht : 0 ≤ t)
   · have h := mul_nonneg hd ht
     linarith
   by_cases htz : t = 0
-  · simp [htz]
-    norm_num
+  · norm_num [htz]
   have htp : 0 < t := lt_of_le_of_ne ht (Ne.symm htz)
   have h1 : (2/3:ℝ)*t ≤ 1+D*t := by
-    apply (mul_le_mul_left₀ htp).mp
-    nlinarith only [hp]
+    by_contra! hn
+    have hh := mul_lt_mul_of_pos_left hn htp
+    nlinarith only [hp,hh]
   have hbound : (2/3-D)*t ≤ 1 := by linarith only [h1]
   have hprod := mul_le_mul_of_nonpos_left hbound (le_of_not_ge hd)
   have hden : (2/3:ℝ) ≤ (2/3-D)*(1+D*t) := by
