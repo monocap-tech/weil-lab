@@ -67,14 +67,12 @@ theorem neutralIV106W02EAD_term (j : ℕ) (xi : ℝ) :
   rw [hl]
   unfold neutralIV106W02EDL_bracket
   simp only [Complex.sub_re,one_div,Complex.inv_re,Complex.normSq_apply,
-    Complex.add_re,Complex.add_im,Complex.div_re,Complex.div_im,
-    Complex.one_re,Complex.one_im,Complex.ofNat_re,Complex.ofNat_im,
+    Complex.add_re,Complex.add_im,
     Complex.natCast_re,Complex.natCast_im,Complex.mul_re,Complex.mul_im,
     Complex.I_re,Complex.I_im,Complex.ofReal_re,Complex.ofReal_im]
   norm_num
-  change u/(u*u+0*0)-u/(u*u+(Real.pi*xi)*(Real.pi*xi)) = _
-  field_simp
-  <;> ring
+  change u⁻¹-u/(u*u+(Real.pi*xi)*(Real.pi*xi)) = _
+  field_simp [hu.ne',hd.ne'] <;> ring
 
 theorem neutralIV106W02EAD_hasSum (xi : ℝ) :
     HasSum (fun j : ℕ =>
@@ -89,7 +87,6 @@ theorem neutralIV106W02EAD_hasSum (xi : ℝ) :
     ring
   rw [he]
   norm_num
-  ring
 
 theorem neutralIV106W02EAD_nonneg (j : ℕ) (xi : ℝ) :
     0 ≤ neutralIV106W02EDL_bracket (neutralIV106W02EAD_rate j) (2*Real.pi*xi) :=
