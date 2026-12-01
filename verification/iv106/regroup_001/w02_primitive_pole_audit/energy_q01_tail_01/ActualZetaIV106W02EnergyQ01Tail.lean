@@ -1,5 +1,4 @@
 import WeilDefect.Arithmetic.ActualZetaIV106W02EnergyM32Operator
-import Mathlib.Analysis.SpecialFunctions.Log.Bounds
 import Mathlib.Tactic
 
 namespace WeilDefect
