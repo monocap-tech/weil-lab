@@ -1,6 +1,6 @@
 {
   "status": "STAGED_NOT_DISPATCHED",
-  "reason": "Five direct predecessor modules lack confirmed successful strict native audit and custody. Do not dispatch or promote until all are admitted, exact source pins reconciled and full transitive overlay graph authenticated.",
+  "reason": "Two direct predecessors (raw image series and infinite limit) lack confirmed strict native admission and custody. Do not dispatch or promote until both are admitted and the complete transitive source graph is authenticated.",
   "candidate": {
     "ref": "8c68a9e2884ec560a84b70ace254ca9e2f05cf1d",
     "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_joint_gamma_01/ActualZetaIV106W02EnergyJointGamma.lean",
@@ -14,17 +14,25 @@
   "direct_dependencies": [
     {
       "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_gamma_specialization_01/ActualZetaIV106W02EnergyGammaSpecialization.lean",
-      "ref": "c9cf50eff094c70f1b1fe02974b875edd081ea51",
+      "ref": "3e4fd45ee8c42068f9e2659555f4ad3e1592cf72",
       "blob": "f8ba514f7beabd62a9b20e44346dedfa0e7c5623",
-      "status": "pending",
-      "targets": 5
+      "status": "admitted",
+      "targets": 5,
+      "evidence": {
+        "run": 46708809753,
+        "sha256": "79e2760346e9ef6af8a319b32f9fabcae64d982081865201cf32be3091146858"
+      }
     },
     {
       "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_centered_finite_01/ActualZetaIV106W02EnergyCenteredFinite.lean",
-      "ref": "48428fba26efb3e314e0e62f7678b7d57d9af00e",
+      "ref": "c091e9654c3d0cd789b6bc8eb30cb1fc88d1d256",
       "blob": "5fa1edceb49633e28ca92b48067063694c463fbd",
-      "status": "pending",
-      "targets": 6
+      "status": "admitted",
+      "targets": 6,
+      "evidence": {
+        "run": 46708826602,
+        "sha256": "1c098acbf2e2c7e51400b59631107aa7225e1dda07875a696830a08f02f1866d"
+      }
     },
     {
       "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_infinite_limit_01/ActualZetaIV106W02EnergyInfiniteLimit.lean",
@@ -35,10 +43,16 @@
     },
     {
       "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_raw_image_series_01/ActualZetaIV106W02EnergyRawImageSeries.lean",
-      "ref": "a55f464ec9c43e48f9340a0c6f45db8ea2e2d05a",
-      "blob": "0248c5539eadc7f3ca7e388185df16fac7fbbb9d",
+      "ref": "d53de8a3a6c6ae92181789aad2a4428fcf8042b8",
+      "blob": "0c56bb56f244d404a07a12e3408b8f768eace4fd",
       "status": "pending",
-      "targets": 7
+      "targets": 7,
+      "failed_evidence": {
+        "ref": "923565ca55ec82fbc6aa61db04b2784fa3a3a8a3",
+        "run": 46709069115,
+        "diagnostic": "zeroth-rate let binder not reduced before denominator rewrite"
+      },
+      "repair_dispatch": "4a06b7d88cfb67478d1a011c0c7181340d4b1399"
     },
     {
       "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_mass_receiver_01/ActualZetaIV106W02EnergyMassReceiver.lean",
@@ -64,12 +78,16 @@
     },
     {
       "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_m32_carrier_identification_01/ActualZetaIV106W02EnergyM32CarrierIdentification.lean",
-      "ref": "a6ca614eb7a4ad8fc1409c962520dfa7528efa70",
+      "ref": "b9c087f891a3dfbdb7ea7bde5dc4190d723259d4",
       "blob": "64a5f96b3f9d90efc25994bb878d4a3e49ff11e2",
-      "status": "pending",
-      "targets": 5
+      "status": "admitted",
+      "targets": 5,
+      "evidence": {
+        "run": 46706790598,
+        "sha256": "76540a499cd496aad7337a8fe0855d4cff905384645ee19fb6250317f99bf290"
+      }
     }
   ],
   "scope": "Exact windowed M32 spectral gamma difference with full signed raw image series. Generic theorem retains centered weighted finiteness; literal M32 theorem discharges it. No prime or original Weil form attachment, no numerical positivity, no fixed witness receipt.",
-  "next": "Recover five pending admissions, reconcile any repairs, construct and authenticate complete native overlay manifest and workflow before dispatch."
+  "next": "Recover two pending admissions and reconcile transitive source manifest before dispatch."
 }
