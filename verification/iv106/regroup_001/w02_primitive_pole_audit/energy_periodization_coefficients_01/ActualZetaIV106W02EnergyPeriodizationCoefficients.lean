@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Integrals
 import Mathlib.Tactic
 
 namespace WeilDefect
