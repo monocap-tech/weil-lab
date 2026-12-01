@@ -1,4 +1,7 @@
-import WeilDefect.Generated.F08.NativeFrequencyDilation
+module
+public import WeilDefect.Generated.F08.NativeFrequencyDilation
+
+public section
 
 namespace WeilDefect
 noncomputable section
