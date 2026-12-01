@@ -1,5 +1,5 @@
 import Mathlib.Analysis.Fourier.PoissonSummation
-import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Tactic
 
 namespace WeilDefect
@@ -11,14 +11,14 @@ open scoped Topology
 theorem neutralIV106W02EKD_exp (lam : ℝ) (hlam : 0 < lam) :
     (fun x : ℝ => Complex.exp ((-lam*|x|:ℝ):ℂ)) =O[cocompact ℝ]
       (fun x : ℝ => |x| ^ (-(2:ℝ))) := by
-  have h := (Real.isLittleO_exp_neg_mul_rpow_atTop hlam (-2)).isBigO
+  have h := (isLittleO_exp_neg_mul_rpow_atTop hlam (-2)).isBigO
   have ht : Tendsto (fun x : ℝ => |x|) (cocompact ℝ) atTop := by
     simpa only [Real.norm_eq_abs] using
       (tendsto_norm_cocompact_atTop : Tendsto (fun x : ℝ => ‖x‖) (cocompact ℝ) atTop)
   have h' := h.comp_tendsto ht
-  obtain ⟨C,hC⟩ := h'.exists_pos
+  obtain ⟨C,hC,hbound⟩ := h'.exists_pos
   apply Asymptotics.IsBigO.of_bound C
-  filter_upwards [hC.bound] with x hx
+  filter_upwards [hbound.bound] with x hx
   simpa only [Function.comp_apply, ← Complex.ofReal_exp, Complex.norm_real] using hx
 
 -- A uniform inverse-square envelope away from the origin.
@@ -35,7 +35,13 @@ theorem neutralIV106W02EKD_lattice (lam L : ℝ) (hlam : 0 < lam) (hL : 0 < L) :
   let c : ℝ := 2*lam*(L/(2*Real.pi))^2
   apply Summable.of_norm_bounded_eventually (g := fun n : ℤ => c*|(n:ℝ)|^(-(2:ℝ)))
     (hbase.mul_left c)
-  filter_upwards [Filter.eventually_ne_cofinite (0:ℤ)] with n hn
+  have hz : ∀ᶠ n : ℤ in cofinite, n ≠ 0 := by
+    change {n : ℤ | n ≠ 0} ∈ cofinite
+    rw [Filter.mem_cofinite]
+    convert Set.finite_singleton (0:ℤ) using 1
+    ext n
+    simp
+  filter_upwards [hz] with n hn
   have hnr : (n:ℝ) ≠ 0 := by exact_mod_cast hn
   have hp : 0 < Real.pi := Real.pi_pos
   have hw : 2*Real.pi*(n:ℝ)/L ≠ 0 :=
