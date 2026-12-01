@@ -1,0 +1,49 @@
+{
+  "status": "READY_GENERIC_RANK_ONE_DUAL",
+  "research": {
+    "ref": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
+    "tree": "f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9",
+    "toolchain": "leanprover/lean4:v4.34.0",
+    "base_pins": {
+      "WeilDefect/Arithmetic/ActualZetaIV103OriginalSchwartzSpectralAttachment.lean": "51a58fff565bb27453ab19fe276d49621b951563",
+      "WeilDefect/Arithmetic/ActualZetaCanonicalNativeEnergy.lean": "bda93aa61bc6580197649833f30394aae943d910",
+      "WeilDefect/Arithmetic/ActualZetaLogCarrierSchwartzCompact.lean": "bd794a56aa9a4b203ad52002d98f6737a27017b7"
+    }
+  },
+  "historical_recipe": {
+    "ref": "b78fc2288cad43766f7375faabd471ce5d178357",
+    "path": ".github/workflows/iv106-c3b-actual-core.yml",
+    "sha": "14b84bc38544850e1723a877ede0bfc755319cb7"
+  },
+  "files": [
+    {
+      "ref": "cd9890893299f8932a8410d06170a2d32fd9449b",
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/rank_one_dual_01/ActualZetaIV106W02RankOneDual.lean",
+      "sha": "78e23191a401bcbf4b32a7b64165013cfa8ac8ec",
+      "dest": "WeilDefect/Arithmetic/ActualZetaIV106W02RankOneDual.lean"
+    }
+  ],
+  "target": "WeilDefect/Arithmetic/ActualZetaIV106W02RankOneDual.lean",
+  "audit": [
+    "neutralIV106W02RD_floor",
+    "neutralIV106W02RD_nonneg",
+    "neutralIV106W02RD_inner",
+    "neutralIV106W02RD_symm",
+    "neutralIV106W02RD_diag",
+    "neutralIV106W02RD_sub",
+    "neutralIV106W02RD_inverse",
+    "neutralIV106W02RD_square",
+    "neutralIV106W02RD_sol_value",
+    "neutralIV106W02RD_attained"
+  ],
+  "counts": {
+    "files": 1,
+    "refs": 1,
+    "generated": 0
+  },
+  "static_checks": {
+    "scope": "Generic scalar denominator floor conditional on coercivity probe, and exact attained rank-one dual in an arbitrary complex inner product space given positive denominator. Actual weighted ell2 normalization/attachment separate.",
+    "derivation": "9c239da314b55d6b527b6bfbc6d11faa0e67a2e9",
+    "added_source": "78e23191a401bcbf4b32a7b64165013cfa8ac8ec"
+  }
+}
