@@ -1,8 +1,11 @@
-import WeilDefect.Screening.GraphNormalForm
-import Mathlib.Analysis.InnerProductSpace.SingularValues
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.Normed.Module.Bases
-import Mathlib
+module
+public import WeilDefect.Screening.GraphNormalForm
+public import Mathlib.Analysis.InnerProductSpace.SingularValues
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Module.Bases
+public import Mathlib
+
+public section
 
 namespace WeilDefect.WDT11
 
