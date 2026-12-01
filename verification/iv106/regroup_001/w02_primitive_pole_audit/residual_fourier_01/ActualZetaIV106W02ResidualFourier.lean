@@ -186,8 +186,8 @@ theorem neutralIV106W02RF_fourier (v : neutralIV106W02IH)
     neutralIV106W02EX_pole_L2 _ _ (by norm_num) (by norm_num)
   have hraw := neutralIV106W02RF_add _ _ _ _
     (neutralIV106W02RF_add _ _ _ _ (neutralIV106W02PR_fourier v hv)
-      (neutralIV106W02RF_smul _ _ _ hp1))
-    (neutralIV106W02RF_smul _ _ _ hp2)
+      (neutralIV106W02RF_smul (neutralLogMoment (11/10:ℝ) (1/2) v) _ _ hp1))
+    (neutralIV106W02RF_smul (neutralLogMoment (11/10:ℝ) (-(1/2)) v) _ _ hp2)
   have hsum := neutralIV106W02RF_add _ _ _ _
     (neutralIV106W02RF_add _ _ _ _ hraw (neutralIV106W02RF_prime_fourier f hf))
     (neutralIV106W02EX_fourier_ae (11/10:ℝ)
@@ -217,8 +217,8 @@ theorem neutralIV106W02RF_formula_mem (v : neutralIV106W02IH)
     (hv : MemLp (neutralIV106W02PR_log v) 2 volume)
     (hf : Integrable (neutralLogPhysical v.val : ℝ → ℂ)) :
     MemLp (neutralIV106W02RF_formula v) 2 volume :=
-  (Lp.memLp (𝓕 (neutralIV106W02RF_vector v hv) : RealComplexL2)).congr
-    (neutralIV106W02RF_fourier v hv hf)
+  (show MemLp ((𝓕 (neutralIV106W02RF_vector v hv) : RealComplexL2) : ℝ → ℂ) 2 volume from
+    Lp.memLp _).congr (neutralIV106W02RF_fourier v hv hf)
 
 #print axioms neutralIV106W02RF_add
 #print axioms neutralIV106W02RF_smul
