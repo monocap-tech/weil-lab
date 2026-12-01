@@ -58,7 +58,9 @@ theorem neutralIV106W02ERIS_split (f : RealComplexL2) :
   have hzero : neutralIV106W02ERIS_raw f 0 =
       2*neutralIV106W02ERIS_x f/(Real.exp (neutralIV106W02EI_L/2)-1) := by
     unfold neutralIV106W02ERIS_raw neutralIV106W02ERIS_x
-    rw [hz,show (1/2:ℝ)*neutralIV106W02EI_L=neutralIV106W02EI_L/2 by ring]
+    rw [hz]
+    dsimp only
+    rw [show (1/2:ℝ)*neutralIV106W02EI_L=neutralIV106W02EI_L/2 by ring]
   rw [hzero]
   rfl
 
