@@ -74,7 +74,7 @@ jobs:
             verification/iv106/regroup_001/w02_primitive_pole_audit/reciprocal_convergence_02/evidence
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 1cca054b741f8b2f487f8261d5b09324310f91ec
+          ref: 2fe6f10eb5d864b6cd26d8ea6b951ad1063f7d47
           path: assembly
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -102,10 +102,10 @@ jobs:
           set -euo pipefail
           mkdir -p evidence
           p=assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/residual_fourier_01
-          test "$(git hash-object "$p/source_manifest.json")" = 9b24c6e5de172f270de7591adb67ab59da07a185
+          test "$(git hash-object "$p/source_manifest.json")" = 7c105a3064d955e001b1d36f9b55c5dff73ff172
           test "$(git hash-object "$p/preflight.py")" = 6623e538bb3c16f1c6f1659e59d6d8520733ac8e
           test "$(git hash-object "$p/run_audit.sh")" = 87a9cdfa81773eaf916e9983f458f53abf8d171d
-          test "$(git hash-object "$p/ActualZetaIV106W02ResidualFourier.lean")" = d9898a5f73e36248d3a0a7ae97fc1b40b82663c0
+          test "$(git hash-object "$p/ActualZetaIV106W02ResidualFourier.lean")" = 85cf1498195f7fc4259a6764c3191c35c6c03c20
           printf '%s  %s\n' 05bc86b1123c015909573f67b2ff33a0f45a301ccdf81765c9997b4d2eb97dcb candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/gram_05/evidence/gram_run_46234790749.zip | sha256sum -c -
           printf '%s  %s\n' 257beefec74e4dcac195e3684bf085aecf266dc248cc4b33fed9b26f1d746a43 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/weighted_01/evidence/run_46353354704.zip | sha256sum -c -
           printf '%s  %s\n' a3b16233d790a08c760e306c33637492fdb6ac384eed7167792b89ff857e4afb candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/weighted_02/evidence/run_46357251193.zip | sha256sum -c -
