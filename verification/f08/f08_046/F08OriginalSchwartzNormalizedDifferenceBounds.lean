@@ -1,4 +1,7 @@
-import WeilDefect.Generated.F08.CompactSchwartzCommonScaledSupport
+module
+public import WeilDefect.Generated.F08.CompactSchwartzCommonScaledSupport
+
+public section
 
 namespace WeilDefect
 noncomputable section
