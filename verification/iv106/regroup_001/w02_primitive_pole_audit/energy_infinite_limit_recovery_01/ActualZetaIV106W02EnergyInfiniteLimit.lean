@@ -57,7 +57,14 @@ theorem neutralIV106W02EIL_difference
     have hn (k : ℤ) : 0 ≤ ∑ j ∈ Finset.range N, g j k :=
       Finset.sum_nonneg (fun j _ => hgn k j)
     simp_rw [abs_of_nonneg (hn _)]
-    exact summable_finsetSum (fun j _ => h j)
+    have hsum (M : ℕ) : Summable (fun k : ℤ => ∑ j ∈ Finset.range M, g j k) := by
+      induction M with
+      | zero =>
+          simpa only [Finset.sum_range_zero] using
+            (summable_zero : Summable (fun _ : ℤ => (0 : ℝ)))
+      | succ M ih =>
+          simpa only [Finset.sum_range_succ] using ih.add (h M)
+    exact hsum N
   have hcl := neutralIV106W02EDL_monotone volume c C hci hC
     (Filter.Eventually.of_forall hcn) (Filter.Eventually.of_forall hcs)
   have hgl := neutralIV106W02EIL_lattice g G hgn hgs hgi hG
