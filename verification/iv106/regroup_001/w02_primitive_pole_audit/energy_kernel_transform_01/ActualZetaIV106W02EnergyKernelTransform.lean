@@ -88,7 +88,7 @@ theorem neutralIV106W02EKT_fourier (lam ξ : ℝ) (hlam : 0 < lam) :
   have hminus : (lam:ℂ)-z ≠ 0 := by
     intro h
     rw [h] at hl
-    simpa using hl
+    simp at hl
   have hs : 0 < lam^2+w^2 := by positivity
   have hsc : ((lam^2+w^2:ℝ):ℂ) ≠ 0 := by exact_mod_cast hs.ne'
   change 1/((lam:ℂ)+z)+1/((lam:ℂ)-z) = ((2*lam/(lam^2+w^2):ℝ):ℂ)
