@@ -111,6 +111,10 @@ jobs:
           PY="$RUNNER_TEMP/iv106-venv/bin/python"
           "$PY" -m pip install numpy==2.2.6
           "$PY" -m py_compile "$BANK/coupled_shell_parallel.py" "$BANK/coupled_shell_bulk.py" "$BANK/coupled_shell_rows.py" "$BANK/coupled_shell_pilot_verify.py"
+          if test "${{ matrix.witness }}" = coarse; then
+            "$PY" "$BANK/actions_repin_continue.py" verify
+            test "$(find "$BANK/core_chunk_arrays" -type f | wc -l)" -eq 60
+          fi
       - name: Restore validated package prefix
         env:
           GH_TOKEN: ${{ github.token }}
