@@ -59,14 +59,15 @@ classification:
   arxiv: ["math.FA","math.NT"]
   msc2020: ["46C20","47A10","11M26"]
 status:
-  scope: "This Palomar Comparator configuration selects only WD-T17, an abstract fixed finite negative-sector critical dichotomy. The repository contains other Horizon-1 results and verification files, but they are not selected by comparator.json. The actual-zeta interfaces and RH remain outside this result."
-  sorry_count: 1
+  scope: "This Palomar Comparator configuration selects only WD-T17, an abstract fixed finite negative-sector critical dichotomy. The repository contains other Horizon-1 results and verification files, but they are not selected by comparator.json. The actual-zeta interfaces and RH remain outside this result. Sorry counts concern the selected proof development and exclude the deliberate Challenge placeholder, in accordance with the v0.4 schema."
+  sorry_count: 0
   sorry_in_definitions: 0
   main_results:
     -
       declaration: "PalomarWD.fixed_sector_critical_dichotomy"
       file: "Solution.lean"
       sorry_count: 0
+      comparator_config: "comparator.json"
       lean_certification: "LEAN-CERTIFIED"
       note: "Comparator selects the independently stated Challenge theorem; the one intentional sorry is its Challenge placeholder, not a Solution proof. Local package CI run 46552311505, job 142318527622, passed Lean, Comparator, con-ron and NanoDa at PR head 09ae827bd900703ec8f93bff584fea4398716331 (tested merge checkout 65627b82be4c29d8df2f9e2fa0fd212dbfe6fd3c). This is not an external Palomar verification or registration."
 automation:
