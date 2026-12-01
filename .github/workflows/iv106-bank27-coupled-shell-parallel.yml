@@ -1,0 +1,253 @@
+name: IV106 Bank 27 C27.06 parallel shell controller
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Controller mode'
+        required: true
+        type: choice
+        options:
+          - preflight
+          - pilot
+          - full
+      release_tag:
+        description: 'Existing approved release tag for pilot/full'
+        required: false
+        type: string
+      expected_head:
+        description: 'Reviewed IV106 controller head'
+        required: true
+        default: 70a6918ed0660112662007d60755c2e9957c7176
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iv106-bank27-parallel-controller
+  cancel-in-progress: false
+
+env:
+  BANK: verification/iv106/regroup_001/w02_primitive_pole_audit/bank_27
+  TARGET_BRANCH: formalization/iv106-w02-primitive-pole-audit
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-primitive-pole-audit
+          fetch-depth: 20
+      - name: Authenticate source and exact remaining ranges
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${{ github.repository }}" = monocap-tech/weil-lab
+          git fetch origin "$TARGET_BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git rev-parse HEAD)" = "${{ inputs.expected_head }}"
+          git merge-base --is-ancestor 816d2766f20db5af08506755e528a90345d409d2 HEAD
+          python3 -m py_compile "$BANK/coupled_shell_parallel.py"
+          (cd "$BANK" && python3 coupled_shell_parallel.py preflight > "$RUNNER_TEMP/preflight.json")
+          jq -e '.no_dispatch == true and .no_proposition_promotion == true and .new_fibers == 8124' "$RUNNER_TEMP/preflight.json"
+          active="$(gh run list --repo "$GITHUB_REPOSITORY" --branch "$TARGET_BRANCH" --limit 100 --json databaseId,name,status,workflowName -q '[.[] | select((.workflowName | startswith("IV106 Bank 27")) and (.status == "in_progress" or .status == "queued" or .status == "waiting"))] | length')"
+          test "$active" -eq 0
+          if test "${{ inputs.mode }}" != preflight; then
+            test -n "${{ inputs.release_tag }}"
+            gh release view "${{ inputs.release_tag }}" --repo "$GITHUB_REPOSITORY" >/dev/null
+          fi
+      - id: plan
+        name: Emit bounded matrix
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test "${{ inputs.mode }}" = pilot; then
+            matrix='{"include":[{"id":"coarse-pilot","witness":"coarse","lo":34,"hi":50,"fibers":16},{"id":"refined-pilot","witness":"refined","lo":34,"hi":50,"fibers":16}]}'
+          elif test "${{ inputs.mode }}" = full; then
+            matrix="$(python3 -c 'import json,sys; sys.path.insert(0,sys.argv[1]); import coupled_shell_parallel as c; print(json.dumps({"include":c.verify_plan()},separators=(",",":")))' "$BANK")"
+          else
+            matrix='{"include":[]}'
+          fi
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  shards:
+    if: inputs.mode != 'preflight'
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.preflight.outputs.matrix) }}
+    env:
+      MODE: ${{ inputs.mode }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-primitive-pole-audit
+          fetch-depth: 20
+      - name: Prepare pinned Python receiver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin "$TARGET_BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git rev-parse HEAD)" = "${{ inputs.expected_head }}"
+          git merge-base --is-ancestor 816d2766f20db5af08506755e528a90345d409d2 HEAD
+          python3 -m venv "$RUNNER_TEMP/iv106-venv"
+          PY="$RUNNER_TEMP/iv106-venv/bin/python"
+          "$PY" -m pip install numpy==2.2.6
+          "$PY" -m py_compile "$BANK/coupled_shell_parallel.py" "$BANK/coupled_shell_bulk.py" "$BANK/coupled_shell_rows.py" "$BANK/coupled_shell_pilot_verify.py"
+      - name: Restore validated package prefix
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/packages"
+          prefix="c27-06-$(printf '%s' "${{ inputs.expected_head }}" | cut -c1-12)-${{ matrix.witness }}-"
+          matches="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets -q ".assets[].name | select(startswith(\"$prefix\"))")"
+          if test -n "$matches"; then
+            gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/packages" --pattern "${prefix}*"
+          fi
+      - name: Run independent shard and package checkpoints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$MODE" = pilot || test "$MODE" = full
+          PY="$RUNNER_TEMP/iv106-venv/bin/python"
+          if test "$MODE" = pilot; then
+            test "${{ matrix.lo }}" -eq 34
+            test "${{ matrix.hi }}" -eq 50
+          fi
+          (cd "$BANK" && "$PY" coupled_shell_parallel.py run-shard "${{ matrix.witness }}" "${{ matrix.lo }}" "${{ matrix.hi }}" "$RUNNER_TEMP/packages" --release-tag "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY")
+      - name: Upload new immutable assets and verify readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          PY="$RUNNER_TEMP/iv106-venv/bin/python"
+          mkdir -p "$RUNNER_TEMP/readback"
+          for package in "$RUNNER_TEMP"/packages/c27-06-*.zip; do
+            name="$(basename "$package")"
+            expected="$("$PY" -c 'import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$package")"
+            if ! gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets -q ".assets[].name" | grep -Fxq "$name"; then
+              gh release upload "$RELEASE_TAG" "$package" --repo "$GITHUB_REPOSITORY"
+            fi
+            gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/readback" --pattern "$name"
+            actual="$("$PY" -c 'import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$RUNNER_TEMP/readback/$name")"
+            test "$actual" = "$expected"
+            (cd "$BANK" && "$PY" coupled_shell_parallel.py verify-package "$RUNNER_TEMP/readback/$name")
+          done
+
+  fan-in:
+    if: inputs.mode != 'preflight'
+    needs: [preflight, shards]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-primitive-pole-audit
+          fetch-depth: 20
+      - name: Download and independently authenticate every package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin "$TARGET_BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git rev-parse HEAD)" = "${{ inputs.expected_head }}"
+          git merge-base --is-ancestor 816d2766f20db5af08506755e528a90345d409d2 HEAD
+          mkdir -p "$RUNNER_TEMP/readback"
+          gh release download "${{ inputs.release_tag }}" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/readback" --pattern 'c27-06-*'
+          if test "${{ inputs.mode }}" = pilot; then
+            (cd "$BANK" && python3 coupled_shell_parallel.py fanin --partial "$RUNNER_TEMP/readback" > "$RUNNER_TEMP/final.json")
+            jq -e '.status == "PASS_C27_06_PARALLEL_PILOT_PARTIAL_FANIN" and .combined_coverage == 102 and .no_proposition_promotion == true and (.packages | length) == 2' "$RUNNER_TEMP/final.json"
+          else
+            (cd "$BANK" && python3 coupled_shell_parallel.py fanin "$RUNNER_TEMP/readback" > "$RUNNER_TEMP/final.json")
+            jq -e '.status == "PASS_C27_06_COMPLETE_SAMPLED_FINITE_SHELL" and .combined_coverage == 8194 and .no_proposition_promotion == true and (.packages | length) >= 16' "$RUNNER_TEMP/final.json"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b69c5f8b7db13fca2be46d3c
+        with:
+          name: c27-06-final-sampled-shell-receipt
+          path: ${{ runner.temp }}/final.json
+          if-no-files-found: error
+      - name: Preserve release receipt and admit full finite-shell custody atomically
+        if: inputs.mode == 'full'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          receipt_name="c27-06-$(printf '%s' "${{ inputs.expected_head }}" | cut -c1-12)-final-receipt.json"
+          cp "$RUNNER_TEMP/final.json" "$RUNNER_TEMP/$receipt_name"
+          if gh release view "${{ inputs.release_tag }}" --repo "$GITHUB_REPOSITORY" --json assets -q ".assets[].name" | grep -Fxq "$receipt_name"; then
+            mkdir -p "$RUNNER_TEMP/receipt-readback"
+            gh release download "${{ inputs.release_tag }}" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/receipt-readback" --pattern "$receipt_name"
+            cmp "$RUNNER_TEMP/$receipt_name" "$RUNNER_TEMP/receipt-readback/$receipt_name"
+          else
+            gh release upload "${{ inputs.release_tag }}" "$RUNNER_TEMP/$receipt_name" --repo "$GITHUB_REPOSITORY"
+            mkdir -p "$RUNNER_TEMP/receipt-readback"
+            gh release download "${{ inputs.release_tag }}" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/receipt-readback" --pattern "$receipt_name"
+            cmp "$RUNNER_TEMP/$receipt_name" "$RUNNER_TEMP/receipt-readback/$receipt_name"
+          fi
+          git fetch origin "$TARGET_BRANCH"
+          test "$(git rev-parse FETCH_HEAD)" = "${{ inputs.expected_head }}"
+          git switch --detach FETCH_HEAD
+          cp "$RUNNER_TEMP/final.json" "$BANK/c27_06_parallel_final_receipt.json"
+          python3 - "$BANK/c27_06_parallel_final_receipt.json" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          receipt=Path(sys.argv[1]);data=json.loads(receipt.read_bytes())
+          assert data['status']=='PASS_C27_06_COMPLETE_SAMPLED_FINITE_SHELL'
+          assert data['combined_coverage']==8194 and data['no_proposition_promotion'] is True
+          digest=hashlib.sha256(receipt.read_bytes()).hexdigest()
+          for witness in ('coarse','refined'):
+              state=data['witnesses'][witness]
+              cursor={
+                  'status':'PASS_C27_06_COMPLETE_SAMPLED_FINITE_SHELL',
+                  'name':witness,
+                  'next_j':4096,
+                  'cumulative':4097,
+                  'remaining':0,
+                  'latest_receipt':receipt.name,
+                  'latest_receipt_sha256':digest,
+                  'weighted_shell_correction':state['weighted_shell_correction'],
+                  'weighted_outer_margin':state['weighted_outer_margin'],
+                  'no_proposition_promotion':True,
+              }
+              receipt.with_name(f'shell_{witness}_parallel_cursor.json').write_text(json.dumps(cursor,sort_keys=True,separators=(',',':'))+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          files=("$BANK/c27_06_parallel_final_receipt.json" "$BANK/shell_coarse_parallel_cursor.json" "$BANK/shell_refined_parallel_cursor.json")
+          git add -- "${files[@]}"
+          git commit -m 'IV106 Bank27 admit C27.06 complete sampled finite shell [no proposition promotion]'
+          git push origin "HEAD:$TARGET_BRANCH"
+          git fetch origin "$TARGET_BRANCH"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          for path in "${files[@]}"; do
+            test "$(git hash-object "$path")" = "$(git rev-parse "FETCH_HEAD:$path")"
+          done
+          echo 'PASS_C27_06_REMOTE_FINITE_SHELL_CUSTODY'
+          echo 'HOLD_INFINITE_TAIL_CONTINUUM_FIXED_WITNESS_WHOLE_BANK_PSD'
