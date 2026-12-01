@@ -40,6 +40,7 @@ theorem neutralIV106W02EGS_continuum_term (w : ℝ → ℝ)
   apply (hw.const_mul (2/lam)).mono' (hw.aestronglyMeasurable.mul hc.aestronglyMeasurable)
   filter_upwards [] with xi
   have hb := neutralIV106W02EGS_bounds j xi
+  change ‖w xi*neutralIV106W02EGS_B j xi‖ ≤ _
   rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg (hn xi) hb.1)]
   calc
     _ ≤ w xi*(2/lam) := mul_le_mul_of_nonneg_left hb.2 (hn xi)
