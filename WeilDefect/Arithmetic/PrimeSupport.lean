@@ -1,6 +1,9 @@
-import Mathlib.Algebra.IsPrimePow
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Order.Filter.AtTopBot.Archimedean
+module
+public import Mathlib.Algebra.IsPrimePow
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Order.Filter.AtTopBot.Archimedean
+
+public section
 
 namespace WeilDefect
 
