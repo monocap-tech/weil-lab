@@ -1,5 +1,8 @@
-import WeilDefect.Generated.F08.OriginalPhysicalDilationScaling
-import WeilDefect.Arithmetic.ActualZetaCorrelationFourierAgreement
+module
+public import WeilDefect.Generated.F08.OriginalPhysicalDilationScaling
+public import WeilDefect.Arithmetic.ActualZetaCorrelationFourierAgreement
+
+public section
 
 namespace WeilDefect
 noncomputable section
