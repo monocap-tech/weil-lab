@@ -143,7 +143,7 @@ jobs:
           printf '%s  %s\n' 3b9eac4e9d11f8b6f2ff8d9f94f40f70d8dd3e55cafae37a39864d63faced19f rank/verification/iv106/regroup_001/w02_primitive_pole_audit/rank_one_dual_04/evidence/run_46557515805.zip | sha256sum -c -
           printf '%s  %s\n' 9fbf45c604b9abcc211b09ebfc115a0b0d40d9fe435cfe5321be1cda11501244 actualdual/verification/iv106/regroup_001/w02_primitive_pole_audit/actual_dual_01/evidence/run_46568566694.zip | sha256sum -c -
           printf '%s  %s\n' d348ed22d0cbe3cf8518a199d0c30095d5bd0308c5230900fe54d7d89397350d reserve/verification/iv106/regroup_001/w02_primitive_pole_audit/integrated_reserve_03/evidence/run_46564030715.zip | sha256sum -c -
-          cp "$p/"* evidence/
+          cp "$p/source_manifest.json" "$p/preflight.py" "$p/run_audit.sh" "$p/ActualZetaIV106W02ContinuumDual.lean" evidence/
           printf 'workflow_head=%s\nrun_id=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
       - name: Install pinned Lean toolchain
         working-directory: research
