@@ -29,7 +29,7 @@ theorem neutralIV106W02EAR_samples (a L : ℝ) (f : RealComplexL2)
   have hn : Summable (fun n : ℤ =>
       ‖(𝓕 (neutralWindowCorrelation a f f)) ((n:ℝ)/L)‖) := by
     simpa only [neutralIV106W02EAF_diagonal,Complex.norm_real,Real.norm_eq_abs,
-      abs_of_nonneg (sq_nonneg _)] using hs
+      abs_pow,abs_norm] using hs
   exact hn.of_norm
 
 theorem neutralIV106W02EAR_periodic (a L t : ℝ) (f : RealComplexL2)
