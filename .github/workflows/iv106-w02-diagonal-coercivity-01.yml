@@ -1,0 +1,130 @@
+name: IV106 W02 Quantitative diagonal coercivity 01
+on:
+  push:
+    branches: [formalization/iv106-w02-diagonal-coercivity]
+    paths:
+      - '.github/workflows/iv106-w02-diagonal-coercivity-01.yml'
+permissions:
+  contents: read
+concurrency:
+  group: iv106-w02-diagonal-coercivity
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 2f9a9cb41ae3422b76329b33df5410c65920625d
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/diagonal_coercivity_01
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          path: research
+          persist-credentials: true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 43d5615f23ee29459e4d50ea2e2a66700e9c0886
+          path: sharp
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_convergence_01/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c77846f5ce266b9620f57b6cca439059573adbe7
+          path: reciprocal
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/reciprocal_convergence_02/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ef18be58173e47c0bd03fe5c84e300ee635a106d
+          path: comparison
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/fourier_03/evidence
+      - name: Authenticate candidate and direct predecessor evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          p=candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/diagonal_coercivity_01
+          test "$(git hash-object "$p/source_manifest.json")" = 4dda343c2fdc2248cf26ba4b6a0be4676ff84a5e
+          test "$(git hash-object "$p/preflight.py")" = 76cccbdadcd69cccee871fa9afdd3f1281d3dc0f
+          test "$(git hash-object "$p/run_audit.sh")" = 842d6b10f299bc772b4df2009c9636a80fc8a44b
+          test "$(git hash-object "$p/ActualZetaIV106W02DiagonalCoercivity.lean")" = 5801c2baaf40981acfd058b428213392ff49fb97
+          grep -Fx 'native_result=success' sharp/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_convergence_01/evidence/run_46469677779_status.txt
+          printf '%s  %s\n' 92b1bf7ff4f28d8588e98b9e8863b28ed47b24e3de2c4b5f6c59fb858995fd5e sharp/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_convergence_01/evidence/run_46469677779.zip | sha256sum -c -
+          grep -Fx 'native_result=success' reciprocal/verification/iv106/regroup_001/w02_primitive_pole_audit/reciprocal_convergence_02/evidence/run_46514932944_status.txt
+          printf '%s  %s\n' c99143d4a788848688384f7c53bb2c65581b8cb2d83d9f26e5b340056adf7d54 reciprocal/verification/iv106/regroup_001/w02_primitive_pole_audit/reciprocal_convergence_02/evidence/run_46514932944.zip | sha256sum -c -
+          grep -Fx 'native_result=success' comparison/verification/iv106/regroup_001/w02_primitive_pole_audit/fourier_03/evidence/run_46456106126_status.txt
+          printf '%s  %s\n' cd7ad03ec2e9830c8e9eba5cd4c70c40f754aaec8c791484049740eb14b4d58d comparison/verification/iv106/regroup_001/w02_primitive_pole_audit/fourier_03/evidence/run_46456106126.zip | sha256sum -c -
+          cp "$p/"* evidence/
+          printf 'workflow_head=%s\nrun_id=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
+      - name: Install pinned Lean toolchain
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/iv106-elan.sh
+          sh /tmp/iv106-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake --version
+      - name: Fresh build and strict named audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/diagonal_coercivity_01
+          bash "$p/run_audit.sh" research "$p/source_manifest.json" evidence 2>&1 | tee evidence/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-diagonal-coercivity-01-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'skipped' && needs.native.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-diagonal-coercivity
+      - name: Preserve native result regardless of build outcome
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="verification/iv106/regroup_001/w02_primitive_pole_audit/diagonal_coercivity_01/evidence"
+          mkdir -p "$d"
+          meta="$d/run_${GITHUB_RUN_ID}_artifact.json"
+          archive="$d/run_${GITHUB_RUN_ID}.zip"
+          status="$d/run_${GITHUB_RUN_ID}_status.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-diagonal-coercivity-01-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve diagonal coercivity native evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
