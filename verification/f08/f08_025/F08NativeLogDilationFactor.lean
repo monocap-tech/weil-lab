@@ -1,5 +1,8 @@
-import WeilDefect.Morphology.NeutralCanonicalFormDomain
-import WeilDefect.Generated.F08.LogWeightDilation
+module
+public import WeilDefect.Morphology.NeutralCanonicalFormDomain
+public import WeilDefect.Generated.F08.LogWeightDilation
+
+public section
 
 namespace WeilDefect
 noncomputable section
