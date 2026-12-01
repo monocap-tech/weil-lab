@@ -17,7 +17,7 @@ def neutralIV106W02CV_mass (m : ℝ → ℝ) (u : ℝ) : ℝ :=
 
 theorem neutralIV106W02CV_alias_meas (F : ℝ → ℂ) (hF : AEMeasurable F volume)
     (k : ℤ) : AEMeasurable (fun u => F (neutralIV106W02Axi u k)) neutralIV106W02CVμ := by
-  have h := (neutralIV106W02FR_affine k).mono_left Measure.absolutelyContinuous_restrict
+  have h := (neutralIV106W02FR_affine k).mono_left (Measure.absolutelyContinuous_restrict (s := neutralIV106W02APbase))
   exact ((hF.measurable_mk.comp h.measurable).aemeasurable).congr
     (h.ae_eq_comp hF.ae_eq_mk).symm
 
@@ -29,7 +29,7 @@ theorem neutralIV106W02CV_mass_transport (m : ℝ → ℝ) (hm : Integrable m)
       (11/3325:ℝ)*(∫ ξ, m ξ) := by
   let H : ℝ → ℝ≥0∞ := fun u => ∑' k : ℤ, ENNReal.ofReal (m (neutralIV106W02Axi u k))
   have hme (k : ℤ) : AEMeasurable (fun u => m (neutralIV106W02Axi u k)) neutralIV106W02CVμ := by
-    have h := (neutralIV106W02FR_affine k).mono_left Measure.absolutelyContinuous_restrict
+    have h := (neutralIV106W02FR_affine k).mono_left (Measure.absolutelyContinuous_restrict (s := neutralIV106W02APbase))
     exact ((hm.aemeasurable.measurable_mk.comp h.measurable).aemeasurable).congr
       (h.ae_eq_comp hm.aemeasurable.ae_eq_mk).symm
   have hH : AEMeasurable H neutralIV106W02CVμ :=
@@ -75,7 +75,7 @@ theorem neutralIV106W02CV_D_continuous (k : ℤ) :
     fun_prop
   have hd : Continuous neutralIV106W02Jdiagonal :=
     (hg.sub (continuous_const.mul hp)).sub continuous_const
-  exact hd.comp (by unfold neutralIV106W02AD_D; fun_prop :
+  exact hd.comp (by fun_prop :
     Continuous (fun u : ℝ => (u+(k:ℝ))/(11/3325:ℝ)))
 
 -- Coordinate formula on the whole real line. Exceptional points are
