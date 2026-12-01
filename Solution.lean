@@ -1,7 +1,7 @@
 module
 public import WeilDefect.Filtration.CriticalDichotomy
 
-public section
+@[expose] public section
 
 /-! The independently stated Challenge theorem is discharged by WD-T17. -/
 
