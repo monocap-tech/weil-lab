@@ -1,5 +1,8 @@
-import WeilDefect.Morphology.NeutralLogHilbertCarrier
-import WeilDefect.Generated.F08.OriginalNativeL2SquareIntegral
+module
+public import WeilDefect.Morphology.NeutralLogHilbertCarrier
+public import WeilDefect.Generated.F08.OriginalNativeL2SquareIntegral
+
+public section
 
 namespace WeilDefect
 noncomputable section
