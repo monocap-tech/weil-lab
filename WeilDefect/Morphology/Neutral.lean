@@ -1,7 +1,10 @@
-import WeilDefect.Filtration.CriticalDichotomy
-import WeilDefect.Screening.DefectIndex
-import WeilDefect.Arithmetic.PrimeSupport
-import WeilDefect.Arithmetic.NoSobolevBootstrap
+module
+public import WeilDefect.Filtration.CriticalDichotomy
+public import WeilDefect.Screening.DefectIndex
+public import WeilDefect.Arithmetic.PrimeSupport
+public import WeilDefect.Arithmetic.NoSobolevBootstrap
+
+public section
 
 namespace WeilDefect
 
