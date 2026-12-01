@@ -1,5 +1,8 @@
-import WeilDefect.Arithmetic.ActualZetaCorrelationFourierAgreement
-import Mathlib.Analysis.Fourier.Inversion
+module
+public import WeilDefect.Arithmetic.ActualZetaCorrelationFourierAgreement
+public import Mathlib.Analysis.Fourier.Inversion
+
+public section
 
 /-!
 Weil-Lab UOI030: a NARROW, SOURCE-MATCHED LEAN 4.34 PROOF CANDIDATE.
