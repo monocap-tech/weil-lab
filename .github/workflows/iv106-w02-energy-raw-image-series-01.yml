@@ -1,0 +1,151 @@
+name: IV106 W02 Terminal II-A.3 Actual raw image series attachment 01
+on:
+  push:
+    branches: [formalization/iv106-w02-energy-kernel-transform]
+    paths:
+      - '.github/workflows/iv106-w02-energy-raw-image-series-01.yml'
+permissions:
+  contents: read
+concurrency:
+  group: iv106-w02-energy-kernel-transform
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 3609c08b4d2136a445200a7e66672f9068697fda
+          path: assembly
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 1d8c74a21b5f7a8897e784227de75c225d9b9264
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ac29c961ce8e1f209b742f50f71a2b1eab35b8ce
+          path: momentcustody
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: be699840a0686b1f22a2ed6c22076842e2e7ddd9
+          path: edgecustody
+          persist-credentials: false
+      - name: Authenticate exact source and scalar predecessor
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git -C research rev-parse HEAD)" = 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          test "$(git -C research rev-parse 'HEAD^{tree}')" = f038d8ff25d8f18fbe56a641ab6abded0b6ec8e9
+          test "$(cat research/lean-toolchain)" = leanprover/lean4:v4.34.0
+          test "$(git hash-object candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_raw_image_series_01/ActualZetaIV106W02EnergyRawImageSeries.lean)" = 0248c5539eadc7f3ca7e388185df16fac7fbbb9d
+          printf '%s  %s\n' e0779f8f31ef8acd94669f4ecc04a20d6337d9049857eecb9c0f6bc116a38760 assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_image_01/evidence/run_46575848816.zip | sha256sum -c -
+          grep -qx 'native_result=success' assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_image_01/evidence/run_46575848816_status.txt
+          cp candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_raw_image_series_01/ActualZetaIV106W02EnergyRawImageSeries.lean evidence/
+          test "$(git hash-object assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_digamma_limit_01/ActualZetaIV106W02EnergyDigammaLimit.lean)" = 62bd2c95994bc17d9d081b7a2223b209f20221ce
+          printf '%s  %s\n' 6934487fd6b2b967eba51d7996bf7cb2f25af66d59649a07689794dc3489deb2 assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_digamma_limit_01/evidence/run_46594564673.zip | sha256sum -c -
+          grep -qx 'native_result=success' assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_digamma_limit_01/evidence/run_46594564673_status.txt
+          cp assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_digamma_limit_01/ActualZetaIV106W02EnergyDigammaLimit.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_image_01/ActualZetaIV106W02EnergyImageBound.lean)" = 6e2ba8e314e9a4cc927da2ac16dbb0cf7cfbd1c1
+          cp assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_image_01/ActualZetaIV106W02EnergyImageBound.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_actual_digamma_01/ActualZetaIV106W02EnergyActualDigamma.lean)" = ce93e95839349d70ff60fa54d104144ad93edd64
+          printf '%s  %s\n' 49ea4c12d2b818b1a3aae5e35532048337e72620ca00bea9c1c47f1d03a3cf34 assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_actual_digamma_01/evidence/run_46702323506.zip | sha256sum -c -
+          grep -qx 'native_result=success' assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_actual_digamma_01/evidence/run_46702323506_status.txt
+          cp assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_actual_digamma_01/ActualZetaIV106W02EnergyActualDigamma.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object momentcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_moment_summability_01/ActualZetaIV106W02EnergyMomentSummability.lean)" = 0126010d1deb180b5ae735d21a08199949f98608
+          printf '%s  %s\n' cd976991bcab2caad2b92e3ef45e46ba351ddec09e0429ff883947f9c08456d8 momentcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_moment_summability_01/evidence/run_46702339678.zip | sha256sum -c -
+          grep -qx 'native_result=success' momentcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_moment_summability_01/evidence/run_46702339678_status.txt
+          cp momentcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_moment_summability_01/ActualZetaIV106W02EnergyMomentSummability.lean research/WeilDefect/Arithmetic/
+          test "$(git hash-object edgecustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_raw_edge_01/ActualZetaIV106W02EnergyRawEdge.lean)" = 60d1f62295859d8c5299934f56e526f771cbb079
+          printf '%s  %s\n' b9348ccff2149922cb88301d719aa31f067c6f92853d63816938fb9a4e95c53a edgecustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_raw_edge_01/evidence/run_46704518620.zip | sha256sum -c -
+          grep -qx 'native_result=success' edgecustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_raw_edge_01/evidence/run_46704518620_status.txt
+          cp edgecustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_raw_edge_01/ActualZetaIV106W02EnergyRawEdge.lean research/WeilDefect/Arithmetic/
+          cp evidence/ActualZetaIV106W02EnergyRawImageSeries.lean research/
+          if grep -En '\b(sorry|admit|axiom)\b' evidence/ActualZetaIV106W02EnergyRawImageSeries.lean; then exit 1; fi
+          printf 'workflow_head=%s\nrun_id=%s\nsource_commit=1d8c74a21b5f7a8897e784227de75c225d9b9264\nsource_blob=0248c5539eadc7f3ca7e388185df16fac7fbbb9d\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
+      - name: Install pinned Lean toolchain
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/iv106-elan.sh
+          sh /tmp/iv106-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fresh standalone kernel build and strict named audit
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee ../evidence/lean-version.txt
+          lake exe cache get 2>&1 | tee ../evidence/cache.log
+          lake build WeilDefect.Arithmetic.ActualZetaIV106W02EnergyDigammaLimit WeilDefect.Arithmetic.ActualZetaNativeLogBounds WeilDefect.External.Zeta23.Theorems.Thm_Zeta23_DigammaSeries_hasSum_digamma_series WeilDefect.Arithmetic.ActualZetaIV106W02EnergyImageBound WeilDefect.Arithmetic.ActualZetaIV106W02EnergyActualDigamma WeilDefect.Arithmetic.ActualZetaIV106W02EnergyMomentSummability WeilDefect.Arithmetic.ActualZetaIV106W02EnergyRawEdge 2>&1 | tee ../evidence/predecessor-build.log
+          lake env lean -o ../evidence/ActualZetaIV106W02EnergyRawImageSeries.olean ActualZetaIV106W02EnergyRawImageSeries.lean 2>&1 | tee ../evidence/axioms.log
+          test -s ../evidence/ActualZetaIV106W02EnergyRawImageSeries.olean
+          cp lake-manifest.json ../evidence/
+          python3 - <<'PY'
+          import pathlib,re
+          p=pathlib.Path('../evidence')
+          s=(p/'axioms.log').read_text()
+          pattern=r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]"
+          ms=list(re.finditer(pattern,s,re.S))
+          assert len(ms)==7 and not re.sub(pattern,'',s,flags=re.S).strip()
+          assert {m[1] for m in ms}=={'neutralIV106W02ERIS_rate','neutralIV106W02ERIS_shift','neutralIV106W02ERIS_abs','neutralIV106W02ERIS_summable','neutralIV106W02ERIS_split','neutralIV106W02ERIS_pole','neutralIV106W02ERIS_tail_bound'}
+          assert all({x.strip() for x in m[2].split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'} for m in ms)
+          print('STRICT NAMED AXIOMS PASS 7/7')
+          PY
+          (cd ../evidence && sha256sum ActualZetaIV106W02EnergyRawImageSeries.lean ActualZetaIV106W02EnergyRawImageSeries.olean > sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-energy-raw-image-series-01-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'skipped' && needs.native.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-energy-kernel-transform
+      - name: Preserve native result regardless of build outcome
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="verification/iv106/regroup_001/w02_primitive_pole_audit/energy_raw_image_series_01/evidence"
+          mkdir -p "$d"
+          meta="$d/run_${GITHUB_RUN_ID}_artifact.json"
+          archive="$d/run_${GITHUB_RUN_ID}.zip"
+          status="$d/run_${GITHUB_RUN_ID}_status.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-energy-raw-image-series-01-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve actual raw image series attachment evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
