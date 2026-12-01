@@ -17,7 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Bootstrap the missing manifest: elan installs before lean-action's manifest check.
       - uses: leanprover/lean-action@v1
+        continue-on-error: true
         with:
           auto-config: false
           use-mathlib-cache: false
