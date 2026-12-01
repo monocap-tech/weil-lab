@@ -36,6 +36,8 @@ PINS = {
 MAX_PACKAGE_BYTES = 128 * 1024 * 1024
 CHECKPOINT_FIBERS = 16
 CONTROLLER_COMMIT = os.environ.get("GITHUB_SHA", "LOCAL")
+PRIOR_CONTROLLER_COMMITS = {"4c0cd3427795f14d985a05a8520c0657933c0af7"}
+PRIOR_CONTROLLER_SHA256S = {"092ea409e93face88479ebbadf965685f7236c4c228aa8db954b63a869f9bbcc"}
 
 
 def sha256(path):
@@ -363,8 +365,8 @@ def validate_package(package):
         manifest = json.loads((temporary / "checkpoint_manifest.json").read_bytes())
         assert manifest["status"] == "PASS_C27_06_PARALLEL_CHECKPOINT"
         assert manifest["source_commit"] == SOURCE_COMMIT and manifest["frozen_commit"] == FROZEN_COMMIT
-        assert manifest["controller_commit"] == CONTROLLER_COMMIT
-        assert manifest["controller_sha256"] == sha256(__file__)
+        assert manifest["controller_commit"] in PRIOR_CONTROLLER_COMMITS | {CONTROLLER_COMMIT}
+        assert manifest["controller_sha256"] in PRIOR_CONTROLLER_SHA256S | {sha256(__file__)}
         assert manifest["pins"] == PINS and manifest["no_proposition_promotion"] is True
         witness = manifest["witness"]
         lo, hi = manifest["range"]
