@@ -217,8 +217,8 @@ theorem neutralIV106W02RF_formula_mem (v : neutralIV106W02IH)
     (hv : MemLp (neutralIV106W02PR_log v) 2 volume)
     (hf : Integrable (neutralLogPhysical v.val : ℝ → ℂ)) :
     MemLp (neutralIV106W02RF_formula v) 2 volume :=
-  MemLp.congr (Lp.memLp (𝓕 (neutralIV106W02RF_vector v hv) : RealComplexL2))
-    (neutralIV106W02RF_fourier v hv hf)
+  (memLp_congr_ae (neutralIV106W02RF_fourier v hv hf)).mp
+    (Lp.memLp (𝓕 (neutralIV106W02RF_vector v hv) : RealComplexL2))
 
 #print axioms neutralIV106W02RF_add
 #print axioms neutralIV106W02RF_smul
