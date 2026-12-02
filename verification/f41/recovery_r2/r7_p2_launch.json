@@ -1,0 +1,20 @@
+{
+  "schema": "F41-R7-P2-launch-v1",
+  "row": 191,
+  "workflow_blob": "32aa8bb4362a8061c88b8acb71f218b6fa09aa37",
+  "failed_monolithic_runs": [
+    46941480436,
+    46954613761
+  ],
+  "checkpoint_artifact": 15627135786,
+  "restore_artifact": 15628934328,
+  "diagnosis": {
+    "lean_rss_kib": 14826072,
+    "available_mib": 373,
+    "swap_used_mib": 2858,
+    "swap_total_mib": 3071,
+    "exit_code": 143
+  },
+  "probe_only": true,
+  "admission": false
+}
