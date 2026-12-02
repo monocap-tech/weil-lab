@@ -1,0 +1,88 @@
+name: IV106 Q01 directed coefficient FFT pilot
+on:
+  push:
+    branches: [formalization/iv106-q01-directed-fourier-pilot]
+    paths: ['.github/workflows/iv106-q01-directed-coefficient-fft.yml']
+permissions:
+  contents: read
+concurrency:
+  group: iv106-q01-directed-coefficient-fft
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Authenticate and execute fixed-point FFT with signed pilot comparisons
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          src=verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_mass_01/directed_coefficient_fft.js
+          test "$(git hash-object "$src")" = 77f79ac1a690d987c3b8f94d6268d173ca7b42fd
+          node --version | tee evidence/node.txt
+          node --check "$src"
+          node "$src" 2> >(tee evidence/stderr.log >&2) | tee evidence/fft.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open('evidence/fft.json'))
+          assert r['status']=='PASS_FULL_COEFFICIENT_FFT_PILOT'
+          assert r['fullEnergyEvaluated'] is False and r['noPropositionPromotion'] is True
+          assert [x['name'] for x in r['witnesses']]==['coarse','refined']
+          for w in r['witnesses']:
+              assert w['neutralCells']==665
+              assert [t['N'] for t in w['transforms']]==[8192]*4+[262144]
+              assert {int(x['k']) for x in w['rows']}=={0,1,-1,8192,-8192,16384,-16384,55503,-55503}
+              assert all(x['overlap'] is True for x in w['rows'])
+              assert all(len(t['stages'])==t['N'].bit_length()-1 for t in w['transforms'])
+          print('PASS_10_FULL_FFTS_18_PILOT_OVERLAPS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-q01-directed-fft-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'cancelled' && needs.native.result != 'skipped'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-q01-directed-fourier-pilot
+      - name: Preserve directed FFT evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d=verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_mass_01/fft_evidence
+          mkdir -p "$d"
+          meta="$d/run_${GITHUB_RUN_ID}_artifact.json"
+          archive="$d/run_${GITHUB_RUN_ID}.zip"
+          status="$d/run_${GITHUB_RUN_ID}_status.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-q01-directed-fft-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve directed coefficient FFT pilot evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
