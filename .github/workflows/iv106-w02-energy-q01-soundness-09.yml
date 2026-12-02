@@ -1,0 +1,180 @@
+name: IV106 Q01 FFT scaled error soundness 09
+on:
+  push:
+    branches: [formalization/iv106-w02-residual-fourier]
+    paths: ['.github/workflows/iv106-w02-energy-q01-soundness-09.yml']
+permissions:
+  contents: read
+concurrency:
+  group: iv106-w02-residual-fourier
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 357c32677d705febe11f13a445c149134b070495
+          path: soundq01
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_01
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_02
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_03
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_04
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_05
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_06
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_07
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_08
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_09
+      - name: Authenticate actual carrier admission and FFT error candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          d=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_08/evidence
+          printf '%s  %s\n' 6529db7a67ccf52ee54055da3ead2a0f7fbcbdfd8928f20d2747f0741f7b876b "$d/run_46992276591.zip" | sha256sum -c -
+          grep -qx 'native_result=success' "$d/run_46992276591_status.txt"
+          cp "$d/run_46992276591_status.txt" evidence/
+          src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_01/ActualZetaIV106W02EnergyQ01IntervalSound.lean
+          test "$(git hash-object "$src")" = be7a3580516a932d943b6a38d32b04991c1b1aeb
+          cp "$src" research/WeilDefect/Arithmetic/
+          src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_02/ActualZetaIV106W02EnergyQ01NFLeaves.lean
+          test "$(git hash-object "$src")" = af3939b31d4474eaf6ab9d9bc7ec5b0d1c7dd793
+          cp "$src" research/WeilDefect/Arithmetic/
+          src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_03/ActualZetaIV106W02EnergyQ01LogSound.lean
+          test "$(git hash-object "$src")" = 2332aa6771c2cfc9f789d8137a3ab7e36e2c3588
+          cp "$src" research/WeilDefect/Arithmetic/
+          src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_04/ActualZetaIV106W02EnergyQ01TrigSound.lean
+          test "$(git hash-object "$src")" = 8a8b7f880c18b7f89c0d236ca44c80f3e2981596
+          cp "$src" research/WeilDefect/Arithmetic/
+          src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_05/ActualZetaIV106W02EnergyQ01FourierBasis.lean
+          test "$(git hash-object "$src")" = 00d4b007370bb6a5c31ab1d1db8edb84a0863405
+          cp "$src" research/WeilDefect/Arithmetic/
+          src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_06/ActualZetaIV106W02EnergyQ01FourierAssembly.lean
+          test "$(git hash-object "$src")" = 37484ea7e493635502c1c3e8c0669ada03587e27
+          cp "$src" research/WeilDefect/Arithmetic/
+          src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_07/ActualZetaIV106W02EnergyQ01DFTIndex.lean
+          test "$(git hash-object "$src")" = 3cd1683021743267b468ba40ecedaf37907bd58c
+          cp "$src" research/WeilDefect/Arithmetic/
+          src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_09/ActualZetaIV106W02EnergyQ01FFTError.lean
+          test "$(git hash-object "$src")" = 7eb8d816f3ccbe93def059ee00c496b49dd114c4
+          cp "$src" evidence/
+          dst=research/WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01FFTError.lean
+          test ! -e "$dst"
+          cp "$src" "$dst"
+          test "$(git hash-object "$dst")" = 7eb8d816f3ccbe93def059ee00c496b49dd114c4
+          test "$(git hash-object research/WeilDefect/Arithmetic/ActualZetaOriginalSharedPiCertified.lean)" = 11a978e6917e0d518d578e4fd684e0771ecf01cc
+          if grep -En '\b(sorry|admit|axiom|native_decide)\b' "$dst"; then exit 1; fi
+          python3 - <<'PY'
+          import pathlib,re,json
+          p=pathlib.Path('evidence')
+          root=pathlib.Path('research')
+          mod='ActualZetaIV106W02EnergyQ01FFTError'
+          src=p/(mod+'.lean')
+          expected=['neutralIV106W02QFE_'+s for s in ['unit','rect','mul','floor','cm_error','butterfly','twiddle','sample']]
+          assert re.findall(r'^#print axioms (\w+)\s*$',src.read_text(),re.M)==expected
+          pending=['WeilDefect/Arithmetic/'+mod+'.lean'];seen=set()
+          while pending:
+              name=pending.pop()
+              if name in seen: continue
+              seen.add(name)
+              f=root/name
+              assert f.is_file(),name
+              pending.extend(imp.replace('.','/')+'.lean' for imp in re.findall(r'^\s*import\s+(WeilDefect\.[\w.]+)',f.read_text(),re.M))
+          (p/'reachable_project_sources.json').write_text(json.dumps(sorted(seen),indent=2)+'\n')
+          (p/'expected_names.json').write_text(json.dumps(expected,indent=2)+'\n')
+          (p/'audit.lean').write_text('import WeilDefect.Arithmetic.'+mod+'\n'+'\n'.join('#print axioms WeilDefect.'+n for n in expected)+'\n')
+          print('PASS_FFT_ERROR_SOURCE_PREFLIGHT',len(expected),len(seen))
+          PY
+      - name: Install pinned Lean toolchain
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/iv106-elan.sh
+          sh /tmp/iv106-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version | tee ../evidence/lean-version.txt
+          lake --version
+      - name: Fresh FFT error build and strict named audit
+        shell: bash
+        working-directory: research
+        run: |
+          set -euo pipefail
+          lake exe cache get 2>&1 | tee ../evidence/cache.log
+          mod=WeilDefect.Arithmetic.ActualZetaIV106W02EnergyQ01FFTError
+          obj=.lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01FFTError.olean
+          rm -f "$obj"
+          touch ../evidence/fresh.stamp
+          lake build "$mod" 2>&1 | tee ../evidence/build.log
+          test -s "$obj"
+          test "$obj" -nt ../evidence/fresh.stamp
+          cp "$obj" lake-manifest.json ../evidence/
+          lake env lean ../evidence/audit.lean 2>&1 | tee ../evidence/axioms.log
+          python3 - <<'PY'
+          import pathlib,re,json
+          p=pathlib.Path('../evidence')
+          expected=json.loads((p/'expected_names.json').read_text())
+          s=(p/'axioms.log').read_text()
+          pattern=r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]"
+          ms=list(re.finditer(pattern,s,re.S))
+          assert len(ms)==len(expected)==8 and not re.sub(pattern,'',s,flags=re.S).strip()
+          assert {m[1] for m in ms}==set(expected)
+          assert all({x.strip() for x in m[2].split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'} for m in ms)
+          print('Q01 FFT ERROR STRICT NAMED AXIOMS PASS 8/8')
+          PY
+          (cd ../evidence && sha256sum *.lean *.olean > sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-energy-q01-soundness-09-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'skipped' && needs.native.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-residual-fourier
+      - name: Preserve native FFT error result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_09/evidence"
+          mkdir -p "$d"
+          meta="$d/run_$GITHUB_RUN_ID"_artifact.json
+          archive="$d/run_$GITHUB_RUN_ID".zip
+          status="$d/run_$GITHUB_RUN_ID"_status.txt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-energy-q01-soundness-09-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve Q01 FFT error evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
