@@ -20,7 +20,7 @@ theorem neutralIV106W02QMM_local (A B C D : Fin 665 → ℝ)
   have hj1 : (j.2.val:ℝ) ≤ 31 := by exact_mod_cast (show j.2.val ≤ 31 by omega)
   have hx0 := hx.1.le
   have hx1 := hx.2
-  unfold neutralIV106W02M32l neutralIV106W02M32r neutralIV106W02M32h at hx0 hx1
+  simp only [neutralIV106W02M32l,neutralIV106W02M32r,neutralIV106W02M32h] at hx0 hx1
   have ht : |2*neutralIV106W02M32t j.1 x| ≤ 1 := by
     unfold neutralIV106W02M32t neutralIV106W02M32h
     apply abs_le.mpr
@@ -125,8 +125,10 @@ theorem neutralIV106W02QMM_mass (A B C D : Fin 665 → ℝ)
       ≤ (58:ℝ)/32000 := by
     have he : (Real.sqrt neutralIV106W02M32h)⁻¹*(neutralIV106W02M32h/32) =
         Real.sqrt neutralIV106W02M32h/32 := by
-      rw [← hs2]
-      field_simp [hs.ne'] <;> ring
+      calc
+        _ = (Real.sqrt neutralIV106W02M32h)⁻¹*
+            ((Real.sqrt neutralIV106W02M32h)^2/32) := by rw [hs2]
+        _ = _ := by field_simp [hs.ne'] <;> ring
     rw [he]
     linarith
   rw [hm]
