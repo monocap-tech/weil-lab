@@ -9,8 +9,11 @@
   "bridge_run": 46958357455,
   "bridge_artifact": 15648140873,
   "adapter_blob": "34a36407b76f0338bee0ee1f4908c2e90be22ee0",
-  "workflow_blob": "c4bf05b0de60abc746cfc87d08797bcee4f401cb",
+  "workflow_blob": "c761548ffa4d83fde8de10c529c88fc9446164fa",
   "block_width": 8,
   "mixed_block_width": 1,
-  "admission": false
+  "admission": false,
+  "attempt": 2,
+  "previous_failed_run": 46965505081,
+  "correction": "row192 launch marker path; original math and adapter unchanged"
 }
