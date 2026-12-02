@@ -52,7 +52,8 @@ theorem neutralIV106W02QLG_tail (t : ℝ) (N : ℕ)
       neutralIV106W02QLG_rem t N := by
     unfold neutralIV106W02QLG_rem
     dsimp [c] at hb
-    convert hb using 1 <;> ring
+    rw [← div_div]
+    simpa only [Real.norm_eq_abs,div_eq_mul_inv] using hb
   rw [Real.norm_eq_abs,abs_of_nonneg h0] at hrem
   unfold neutralIV106W02QLG_partial
   constructor <;> linarith only [hsplit,h0,hrem]
