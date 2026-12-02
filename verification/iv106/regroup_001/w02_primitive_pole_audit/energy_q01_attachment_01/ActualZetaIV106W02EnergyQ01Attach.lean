@@ -71,7 +71,7 @@ def neutralIV106W02QAC_real (d : ℕ) (x : ℤ) : ℝ :=
   (x:ℝ)/(d:ℝ)
 
 theorem neutralIV106W02QAC_abs_of_bound (d c : ℕ) (x : ℤ)
-    (hd : 0 < d) (hx : |x|*1000000 ≤ (c:ℤ)*(d:ℤ)) :
+    (hd : 0 < d) (hx : |x| * 1000000 ≤ (c:ℤ)*(d:ℤ)) :
     |neutralIV106W02QAC_real d x| ≤ (c:ℝ)/1000000 := by
   have hdR : (0:ℝ) < (d:ℝ) := by exact_mod_cast hd
   unfold neutralIV106W02QAC_real
