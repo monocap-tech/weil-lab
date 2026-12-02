@@ -159,6 +159,23 @@ theorem neutralIV106W02QTL_lower (f : RealComplexL2)
   unfold neutralIV106W02QTL_finite neutralIV106W02ESI_grid
   exact hs.sum_le_tsum _ (fun k hk => neutralIV106W02QTL_tail f k hk)
 
+-- Keep real-order elaboration independent of the large literal Finset and M32.
+private theorem qtl_real_translate (x y p b : ℝ)
+    (hxy : x ≤ y) (hb : b ≤ x+p) : b ≤ y+p :=
+  le_trans hb (add_le_add_right hxy p)
+
+private theorem qtl_base_receiver (f : RealComplexL2) (b : ℝ)
+    (hf : neutralIV106W02EJG_finite f)
+    (hb : b ≤ neutralIV106W02QTL_finite f+
+      2*neutralIV106W02ERIS_x f/(1-Real.exp (-neutralIV106W02EI_L/2))) :
+    b ≤ neutralIV106W02EMO_base f := by
+  unfold neutralIV106W02EMO_base
+  exact qtl_real_translate
+    (neutralIV106W02QTL_finite f)
+    (neutralIV106W02ESI_grid f)
+    (2*neutralIV106W02ERIS_x f/(1-Real.exp (-neutralIV106W02EI_L/2)))
+    b (neutralIV106W02QTL_lower f hf) hb
+
 -- No numerical premise is discharged by this finite receiver.
 set_option maxRecDepth 8192 in
 theorem neutralIV106W02QTL_positive (A B C D : Fin 665 → ℝ)
@@ -169,18 +186,9 @@ theorem neutralIV106W02QTL_positive (A B C D : Fin 665 → ℝ)
       (1-Real.exp (-neutralIV106W02EI_L/2)))
     (hp : (1:ℝ)/10^25 ≤ b) :
     0 < neutralIV106W02EMO_form A B C D Q := by
-  let f := neutralIV106W02M32L2 A B C D Q
-  let p : ℝ := 2*neutralIV106W02ERIS_x f/(1-Real.exp (-neutralIV106W02EI_L/2))
-  have hfin : neutralIV106W02EJG_finite f :=
-    neutralIV106W02EJG_m32_finite A B C D Q
-  have hgrid : neutralIV106W02QTL_finite f ≤ neutralIV106W02ESI_grid f :=
-    neutralIV106W02QTL_lower f hfin
-  have hb' : b ≤ neutralIV106W02QTL_finite f+p := hb
-  have hsum : neutralIV106W02QTL_finite f+p ≤ neutralIV106W02ESI_grid f+p :=
-    add_le_add_right hgrid p
-  have hbase : b ≤ neutralIV106W02EMO_base f := by
-    change b ≤ neutralIV106W02ESI_grid f+p
-    exact le_trans hb' hsum
+  have hbase : b ≤ neutralIV106W02EMO_base (neutralIV106W02M32L2 A B C D Q) :=
+    qtl_base_receiver (neutralIV106W02M32L2 A B C D Q) b
+      (neutralIV106W02EJG_m32_finite A B C D Q) hb
   exact neutralIV106W02EMO_positive A B C D Q b hM hbase hp
 
 #print axioms neutralIV106W02QTL_prime
