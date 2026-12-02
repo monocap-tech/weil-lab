@@ -32,8 +32,9 @@ def modules(lo,hi):
     out=[m for i in range(lo,hi+1) for m in row_modules(i)]
     assert len(out)==len(set(out))
     return out
-def validate_sharded_sources(x):
-    for i in range(191,242):
+def validate_sharded_sources(x,last=241):
+    assert 191<=last<=241
+    for i in range(191,last+1):
         mods=row_modules(i)
         base=mods[0].rsplit('.',1)[0].replace('.','/')
         planpath=base+'/shard-plan.json'
@@ -119,6 +120,9 @@ def check_baseline(base,actual,expected_extra):
 def compile_shard():
     lo=int(os.environ['FIRST']);hi=int(os.environ['LAST'])
     assert (lo,hi) in ranges()
+    compile_range(lo,hi)
+def compile_range(lo,hi):
+    assert 0<=lo<=hi<242
     b=read(BASE);out=Path('shard-evidence');out.mkdir()
     for r in rows()[lo:hi+1]:
         i=r['row']
