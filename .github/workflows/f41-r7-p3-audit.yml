@@ -1,0 +1,174 @@
+name: F41 R7-P3 independent row191 source and archive replay
+on:
+  push:
+    branches: [formalization/f41-r2-source-only]
+    paths:
+      - verification/f41/recovery_r2/r7_p3_audit_launch.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: research
+        shell: bash
+    steps:
+      - name: Checkout exact completion producer commit
+        uses: actions/checkout@v4
+        with:
+          ref: 1efb451b3433548ec3c24bf09d5e11d9ed41ec24
+          path: candidate
+          persist-credentials: false
+      - name: Checkout historically successful NF707 compiler source
+        uses: actions/checkout@v4
+        with:
+          ref: 3d3fa66956bef3a63f90ed9b5325141afaf43cb5
+          path: research
+          persist-credentials: false
+      - name: Checkout immutable original mathematical research source
+        uses: actions/checkout@v4
+        with:
+          ref: a431f903254000bb5ad8edbc276ccc8599da98f5
+          path: frozen
+          persist-credentials: false
+      - name: Reverify seven exact mathematical source files and three unchanged git refs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 3d3fa66956bef3a63f90ed9b5325141afaf43cb5
+          test "$(git -C ../frozen rev-parse HEAD)" = a431f903254000bb5ad8edbc276ccc8599da98f5
+          test "$(git -C ../candidate rev-parse HEAD)" = 1efb451b3433548ec3c24bf09d5e11d9ed41ec24
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.34.0
+          for f in ActualZetaOriginalPhysicalSolveResidual ActualZetaOriginalPhysicalExecutableEntryChecks ActualZetaOriginalPhysicalTriangularEntryCustody ActualZetaOriginalPhysicalShardedEntryCustody ActualZetaOriginalPhysicalEnclosurePropagation ActualZetaOriginalPhysicalIntegerCenters ActualZetaOriginalPhysicalGramSchurAlgebra; do
+            cmp "WeilDefect/Arithmetic/$f.lean" "../frozen/WeilDefect/Arithmetic/$f.lean"
+          done
+          python ../candidate/verification/f41/f41_001/f41_original_physical_entry_source_contract.py source --source-root ../frozen --out f41-common-original-source.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original numerical generator dependency
+        run: pip install python-flint==0.8.0
+      - name: Restore the original NF631 H/V and NF702 full input source archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p receipts/nf702 receipts/nf631
+          curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/14582437652/zip" -o receipts/nf702.zip
+          echo '258637da71e96468ed7c6ac5b0a4480ce06cdee9989aef8e71a4cd09059789e0  receipts/nf702.zip' | sha256sum -c -
+          unzip -q receipts/nf702.zip -d receipts/nf702
+          curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/14459025571/zip" -o receipts/nf631.zip
+          echo 'e91a83cae117e98608aefa6849dac178e4ddb58dd1dffbfe37304ad248af9ed9  receipts/nf631.zip' | sha256sum -c -
+          python - <<'PY'
+          import shutil
+          from pathlib import Path
+          found=[p.parent for p in Path('receipts/nf702').rglob('manifest.json') if p.parent.name=='NF702Inputs']
+          assert len(found)==1
+          shutil.copytree(found[0],Path('WeilDefect/Generated/NF702Inputs'))
+          PY
+      - name: Checkout exact sharded proof adapter
+        uses: actions/checkout@v4
+        with:
+          ref: 6092eebff4761c6664f17a68c1167a5e45bdc9a1
+          path: shard-tools
+          persist-credentials: false
+      - name: Independently authenticate producer and retrieve immutable artifact bytes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,subprocess,urllib.request,zipfile
+          from pathlib import Path
+          base=os.environ['GITHUB_API_URL']+'/repos/'+os.environ['GITHUB_REPOSITORY']
+          def api(path):
+              q=urllib.request.Request(base+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(q,timeout=60) as r:return json.load(r)
+          run=api('/actions/runs/46962463382')
+          assert run['status']=='completed' and run['conclusion']=='success' and run['head_sha']=='c570bca8caa4cab70ccffe92ca2eb2fa7a278972'
+          assert run['path'].split('@')[0]=='.github/workflows/f41-r7-p3.yml' and run['event']=='push'
+          assert run['head_branch']=='formalization/f41-r2-source-only' and run['head_repository']['full_name']=='monocap-tech/weil-lab'
+          jobs=api('/actions/runs/46962463382/jobs')
+          assert jobs['total_count']==1 and jobs['jobs'][0]['id']==143754037631 and jobs['jobs'][0]['conclusion']=='success'
+          steps={x['name']:x['conclusion'] for x in jobs['jobs'][0]['steps']}
+          for n in ['Fabricate exact original row proof with bounded blocks','Compile each block in its own Lake invocation and recombine','Audit every support declaration and all nine original targets','Publish sharded row and diagnostics without admission']:
+              assert steps[n]=='success'
+          a=api('/actions/artifacts/15652205091')
+          assert a['workflow_run']['id']==46962463382 and a['workflow_run']['head_sha']==run['head_sha'] and not a['expired']
+          assert a['name']=='f41-r7-p3-sharded-row191-evidence'
+          assert a['size_in_bytes']==1405179 and a['digest']=='sha256:402c598daf62baea063b666b0ac356bc1d44e96c763bcbb1c184a695bbb7134e'
+          z=Path('producer.zip')
+          subprocess.run(['curl','-fsSL','--retry','3','-H','Authorization: Bearer '+os.environ['GH_TOKEN'],base+'/actions/artifacts/15652205091/zip','-o',str(z)],check=True)
+          assert z.stat().st_size==a['size_in_bytes'] and hashlib.sha256(z.read_bytes()).hexdigest()==a['digest'][7:]
+          assert api('/actions/artifacts/15652205091')==a
+          with zipfile.ZipFile(z) as f:
+              names=f.namelist()
+              assert len(names)==len(set(names)) and f.testzip() is None
+              assert all(not n.startswith('/') and '..' not in Path(n).parts and '\\' not in n for n in names)
+              f.extractall('producer-evidence')
+          PY
+      - name: Regenerate immutable original row and proof-only transformation
+        run: |
+          set -euo pipefail
+          generator=verification/f41/f41_289/f41_289_original_row191.py
+          test "$(git -C ../candidate hash-object "$generator")" = a9a1c43e94a20c0dc1db0533429d5c499cad3459
+          test "$(git -C ../shard-tools hash-object verification/f41/recovery_r2/r7_sharded_row.py)" = 3700408172c4d4e0ee222c933c4d4bcb2f1a1cdc
+          python "../candidate/$generator" selftest
+          PYTHONPATH=scripts python "../candidate/$generator" emit --archive receipts/nf631.zip --input-dir receipts/nf702 --output replay-original
+          python ../shard-tools/verification/f41/recovery_r2/r7_sharded_row.py emit --source replay-original --output replay-sharded
+          mkdir audit-evidence
+      - name: Verify exact source replay and strict native receipt
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,re
+          from pathlib import Path
+          root=Path('producer-evidence')
+          def unique(suffix):
+              a=[p for p in root.rglob('*') if p.is_file() and p.as_posix().endswith('/'+suffix)]
+              assert len(a)==1,(suffix,a)
+              return a[0]
+          for dirname,replay in [('original-row191','replay-original'),('F41289','replay-sharded')]:
+              src=unique(dirname+'/manifest.json' if dirname=='original-row191' else dirname+'/shard-plan.json').parent
+              dst=Path(replay)
+              assert {p.name for p in src.iterdir()}=={p.name for p in dst.iterdir()}
+              for p in dst.iterdir():assert p.read_bytes()==(src/p.name).read_bytes(),p
+          p=json.loads(Path('replay-sharded/shard-plan.json').read_text())
+          assert p['row']==191 and p['width']==8 and p['admission'] is False
+          assert sum(p['partition'],[])==list(range(242))
+          expected={*p['original_axiom_names'],*p['support_axiom_names']}
+          assert len(expected)==44 and len(p['original_axiom_names'])==9
+          raw=unique('shard-evidence/axioms.log').read_text()
+          found={}
+          for line in raw.splitlines():
+              m=re.fullmatch(r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]",line)
+              if m:n=m[1];a={x.strip() for x in m[2].split(',') if x.strip()}
+              else:
+                  m=re.fullmatch(r"'WeilDefect\.(\w+)' does not depend on any axioms",line)
+                  assert m,line
+                  n=m[1];a=set()
+              assert n in expected and n not in found and a<={'propext','Classical.choice','Quot.sound'}
+              found[n]=sorted(a)
+          assert set(found)==expected
+          r=json.loads(unique('shard-evidence/receipt.json').read_text())
+          assert r['schema']=='F41-R7-P3-kernel-receipt-v1' and r['row']==191 and r['axioms']==found and r['original_targets']==9
+          assert r['local_kernel_passed'] is True and r['independent_archive_audit'] is False and r['admission'] is False
+          assert unique('f41-289-original-source.json').read_bytes()==Path('f41-common-original-source.json').read_bytes()
+          for target in p['targets']:
+              log=unique('shard-evidence/'+target.rsplit('.',1)[-1]+'.log').read_text()
+              assert re.search(r'Exit status:\s*0\s*$',log),target
+              assert not re.search(r'(^|\n).*?error:',log,re.I),target
+          out=dict(schema='F41-R7-P3-independent-row191-receipt-v1',row=191,producer_run=46962463382,producer_head='c570bca8caa4cab70ccffe92ca2eb2fa7a278972',artifact_id=15652205091,artifact_sha256='402c598daf62baea063b666b0ac356bc1d44e96c763bcbb1c184a695bbb7134e',original_source_replay=True,sharded_source_replay=True,partition_complete=True,axioms=found,original_targets=9,independent_archive_audit=True,full_F41_matrix_certified=False,admission=False)
+          Path('audit-evidence/receipt.json').write_text(json.dumps(out,indent=2,sort_keys=True)+'\n')
+          PY
+      - name: Publish independent replay receipt and reconstructed sources
+        uses: actions/upload-artifact@v4
+        with:
+          name: f41-r7-p3-independent-row191-receipt
+          path: |
+            research/audit-evidence/
+            research/replay-original/
+            research/replay-sharded/
+          if-no-files-found: error
