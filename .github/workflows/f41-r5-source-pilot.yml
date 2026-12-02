@@ -1,0 +1,66 @@
+name: F41-R5 authenticated source reconstruction pilot
+on:
+  push:
+    branches: [formalization/f41-r2-source-only]
+    paths:
+      - verification/f41/recovery_r2/r5_pilot_launch.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f41-r5-source-pilot
+  cancel-in-progress: false
+jobs:
+  replay:
+    if: github.repository == 'monocap-tech/weil-lab' && github.ref == 'refs/heads/formalization/f41-r2-source-only'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 295b679748c754132c226c80f22c6b20a1fb7569
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify immutable receiver and prerequisite sources
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 295b679748c754132c226c80f22c6b20a1fb7569
+          test "$(git hash-object verification/f41/recovery_r2/r5_replay_sources.py)" = c8d3c9918cf54433c97cc65c02cb8be5d93624db
+          test "$(git hash-object verification/f41/recovery_r2/f41_r2.py)" = 18c68937d63b8c942d8a5205f13339e47f5bfbbb
+          test "$(git hash-object verification/f41/aggregation_242/replay_sources.py)" = 41528c106312d4b94aff5df39d8f346fb9736646
+          python3 -m py_compile verification/f41/recovery_r2/r5_replay_sources.py
+          python3 verification/f41/aggregation_242/replay_sources.py selftest
+      - name: Reconstruct original rows 000-185 without Lean
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 verification/f41/recovery_r2/r5_replay_sources.py --r3-only --output partial-replay
+      - name: Validate partial source inventory and nonpromotion
+        run: |
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          root=Path('partial-replay')
+          m=json.loads((root/'replay-manifest.json').read_text())
+          assert m['schema']=='F41-aggregate-replay-sources-v1'
+          assert m['row_range']==[0,185] and m['source_only'] is True
+          assert m['new_Lean_compilation_performed'] is False
+          assert m['F41_global_boolean_Lean_passed'] is False and m['RH_proved'] is False
+          e=[x for x in m['evidence'] if 'row' in x]
+          assert [x['row'] for x in e]==list(range(48,186))
+          assert len({x['artifact_id'] for x in e})==138
+          assert all('independent_receipt' in x for x in e if x['row']>=79)
+          assert set(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file())==set(m['files'])|{'replay-manifest.json','historical-custody.json'}
+          for name,digest in m['files'].items():
+              assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest
+          assert not (root/'WeilDefect/Generated/F41Aggregate/AllRows.lean').exists()
+          print('186 source routes; 138 original row archive bindings; no aggregate or Lean claim')
+          PY
+      - name: Publish partial authenticated source reconstruction
+        uses: actions/upload-artifact@v4
+        with:
+          name: f41-r5-partial-replay-000-185
+          path: partial-replay/
+          if-no-files-found: error
+          retention-days: 90
