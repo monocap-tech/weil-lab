@@ -135,7 +135,7 @@ theorem neutralIV106W02QFC_physical_core (A B C D : Fin 665 → ℝ)
   unfold neutralIV106W02M32literal
   rw [neutralIV106W02M32_patch_fourier _ _ _
     (fun j => (neutralIV106W02M32_intervals j).2.1)
-    (neutralIV106W02M32_profile_smooth A B C D)]
+    (neutralIV106W02M32_profile_smooth A B C D Q)]
   rw [Fintype.sum_prod_type]
   simp_rw [neutralIV106W02QFC_cell_exact,← Finset.mul_sum]
   simp_rw [Fin.sum_univ_eq_sum_range]
@@ -196,10 +196,18 @@ theorem neutralIV106W02QFC_carrier_dft (A B C D : Fin 665 → ℝ)
   change ((k:ℝ)/(90112/3325:ℝ))*(neutralIV106W02M32h/32)=(k:ℝ)/262144 at hw
   rw [hv,hw]
   unfold neutralIV106W02QFC_core neutralIV106W02QFC_reconstruct
-  have hp (x : ℕ → ℝ) := neutralIV106W02QFC_pad_dft 665 8192 (by decide) k x
-  have hq (x : ℕ → ℝ) := neutralIV106W02QFC_pad_dft (32*665) 262144 (by decide) k x
-  simp_rw [hp,hq]
-  ring
+  dsimp only
+  have hp (x : ℕ → ℝ) :
+      neutralIV106W02QFC_S 665 ((k:ℝ)/8192) x =
+        neutralIV106W02QDI_dft 8192 k (neutralIV106W02QDI_pad 665 (fun j => (x j:ℂ))) := by
+    simpa only [Nat.cast_ofNat] using
+      (neutralIV106W02QFC_pad_dft 665 8192 (by decide) k x)
+  have hq (x : ℕ → ℝ) :
+      neutralIV106W02QFC_S (32*665) ((k:ℝ)/262144) x =
+        neutralIV106W02QDI_dft 262144 k (neutralIV106W02QDI_pad (32*665) (fun j => (x j:ℂ))) := by
+    simpa only [Nat.cast_ofNat] using
+      (neutralIV106W02QFC_pad_dft (32*665) 262144 (by decide) k x)
+  rw [hp, hq]
 
 theorem neutralIV106W02QFC_carrier_energy (A B C D : Fin 665 → ℝ)
     (Q : neutralIV106W02M32Index → ℝ) (k : ℤ) :
