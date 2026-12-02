@@ -67,7 +67,7 @@ theorem neutralIV106W02QFR_J_integral (v : ℝ) :
       (neutralIV106W02QFR_J v:ℂ) := by
   by_cases hv : v = 0
   · subst v
-    simp [neutralIV106W02QFR_wave,neutralIV106W02QFR_rate,neutralIV106W02QFR_J]
+    simp [neutralIV106W02QFR_wave,neutralIV106W02QFR_rate,neutralIV106W02QFR_J] <;> norm_num
   · have h := integral_exp_mul_complex (a := (-(1/2):ℝ)) (b := (1/2:ℝ))
         (qfr_rate_ne v hv)
     change (∫ t in (-(1/2):ℝ)..(1/2), neutralIV106W02QFR_wave v t) =
@@ -166,7 +166,7 @@ theorem neutralIV106W02QFR_ramp_integral (v : ℝ) :
       (u := fun t => (2:ℂ)*(t:ℂ)) (v := W)
       (u' := fun _ => (2:ℂ)) (v' := fun t => W t*c)
       (fun t _ => hu t) (fun t _ => qfr_wave_deriv v t)
-      continuous_const.intervalIntegrable
+      (continuous_const.intervalIntegrable _ _)
       (((qfr_cont v).mul continuous_const).intervalIntegrable _ _)
     simp_rw [← mul_assoc] at hI
     rw [intervalIntegral.integral_mul_const,intervalIntegral.integral_const_mul] at hI
@@ -186,7 +186,7 @@ theorem neutralIV106W02QFR_ramp_integral (v : ℝ) :
     have hv' : (v:ℂ) ≠ 0 := by exact_mod_cast hv
     field_simp
     ring_nf
-    simp [Complex.I_sq]
+    simp [Complex.I_sq,sub_eq_add_neg]
 
 -- Separate affine substitution from the finite DFT indexing. This
 -- covers parents and subcells by changing the actual positive width.
