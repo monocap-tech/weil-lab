@@ -19,7 +19,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Authenticate successful object pilot and complete residual audit before source release
+      - name: Authenticate successful object pilot, independent cross-runner receipt and complete residual audit before source release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -40,6 +40,19 @@ jobs:
               q=json.loads(r.member(z,'pilot-receipt.json'))
           assert q['schema']=='F41-R7-object-replay-pilot-v1' and q['row']==192 and q['module_count']==42
           assert q['exact_object_closure'] is True and q['direct_import_roundtrip'] is True and q['new_Lean_compilation'] is True and q['admission'] is False
+          # Independent consumer is a distinct successful native run.
+          c=r.run(46977536767,'38b34e5048ea8d0e296829f919b4d9bec7a80a0a','f41-r7-object-crossrunner.yml')
+          assert c['id']!=run['id'] and c['run_attempt']==1
+          cross,ce=r.archive((15658610087,96193,'caf3d39e9ba0b3fd64c4a1d8b7ebf6087d4052f89343256afb1dadd7bb9bc342'),c['id'],c['head_sha'],'f41-r7-independent-crossrunner-row192')
+          with zipfile.ZipFile(io.BytesIO(cross)) as z:
+              v=json.loads(r.member(z,'receipt.json'))
+          assert v['schema']=='F41-R7-independent-crossrunner-receipt-v1' and v['row']==192
+          assert v['producer_run']==run['id'] and v['producer_head']==run['head_sha']
+          assert v['producer_artifact']==p['object_pilot_artifact'] and v['producer_sha256']==p['object_pilot_sha256']
+          assert v['module_count']==q['module_count']==42 and v['object_count']==q['object_count']
+          assert v['baseline_sha256']==q['baseline_sha256'] and v['source_manifest_sha256']==q['source_manifest_sha256']
+          assert v['exact_baseline_match'] is True and v['direct_crossrunner_import'] is True and v['new_row_compilation'] is False and v['admission'] is False
+          print('Independent cross-runner object compatibility gate PASS')
           PY
           python3 verification/f41/recovery_r2/r7_replay_sources.py --output complete-replay --launch verification/f41/recovery_r2/r7_aggregate_source_launch.json
       - uses: actions/upload-artifact@v4
