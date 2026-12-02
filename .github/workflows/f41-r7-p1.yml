@@ -315,7 +315,26 @@ jobs:
           GENERATOR: verification/f41/f41_289/f41_289_original_row191.py
         run: |
           set -euo pipefail
-          lake build "WeilDefect.Generated.F41$K.Row$RR" 2>&1 | tee "f41-$K-local-row.log"
+          echo "Row compiler resource baseline"
+          free -h
+          df -h .
+          for f in memory.max memory.events memory.current; do
+            test ! -r "/sys/fs/cgroup/$f" || cat "/sys/fs/cgroup/$f"
+          done
+          (
+            while true; do
+              echo "ROW191 RESOURCE SAMPLE $(date -u +%FT%TZ)"
+              free -m
+              for f in memory.current memory.events; do
+                test ! -r "/sys/fs/cgroup/$f" || cat "/sys/fs/cgroup/$f"
+              done
+              ps -eo pid,ppid,rss,etime,comm --sort=-rss | head -n 8 || true
+              sleep 15
+            done
+          ) &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          /usr/bin/time -v lake build "WeilDefect.Generated.F41$K.Row$RR" 2>&1 | tee "f41-$K-local-row.log"
           lake build "WeilDefect.Generated.F41$K.Attach$RR" 2>&1 | tee "f41-$K-full-attach.log"
           python - <<'PY'
           import json,os
