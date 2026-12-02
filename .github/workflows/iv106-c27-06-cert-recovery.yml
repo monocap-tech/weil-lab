@@ -1,0 +1,92 @@
+name: IV106 Bank 27 C27.06 full certificate fan-in recovery
+on:
+  push:
+    branches: [formalization/iv106-c27-06-cert-recovery]
+    paths: [.github/workflows/iv106-c27-06-cert-recovery.yml]
+permissions:
+  contents: read
+concurrency:
+  group: iv106-bank27-parallel-controller
+  cancel-in-progress: false
+jobs:
+  fan-in:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 63624177a0b04ff6f188fa92510654dcf88b2940
+          path: inventory
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 2986d817d74af5eb99e27e84eb2947ddbaa5f683
+          path: receiver
+          persist-credentials: false
+      - name: Authenticate frozen inventory and download exact immutable assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = monocap-tech/weil-lab
+          bank=verification/iv106/regroup_001/w02_primitive_pole_audit/bank_27
+          test "$(git -C inventory rev-parse HEAD)" = 63624177a0b04ff6f188fa92510654dcf88b2940
+          test "$(git -C receiver rev-parse HEAD)" = 2986d817d74af5eb99e27e84eb2947ddbaa5f683
+          test "$(git -C inventory hash-object "$bank/c27_06_cert_recovery_pins.json")" = e536abb0a6d3efe9cd0a883962184922a81ca823
+          echo '20fadace8f59df5f329e21957960c94479177595d4cf263c0da3e76c7c45037e  receiver/'"$bank"'/coupled_shell_parallel.py' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/readback"
+          python3 - "inventory/$bank/c27_06_cert_recovery_pins.json" "$RUNNER_TEMP/readback" <<'PY'
+          import hashlib,json,os,re,shutil,subprocess,sys
+          from pathlib import Path
+          p=json.loads(Path(sys.argv[1]).read_bytes()); out=Path(sys.argv[2])
+          assert p['release_id']==464394467 and p['producer_run']==46769258332
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api',path]))
+          run=api('repos/monocap-tech/weil-lab/actions/runs/46769258332')
+          assert run['status']=='completed' and run['head_sha']==p['producer_head']
+          def inventory():
+              rows=[]
+              for page in range(1,8):
+                  chunk=api(f"repos/monocap-tech/weil-lab/releases/464394467/assets?per_page=100&page={page}")
+                  rows.extend(chunk)
+                  if len(chunk)<100: break
+              assert all(a['state']=='uploaded' for a in rows)
+              return sorted([{k:a[k] for k in ('id','name','size','digest')} for a in rows],key=lambda a:a['name'])
+          assert inventory()==p['assets']
+          assert len(p['assets'])==512 and len({a['id'] for a in p['assets']})==512
+          assert len({a['name'] for a in p['assets']})==512
+          assert sum(a['size'] for a in p['assets'])==8034613573
+          assert shutil.disk_usage(out).free>sum(a['size'] for a in p['assets'])+1024**3,'insufficient disk'
+          for k,a in enumerate(p['assets'],1):
+              assert re.fullmatch(r'c27-06-816d2766f20d-(coarse|refined)-\d{4}-\d{4}\.zip',a['name'])
+              assert re.fullmatch(r'sha256:[0-9a-f]{64}',a['digest'])
+              dest=out/a['name']
+              with dest.open('xb') as f:
+                  subprocess.run(['gh','api','-H','Accept: application/octet-stream',f"repos/monocap-tech/weil-lab/releases/assets/{a['id']}"],stdout=f,check=True)
+              with dest.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+              assert dest.stat().st_size==a['size'] and 'sha256:'+digest==a['digest'],a['name']
+              print('PASS_PINNED_ASSET',k,a['name'],digest,flush=True)
+          assert inventory()==p['assets']
+          PY
+      - name: Execute only the original full sampled shell certificate receiver
+        shell: bash
+        run: |
+          set -euo pipefail
+          bank=verification/iv106/regroup_001/w02_primitive_pole_audit/bank_27
+          python3 -m pip install --disable-pip-version-check numpy==2.2.6
+          (cd "receiver/$bank" && GITHUB_SHA=594a8c30ffd51a1c04ffa9465a2a7a86a272f994 python3 coupled_shell_parallel.py fanin "$RUNNER_TEMP/readback" > "$RUNNER_TEMP/final.json")
+          jq -e '.status == "PASS_C27_06_COMPLETE_SAMPLED_FINITE_SHELL" and .combined_coverage == 8194 and .no_proposition_promotion == true and (.packages | length) == 512 and .witnesses.coarse.remaining == 0 and .witnesses.refined.remaining == 0' "$RUNNER_TEMP/final.json"
+          python3 - "inventory/$bank/c27_06_cert_recovery_pins.json" "$RUNNER_TEMP/final.json" <<'PY'
+          import json,sys,hashlib
+          from pathlib import Path
+          p=json.loads(Path(sys.argv[1]).read_bytes()); r=json.loads(Path(sys.argv[2]).read_bytes())
+          assert sorted((a['digest'][7:],a['size']) for a in p['assets'])==sorted((a['package_sha256'],a['package_bytes']) for a in r['packages'])
+          print('PASS_C27_06_CERT_RECEIPT',hashlib.sha256(Path(sys.argv[2]).read_bytes()).hexdigest())
+          print(json.dumps(r['witnesses'],sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: c27-06-full-native-fanin-recovery-receipt
+          path: ${{ runner.temp }}/final.json
+          if-no-files-found: error
