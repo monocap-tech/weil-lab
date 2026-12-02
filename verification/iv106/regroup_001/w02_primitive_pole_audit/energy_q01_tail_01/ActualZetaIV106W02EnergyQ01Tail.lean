@@ -162,7 +162,7 @@ theorem neutralIV106W02QTL_lower (f : RealComplexL2)
 -- Keep real-order elaboration independent of the large literal Finset and M32.
 private theorem qtl_real_translate (x y p b : ℝ)
     (hxy : x ≤ y) (hb : b ≤ x+p) : b ≤ y+p :=
-  le_trans hb (add_le_add_right hxy p)
+  by linarith only [hxy, hb]
 
 private theorem qtl_base_receiver (f : RealComplexL2) (b : ℝ)
     (hf : neutralIV106W02EJG_finite f)
