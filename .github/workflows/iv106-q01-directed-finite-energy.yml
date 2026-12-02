@@ -1,0 +1,111 @@
+name: IV106 Q01 directed full signed finite energy
+on:
+  push:
+    branches: [formalization/iv106-q01-directed-fourier-pilot]
+    paths: ['.github/workflows/iv106-q01-directed-finite-energy.yml']
+permissions:
+  contents: read
+concurrency:
+  group: iv106-q01-directed-finite-energy
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Authenticate and execute full signed finite lattice enclosure
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          src=verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_mass_01/directed_finite_energy.js
+          test "$(git hash-object "$src")" = 707bf898e424de20137c8225bbb1c942c37984d7
+          d=verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_mass_01/fft_evidence
+          printf '%s  %s\n' 7f1d131b292e14d47bd918219f8cb6946ee1ba8e9761ee4ede7a4ee84045d013 "$d/run_46800587445.zip" | sha256sum -c -
+          grep -qx 'native_result=success' "$d/run_46800587445_status.txt"
+          cp "$d/run_46800587445_status.txt" evidence/
+          node --version | tee evidence/node.txt
+          node --check "$src"
+          node "$src" 2> >(tee evidence/stderr.log >&2) | tee evidence/energy.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open('evidence/energy.json'))
+          assert r['status'] in ['PASS_EXTERNAL_FINITE_ENERGY_BOTH','HOLD_FINITE_ENERGY']
+          assert r['fullEnergyEvaluated'] is True and r['nativeAttachment'] is False and r['noUniversalPromotion'] is True
+          P=int(r['scale']);assert P==10**40
+          assert r['signedRange']==[-55503,55503] and r['symbolCount']==111007
+          assert int(r['symbolMaxWidth'])<=10**22
+          assert [x['name'] for x in r['witnesses']]==['coarse','refined']
+          assert [x['name'] for x in r['energyRows']]==['coarse','refined']
+          for w in r['witnesses']:
+              assert w['neutralCells']==665
+              assert [t['N'] for t in w['transforms']]==[8192]*4+[262144]
+              assert {int(x['k']) for x in w['rows']}=={0,1,-1,8192,-8192,16384,-16384,55503,-55503}
+              assert all(x['overlap'] is True for x in w['rows'])
+          for e in r['energyRows']:
+              assert e['coverage']==111007 and int(e['threshold'])==10**15
+              assert e['rawHashes']==next(w['rawHashes'] for w in r['witnesses'] if w['name']==e['name'])
+              p=-55503;lo=hi=0
+              for c in e['chunks']:
+                  assert c['start']==p and c['count']==c['end']-p+1 and 0<c['count']<=1024
+                  a,b=map(int,c['energy']);assert a<=b
+                  lo+=a;hi+=b;p=c['end']+1
+              assert p==55504 and [lo,hi]==list(map(int,e['lattice']))
+              pole=list(map(int,e['pole']));base=list(map(int,e['base']))
+              assert base==[lo+pole[0],hi+pole[1]]
+              assert int(e['baseWidth'])==base[1]-base[0]
+              assert int(e['massBound'][1])*5<=22*P
+              assert (e['verdict']=='PASS_EXTERNAL_FIXED_WITNESS_BOUND')==(base[0]>=10**15)
+              print(e['name'],e['verdict'],'base units',base,'scale',P)
+          assert (r['status']=='PASS_EXTERNAL_FINITE_ENERGY_BOTH')==all(e['verdict']=='PASS_EXTERNAL_FIXED_WITNESS_BOUND' for e in r['energyRows'])
+          print('PASS_SIGNED_COVERAGE_AND_INTERVAL_RECONCILIATION')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-q01-directed-finite-energy-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'cancelled' && needs.native.result != 'skipped'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-q01-directed-fourier-pilot
+      - name: Preserve directed finite energy evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d=verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_mass_01/finite_energy_evidence
+          mkdir -p "$d"
+          meta="$d/run_${GITHUB_RUN_ID}_artifact.json"
+          archive="$d/run_${GITHUB_RUN_ID}.zip"
+          status="$d/run_${GITHUB_RUN_ID}_status.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-q01-directed-finite-energy-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve directed signed finite energy evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
