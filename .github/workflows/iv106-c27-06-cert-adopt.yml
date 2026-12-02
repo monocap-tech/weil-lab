@@ -1,0 +1,83 @@
+name: IV106 Bank 27 C27.06 exact certificate custody
+on:
+  push:
+    branches: [formalization/iv106-c27-06-cert-recovery]
+    paths: [.github/workflows/iv106-c27-06-cert-adopt.yml]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: iv106-bank27-parallel-controller
+  cancel-in-progress: false
+jobs:
+  adopt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 2986d817d74af5eb99e27e84eb2947ddbaa5f683
+          fetch-depth: 1
+      - name: Authenticate exact successful certificate and admit receipt and cursors
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = monocap-tech/weil-lab
+          target=formalization/iv106-w02-primitive-pole-audit
+          bank=verification/iv106/regroup_001/w02_primitive_pole_audit/bank_27
+          git fetch origin "$target"
+          test "$(git rev-parse HEAD)" = 2986d817d74af5eb99e27e84eb2947ddbaa5f683
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          gh api repos/monocap-tech/weil-lab/actions/runs/46783176332 > "$RUNNER_TEMP/run.json"
+          jq -e '.id == 46783176332 and .status == "completed" and .conclusion == "success" and .head_sha == "a8cd2c0567be40698d5427d7449b4612e1ffd234"' "$RUNNER_TEMP/run.json"
+          gh api repos/monocap-tech/weil-lab/actions/artifacts/15557504088 > "$RUNNER_TEMP/artifact.json"
+          jq -e '.id == 15557504088 and .expired == false and .size_in_bytes == 353348 and .digest == "sha256:4284f3d9c6f37f02014dfbdcffbb21434b01d111223e4ec147589aaed37fc576" and .workflow_run.id == 46783176332' "$RUNNER_TEMP/artifact.json"
+          gh api repos/monocap-tech/weil-lab/actions/artifacts/15557504088/zip > "$RUNNER_TEMP/receipt.zip"
+          echo '4284f3d9c6f37f02014dfbdcffbb21434b01d111223e4ec147589aaed37fc576  '"$RUNNER_TEMP"'/receipt.zip' | sha256sum -c -
+          python3 - "$RUNNER_TEMP/receipt.zip" "$bank" <<'PY'
+          import hashlib,json,sys,zipfile
+          from pathlib import Path
+          root=Path(sys.argv[2])
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert z.namelist()==['final.json'] and z.testzip() is None
+              raw=z.read('final.json')
+          digest=hashlib.sha256(raw).hexdigest()
+          assert digest=='c0bf01f3204de3cc2ae65fe183424c855c415f70885421dceb45dd988c948dfd'
+          d=json.loads(raw)
+          assert d['status']=='PASS_C27_06_COMPLETE_SAMPLED_FINITE_SHELL'
+          assert d['source_commit']=='816d2766f20db5af08506755e528a90345d409d2'
+          assert d['frozen_commit']=='2ed470abe0a76ce081f6342409ce6b03d4a14bb4'
+          assert d['controller_commit']=='594a8c30ffd51a1c04ffa9465a2a7a86a272f994'
+          assert d['controller_sha256']=='20fadace8f59df5f329e21957960c94479177595d4cf263c0da3e76c7c45037e'
+          assert d['combined_coverage']==8194 and d['coverage_per_witness']==4097
+          assert len(d['packages'])==512 and d['no_proposition_promotion'] is True
+          assert set(d['holds'])=={'INFINITE_ALIAS_TAIL','GLOBAL_POLE_IMAGE_ADDBACK','OMITTED_GAMMA_TAIL','CONTINUUM_SIGN','FIXED_WITNESS_POSITIVITY','WHOLE_BANK_PSD','PROPOSITION_PROMOTION'}
+          receipt=root/'c27_06_parallel_final_receipt.json'
+          assert not receipt.exists(), 'refuse existing receipt'
+          receipt.write_bytes(raw)
+          for witness in ('coarse','refined'):
+              state=d['witnesses'][witness]
+              assert state['remaining']==0 and state['cumulative']==4097 and state['next_j']==4096
+              cursor={'status':d['status'],'name':witness,'next_j':4096,'cumulative':4097,'remaining':0,
+                      'latest_receipt':receipt.name,'latest_receipt_sha256':digest,
+                      'weighted_shell_correction':state['weighted_shell_correction'],
+                      'weighted_outer_margin':state['weighted_outer_margin'],'no_proposition_promotion':True}
+              (root/f'shell_{witness}_parallel_cursor.json').write_text(json.dumps(cursor,sort_keys=True,separators=(',',':'))+'\n')
+          provenance={'run_id':46783176332,'artifact_id':15557504088,'artifact_sha256':'4284f3d9c6f37f02014dfbdcffbb21434b01d111223e4ec147589aaed37fc576','receipt_sha256':digest,'recovery_head':'a8cd2c0567be40698d5427d7449b4612e1ffd234','inventory_commit':'63624177a0b04ff6f188fa92510654dcf88b2940','receiver_head':'2986d817d74af5eb99e27e84eb2947ddbaa5f683','no_proposition_promotion':True}
+          (root/'c27_06_cert_recovery_custody.json').write_text(json.dumps(provenance,sort_keys=True,indent=2)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          files=("$bank/c27_06_parallel_final_receipt.json" "$bank/shell_coarse_parallel_cursor.json" "$bank/shell_refined_parallel_cursor.json" "$bank/c27_06_cert_recovery_custody.json")
+          git add -- "${files[@]}"
+          git commit -m 'IV106 Bank27 admit exact C27.06 sampled finite shell certificate [no proposition promotion]'
+          git push origin "HEAD:$target"
+          git fetch origin "$target"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          for path in "${files[@]}"; do
+            test "$(git hash-object "$path")" = "$(git rev-parse "FETCH_HEAD:$path")"
+          done
+          echo PASS_C27_06_REMOTE_FINITE_SHELL_CUSTODY
+          git rev-parse HEAD
