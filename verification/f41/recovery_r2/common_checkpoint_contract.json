@@ -1,0 +1,16 @@
+{
+  "schema": "F41-common-checkpoint-design-v1",
+  "original_workflow_blob": "dc19fc6b437998aa926501091e19c0abc57a78d7",
+  "original_research_head": "3d3fa66956bef3a63f90ed9b5325141afaf43cb5",
+  "original_source_head": "a431f903254000bb5ad8edbc276ccc8599da98f5",
+  "targets": [
+    "WeilDefect.Generated.NF691.OriginalLookup",
+    "WeilDefect.Generated.NF702Inputs.Data",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalLiteralRowProjection",
+    "WeilDefect.Arithmetic.ActualZetaOriginalPhysicalShardedEntryCustody"
+  ],
+  "exclude_row_objects": true,
+  "require_source_environment_fingerprint": true,
+  "require_independent_restore_probe": true,
+  "admission": false
+}
