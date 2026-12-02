@@ -139,6 +139,11 @@ theorem neutralIV106W02QFC_physical_core (A B C D : Fin 665 → ℝ)
   rw [Fintype.sum_prod_type]
   simp_rw [neutralIV106W02QFC_cell_exact,← Finset.mul_sum]
   simp_rw [Fin.sum_univ_eq_sum_range]
+  rw [Fin.sum_univ_eq_sum_range (fun i : ℕ =>
+    ∑ j ∈ range 32, neutralIV106W02QFC_cell (11/10) neutralIV106W02M32h ξ
+      (neutralIV106W02QFC_extend A) (neutralIV106W02QFC_extend B)
+      (neutralIV106W02QFC_extend C) (neutralIV106W02QFC_extend D)
+      (neutralIV106W02QFC_extendQ Q) i j) 665]
   rw [neutralIV106W02QFC_regroup 665 (11/10) neutralIV106W02M32h ξ
     (by norm_num [neutralIV106W02M32h])]
   have hp : 0 < neutralIV106W02M32h := by norm_num [neutralIV106W02M32h]
@@ -207,7 +212,7 @@ theorem neutralIV106W02QFC_carrier_dft (A B C D : Fin 665 → ℝ)
         neutralIV106W02QDI_dft 262144 k (neutralIV106W02QDI_pad (32*665) (fun j => (x j:ℂ))) := by
     simpa only [Nat.cast_ofNat] using
       (neutralIV106W02QFC_pad_dft (32*665) 262144 (by decide) k x)
-  rw [hp, hq]
+  simp only [hp, hq, mul_assoc]
 
 theorem neutralIV106W02QFC_carrier_energy (A B C D : Fin 665 → ℝ)
     (Q : neutralIV106W02M32Index → ℝ) (k : ℤ) :
