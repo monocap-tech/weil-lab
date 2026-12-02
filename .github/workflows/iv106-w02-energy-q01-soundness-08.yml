@@ -20,7 +20,7 @@ jobs:
           persist-credentials: true
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: b7ec100a4965d2f84516d7225a8a6ecd6334a146
+          ref: 92bb96178b2572a30c3e1503c56285751b2971eb
           path: soundq01
           persist-credentials: false
           sparse-checkout: |
@@ -81,12 +81,12 @@ jobs:
           test "$(git hash-object "$src")" = 3cd1683021743267b468ba40ecedaf37907bd58c
           cp "$src" research/WeilDefect/Arithmetic/
           src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_08/ActualZetaIV106W02EnergyQ01CarrierDFT.lean
-          test "$(git hash-object "$src")" = 708ef38e138b715720b38e08d6dff73a61e71369
+          test "$(git hash-object "$src")" = 69b035af898e0521b4600f714861b0dd5c15b5fc
           cp "$src" evidence/
           dst=research/WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01CarrierDFT.lean
           test ! -e "$dst"
           cp "$src" "$dst"
-          test "$(git hash-object "$dst")" = 708ef38e138b715720b38e08d6dff73a61e71369
+          test "$(git hash-object "$dst")" = 69b035af898e0521b4600f714861b0dd5c15b5fc
           test "$(git hash-object research/WeilDefect/Arithmetic/ActualZetaOriginalSharedPiCertified.lean)" = 11a978e6917e0d518d578e4fd684e0771ecf01cc
           if grep -En '\b(sorry|admit|axiom|native_decide)\b' "$dst"; then exit 1; fi
           python3 - <<'PY'
