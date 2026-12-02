@@ -1,0 +1,175 @@
+name: F41 R7-V2 independent row192 archive audit
+on:
+  push:
+    branches: [formalization/f41-r2-source-only]
+    paths:
+      - verification/f41/recovery_r2/r7_v2_row192_audit_launch.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f41-r7-v2-row192-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: control
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1efb451b3433548ec3c24bf09d5e11d9ed41ec24
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3d3fa66956bef3a63f90ed9b5325141afaf43cb5
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: b251364376ddf47d53cc8c8cb77a89a3b6a95501
+          path: adapter
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate producer and independently regenerate original and sharded sources
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          pip install python-flint==0.8.0
+          mkdir audit-evidence inputs
+          python3 - <<'PY'
+          import hashlib,json,os,subprocess,urllib.request,zipfile
+          from pathlib import Path
+          p=json.loads(Path('control/verification/f41/recovery_r2/r7_v2_row192_audit_launch.json').read_text())
+          assert p['schema']=='F41-R7-V2-row192-audit-launch-v1' and p['row']==192 and p['admission'] is False
+          assert p['producer_run']==46966865686 and p['producer_head']=='2a0bcc6c996424daf3f2a2c112d9da8205c61943'
+          assert (p['artifact_id'],p['size'],p['sha256'])==(15654388774,1489113,'3577f7985fa3e3ef181505d8e216278e4b87ffb5baf890f43ed93927042bae11')
+          base=os.environ['GITHUB_API_URL']+'/repos/'+os.environ['GITHUB_REPOSITORY']
+          def api(path):
+              q=urllib.request.Request(base+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(q,timeout=60) as r:return json.load(r)
+          def sha(path):
+              with Path(path).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+          def download(i,dest,digest):
+              subprocess.run(['curl','-fsSL','--retry','3','-H','Authorization: Bearer '+os.environ['GH_TOKEN'],base+'/actions/artifacts/'+str(i)+'/zip','-o',dest],check=True)
+              assert sha(dest)==digest
+          r=api('/actions/runs/'+str(p['producer_run']))
+          assert r['id']==p['producer_run'] and r['head_sha']==p['producer_head'] and r['status']=='completed' and r['conclusion']=='success'
+          assert r['head_branch']=='formalization/f41-r2-source-only' and r['event']=='push' and r['path'].split('@')[0]=='.github/workflows/f41-r7-v2-row192.yml'
+          assert r['head_repository']['full_name']==os.environ['GITHUB_REPOSITORY']
+          a=api('/actions/artifacts/'+str(p['artifact_id']))
+          assert a['name']=='f41-r7-v2-sharded-row192-evidence' and not a['expired'] and a['size_in_bytes']==p['size'] and a['digest']=='sha256:'+p['sha256']
+          assert a['workflow_run']['id']==r['id'] and a['workflow_run']['head_sha']==r['head_sha']
+          download(a['id'],'producer.zip',p['sha256'])
+          assert Path('producer.zip').stat().st_size==p['size']
+          assert api('/actions/artifacts/'+str(a['id']))==a
+          download(14459025571,'inputs/nf631.zip','e91a83cae117e98608aefa6849dac178e4ddb58dd1dffbfe37304ad248af9ed9')
+          download(14582437652,'inputs/nf702.zip','258637da71e96468ed7c6ac5b0a4480ce06cdee9989aef8e71a4cd09059789e0')
+          with zipfile.ZipFile('inputs/nf702.zip') as z:
+              assert all(not n.startswith('/') and '..' not in Path(n).parts for n in z.namelist())
+              z.extractall('inputs/nf702')
+          Path('audit-evidence/authentication.json').write_text(json.dumps(p,indent=2,sort_keys=True)+'\n')
+          PY
+          test "$(git -C candidate hash-object verification/f41/f41_291/f41_291_original_row192.py)" = 4642492df2c40f0031bd212b33970eba63c0df1a
+          test "$(git -C candidate hash-object verification/f41/f41_292/f41_292_row192_archive_audit.py)" = f74d9af691bcb77f4703193a118a23ba01acf80e
+          test "$(git -C adapter hash-object verification/f41/recovery_r2/r7_sharded_row_v2.py)" = 34a36407b76f0338bee0ee1f4908c2e90be22ee0
+          PYTHONPATH=research/scripts python candidate/verification/f41/f41_291/f41_291_original_row192.py selftest
+          PYTHONPATH=research/scripts python candidate/verification/f41/f41_291/f41_291_original_row192.py emit --archive inputs/nf631.zip --input-dir inputs/nf702 --output original
+          python adapter/verification/f41/recovery_r2/r7_sharded_row_v2.py selftest
+          python adapter/verification/f41/recovery_r2/r7_sharded_row_v2.py emit --source original --output regenerated --row 192 --k 291
+      - name: Independently reconcile exact source bytes, exhaustive partition and native axiom reports
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,importlib.util,json,re,zipfile
+          from pathlib import Path
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          spec=importlib.util.spec_from_file_location('original_audit','candidate/verification/f41/f41_292/f41_292_row192_archive_audit.py')
+          orig=importlib.util.module_from_spec(spec);spec.loader.exec_module(orig)
+          orig.selftest()
+          allowed={'propext','Classical.choice','Quot.sound'}
+          stem='f41291Row192'
+          support=[stem+'Partition',stem+'Recombine']+[stem+f'Gate{i:03d}' for i in range(31)]+[stem+'Center',stem+'VPartition',stem+'VRecombine']+[stem+f'VGate{i:03d}' for i in range(4)]+[stem+'Mixed']
+          expected=set(support+orig.EXPECTED)
+          assert len(expected)==50
+          def parse(log,names):
+              found={}
+              for line in log.splitlines():
+                  if not line.strip():continue
+                  m=re.fullmatch(r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]",line.strip())
+                  if m:n=m[1];a={x.strip() for x in m[2].split(',') if x.strip()}
+                  else:
+                      m=re.fullmatch(r"'WeilDefect\.(\w+)' does not depend on any axioms",line.strip())
+                      assert m,line
+                      n=m[1];a=set()
+                  assert n in names and n not in found and a<=allowed,(n,a)
+                  found[n]=sorted(a)
+              assert set(found)==names
+              return found
+          with zipfile.ZipFile('producer.zip') as z:
+              allnames=z.namelist()
+              assert len(allnames)==len(set(allnames)) and z.testzip() is None
+              assert all(not n.startswith('/') and '..' not in Path(n).parts for n in allnames)
+              files={n for n in allnames if not n.endswith('/')}
+              def read(suffix):
+                  names=[n for n in files if n==suffix or n.endswith('/'+suffix)]
+                  assert len(names)==1,(suffix,names)
+                  return z.read(names[0])
+              def exact_dir(directory,local):
+                  expected_files={p.name for p in Path(local).iterdir() if p.is_file()}
+                  actual={n.split(directory+'/')[-1] for n in files if n.startswith(directory+'/') or '/'+directory+'/' in n}
+                  assert actual==expected_files,(directory,actual^expected_files)
+                  for n in expected_files:assert read(directory+'/'+n)==(Path(local)/n).read_bytes(),n
+              exact_dir('original-row192','original')
+              exact_dir('WeilDefect/Generated/F41291','regenerated')
+              plan=json.loads(read('WeilDefect/Generated/F41291/shard-plan.json'))
+              assert plan['row']==192 and plan['width']==8 and plan['admission'] is False
+              assert plan['partition']==[list(range(i,min(i+8,242))) for i in range(0,242,8)]
+              assert [j for b in plan['partition'] for j in b]==list(range(242))
+              assert plan['mixed_partition']==[[0],[1],[2],[3]]
+              assert plan['support_axiom_names']==support and plan['original_axiom_names']==orig.EXPECTED
+              assert plan['original_manifest_sha256']==sha(read('original-row192/manifest.json'))
+              for name,digest in plan['files'].items():assert sha(read('WeilDefect/Generated/F41291/'+name))==digest
+              assert read('WeilDefect/Generated/F41291/Attach192.lean')==read('original-row192/Attach192.lean')
+              original=json.loads(read('f41-291-original-source.json'))
+              assert original['historical_original_immutable_source_commit']==orig.ORIGINAL and original['source_anchor_checks']==42
+              assert original['source_sha256']==orig.ORIGINAL_SOURCE_SHA256
+              assert original['data_dependent_full_HV_entry_check_proved'] is False and original['physical_full_matrix_certified'] is False
+              checkpoint=json.loads(read('checkpoint-authentication.json'))
+              assert checkpoint['artifact_id']==15627135786 and checkpoint['producer_run']==46915102029 and checkpoint['admission'] is False
+              restore=json.loads(read('restore-evidence/receipt.json'))
+              assert restore['checkpoint']==checkpoint and restore['direct_lean_import_passed'] is True and restore['lake_reuse_passed'] is True and restore['admission'] is False
+              audit=parse(read('shard-evidence/axioms.log').decode(),expected)
+              bridge=parse(read('shard-evidence/bridge.log').decode(),{'r7TestPartition','r7TestRecombine'})
+              receipt=json.loads(read('shard-evidence/receipt.json'))
+              assert receipt['schema']=='F41-R7-V2-kernel-receipt-v1' and receipt['row']==192 and receipt['original_targets']==9
+              assert receipt['axioms']==audit and receipt['local_kernel_passed'] is True and receipt['independent_archive_audit'] is False and receipt['admission'] is False
+              targets=[f'RowBlock{i:03d}' for i in range(31)]+['RowCenter']+[f'RowMixedGate{i:03d}' for i in range(4)]+['RowMixed','Row192','Attach192']
+              assert [t.rsplit('.',1)[-1] for t in plan['targets']]==targets
+              for target in targets:
+                  log=read('shard-evidence/'+target+'.log').decode()
+                  assert 'Build completed successfully' in log and re.search(r'Exit status: 0\s*$',log),target
+              for bad in [read('shard-evidence/axioms.log').decode().replace('propext','sorryAx'),read('shard-evidence/axioms.log').decode()+'\nerror: bad\n']:
+                  try:parse(bad,expected)
+                  except AssertionError:pass
+                  else:raise AssertionError('negative axiom control passed')
+          p=json.loads(Path('audit-evidence/authentication.json').read_text())
+          result=dict(schema='F41-R7-V2-independent-row192-receipt-v1',row=192,producer=p,producer_run=46966865686,original_source_replay=True,sharded_source_replay=True,partition_complete=True,original_attachment_unchanged=True,axioms=audit,bridge_axioms=bridge,compilation_targets=len(targets),independent_archive_audit=True,new_Lean_compilation=False,admission=False,aggregate_frontier_asserted=False)
+          Path('audit-evidence/receipt.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
+          print('F41 R7-V2 exact archive audit PASS; row-specific receipt only, no aggregate admission')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f41-r7-v2-independent-row192-receipt
+          path: |
+            audit-evidence/
+            regenerated/shard-plan.json
+          if-no-files-found: error
