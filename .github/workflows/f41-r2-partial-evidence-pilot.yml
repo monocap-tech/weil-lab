@@ -1,0 +1,92 @@
+name: F41-R2 authenticated partial evidence pilot
+on:
+  push:
+    branches: [formalization/f41-r2-source-only]
+    paths:
+      - verification/f41/recovery_r2/pilot_launch.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f41-r2-partial-evidence-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.repository == 'monocap-tech/weil-lab' && github.ref == 'refs/heads/formalization/f41-r2-source-only'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact dormant verifier source closure
+        uses: actions/checkout@v4
+        with:
+          ref: c3ad70e1f07c5a2476dad329282d5c7c7f933b65
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact executable source blobs and historical producer commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = c3ad70e1f07c5a2476dad329282d5c7c7f933b65
+          git cat-file -e '1efb451b3433548ec3c24bf09d5e11d9ed41ec24^{commit}'
+          cd verification/f41/recovery_r2
+          test "$(git hash-object f41_r2.py)" = 18c68937d63b8c942d8a5205f13339e47f5bfbbb
+          test "$(git hash-object f41_r2_preflight.py)" = 93ca06c3862e90dfc46bc92dbca70d4c1e725121
+          test "$(git hash-object f41_r1_pilot.py)" = 9b1458db536ae39264b6c03dd6af64d5d63ff04e
+          python3 -m py_compile f41_r2.py f41_r2_preflight.py f41_r1_pilot.py
+      - name: Replay actual row185 archive and offline adverse controls
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd verification/f41/recovery_r2
+          python3 - <<'PY'
+          from pathlib import Path
+          import f41_r2 as r
+          b = r.get('/actions/artifacts/15353110235/zip')
+          r.require(len(b) == 363811 and r.sha(b) == '3346786e4e2170be48f2e31778066f4f5f8e26d751346d8270d7e6220e79bad9', 'row185 fixture digest')
+          Path('github-actions-artifact-15353110235.zip').write_bytes(b)
+          PY
+          python3 f41_r1_pilot.py github-actions-artifact-15353110235.zip | tee r1-pilot.json
+          python3 f41_r2_preflight.py | tee r2-preflight.log
+          rm github-actions-artifact-15353110235.zip
+      - name: Authenticate original terminal attempt and uniquely select row079 job
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PYTHONPATH: verification/f41/recovery_r2
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          import subprocess
+          import sys
+          import f41_r2 as r
+          a = r.api(f'/actions/runs/{r.RUN}/attempts/1')
+          r.require(a['run_attempt'] == 1 and a['status'] == 'completed' and a['conclusion'] == 'failure', 'expected terminal first attempt')
+          jobs = r.pages(f'/actions/runs/{r.RUN}/attempts/1/jobs', 'jobs')
+          candidates = [j for j in jobs if j['name'] == 'Original rows 079-086']
+          r.require(len(candidates) == 1, 'ambiguous/missing row079 producer job')
+          job = candidates[0]
+          r.step(job, 'Compile and axiom-audit row 079')
+          r.step(job, 'Publish row 079 original kernel archive')
+          out = Path('verification/f41/recovery_r2/row079-partial-evidence.json')
+          subprocess.run([sys.executable, 'verification/f41/recovery_r2/f41_r2.py', '--root', '.', '--row', '79', '--attempt', '1', '--job', str(job['id']), '--out', str(out)], check=True)
+          receipt = json.loads(out.read_text())
+          b = receipt['binding']
+          r.require(b['row'] == 79 and b['attempt'] == 1 and b['artifact_id'] == 14985571258 and b['size'] == 367999, 'pilot identity changed')
+          r.require(b['zip_sha256'] == '336c7bc318f34775d710c3858f61cf965388e8acc43275119d1c159c6dda2db9', 'pilot digest changed')
+          r.require(receipt['admission'] is False and receipt['legacy_custody'] is False, 'unexpected admission')
+          print(json.dumps(receipt, indent=2, sort_keys=True))
+          PY
+      - name: Publish non-admitting pilot evidence only
+        uses: actions/upload-artifact@v4
+        with:
+          name: f41-r2-row079-partial-evidence-pilot
+          path: |
+            verification/f41/recovery_r2/r1-pilot.json
+            verification/f41/recovery_r2/r2-preflight.log
+            verification/f41/recovery_r2/row079-partial-evidence.json
+          if-no-files-found: error
+          retention-days: 90
