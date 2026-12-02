@@ -93,28 +93,28 @@ theorem neutralIV106W02QTR_fee_cos :
     2*4^64/((64:ℕ).factorial:ℝ) ≤ 1/((10^40:ℕ):ℝ) := by
   have h : 2*4^64*10^40 ≤ (64:ℕ).factorial := by decide +kernel
   apply (div_le_div_iff₀ (by positivity) (by positivity)).2
-  norm_num only [one_mul]
-  exact_mod_cast h
+  norm_num only [one_mul] <;> exact_mod_cast h
 
 set_option maxRecDepth 10000 in
 theorem neutralIV106W02QTR_fee_sin :
     2*4^65/((65:ℕ).factorial:ℝ) ≤ 1/((10^40:ℕ):ℝ) := by
   have h : 2*4^65*10^40 ≤ (65:ℕ).factorial := by decide +kernel
   apply (div_le_div_iff₀ (by positivity) (by positivity)).2
-  norm_num only [one_mul]
-  exact_mod_cast h
+  norm_num only [one_mul] <;> exact_mod_cast h
 
 theorem neutralIV106W02QTR_cos (x : ℝ) (hx : |x| ≤ 4) :
     |Real.cos x-neutralIV106W02QTR_partial x 0| ≤ 1/((10^40:ℕ):ℝ) := by
   have hs : HasSum (neutralIV106W02QTR_term x 0) (Real.cos x) := by
-    simpa [neutralIV106W02QTR_term] using Real.hasSum_cos x
+    change HasSum (fun n : ℕ => (-1:ℝ)^n*x^(2*n+0)/((2*n+0).factorial:ℝ)) (Real.cos x)
+    simpa only [Nat.add_zero] using Real.hasSum_cos x
   exact (neutralIV106W02QTR_tail x (Real.cos x) 0 hx hs).trans
     (by simpa only [Nat.add_zero] using neutralIV106W02QTR_fee_cos)
 
 theorem neutralIV106W02QTR_sin (x : ℝ) (hx : |x| ≤ 4) :
     |Real.sin x-neutralIV106W02QTR_partial x 1| ≤ 1/((10^40:ℕ):ℝ) := by
   have hs : HasSum (neutralIV106W02QTR_term x 1) (Real.sin x) := by
-    simpa [neutralIV106W02QTR_term] using Real.hasSum_sin x
+    change HasSum (fun n : ℕ => (-1:ℝ)^n*x^(2*n+1)/((2*n+1).factorial:ℝ)) (Real.sin x)
+    exact Real.hasSum_sin x
   exact (neutralIV106W02QTR_tail x (Real.sin x) 1 hx hs).trans
     (by simpa only [show 64+1=65 by decide] using neutralIV106W02QTR_fee_sin)
 
@@ -132,9 +132,11 @@ theorem neutralIV106W02QTR_expand {a : QISInterval} {x y : ℝ}
     rw [mul_neg,he]
   rw [he'] at hL
   rw [he] at hU
+  have hl := ha.1
+  have hu := ha.2
   unfold QISInterval.Contains
   push_cast
-  constructor <;> linarith only [ha.1,ha.2,hL,hU]
+  constructor <;> norm_num at hl hu hL hU ⊢ <;> linarith only [hl,hu,hL,hU]
 
 theorem neutralIV106W02QTR_phase (turns : ℝ) (m : ℤ)
     (c s : QISInterval)
