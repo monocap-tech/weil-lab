@@ -44,9 +44,11 @@ theorem neutralIV106W02QFA_basis_integral (A B C D v : ℝ) :
       f t+g t+k t+r t := by unfold neutralIV106W02QFA_profile f g k r; ring
   change (∫ t in (-(1/2):ℝ)..(1/2), neutralIV106W02QFA_profile A B C D t*W t) = _
   simp_rw [he]
-  rw [intervalIntegral.integral_add (((hf.add hg).add hk).intervalIntegrable _ _) (hr.intervalIntegrable _ _),
-    intervalIntegral.integral_add ((hf.add hg).intervalIntegrable _ _) (hk.intervalIntegrable _ _),
-    intervalIntegral.integral_add (hf.intervalIntegrable _ _) (hg.intervalIntegrable _ _)]
+  rw [intervalIntegral.integral_add (f := fun t => f t+g t+k t) (g := r)
+      (((hf.add hg).add hk).intervalIntegrable _ _) (hr.intervalIntegrable _ _),
+    intervalIntegral.integral_add (f := fun t => f t+g t) (g := k)
+      ((hf.add hg).intervalIntegrable _ _) (hk.intervalIntegrable _ _),
+    intervalIntegral.integral_add (f := f) (g := g) (hf.intervalIntegrable _ _) (hg.intervalIntegrable _ _)]
   unfold f g k r W neutralIV106W02QFA_basis
   simp_rw [intervalIntegral.integral_const_mul]
   rw [neutralIV106W02QFR_J_integral,neutralIV106W02QFR_cos_integral,
@@ -108,7 +110,9 @@ theorem neutralIV106W02QFA_parent_contrast (a h ξ A B C D : ℝ)
     ((x-neutralIV106W02QFA_parent a h i)/h)*neutralIV106W02QFR_wave ξ x
   let W := neutralIV106W02QFR_wave ξ
   have hW : Continuous W := by unfold W neutralIV106W02QFR_wave; fun_prop
-  have hf : Continuous f := by unfold f neutralIV106W02QFA_profile; fun_prop
+  have hf : Continuous f := by
+    unfold f neutralIV106W02QFA_profile neutralIV106W02QFR_wave
+    fun_prop
   have he (j : ℕ) :
       (∫ x in neutralIV106W02QFA_edge a h i j..neutralIV106W02QFA_edge a h i (j+1),
         (neutralIV106W02QFA_profile A B C D
@@ -116,8 +120,11 @@ theorem neutralIV106W02QFA_parent_contrast (a h ξ A B C D : ℝ)
       (∫ x in neutralIV106W02QFA_edge a h i j..neutralIV106W02QFA_edge a h i (j+1), f x) -
         (Q j:ℂ)*(∫ x in neutralIV106W02QFA_edge a h i j..neutralIV106W02QFA_edge a h i (j+1), W x) := by
     simp_rw [sub_mul]
-    rw [intervalIntegral.integral_sub (hf.intervalIntegrable _ _)
-      ((continuous_const.mul hW).intervalIntegrable _ _),intervalIntegral.integral_const_mul]
+    change (∫ x in neutralIV106W02QFA_edge a h i j..neutralIV106W02QFA_edge a h i (j+1),
+      f x-(Q j:ℂ)*W x) = _
+    rw [intervalIntegral.integral_sub (f := f) (g := fun x => (Q j:ℂ)*W x)
+      (hf.intervalIntegrable _ _) ((continuous_const.mul hW).intervalIntegrable _ _),
+      intervalIntegral.integral_const_mul]
   change (∑ j ∈ range 32, ∫ x in neutralIV106W02QFA_edge a h i j..
         neutralIV106W02QFA_edge a h i (j+1),
       (neutralIV106W02QFA_profile A B C D
