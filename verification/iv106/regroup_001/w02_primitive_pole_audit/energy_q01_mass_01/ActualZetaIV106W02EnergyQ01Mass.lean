@@ -92,6 +92,14 @@ private theorem qmm_patch {ι : Type*} [Fintype ι]
       rw [integral_indicator measurableSet_Ioc,← intervalIntegral.integral_of_le (hlr j)]
       simp [intervalIntegral.integral_const,mul_comm]
 
+-- Isolate scalar order arithmetic from the large coefficient map.
+private theorem qmm_scale_coeff (a b x y z w : ℝ) (hab : a ≤ b) :
+    a*(|x|+|y|+|z|+|w|) ≤ b*(|x|+|y|+|z|+|w|) :=
+  mul_le_mul_of_nonneg_right hab
+    (add_nonneg (add_nonneg (add_nonneg (abs_nonneg x) (abs_nonneg y))
+      (abs_nonneg z)) (abs_nonneg w))
+
+set_option maxRecDepth 8192 in
 theorem neutralIV106W02QMM_mass (A B C D : Fin 665 → ℝ)
     (Q : neutralIV106W02M32Index → ℝ) :
     neutralIV106W02EMS_mass (11/10) (neutralIV106W02M32L2 A B C D Q) ≤
@@ -141,7 +149,9 @@ theorem neutralIV106W02QMM_mass (A B C D : Fin 665 → ℝ)
   calc
     _ = ((Real.sqrt neutralIV106W02M32h)⁻¹*(neutralIV106W02M32h/32))*
         neutralIV106W02QMM_coeff A B C D Q j := by ring
-    _ ≤ _ := mul_le_mul_of_nonneg_right hscale (by unfold neutralIV106W02QMM_coeff; positivity)
+    _ ≤ _ := qmm_scale_coeff
+      ((Real.sqrt neutralIV106W02M32h)⁻¹*(neutralIV106W02M32h/32))
+      ((58:ℝ)/32000) (A j.1-Q j) (B j.1) (C j.1) (D j.1) hscale
 
 theorem neutralIV106W02QMM_receive (A B C D : Fin 665 → ℝ)
     (Q : neutralIV106W02M32Index → ℝ)
