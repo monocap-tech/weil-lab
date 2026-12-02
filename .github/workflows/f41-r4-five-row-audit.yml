@@ -1,0 +1,91 @@
+name: F41 historical R4 rows186-190 independent custody
+on:
+  push:
+    branches: [formalization/f41-r2-source-only]
+    paths:
+      - verification/f41/recovery_r2/r4_five_row_audit_launch.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f41-r4-five-row-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: control
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1efb451b3433548ec3c24bf09d5e11d9ed41ec24
+          path: candidate
+          persist-credentials: false
+      - name: Authenticate row-specific historical compile and publish steps and audit original archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,importlib.util,json,os,re,subprocess,urllib.request,zipfile
+          from pathlib import Path
+          root=Path('control/verification/f41/recovery_r2')
+          p=json.loads((root/'r4_five_row_audit_launch.json').read_text())
+          assert p['schema']=='F41-R4-five-row-audit-launch-v1' and p['admission'] is False
+          assert p['producer_run']==46819184817 and p['producer_head']=='c2412f5a99408386f93a4df94b932a4a9d7e55d4'
+          blob=lambda b:hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          raw=Path('candidate/verification/f41/completion_079_241/plan.json').read_bytes()
+          assert blob(raw)=='6097804d8e3de6525eba9af6f22a333cca328d27'
+          rows=json.loads(raw)['rows']
+          assert [x['row'] for x in p['rows']]==list(range(186,191))
+          base=os.environ['GITHUB_API_URL']+'/repos/'+os.environ['GITHUB_REPOSITORY']
+          def api(path):
+              q=urllib.request.Request(base+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(q,timeout=60) as r:return json.load(r)
+          run=api('/actions/runs/46819184817')
+          assert run['head_sha']==p['producer_head'] and run['status']=='completed' and run['conclusion']=='failure' and run['run_attempt']==1
+          assert run['path'].split('@')[0]=='.github/workflows/f41-r4-production-recovery.yml'
+          assert run['head_repository']['full_name']==os.environ['GITHUB_REPOSITORY'] and run['event']=='push'
+          out=Path('audit-evidence');out.mkdir()
+          for x in p['rows']:
+              n=x['row']; route=rows[n-79]
+              assert route['row']==n and route['active'] and int(route['k'])==2*n-93
+              for key in ('generator','auditor'):
+                  assert blob((Path('candidate')/route[key]).read_bytes())==route[key+'_blob']
+              job=api('/actions/jobs/'+str(x['job']))
+              assert job['run_id']==run['id'] and job['run_attempt']==1 and job['status']=='completed'
+              assert job['name']==f'Original rows {n-n%2}-{n-n%2+1}'
+              if n==190:assert job['conclusion']=='failure'
+              else:assert job['conclusion']=='success'
+              steps={s['name']:s for s in job['steps']}
+              for name in (f'Compile and axiom-audit row {n}',f'Publish row {n} original kernel archive'):
+                  assert steps[name]['status']=='completed' and steps[name]['conclusion']=='success'
+              a=api('/actions/artifacts/'+str(x['artifact']))
+              assert a['workflow_run']['id']==run['id'] and a['workflow_run']['head_sha']==run['head_sha'] and not a['expired']
+              assert a['name']==route['artifact'] and a['size_in_bytes']==x['size'] and a['digest']=='sha256:'+x['sha256']
+              assert re.fullmatch('[0-9a-f]{64}',x['sha256'])
+              zpath=Path(f'row{n}.zip')
+              subprocess.run(['curl','-fsSL','--retry','3','-H','Authorization: Bearer '+os.environ['GH_TOKEN'],base+'/actions/artifacts/'+str(a['id'])+'/zip','-o',str(zpath)],check=True)
+              assert zpath.stat().st_size==x['size'] and hashlib.sha256(zpath.read_bytes()).hexdigest()==x['sha256']
+              spec=importlib.util.spec_from_file_location(f'auditor{n}',str(Path('candidate')/route['auditor']))
+              mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+              mod.selftest()
+              with zipfile.ZipFile(zpath) as z:receipt=mod.verify_archive(z)
+              assert receipt['row']==n and receipt['named_original_Lean_axiom_reports']==9 and receipt['only_standard_axioms_reported'] is True
+              # The legacy auditor's contiguous-count fields are not authoritative.
+              for key in ('accepted_previous_original_full_payment_rows','rows_covered_if_independently_verified','remaining_original_full_payment_rows'):
+                  receipt.pop(key,None)
+              receipt.update(schema='F41-R4-independent-row-specific-archive-v1',producer_run=run['id'],producer_head=run['head_sha'],producer_conclusion=run['conclusion'],job_id=job['id'],job_conclusion=job['conclusion'],row_compile_passed=True,row_publication_passed=True,artifact=x,independent_archive_audit_passed=True,admission=False,new_Lean_compilation=False)
+              (out/f'row{n}.json').write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
+              print('row',n,'independent archive audit PASS')
+          (out/'inventory.json').write_text(json.dumps(dict(schema='F41-R4-five-row-audit-inventory-v1',rows=list(range(186,191)),admission=False,independent_archive_audit_passed=True),indent=2,sort_keys=True)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f41-r4-independent-rows186-190
+          path: audit-evidence/
+          if-no-files-found: error
