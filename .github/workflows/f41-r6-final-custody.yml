@@ -1,0 +1,56 @@
+name: F41-R6 independent final custody
+on:
+  push:
+    branches: [formalization/f41-r2-source-only]
+    paths:
+      - verification/f41/recovery_r2/r6_custody_launch.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f41-r6-independent-final-custody
+  cancel-in-progress: false
+jobs:
+  independent:
+    if: github.repository == 'monocap-tech/weil-lab' && github.ref == 'refs/heads/formalization/f41-r2-source-only'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify audit executable and launch binding
+        id: pins
+        run: |
+          set -euo pipefail
+          test "$(git hash-object verification/f41/aggregation_242/final_archive_audit_r6.py)" = 98a30414dd837f89e8498ce7f8d365778fde9f43
+          test "$(git hash-object verification/f41/recovery_r2/r5_replay_sources.py)" = c8d3c9918cf54433c97cc65c02cb8be5d93624db
+          python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          p=json.loads(Path('verification/f41/recovery_r2/r6_custody_launch.json').read_text())
+          assert p['schema']=='F41-R6-final-custody-launch-v1'
+          assert type(p['producer_run']) is int and p['producer_run']>0
+          assert re.fullmatch(r'[0-9a-f]{40}',p['producer_head'])
+          assert p['admission'] is False
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write(f"run={p['producer_run']}\nhead={p['producer_head']}\n")
+          PY
+          python3 verification/f41/aggregation_242/final_archive_audit_r6.py selftest
+      - name: Independently authenticate original aggregate and recovered source evidence
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ steps.pins.outputs.run }}
+          HEAD_SHA: ${{ steps.pins.outputs.head }}
+        run: |
+          set -euo pipefail
+          git cat-file -e "$HEAD_SHA^{commit}"
+          test "$(git rev-parse "$HEAD_SHA:verification/f41/aggregation_242/final_archive_audit_r6.py")" = 98a30414dd837f89e8498ce7f8d365778fde9f43
+          git checkout --detach "$HEAD_SHA"
+          python3 verification/f41/aggregation_242/final_archive_audit_r6.py audit --run "$RUN_ID" --head "$HEAD_SHA" --output final-custody.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f41-original-242-row-independent-final-custody
+          path: final-custody.json
+          if-no-files-found: error
