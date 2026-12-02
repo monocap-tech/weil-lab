@@ -49,6 +49,12 @@ theorem neutralIV106W02QIS_widen {a b : QISInterval} {P : ℕ} {x : ℝ}
   exact ⟨(by exact_mod_cast hl : (b.lo:ℝ) ≤ a.lo).trans hx.1,
     hx.2.trans (by exact_mod_cast hu : (a.hi:ℝ) ≤ b.hi)⟩
 
+-- Positive scale cancellation, independent of library cancellation lemma names.
+private theorem qis_cancel_right (p a b : ℝ) (hp : 0 < p)
+    (h : a*p ≤ b*p) : a ≤ b := by
+  by_contra! hn
+  exact (not_lt_of_ge h) (mul_lt_mul_of_pos_right hn hp)
+
 private theorem qis_linear_upper (t l u x c : ℝ)
     (hl : l ≤ x) (hu : x ≤ u) (h₁ : t*l ≤ c) (h₂ : t*u ≤ c) :
     t*x ≤ c := by
@@ -110,9 +116,9 @@ theorem neutralIV106W02QIS_mul {P : ℕ} {a b c : QISInterval} {x y : ℝ}
     (by exact_mod_cast h₅) (by exact_mod_cast h₆)
     (by exact_mod_cast h₇) (by exact_mod_cast h₈)
   constructor
-  · apply (mul_le_mul_right₀ hPr).mp
+  · apply (qis_cancel_right _ _ _ hPr)
     convert hl using 1 <;> ring
-  · apply (mul_le_mul_right₀ hPr).mp
+  · apply (qis_cancel_right _ _ _ hPr)
     convert hu using 1 <;> ring
 
 -- Division gate for a strictly positive denominator interval. It also
@@ -140,11 +146,11 @@ theorem neutralIV106W02QIS_div {P : ℕ} {a b c : QISInterval} {x y : ℝ}
     ((P:ℝ)*y) ((a.hi:ℝ)*(P:ℝ)) hy.1 hy.2
     (by exact_mod_cast h₃) (by exact_mod_cast h₄)
   have hlow : (c.lo:ℝ)*y ≤ (P:ℝ)*x := by
-    apply (mul_le_mul_right₀ hPr).mp
+    apply (qis_cancel_right _ _ _ hPr)
     have h := hl.trans (mul_le_mul_of_nonneg_right hx.1 hPr.le)
     convert h using 1 <;> ring
   have hupp : (P:ℝ)*x ≤ (c.hi:ℝ)*y := by
-    apply (mul_le_mul_right₀ hPr).mp
+    apply (qis_cancel_right _ _ _ hPr)
     have h := (mul_le_mul_of_nonneg_right hx.2 hPr.le).trans hu
     convert h using 1 <;> ring
   unfold QISInterval.Contains
@@ -209,10 +215,10 @@ theorem neutralIV106W02QIS_sq {P : ℕ} {a c : QISInterval} {x : ℝ}
       have hm := mul_le_mul hm₀ hm₀ hn (hn.trans hm₀)
       nlinarith only [hbR,hm]
   constructor
-  · apply (mul_le_mul_right₀ hPr).mp
+  · apply (qis_cancel_right _ _ _ hPr)
     dsimp [z] at hl
     convert hl using 1 <;> ring
-  · apply (mul_le_mul_right₀ hPr).mp
+  · apply (qis_cancel_right _ _ _ hPr)
     dsimp [z] at hu
     convert hu using 1 <;> ring
 
