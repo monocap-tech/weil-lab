@@ -1,0 +1,24 @@
+{
+  "schema": "F41-R5-independent-source-pilot-inspection-v1",
+  "run": 46821260056,
+  "head": "2103a4ecb61ae939963eca109bb9fd1ed6995b1b",
+  "artifact": 15575278106,
+  "bytes": 112395360,
+  "sha256": "18eef5b9065b5e6f663b9b8dbb2683d99a7b4ef4321fa9fbcc33059bc9bda872",
+  "row_range": [
+    0,
+    185
+  ],
+  "files": 715,
+  "evidence_records": 144,
+  "checks": {
+    "external_size": true,
+    "external_sha256": true,
+    "zip_crc": true,
+    "unique_names": true,
+    "exact_inventory": true,
+    "all_manifest_file_hashes": true
+  },
+  "admission": false,
+  "new_Lean_compilation": false
+}
