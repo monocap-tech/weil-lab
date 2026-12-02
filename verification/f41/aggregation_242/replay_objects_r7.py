@@ -68,9 +68,14 @@ def install_sources():
     x=source_manifest()
     for name,digest in x['files'].items():
         p=Path(name)
-        assert not p.exists(),p
-        p.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(REPLAY/name,p)
+        assert not p.is_symlink() and all(not q.is_symlink() for q in p.parents),p
+        if p.exists():
+            # Common checkpoint restoration may already have installed the
+            # exact original NF702 input sources. Never overwrite a mismatch.
+            assert p.is_file() and sha(p)==digest,p
+        else:
+            p.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(REPLAY/name,p)
         assert sha(p)==digest
 def object_files(module):
     p=LIB/Path(module.replace('.','/'))
