@@ -1,0 +1,143 @@
+name: IV106 Q01 endpoint interval soundness 01
+on:
+  push:
+    branches: [formalization/iv106-w02-residual-fourier]
+    paths: ['.github/workflows/iv106-w02-energy-q01-soundness-01.yml']
+permissions:
+  contents: read
+concurrency:
+  group: iv106-w02-residual-fourier
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: e3f5ecacf0ede1bb1cafd4f2007ba70612065ccc
+          path: soundq01
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_01
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_attachment_01/evidence
+      - name: Authenticate admitted attachment custody and endpoint source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          d=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_attachment_01/evidence
+          printf '%s  %s\n' 0f7b815d3e6412ced56c2f9cdbb56b9bde55273e2d4697832c628fdf8478f48c "$d/run_46829777028.zip" | sha256sum -c -
+          grep -qx 'native_result=success' "$d/run_46829777028_status.txt"
+          cp "$d/run_46829777028_status.txt" evidence/
+          s=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_01
+          src="$s/ActualZetaIV106W02EnergyQ01IntervalSound.lean"
+          test "$(git hash-object "$src")" = 5761cf9792598087a7fd837208624857892607fa
+          test "$(git hash-object "$s/ENCLOSURE_SOUNDNESS_REGROUP.md")" = 24ca126b58a2b61ec64cbdc29b027ebc153de643
+          cp "$src" "$s/ENCLOSURE_SOUNDNESS_REGROUP.md" evidence/
+          dst=research/WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01IntervalSound.lean
+          test ! -e "$dst"
+          cp "$src" "$dst"
+          test "$(git hash-object "$dst")" = 5761cf9792598087a7fd837208624857892607fa
+          if grep -En '\b(sorry|admit|axiom|native_decide)\b' "$dst"; then exit 1; fi
+          python3 - <<'PY'
+          import pathlib,re,json
+          p=pathlib.Path('evidence')
+          src=p/'ActualZetaIV106W02EnergyQ01IntervalSound.lean'
+          expected=['neutralIV106W02QIS_'+s for s in ['add','neg','sub','widen','mul','div','rat','sq','energy','finite_sum','lower']]
+          assert re.findall(r'^#print axioms (\w+)\s*$',src.read_text(),re.M)==expected
+          assert re.findall(r'^import (.*)$',src.read_text(),re.M)==['Mathlib']
+          (p/'expected_names.json').write_text(json.dumps(expected,indent=2)+'\n')
+          (p/'audit.lean').write_text('import WeilDefect.Arithmetic.ActualZetaIV106W02EnergyQ01IntervalSound\n'+'\n'.join('#print axioms WeilDefect.'+n for n in expected)+'\n')
+          print('PASS_ENDPOINT_SOURCE_PREFLIGHT',len(expected))
+          PY
+      - name: Install pinned Lean toolchain
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/iv106-elan.sh
+          sh /tmp/iv106-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version | tee ../evidence/lean-version.txt
+          lake --version
+      - name: Fresh focused arithmetic build and strict named audit
+        shell: bash
+        working-directory: research
+        run: |
+          set -euo pipefail
+          lake exe cache get 2>&1 | tee ../evidence/cache.log
+          mod=WeilDefect.Arithmetic.ActualZetaIV106W02EnergyQ01IntervalSound
+          obj=.lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01IntervalSound.olean
+          rm -f "$obj"
+          touch ../evidence/fresh.stamp
+          lake build "$mod" 2>&1 | tee ../evidence/build.log
+          test -s "$obj"
+          test "$obj" -nt ../evidence/fresh.stamp
+          cp "$obj" lake-manifest.json ../evidence/
+          lake env lean ../evidence/audit.lean 2>&1 | tee ../evidence/axioms.log
+          python3 - <<'PY'
+          import pathlib,re,json
+          p=pathlib.Path('../evidence')
+          expected=json.loads((p/'expected_names.json').read_text())
+          s=(p/'axioms.log').read_text()
+          pattern=r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]"
+          ms=list(re.finditer(pattern,s,re.S))
+          assert len(ms)==len(expected)==11 and not re.sub(pattern,'',s,flags=re.S).strip()
+          assert {m[1] for m in ms}==set(expected)
+          assert all({x.strip() for x in m[2].split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'} for m in ms)
+          print('Q01 ENDPOINT STRICT NAMED AXIOMS PASS 11/11')
+          PY
+          (cd ../evidence && sha256sum *.lean *.olean > sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-energy-q01-soundness-01-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'skipped' && needs.native.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-residual-fourier
+      - name: Preserve native endpoint result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_01/evidence"
+          mkdir -p "$d"
+          meta="$d/run_$GITHUB_RUN_ID"_artifact.json
+          archive="$d/run_$GITHUB_RUN_ID".zip
+          status="$d/run_$GITHUB_RUN_ID"_status.txt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-energy-q01-soundness-01-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve Q01 endpoint interval soundness evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
