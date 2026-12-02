@@ -321,7 +321,7 @@ jobs:
           python3 - <<'PY'
           import hashlib,json,os,subprocess,urllib.request,zipfile
           from pathlib import Path
-          p=json.loads(Path('../restore-control/verification/f41/recovery_r2/r7_p3_launch.json').read_text())
+          p=json.loads(Path('../restore-control/verification/f41/recovery_r2/r7_v2_row192_launch.json').read_text())
           assert p['schema']=='F41-R7-V2-row192-launch-v1' and p['admission'] is False and p['row']==192
           assert p['probe_run']==46957639767
           assert p['prior_audit_run']==46965145033
