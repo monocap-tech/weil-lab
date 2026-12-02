@@ -18,3 +18,9 @@ A fresh agent can use `git`, GitHub REST API or `gh`, the pinned Lean/Mathlib to
 At handoff, preserve the exact branch/commit, theorem and quantifiers, pins, run/attempt/job/step, named axiom reports, artifact digest and remote readback, PR descendants, remaining obligations and next permitted operation in native repository custody. The optional [provenance continuation protocol](https://github.com/monocap-tech/provenance/blob/main/protocols/PROVIDER_NEUTRAL_CONTINUATION_v0_1.md) supplies a project-wide packet format, but its private index never substitutes for native proof evidence.
 
 **Status guard:** A green workflow, closed PR, numerical candidate, or source-side theorem cannot by itself advance global Weil positivity or RH.
+
+## Branch-local restart — IV full-low composition
+
+Read #193 and PR #1139, exact IV046–IV053 source packet and IV104 conditional receiver. Complete original full low/high sign or precise obstruction; no extrapolation from the two-low span. FC-07 is a separate global coverage obligation.
+
+This documentation-only pointer does not authorize execution or change the native cursor. Fetch and reconcile concurrent work; never force-reset a working agent's branch. Preserve exact historical source and receipt revisions rather than substituting this documentation head.
