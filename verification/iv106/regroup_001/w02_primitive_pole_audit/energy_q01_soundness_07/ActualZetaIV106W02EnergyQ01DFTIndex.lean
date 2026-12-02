@@ -61,7 +61,7 @@ theorem neutralIV106W02QDI_wave_int_shift (v : ℝ) (m : ℤ) (j : ℕ) :
   rw [neutralIV106W02QFR_wave_add]
   have h : neutralIV106W02QFR_wave (m:ℝ) (j:ℝ) = 1 := by
     unfold neutralIV106W02QFR_wave neutralIV106W02QFR_rate
-    have he : (↑(-2*Real.pi*(m:ℝ)):ℂ)*Complex.I*(j:ℂ) =
+    have he : (↑(-2*Real.pi*(m:ℝ)):ℂ)*Complex.I*((j:ℝ):ℂ) =
         ((-(m*(j:ℤ)):ℤ):ℂ)*(2*(Real.pi:ℂ)*Complex.I) := by
       push_cast
       ring
@@ -73,7 +73,7 @@ theorem neutralIV106W02QDI_signed_mod (N : ℕ) (hN : N ≠ 0) (k : ℤ) (x : �
       neutralIV106W02QDI_dft N (k%(N:ℤ)) x := by
   unfold neutralIV106W02QDI_dft
   have hNr : (N:ℝ) ≠ 0 := by exact_mod_cast hN
-  have hk : k%(N:ℤ)+(N:ℤ)*(k/(N:ℤ))=k := Int.emod_add_ediv k (N:ℤ)
+  have hk : k%(N:ℤ)+(N:ℤ)*(k/(N:ℤ))=k := Int.emod_add_mul_ediv k (N:ℤ)
   have hkr := congrArg (fun z : ℤ => (z:ℝ)) hk
   push_cast at hkr
   have he : (k:ℝ)/(N:ℝ) = ((k%(N:ℤ):ℤ):ℝ)/(N:ℝ)+((k/(N:ℤ):ℤ):ℝ) := by
