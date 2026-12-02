@@ -1,0 +1,53 @@
+name: F41-R3 bulk partial evidence
+on:
+  push:
+    branches: [formalization/f41-r2-source-only]
+    paths:
+      - verification/f41/recovery_r2/r3_launch.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f41-r3-bulk-evidence
+  cancel-in-progress: false
+jobs:
+  authenticate:
+    if: github.repository == 'monocap-tech/weil-lab' && github.ref == 'refs/heads/formalization/f41-r2-source-only'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ec181182df7b6b280d1cb39f02ebbfda4e43d4e7
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind immutable source and execute bounded shard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = ec181182df7b6b280d1cb39f02ebbfda4e43d4e7
+          test "$(git hash-object verification/f41/recovery_r2/r3_bulk.py)" = 9039ae15836b56233193a0f5ccaba27dc7cb3155
+          python3 -m py_compile verification/f41/recovery_r2/r3_bulk.py
+          python3 verification/f41/recovery_r2/r3_bulk.py --shard "$SHARD" --out r3-evidence
+      - name: Publish shard receipts and explicit gap report
+        uses: actions/upload-artifact@v4
+        with:
+          name: f41-r3-shard-${{ matrix.shard }}
+          path: r3-evidence/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Enforce complete shard verdict after custody
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('r3-evidence/report.json').read_text())
+          assert d['records'] and all(x['status']=='verified' for x in d['records']), 'one or more rows unverified; inspect published gap report'
+          PY
