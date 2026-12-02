@@ -225,7 +225,7 @@ jobs:
           printf 'workflow_head=%s\nrun_id=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: b881633516d957f8966fe67d205870eeaf49a21a
+          ref: 824ba08540f2c35a9dac2065294f62f7e0eae45b
           path: attachq01
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -250,7 +250,7 @@ jobs:
           grep -qx 'native_result=success' "$m/run_46800408226_status.txt"
           printf '%s  %s\n' 122ceea0a4adaac6111e46ba319be2317953cd92901d0a63d0ad47116b05b6b9 "$d/run_46804650289.zip" | sha256sum -c -
           grep -qx 'native_result=success' "$d/run_46804650289_status.txt"
-          test "$(git hash-object "$a/ActualZetaIV106W02EnergyQ01Attach.lean")" = 1cf159a85d209d1723cb9f0d55d886d1d6803c71
+          test "$(git hash-object "$a/ActualZetaIV106W02EnergyQ01Attach.lean")" = f5f0b9f5667d2378f067c65fceb3f3e272ca9fd0
           test "$(git hash-object "$a/generate_witness_mass.py")" = 9f2ac48423496711bd50c9bc7047347c6ec9339a
           test "$(git hash-object "$a/external_energy_receipt.json")" = d93a931673dfcb08cb3c3c15282121adba167078
           python3 - "$a/external_energy_receipt.json" "$d/run_46804650289.zip" <<'PY'
@@ -464,7 +464,7 @@ jobs:
           cp "$src" "$dst"
           cp "$src" evidence/qattach/
           cp evidence/qwitness/ActualZetaIV106W02EnergyQ01WitnessMass.lean "$gen"
-          test "$(git hash-object "$dst")" = 1cf159a85d209d1723cb9f0d55d886d1d6803c71
+          test "$(git hash-object "$dst")" = f5f0b9f5667d2378f067c65fceb3f3e272ca9fd0
           if grep -En '\b(sorry|admit|axiom|native_decide)\b' "$dst" "$gen"; then exit 1; fi
           python3 - <<'PY'
           import pathlib,re,json,hashlib
