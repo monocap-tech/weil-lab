@@ -134,7 +134,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 6d7c7a8b4ec052cd97c22e5982c488f775593b42
+          ref: 50ed9d739c7528ca1a4cdcf94a2739db1fe2c824
           path: q01
           persist-credentials: false
       - name: Authenticate frozen M32 admission and Q01 source
@@ -146,7 +146,7 @@ jobs:
           printf '%s  %s\n' 43aca0c1b37864f4bf5560aa0c771355c43bb98b8a48b51852d741a1518b8b2c "$d/run_46746179143.zip" | sha256sum -c -
           grep -qx 'native_result=success' "$d/run_46746179143_status.txt"
           cp "$d/run_46746179143_status.txt" evidence/q01/
-          test "$(git hash-object q01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_tail_01/ActualZetaIV106W02EnergyQ01Tail.lean)" = 7745b20db3360c88bde00162e36b608ada240c5a
+          test "$(git hash-object q01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_tail_01/ActualZetaIV106W02EnergyQ01Tail.lean)" = 0ce5631cb1ba73b246cf79bc4ac04d24ceaacb41
       - name: Authenticate candidate and predecessor evidence
         shell: bash
         run: |
@@ -295,7 +295,7 @@ jobs:
           test ! -e "$dst"
           cp "$src" "$dst"
           cp "$src" evidence/q01/
-          test "$(git hash-object "$dst")" = 7745b20db3360c88bde00162e36b608ada240c5a
+          test "$(git hash-object "$dst")" = 0ce5631cb1ba73b246cf79bc4ac04d24ceaacb41
           if grep -En '\b(sorry|admit|axiom)\b' "$dst"; then exit 1; fi
           python3 - <<'PY'
           import pathlib,re,json
