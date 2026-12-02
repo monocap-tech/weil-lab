@@ -152,7 +152,7 @@ theorem neutralIV106W02QIL_exp_quarter {P Q N : ℕ}
   have hv := NF591Rect.contains_mulQ hu hu Q hQ
   have he : (Complex.exp (z/4)*Complex.exp (z/4))*
       (Complex.exp (z/4)*Complex.exp (z/4)) = Complex.exp z := by
-    rw [← Complex.exp_add,← Complex.exp_add,← Complex.exp_add]
+    rw [← Complex.exp_add,← Complex.exp_add]
     congr 1
     ring
   rw [he] at hv
