@@ -1,0 +1,260 @@
+name: F41 R7-V2 independent residual row archive audit
+on:
+  push:
+    branches: [formalization/f41-r2-source-only]
+    paths:
+      - verification/f41/recovery_r2/r7_v2_residual_audit_launch.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f41-r7-v2-residual-audit
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: plan
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,urllib.request,re
+          from pathlib import Path
+          root=Path('verification/f41/recovery_r2')
+          blob=lambda b:hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          p=(root/'r7_v2_residual_plan.json').read_bytes()
+          assert blob(p)=='d97b4189cfa3037c56ebdcace7786b13ff774a88'
+          rows=json.loads(p)['matrix']['include']
+          assert [x['row'] for x in rows]==list(range(193,242))
+          original=Path('verification/f41/completion_079_241/plan.json').read_bytes()
+          assert blob(original)=='6097804d8e3de6525eba9af6f22a333cca328d27'
+          assert rows==json.loads(original)['rows'][114:]
+          l=json.loads((root/'r7_v2_residual_audit_launch.json').read_text())
+          assert l['schema']=='F41-R7-V2-residual-audit-launch-v1' and l['admission'] is False
+          assert l['producer_run']==46969811290 and l['producer_head']=='3d17e92bb4a7994177abedd3047f9b8f11399ad6'
+          base=os.environ['GITHUB_API_URL']+'/repos/'+os.environ['GITHUB_REPOSITORY']
+          def api(path):
+              q=urllib.request.Request(base+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(q,timeout=60) as f:return json.load(f)
+          r=api('/actions/runs/46969811290')
+          assert r['head_sha']==l['producer_head'] and r['status']=='completed' and r['run_attempt']==1
+          assert r['path'].split('@')[0]=='.github/workflows/f41-r7-v2-residual.yml' and r['head_branch']=='formalization/f41-r2-source-only' and r['event']=='push'
+          assert r['head_repository']['full_name']==os.environ['GITHUB_REPOSITORY']
+          j=api('/actions/runs/46969811290/attempts/1/jobs?per_page=100')
+          assert j['total_count']==len(j['jobs'])==50
+          jobs={x['name']:x for x in j['jobs']}
+          assert len(jobs)==50 and jobs['plan']['conclusion']=='success'
+          assert set(jobs)=={'plan'}|{'Original sharded row '+x['rr'] for x in rows}
+          a=api('/actions/runs/46969811290/artifacts?per_page=100')
+          assert a['total_count']==len(a['artifacts'])
+          selected=[];excluded=[]
+          for route in rows:
+              n=route['row']
+              job=jobs['Original sharded row '+route['rr']]
+              assert job['status']=='completed'
+              if job['conclusion']!='success':
+                  excluded.append(dict(row=n,job=job['id'],conclusion=job['conclusion']))
+                  continue
+              matches=[x for x in a['artifacts'] if x['name']==f'f41-r7-v2-sharded-row{n}-evidence']
+              assert len(matches)==1,(n,'missing or duplicate artifact')
+              x=matches[0]
+              assert not x['expired'] and x['size_in_bytes']>0 and re.fullmatch(r'sha256:[0-9a-f]{64}',x['digest'])
+              selected.append(dict(route=route,job_id=job['id'],artifact_id=x['id'],size=x['size_in_bytes'],sha256=x['digest'][7:]))
+          assert len(selected)+len(excluded)==49
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('matrix='+json.dumps({'include':selected},separators=(',',':'))+'\n')
+              f.write('count='+str(len(selected))+'\n')
+          Path('residual-audit-inventory.json').write_text(json.dumps(dict(producer_run=r['id'],producer_head=r['head_sha'],producer_conclusion=r['conclusion'],selected=selected,excluded=excluded,admission=False),indent=2,sort_keys=True)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f41-r7-v2-residual-audit-inventory
+          path: residual-audit-inventory.json
+          if-no-files-found: error
+  audit:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    name: Independent residual row ${{ matrix.route.rr }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      ROW_AUDIT: ${{ toJSON(matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: control
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1efb451b3433548ec3c24bf09d5e11d9ed41ec24
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3d3fa66956bef3a63f90ed9b5325141afaf43cb5
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: b251364376ddf47d53cc8c8cb77a89a3b6a95501
+          path: adapter
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate producer and independently regenerate original and sharded sources
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          pip install python-flint==0.8.0
+          mkdir audit-evidence inputs
+          python3 - <<'PY'
+          import hashlib,json,os,subprocess,urllib.request,zipfile
+          from pathlib import Path
+          p=json.loads(os.environ['ROW_AUDIT'])
+          route=p['route']; n=route['row']; k=route['k']
+          assert 193<=n<=241 and int(k)==2*n-93
+          p.update(row=n,producer_run=46969811290,producer_head='3d17e92bb4a7994177abedd3047f9b8f11399ad6',admission=False)
+          blob=lambda b:hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          raw=Path('candidate/verification/f41/completion_079_241/plan.json').read_bytes()
+          assert blob(raw)=='6097804d8e3de6525eba9af6f22a333cca328d27' and route==json.loads(raw)['rows'][n-79]
+          for field in ('generator','auditor'):assert blob((Path('candidate')/route[field]).read_bytes())==route[field+'_blob']
+          base=os.environ['GITHUB_API_URL']+'/repos/'+os.environ['GITHUB_REPOSITORY']
+          def api(path):
+              q=urllib.request.Request(base+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(q,timeout=60) as r:return json.load(r)
+          def sha(path):
+              with Path(path).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+          def download(i,dest,digest):
+              subprocess.run(['curl','-fsSL','--retry','3','-H','Authorization: Bearer '+os.environ['GH_TOKEN'],base+'/actions/artifacts/'+str(i)+'/zip','-o',dest],check=True)
+              assert sha(dest)==digest
+          r=api('/actions/runs/'+str(p['producer_run']))
+          assert r['id']==p['producer_run'] and r['head_sha']==p['producer_head'] and r['status']=='completed' and r['run_attempt']==1
+          assert r['head_branch']=='formalization/f41-r2-source-only' and r['event']=='push' and r['path'].split('@')[0]=='.github/workflows/f41-r7-v2-residual.yml'
+          assert r['head_repository']['full_name']==os.environ['GITHUB_REPOSITORY']
+          job=api('/actions/jobs/'+str(p['job_id']))
+          assert job['run_id']==r['id'] and job['run_attempt']==1 and job['status']=='completed' and job['conclusion']=='success' and job['name']==f'Original sharded row {n}'
+          a=api('/actions/artifacts/'+str(p['artifact_id']))
+          assert a['name']==f'f41-r7-v2-sharded-row{n}-evidence' and not a['expired'] and a['size_in_bytes']==p['size'] and a['digest']=='sha256:'+p['sha256']
+          assert a['workflow_run']['id']==r['id'] and a['workflow_run']['head_sha']==r['head_sha']
+          download(a['id'],'producer.zip',p['sha256'])
+          assert Path('producer.zip').stat().st_size==p['size']
+          assert api('/actions/artifacts/'+str(a['id']))==a
+          download(14459025571,'inputs/nf631.zip','e91a83cae117e98608aefa6849dac178e4ddb58dd1dffbfe37304ad248af9ed9')
+          download(14582437652,'inputs/nf702.zip','258637da71e96468ed7c6ac5b0a4480ce06cdee9989aef8e71a4cd09059789e0')
+          with zipfile.ZipFile('inputs/nf702.zip') as z:
+              assert all(not n.startswith('/') and '..' not in Path(n).parts for n in z.namelist())
+              z.extractall('inputs/nf702')
+          Path('audit-evidence/authentication.json').write_text(json.dumps(p,indent=2,sort_keys=True)+'\n')
+          PY
+          generator=$(python -c 'import json,os; print(json.loads(os.environ["ROW_AUDIT"])["route"]["generator"])')
+          rr=$(python -c 'import json,os; print(json.loads(os.environ["ROW_AUDIT"])["route"]["rr"])')
+          k=$(python -c 'import json,os; print(json.loads(os.environ["ROW_AUDIT"])["route"]["k"])')
+          test "$(git -C adapter hash-object verification/f41/recovery_r2/r7_sharded_row_v2.py)" = 34a36407b76f0338bee0ee1f4908c2e90be22ee0
+          PYTHONPATH=research/scripts python "candidate/$generator" selftest
+          PYTHONPATH=research/scripts python "candidate/$generator" emit --archive inputs/nf631.zip --input-dir inputs/nf702 --output original
+          python adapter/verification/f41/recovery_r2/r7_sharded_row_v2.py selftest
+          python adapter/verification/f41/recovery_r2/r7_sharded_row_v2.py emit --source original --output regenerated --row "$rr" --k "$k"
+      - name: Independently reconcile exact source bytes, exhaustive partition and native axiom reports
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,importlib.util,json,os,re,zipfile
+          from pathlib import Path
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          route=json.loads(os.environ['ROW_AUDIT'])['route']; n=route['row']; k=route['k']
+          spec=importlib.util.spec_from_file_location('original_audit',str(Path('candidate')/route['auditor']))
+          orig=importlib.util.module_from_spec(spec);spec.loader.exec_module(orig)
+          orig.selftest()
+          allowed={'propext','Classical.choice','Quot.sound'}
+          stem=f'f41{k}Row{n}'
+          support=[stem+'Partition',stem+'Recombine']+[stem+f'Gate{i:03d}' for i in range(31)]+[stem+'Center',stem+'VPartition',stem+'VRecombine']+[stem+f'VGate{i:03d}' for i in range(4)]+[stem+'Mixed']
+          expected=set(support+orig.EXPECTED)
+          assert len(expected)==50
+          def parse(log,names):
+              found={}
+              for line in log.splitlines():
+                  if not line.strip():continue
+                  m=re.fullmatch(r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]",line.strip())
+                  if m:n=m[1];a={x.strip() for x in m[2].split(',') if x.strip()}
+                  else:
+                      m=re.fullmatch(r"'WeilDefect\.(\w+)' does not depend on any axioms",line.strip())
+                      assert m,line
+                      n=m[1];a=set()
+                  assert n in names and n not in found and a<=allowed,(n,a)
+                  found[n]=sorted(a)
+              assert set(found)==names
+              return found
+          with zipfile.ZipFile('producer.zip') as z:
+              allnames=z.namelist()
+              assert len(allnames)==len(set(allnames)) and z.testzip() is None
+              assert all(not n.startswith('/') and '..' not in Path(n).parts for n in allnames)
+              files={n for n in allnames if not n.endswith('/')}
+              def read(suffix):
+                  names=[n for n in files if n==suffix or n.endswith('/'+suffix)]
+                  assert len(names)==1,(suffix,names)
+                  return z.read(names[0])
+              def exact_dir(directory,local):
+                  expected_files={p.name for p in Path(local).iterdir() if p.is_file()}
+                  actual={n.split(directory+'/')[-1] for n in files if n.startswith(directory+'/') or '/'+directory+'/' in n}
+                  assert actual==expected_files,(directory,actual^expected_files)
+                  for n in expected_files:assert read(directory+'/'+n)==(Path(local)/n).read_bytes(),n
+              exact_dir(f'original-row{n}','original')
+              exact_dir(f'WeilDefect/Generated/F41{k}','regenerated')
+              plan=json.loads(read(f'WeilDefect/Generated/F41{k}/shard-plan.json'))
+              assert plan['row']==n and plan['width']==8 and plan['admission'] is False
+              assert plan['partition']==[list(range(i,min(i+8,242))) for i in range(0,242,8)]
+              assert [j for b in plan['partition'] for j in b]==list(range(242))
+              assert plan['mixed_partition']==[[0],[1],[2],[3]]
+              assert plan['support_axiom_names']==support and plan['original_axiom_names']==orig.EXPECTED
+              assert plan['original_manifest_sha256']==sha(read(f'original-row{n}/manifest.json'))
+              for name,digest in plan['files'].items():assert sha(read(f'WeilDefect/Generated/F41{k}/'+name))==digest
+              assert read(f'WeilDefect/Generated/F41{k}/Attach{n}.lean')==read(f'original-row{n}/Attach{n}.lean')
+              original=json.loads(read(f'f41-{k}-original-source.json'))
+              assert original['historical_original_immutable_source_commit']==orig.ORIGINAL and original['source_anchor_checks']==42
+              assert original['source_sha256']==orig.ORIGINAL_SOURCE_SHA256
+              assert original['data_dependent_full_HV_entry_check_proved'] is False and original['physical_full_matrix_certified'] is False
+              checkpoint=json.loads(read('checkpoint-authentication.json'))
+              assert checkpoint['artifact_id']==15627135786 and checkpoint['producer_run']==46915102029 and checkpoint['admission'] is False
+              restore=json.loads(read('restore-evidence/receipt.json'))
+              assert restore['checkpoint']==checkpoint and restore['direct_lean_import_passed'] is True and restore['lake_reuse_passed'] is True and restore['admission'] is False
+              audit=parse(read('shard-evidence/axioms.log').decode(),expected)
+              bridge=parse(read('shard-evidence/bridge.log').decode(),{'r7TestPartition','r7TestRecombine'})
+              receipt=json.loads(read('shard-evidence/receipt.json'))
+              assert receipt['schema']=='F41-R7-V2-kernel-receipt-v1' and receipt['row']==n and receipt['original_targets']==9
+              assert receipt['axioms']==audit and receipt['local_kernel_passed'] is True and receipt['independent_archive_audit'] is False and receipt['admission'] is False
+              targets=[f'RowBlock{i:03d}' for i in range(31)]+['RowCenter']+[f'RowMixedGate{i:03d}' for i in range(4)]+['RowMixed',f'Row{n}',f'Attach{n}']
+              assert [t.rsplit('.',1)[-1] for t in plan['targets']]==targets
+              for target in targets:
+                  log=read('shard-evidence/'+target+'.log').decode()
+                  assert 'Build completed successfully' in log and re.search(r'Exit status: 0\s*$',log),target
+              for bad in [read('shard-evidence/axioms.log').decode().replace('propext','sorryAx'),read('shard-evidence/axioms.log').decode()+'\nerror: bad\n']:
+                  try:parse(bad,expected)
+                  except AssertionError:pass
+                  else:raise AssertionError('negative axiom control passed')
+          p=json.loads(Path('audit-evidence/authentication.json').read_text())
+          result=dict(schema='F41-R7-V2-independent-residual-row-receipt-v1',row=n,producer=p,producer_run=46969811290,original_source_replay=True,sharded_source_replay=True,partition_complete=True,original_attachment_unchanged=True,axioms=audit,bridge_axioms=bridge,compilation_targets=len(targets),independent_archive_audit=True,new_Lean_compilation=False,admission=False,aggregate_frontier_asserted=False)
+          Path('audit-evidence/receipt.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
+          print('F41 R7-V2 exact archive audit PASS; row-specific receipt only, no aggregate admission')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f41-r7-v2-independent-row${{ matrix.route.rr }}-receipt
+          path: |
+            audit-evidence/
+            regenerated/shard-plan.json
+          if-no-files-found: error
