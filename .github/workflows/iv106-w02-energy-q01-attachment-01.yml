@@ -1,0 +1,572 @@
+name: IV106 W02 Terminal II-A.3 Q01 exact witness mass and conditional attachment 01
+on:
+  push:
+    branches: [formalization/iv106-w02-residual-fourier]
+    paths:
+      - '.github/workflows/iv106-w02-energy-q01-attachment-01.yml'
+permissions:
+  contents: read
+concurrency:
+  group: iv106-w02-residual-fourier
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 281c0c2a1bef7ef769c4e47c7e8df5c8d09899a7
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          path: research
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 41257449162b610f4cfee1200ee025b27ae53fb8
+          path: predecessor0
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_literal_02/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: f57ed842a29d25bbb00d177f1e26ad4aa704b724
+          path: predecessor1
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_physical_row_01/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 58ccd06e4cf7e76a5f521679f643a64f8e7ad199
+          path: predecessor2
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/closed_01/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6cee444d20737dc07caa3091b8c262a36883f928
+          path: predecessor3
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/prime_continuity_01/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 568871a605da74daf37c9095e52c901104fca61f
+          path: transport
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/fiber_transport_02/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 797c6314d78e4fdad1f418d688085f581eac3cc3
+          path: parseval
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/fiber_parseval_03/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c77846f5ce266b9620f57b6cca439059573adbe7
+          path: reciprocal
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/reciprocal_convergence_02/evidence
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: dd4146e2603de80f8255812cde3da004a500ae4b
+          path: historicalassembly
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 0687d1c6c361654e3dbd42fac9c260f37193a0fe
+          path: physical
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9aef0ff8491030678eca5cb91893e8fce1ea3507
+          path: m32custody
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 36fcec1d123ba8d5f11fdb50af81d08908d9736e
+          path: assembly
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 0274d003f49701099b6c63e3098c6d299fe9c02e
+          path: cpcustody
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 563286de01747e6692179d396415354ce596f41b
+          path: prcustody
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 13e737b183d1cf6173a5302ba44f448f04e88e88
+          path: actualprimecustody
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 0698de959be773a9038dfae54ff578871487b91a
+          path: compactcustody
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8fa960abee08eb4e4ccb077e5dce7902298898af
+          path: masscustody
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: b44677d520ef9670495d9f92c5c393df6f100ead
+          path: signedcustody
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: de14095c0ab47853cac5fc203837c0d58ed6c034
+          path: operatorcustody
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9eaad126e2de8384dbef84f562690a0f150ed4ca
+          path: m32operator
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 3b231531b9ce30632e3b863d0ad709c86b2f17c1
+          path: q01
+          persist-credentials: false
+      - name: Authenticate frozen M32 admission and Q01 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/q01
+          d=q01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_m32_operator_01/evidence
+          printf '%s  %s\n' 43aca0c1b37864f4bf5560aa0c771355c43bb98b8a48b51852d741a1518b8b2c "$d/run_46746179143.zip" | sha256sum -c -
+          grep -qx 'native_result=success' "$d/run_46746179143_status.txt"
+          cp "$d/run_46746179143_status.txt" evidence/q01/
+          test "$(git hash-object q01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_tail_01/ActualZetaIV106W02EnergyQ01Tail.lean)" = ce257abee3e0d1edbe88d8ba097e6789d420923b
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: da86f973ef358eddc0a79f283adaff2582c28956
+          path: massq01
+          persist-credentials: false
+      - name: Authenticate admitted Q01 and staged mass source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/qmass
+          d=massq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_tail_01/evidence
+          printf '%s  %s\n' 8361bf98f4b90eb9b803cb1b1b92a8653a6815447e2b27ed4c2f34a8311e1f49 "$d/run_46785710977.zip" | sha256sum -c -
+          grep -qx 'native_result=success' "$d/run_46785710977_status.txt"
+          cp "$d/run_46785710977_status.txt" evidence/qmass/
+          test "$(git hash-object massq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_mass_01/ActualZetaIV106W02EnergyQ01Mass.lean)" = 258ab5cd00c6c234e6a934978b3117e0798354f7
+      - name: Authenticate candidate and predecessor evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          esi=signedcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_signed_identity_01/evidence
+          eoo=operatorcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_original_operator_01/evidence
+          printf '%s  %s\n' f20f02e72687ed240e33ab0114b6653f00571b0dbeb93a74cfb44276da27acde "$esi/run_46735570726.zip" | sha256sum -c -
+          grep -qx 'native_result=success' "$esi/run_46735570726_status.txt"
+          printf '%s  %s\n' 4f4b436fdd3fb0a394545ec55c7611d7c4081c5682520591930ab44317845bc4 "$eoo/run_46739826057.zip" | sha256sum -c -
+          grep -qx 'native_result=success' "$eoo/run_46739826057_status.txt"
+          test "$(git hash-object operatorcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_canonical_native_01/ActualZetaIV106W02EnergyCanonicalNative.lean)" = 12f42bbe6a0aada485d29f97761a31132b443dcb
+          test "$(git hash-object operatorcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_original_operator_01/ActualZetaIV106W02EnergyOriginalOperator.lean)" = af35f4b0d99f0d95e0e66dd88b3378e2c4931b89
+          test "$(git hash-object m32operator/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_m32_operator_01/ActualZetaIV106W02EnergyM32Operator.lean)" = 5de4ef1ca66dd087939eea329bce0072f4072914
+          cp "$esi/run_46735570726_status.txt" "$eoo/run_46739826057_status.txt" evidence/
+          p=assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_signed_identity_01
+          test "$(git hash-object "$p/source_manifest.json")" = 78411b06407c3839a95d589d2c1f3c128093e082
+          test "$(git hash-object "$p/preflight.py")" = b41728c50eac502422a7f2b7cf335b3fbecc26a1
+          test "$(git hash-object "$p/run_audit.sh")" = 6cd37646fdf32216de4e0667880f79aa26a1628a
+          test "$(git hash-object "$p/ActualZetaIV106W02EnergySignedIdentity.lean")" = 6d7ba9dff7bdcc3b4638b009f31702605ca142d1
+          printf '%s  %s\n' 05bc86b1123c015909573f67b2ff33a0f45a301ccdf81765c9997b4d2eb97dcb candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/gram_05/evidence/gram_run_46234790749.zip | sha256sum -c -
+          printf '%s  %s\n' 257beefec74e4dcac195e3684bf085aecf266dc248cc4b33fed9b26f1d746a43 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/weighted_01/evidence/run_46353354704.zip | sha256sum -c -
+          printf '%s  %s\n' a3b16233d790a08c760e306c33637492fdb6ac384eed7167792b89ff857e4afb candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/weighted_02/evidence/run_46357251193.zip | sha256sum -c -
+          printf '%s  %s\n' ddbd3fa1e3c2526a37344cd2344dc940fdd2e1ba1b1ae528c9dd609feedaee58 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/fourier_01/evidence/run_46404163371.zip | sha256sum -c -
+          printf '%s  %s\n' de0a5a59432783cd0ffaaba62924989c2151e246b53d64f20c186eafdb802329 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/fourier_02/evidence/run_46408183399.zip | sha256sum -c -
+          printf '%s  %s\n' cd7ad03ec2e9830c8e9eba5cd4c70c40f754aaec8c791484049740eb14b4d58d candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/fourier_03/evidence/run_46456106126.zip | sha256sum -c -
+          printf '%s  %s\n' 67dd4c276e140269411ef3771d1d17b2bd7a53e5c1b98d9e268201bfe228f998 predecessor0/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_literal_02/evidence/run_46465521892.zip | sha256sum -c -
+          printf '%s  %s\n' a91352fbbfe9569c5963a7ccd77609d133928674a598b76433878d3c92c94d71 predecessor1/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_physical_row_01/evidence/run_46461800490.zip | sha256sum -c -
+          printf '%s  %s\n' 45afab5866e67a12e6f09a95ddd8e45d1548cecdb7453c217e44d3d996ba59fc predecessor2/verification/iv106/regroup_001/w02_primitive_pole_audit/closed_01/evidence/run_46462326334.zip | sha256sum -c -
+          printf '%s  %s\n' add72251f90277626e470281ef7507c8d42b194a005996426c6217466c27d039 predecessor3/verification/iv106/regroup_001/w02_primitive_pole_audit/prime_continuity_01/evidence/run_46463259238.zip | sha256sum -c -
+          printf '%s  %s\n' 92b1bf7ff4f28d8588e98b9e8863b28ed47b24e3de2c4b5f6c59fb858995fd5e candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/sharp_convergence_01/evidence/run_46469677779.zip | sha256sum -c -
+          printf '%s  %s\n' 52b0e9ebcfabcda184fd23cfd2bf19dc08aaf23d0b97a157c1456dab6c1fc5ba candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/fiber_coefficients_01/evidence/run_46477920509.zip | sha256sum -c -
+          printf '%s  %s\n' 33eabd3d7455ae4d17924d5002f0a915a0619c46e60309f796ea9f5c3bf02cce transport/verification/iv106/regroup_001/w02_primitive_pole_audit/fiber_transport_02/evidence/run_46477465747.zip | sha256sum -c -
+          printf '%s  %s\n' 80e121ca8ea205e5e7362215cdb6fb15bbfb72d145be690a924dce43b9c6aeaa candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/synthesis_attachment_01/evidence/run_46482443737.zip | sha256sum -c -
+          printf '%s  %s\n' 14b6ad864377c4f7c0e001f7a0975fca6385fd6343870728dfab059664a09fc1 parseval/verification/iv106/regroup_001/w02_primitive_pole_audit/fiber_parseval_03/evidence/run_46482782248.zip | sha256sum -c -
+          printf '%s  %s\n' 555a50bc61f111f40550ad929bd2a941829626ee6a71015127fb2b781d3ad697 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/fiber_constraint_01/evidence/run_46487507394.zip | sha256sum -c -
+          printf '%s  %s\n' c99143d4a788848688384f7c53bb2c65581b8cb2d83d9f26e5b340056adf7d54 reciprocal/verification/iv106/regroup_001/w02_primitive_pole_audit/reciprocal_convergence_02/evidence/run_46514932944.zip | sha256sum -c -
+          printf '%s  %s\n' f114d0a04876f679af7e6188a501bcf3884d6fe57c1f746e8aca3d952da4ee70 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/actual_reserve_01/evidence/run_46519351857.zip | sha256sum -c -
+          printf '%s  %s\n' d8e3598ee813bc2e594df60bc33b3b45c75d6e06dc689e7ccc03407fb89d7000 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/fourier_representative_01/evidence/run_46529398574.zip | sha256sum -c -
+          printf '%s  %s\n' ecd32893d770c2db6c868b3dd73b40d7dbc6c18213fdd6c5cd7a1efadaf16cd1 candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/fourier_representative_02/evidence/run_46536370222.zip | sha256sum -c -
+          printf '%s  %s\n' 6b94c0529ee9a3743ee5e0fcd745b87cf1761fb9e6f0da5beb052760a50dbc06 physical/verification/iv106/regroup_001/w02_primitive_pole_audit/physical_residual_01/evidence/run_46558511760.zip | sha256sum -c -
+          printf '%s  %s\n' 07d5c4c8261c356616b867e303059062f75d6ba9fddf124bb5c87b4ccba21fee historicalassembly/verification/iv106/regroup_001/w02_primitive_pole_audit/m32_regularity_01/evidence/run_46564714954.zip | sha256sum -c -
+          printf '%s  %s\n' b313e517f415b5ccf811cb51e566fdb42b1ea8a19b213a57e0ce7ef4bdebd59b historicalassembly/verification/iv106/regroup_001/w02_primitive_pole_audit/m32_regularity_02/evidence/run_46568724321.zip | sha256sum -c -
+          printf '%s  %s\n' 27b638cda20bbf4a48998f0c71b5672318399047e97a27c5ff9fb2c0d03f5386 m32custody/verification/iv106/regroup_001/w02_primitive_pole_audit/m32_regularity_03/evidence/run_46571332038.zip | sha256sum -c -
+          grep -qx 'native_result=success' m32custody/verification/iv106/regroup_001/w02_primitive_pole_audit/m32_regularity_03/evidence/run_46571332038_status.txt
+          printf '%s  %s\n' bad431001c0faf96f48d1c160809739233fb3ba25dc5b953153e0d14ad23fdd9 cpcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/clipped_prime_01/evidence/run_46569019100.zip | sha256sum -c -
+          printf '%s  %s\n' d0cebd4b768d97997ca8620a4c7cf79642ea6b190f502fe7ce35b4dfef1f8d7f cpcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/clipped_prime_02/evidence/run_46572300876.zip | sha256sum -c -
+          grep -qx 'native_result=success' cpcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/clipped_prime_02/evidence/run_46572300876_status.txt
+          printf '%s  %s\n' 2b4ce943ecc1f3f3ae88e3e1481eddfa806210d6d8769f1cac58796b6a8a8450 prcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_prime_return_01/evidence/run_46676719360.zip | sha256sum -c -
+          grep -qx 'native_result=success' prcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_prime_return_01/evidence/run_46676719360_status.txt
+          printf '%s  %s\n' 0fe99d621ebd357f14043d40b7bbc2fe597bdf0d47b069ee03cb2ecdb03a0497 actualprimecustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_actual_prime_01/evidence/run_46689083521.zip | sha256sum -c -
+          grep -qx 'native_result=success' actualprimecustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_actual_prime_01/evidence/run_46689083521_status.txt
+          printf '%s  %s\n' 5b92d5a292ceb57c495d5f4bb18adae31dd6fa421999e5796e5113f6f690b13c compactcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_prime_compact_01/evidence/run_46703702758.zip | sha256sum -c -
+          grep -qx 'native_result=success' compactcustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_prime_compact_01/evidence/run_46703702758_status.txt
+          printf '%s  %s\n' 9d9e783710f83008d829bff3d48d88c36be6746335db191761ebf24ecde3c967 masscustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_mass_receiver_01/evidence/run_46704667853.zip | sha256sum -c -
+          grep -qx 'native_result=success' masscustody/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_mass_receiver_01/evidence/run_46704667853_status.txt
+          test "$(git hash-object "$p/ADMISSION_GATE.json")" = 117475f090baff83b20fed8900e225d392153215
+          jq -e '.direct_dependencies | length==2 and all(.status=="admitted")' "$p/ADMISSION_GATE.json" >/dev/null
+          cp "$p/ADMISSION_GATE.json" evidence/
+          cp "$p/source_manifest.json" "$p/preflight.py" "$p/run_audit.sh" "$p/ActualZetaIV106W02EnergySignedIdentity.lean" evidence/
+          printf 'workflow_head=%s\nrun_id=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/environment.txt
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: b881633516d957f8966fe67d205870eeaf49a21a
+          path: attachq01
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c5cafd118b693fefe402267bd64a30f03f051b35
+          path: energyq01
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_mass_01/finite_energy_evidence
+      - name: Authenticate native mass and external energy custody and generate exact witness literals
+        shell: bash
+        working-directory: attachq01
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p ../evidence/qattach ../evidence/qwitness
+          a=verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_attachment_01
+          m=verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_mass_01/evidence
+          d=../energyq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_mass_01/finite_energy_evidence
+          printf '%s  %s\n' b6253ad0d3f4c9890d6f77e019cabfd3671428b31e707bcf83173d8aab6a76af "$m/run_46800408226.zip" | sha256sum -c -
+          grep -qx 'native_result=success' "$m/run_46800408226_status.txt"
+          printf '%s  %s\n' 122ceea0a4adaac6111e46ba319be2317953cd92901d0a63d0ad47116b05b6b9 "$d/run_46804650289.zip" | sha256sum -c -
+          grep -qx 'native_result=success' "$d/run_46804650289_status.txt"
+          test "$(git hash-object "$a/ActualZetaIV106W02EnergyQ01Attach.lean")" = 1cf159a85d209d1723cb9f0d55d886d1d6803c71
+          test "$(git hash-object "$a/generate_witness_mass.py")" = 9f2ac48423496711bd50c9bc7047347c6ec9339a
+          test "$(git hash-object "$a/external_energy_receipt.json")" = d93a931673dfcb08cb3c3c15282121adba167078
+          python3 - "$a/external_energy_receipt.json" "$d/run_46804650289.zip" <<'PY'
+          import json,sys,zipfile,pathlib
+          m=json.load(open(sys.argv[1]))
+          with zipfile.ZipFile(sys.argv[2]) as z:
+              names=[n for n in z.namelist() if pathlib.PurePosixPath(n).name=='energy.json']
+              assert len(names)==1
+              assert json.loads(z.read(names[0]))==m['receipt']
+          print('PASS_EXTERNAL_RECEIPT_ARCHIVE_RECONCILIATION')
+          PY
+          cp "$m/run_46800408226_status.txt" "$d/run_46804650289_status.txt" "$a/generate_witness_mass.py" "$a/external_energy_receipt.json" ../evidence/qattach/
+          python3 -m py_compile "$a/generate_witness_mass.py"
+          python3 "$a/generate_witness_mass.py" "$a/external_energy_receipt.json" ../evidence/qwitness/ActualZetaIV106W02EnergyQ01WitnessMass.lean ../evidence/qwitness/generation.json | tee ../evidence/qwitness/generation.log
+      - name: Install pinned Lean toolchain
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/iv106-elan.sh
+          sh /tmp/iv106-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake --version
+      - name: Fresh build and strict named audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=assembly/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_signed_identity_01
+          bash "$p/run_audit.sh" research "$p/source_manifest.json" evidence 2>&1 | tee evidence/run.log
+      - name: Fresh joint M32 kernel build and strict six-target audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="verification/iv106/regroup_001/w02_primitive_pole_audit/"
+          mkdir -p evidence/joint
+          for spec in 'operatorcustody:energy_canonical_native_01:ActualZetaIV106W02EnergyCanonicalNative:12f42bbe6a0aada485d29f97761a31132b443dcb' 'operatorcustody:energy_original_operator_01:ActualZetaIV106W02EnergyOriginalOperator:af35f4b0d99f0d95e0e66dd88b3378e2c4931b89' 'm32operator:energy_m32_operator_01:ActualZetaIV106W02EnergyM32Operator:5de4ef1ca66dd087939eea329bce0072f4072914'; do
+            IFS=: read -r checkout folder module blob <<< "$spec"
+            src="$checkout/$root$folder/$module.lean"
+            dst="research/WeilDefect/Arithmetic/$module.lean"
+            test "$(git hash-object "$src")" = "$blob"
+            test ! -e "$dst"
+            cp "$src" "$dst"
+            cp "$src" evidence/joint/
+            test "$(git hash-object "$dst")" = "$blob"
+            if grep -En '\b(sorry|admit|axiom)\b' "$dst"; then exit 1; fi
+          done
+          python3 - <<'PY'
+          import pathlib,re,json
+          root=pathlib.Path('research')
+          p=pathlib.Path('evidence/joint')
+          target='WeilDefect/Arithmetic/ActualZetaIV106W02EnergyM32Operator.lean'
+          pending=json.loads(pathlib.Path('evidence/reachable_project_sources.json').read_text())+[target]
+          seen=set()
+          while pending:
+              name=pending.pop()
+              if name in seen: continue
+              seen.add(name)
+              f=root/name
+              assert f.is_file(),name
+              pending.extend(imp.replace('.','/')+'.lean' for imp in re.findall(r'^\s*import\s+(WeilDefect\.[\w.]+)',f.read_text(),re.M))
+          names=['neutralIV106W02EMO_'+s for s in ['cont','attach','exact','error','lower','positive']]
+          assert re.findall(r'^#print axioms (\w+)\s*$',(root/target).read_text(),re.M)==names
+          (p/'reachable_project_sources.json').write_text(json.dumps(sorted(seen),indent=2)+'\n')
+          (p/'expected_names.json').write_text(json.dumps(names,indent=2)+'\n')
+          (p/'audit.lean').write_text('import WeilDefect.Arithmetic.ActualZetaIV106W02EnergyM32Operator\n'+'\n'.join('#print axioms WeilDefect.'+n for n in names)+'\n')
+          print('JOINT SOURCE GRAPH PASS',len(seen))
+          PY
+          cd research
+          mod=WeilDefect.Arithmetic.ActualZetaIV106W02EnergyM32Operator
+          obj=.lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaIV106W02EnergyM32Operator.olean
+          rm -f "$obj"
+          touch ../evidence/joint/fresh.stamp
+          lake build "$mod" 2>&1 | tee ../evidence/joint/build.log
+          test -s "$obj"
+          test "$obj" -nt ../evidence/joint/fresh.stamp
+          cp "$obj" ../evidence/joint/
+          lake env lean ../evidence/joint/audit.lean 2>&1 | tee ../evidence/joint/axioms.log
+          python3 - <<'PY'
+          import pathlib,re,json
+          p=pathlib.Path('../evidence/joint')
+          expected=json.loads((p/'expected_names.json').read_text())
+          s=(p/'axioms.log').read_text()
+          pattern=r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]"
+          ms=list(re.finditer(pattern,s,re.S))
+          assert len(ms)==len(expected)==6 and not re.sub(pattern,'',s,flags=re.S).strip()
+          assert {m[1] for m in ms}==set(expected)
+          assert all({x.strip() for x in m[2].split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'} for m in ms)
+          print('STRICT NAMED AXIOMS PASS 6/6')
+          PY
+          (cd ../evidence/joint && sha256sum *.lean *.olean > sha256.txt)
+      - name: Fresh Q01 native build and strict named audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=q01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_tail_01/ActualZetaIV106W02EnergyQ01Tail.lean
+          dst=research/WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01Tail.lean
+          test ! -e "$dst"
+          cp "$src" "$dst"
+          cp "$src" evidence/q01/
+          test "$(git hash-object "$dst")" = ce257abee3e0d1edbe88d8ba097e6789d420923b
+          if grep -En '\b(sorry|admit|axiom)\b' "$dst"; then exit 1; fi
+          python3 - <<'PY'
+          import pathlib,re,json
+          root=pathlib.Path('research')
+          p=pathlib.Path('evidence/q01')
+          target='WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01Tail.lean'
+          pending=json.loads(pathlib.Path('evidence/joint/reachable_project_sources.json').read_text())+[target]
+          seen=set()
+          while pending:
+              name=pending.pop()
+              if name in seen: continue
+              seen.add(name)
+              f=root/name
+              assert f.is_file(),name
+              pending.extend(imp.replace('.','/')+'.lean' for imp in re.findall(r'^\s*import\s+(WeilDefect\.[\w.]+)',f.read_text(),re.M))
+          names=['neutralIV106W02QTL_'+s for s in ['prime','gamma','symbol','tail','lower','positive']]
+          assert re.findall(r'^#print axioms (\w+)\s*$',(root/target).read_text(),re.M)==names
+          (p/'reachable_project_sources.json').write_text(json.dumps(sorted(seen),indent=2)+'\n')
+          (p/'expected_names.json').write_text(json.dumps(names,indent=2)+'\n')
+          (p/'audit.lean').write_text('import WeilDefect.Arithmetic.ActualZetaIV106W02EnergyQ01Tail\n'+'\n'.join('#print axioms WeilDefect.'+n for n in names)+'\n')
+          print('Q01 SOURCE GRAPH PASS',len(seen))
+          PY
+          cd research
+          mod=WeilDefect.Arithmetic.ActualZetaIV106W02EnergyQ01Tail
+          obj=.lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01Tail.olean
+          rm -f "$obj"
+          touch ../evidence/q01/fresh.stamp
+          lake build "$mod" 2>&1 | tee ../evidence/q01/build.log
+          test -s "$obj"
+          test "$obj" -nt ../evidence/q01/fresh.stamp
+          cp "$obj" ../evidence/q01/
+          lake env lean ../evidence/q01/audit.lean 2>&1 | tee ../evidence/q01/axioms.log
+          python3 - <<'PY'
+          import pathlib,re,json
+          p=pathlib.Path('../evidence/q01')
+          expected=json.loads((p/'expected_names.json').read_text())
+          s=(p/'axioms.log').read_text()
+          pattern=r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]"
+          ms=list(re.finditer(pattern,s,re.S))
+          assert len(ms)==len(expected)==6 and not re.sub(pattern,'',s,flags=re.S).strip()
+          assert {m[1] for m in ms}==set(expected)
+          assert all({x.strip() for x in m[2].split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'} for m in ms)
+          print('Q01 STRICT NAMED AXIOMS PASS 6/6')
+          PY
+          (cd ../evidence/q01 && sha256sum *.lean *.olean > sha256.txt)
+      - name: Fresh Q01 mass native build and strict named audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=massq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_mass_01/ActualZetaIV106W02EnergyQ01Mass.lean
+          dst=research/WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01Mass.lean
+          test ! -e "$dst"
+          cp "$src" "$dst"
+          cp "$src" evidence/qmass/
+          test "$(git hash-object "$dst")" = 258ab5cd00c6c234e6a934978b3117e0798354f7
+          if grep -En '\b(sorry|admit|axiom)\b' "$dst"; then exit 1; fi
+          python3 - <<'PY'
+          import pathlib,re,json
+          root=pathlib.Path('research')
+          p=pathlib.Path('evidence/qmass')
+          target='WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01Mass.lean'
+          pending=json.loads(pathlib.Path('evidence/q01/reachable_project_sources.json').read_text())+[target]
+          seen=set()
+          while pending:
+              name=pending.pop()
+              if name in seen: continue
+              seen.add(name)
+              f=root/name
+              assert f.is_file(),name
+              pending.extend(imp.replace('.','/')+'.lean' for imp in re.findall(r'^\s*import\s+(WeilDefect\.[\w.]+)',f.read_text(),re.M))
+          names=['neutralIV106W02QMM_'+s for s in ['local','mass','receive']]
+          assert re.findall(r'^#print axioms (\w+)\s*$',(root/target).read_text(),re.M)==names
+          (p/'reachable_project_sources.json').write_text(json.dumps(sorted(seen),indent=2)+'\n')
+          (p/'expected_names.json').write_text(json.dumps(names,indent=2)+'\n')
+          (p/'audit.lean').write_text('import WeilDefect.Arithmetic.ActualZetaIV106W02EnergyQ01Mass\n'+'\n'.join('#print axioms WeilDefect.'+n for n in names)+'\n')
+          print('Q01 MASS SOURCE GRAPH PASS',len(seen))
+          PY
+          cd research
+          mod=WeilDefect.Arithmetic.ActualZetaIV106W02EnergyQ01Mass
+          obj=.lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01Mass.olean
+          rm -f "$obj"
+          touch ../evidence/qmass/fresh.stamp
+          lake build "$mod" 2>&1 | tee ../evidence/qmass/build.log
+          test -s "$obj"
+          test "$obj" -nt ../evidence/qmass/fresh.stamp
+          cp "$obj" ../evidence/qmass/
+          lake env lean ../evidence/qmass/audit.lean 2>&1 | tee ../evidence/qmass/axioms.log
+          python3 - <<'PY'
+          import pathlib,re,json
+          p=pathlib.Path('../evidence/qmass')
+          expected=json.loads((p/'expected_names.json').read_text())
+          s=(p/'axioms.log').read_text()
+          pattern=r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]"
+          ms=list(re.finditer(pattern,s,re.S))
+          assert len(ms)==len(expected)==3 and not re.sub(pattern,'',s,flags=re.S).strip()
+          assert {m[1] for m in ms}==set(expected)
+          assert all({x.strip() for x in m[2].split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'} for m in ms)
+          print('Q01 MASS STRICT NAMED AXIOMS PASS 3/3')
+          PY
+          (cd ../evidence/qmass && sha256sum *.lean *.olean > sha256.txt)
+      - name: Fresh Q01 attachment and generated exact witness native builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=attachq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_attachment_01/ActualZetaIV106W02EnergyQ01Attach.lean
+          dst=research/WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01Attach.lean
+          gen=research/WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01WitnessMass.lean
+          test ! -e "$dst" && test ! -e "$gen"
+          cp "$src" "$dst"
+          cp "$src" evidence/qattach/
+          cp evidence/qwitness/ActualZetaIV106W02EnergyQ01WitnessMass.lean "$gen"
+          test "$(git hash-object "$dst")" = 1cf159a85d209d1723cb9f0d55d886d1d6803c71
+          if grep -En '\b(sorry|admit|axiom|native_decide)\b' "$dst" "$gen"; then exit 1; fi
+          python3 - <<'PY'
+          import pathlib,re,json,hashlib
+          root=pathlib.Path('research')
+          prior=json.loads(pathlib.Path('evidence/qmass/reachable_project_sources.json').read_text())
+          targets=[
+              ('qattach','ActualZetaIV106W02EnergyQ01Attach',
+               ['neutralIV106W02QAC_'+s for s in ['check_append','rows_append','lookup_bound','rows_bound','abs_of_bound','mass_uniform','integer_mass','finite_lower','receive_bounds']]),
+              ('qwitness','ActualZetaIV106W02EnergyQ01WitnessMass',
+               ['neutralIV106W02QAC_'+w+'_'+s for w in ['coarse','refined'] for s in ['mass','threshold','positive_of_bounds']])]
+          generation=json.loads(pathlib.Path('evidence/qwitness/generation.json').read_text())
+          assert generation['expectedNames']==targets[1][2]
+          assert generation['finiteLatticeSoundnessProved'] is False and generation['poleSoundnessProved'] is False
+          for tag,mod,names in targets:
+              p=pathlib.Path('evidence')/tag
+              target='WeilDefect/Arithmetic/'+mod+'.lean'
+              if tag=='qwitness':
+                  assert hashlib.sha256((root/target).read_bytes()).hexdigest()==generation['generatedSha256']
+              pending=prior+[target]
+              seen=set()
+              while pending:
+                  name=pending.pop()
+                  if name in seen: continue
+                  seen.add(name)
+                  f=root/name
+                  assert f.is_file(),name
+                  pending.extend(imp.replace('.','/')+'.lean' for imp in re.findall(r'^\s*import\s+(WeilDefect\.[\w.]+)',f.read_text(),re.M))
+              assert re.findall(r'^#print axioms (\w+)\s*$',(root/target).read_text(),re.M)==names
+              (p/'reachable_project_sources.json').write_text(json.dumps(sorted(seen),indent=2)+'\n')
+              (p/'expected_names.json').write_text(json.dumps(names,indent=2)+'\n')
+              (p/'audit.lean').write_text('import WeilDefect.Arithmetic.'+mod+'\n'+'\n'.join('#print axioms WeilDefect.'+n for n in names)+'\n')
+              print(tag,'SOURCE GRAPH PASS',len(seen),len(names))
+              prior=sorted(seen)
+          PY
+          cd research
+          for tag in qattach qwitness; do
+            if test "$tag" = qattach; then mod=ActualZetaIV106W02EnergyQ01Attach; else mod=ActualZetaIV106W02EnergyQ01WitnessMass; fi
+            obj=.lake/build/lib/lean/WeilDefect/Arithmetic/$mod.olean
+            rm -f "$obj"
+            touch "../evidence/$tag/fresh.stamp"
+            lake build "WeilDefect.Arithmetic.$mod" 2>&1 | tee "../evidence/$tag/build.log"
+            test -s "$obj"
+            test "$obj" -nt "../evidence/$tag/fresh.stamp"
+            cp "$obj" "../evidence/$tag/"
+            lake env lean "../evidence/$tag/audit.lean" 2>&1 | tee "../evidence/$tag/axioms.log"
+            python3 - "$tag" <<'PY'
+          import pathlib,re,json,sys
+          p=pathlib.Path('../evidence')/sys.argv[1]
+          expected=json.loads((p/'expected_names.json').read_text())
+          s=(p/'axioms.log').read_text()
+          pattern=r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]"
+          ms=list(re.finditer(pattern,s,re.S))
+          assert len(ms)==len(expected) and not re.sub(pattern,'',s,flags=re.S).strip()
+          assert {m[1] for m in ms}==set(expected)
+          assert all({x.strip() for x in m[2].split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'} for m in ms)
+          print(sys.argv[1],'STRICT NAMED AXIOMS PASS',len(expected))
+          PY
+            (cd "../evidence/$tag" && sha256sum *.lean *.olean > sha256.txt)
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-energy-q01-attachment-01-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'skipped' && needs.native.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-residual-fourier
+      - name: Preserve native result regardless of build outcome
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_attachment_01/evidence"
+          mkdir -p "$d"
+          meta="$d/run_${GITHUB_RUN_ID}_artifact.json"
+          archive="$d/run_${GITHUB_RUN_ID}.zip"
+          status="$d/run_${GITHUB_RUN_ID}_status.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-energy-q01-attachment-01-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve Q01 exact witness mass and conditional attachment evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
