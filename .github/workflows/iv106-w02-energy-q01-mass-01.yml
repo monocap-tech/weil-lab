@@ -149,7 +149,7 @@ jobs:
           test "$(git hash-object q01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_tail_01/ActualZetaIV106W02EnergyQ01Tail.lean)" = ce257abee3e0d1edbe88d8ba097e6789d420923b
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: d2ab73635d28e1acab95ef3ac16cfc8c8a967154
+          ref: da86f973ef358eddc0a79f283adaff2582c28956
           path: massq01
           persist-credentials: false
       - name: Authenticate admitted Q01 and staged mass source
@@ -161,7 +161,7 @@ jobs:
           printf '%s  %s\n' 8361bf98f4b90eb9b803cb1b1b92a8653a6815447e2b27ed4c2f34a8311e1f49 "$d/run_46785710977.zip" | sha256sum -c -
           grep -qx 'native_result=success' "$d/run_46785710977_status.txt"
           cp "$d/run_46785710977_status.txt" evidence/qmass/
-          test "$(git hash-object massq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_mass_01/ActualZetaIV106W02EnergyQ01Mass.lean)" = 9252c24503ffcdc2dd32f467970c623c798263a3
+          test "$(git hash-object massq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_mass_01/ActualZetaIV106W02EnergyQ01Mass.lean)" = 258ab5cd00c6c234e6a934978b3117e0798354f7
       - name: Authenticate candidate and predecessor evidence
         shell: bash
         run: |
@@ -365,7 +365,7 @@ jobs:
           test ! -e "$dst"
           cp "$src" "$dst"
           cp "$src" evidence/qmass/
-          test "$(git hash-object "$dst")" = 9252c24503ffcdc2dd32f467970c623c798263a3
+          test "$(git hash-object "$dst")" = 258ab5cd00c6c234e6a934978b3117e0798354f7
           if grep -En '\b(sorry|admit|axiom)\b' "$dst"; then exit 1; fi
           python3 - <<'PY'
           import pathlib,re,json
