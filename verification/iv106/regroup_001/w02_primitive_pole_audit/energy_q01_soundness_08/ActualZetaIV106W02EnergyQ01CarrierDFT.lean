@@ -156,8 +156,13 @@ theorem neutralIV106W02QFC_physical_core (A B C D : Fin 665 → ℝ)
   have hsc := congrArg (fun x : ℝ => (x:ℂ)) hs
   push_cast at hsc
   calc
-    _ = neutralIV106W02QFR_wave ξ (-(11/10:ℝ))*
-      (((Real.sqrt neutralIV106W02M32h:ℂ))⁻¹*(neutralIV106W02M32h:ℂ))*_ := by
+    _ = neutralIV106W02QFR_wave ξ (-(11/10:ℝ)) *
+      (((Real.sqrt neutralIV106W02M32h:ℂ))⁻¹*(neutralIV106W02M32h:ℂ)) *
+        neutralIV106W02QFC_core 665 (ξ * neutralIV106W02M32h)
+          (ξ * (neutralIV106W02M32h / 32))
+          (neutralIV106W02QFC_extend A) (neutralIV106W02QFC_extend B)
+          (neutralIV106W02QFC_extend C) (neutralIV106W02QFC_extend D)
+          (neutralIV106W02QFC_extendQ Q) := by
         push_cast
         ring
     _ = _ := by rw [hsc]
