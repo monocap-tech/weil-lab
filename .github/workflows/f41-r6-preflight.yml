@@ -1,0 +1,56 @@
+name: F41-R6 regression preflight
+on:
+  push:
+    branches: [formalization/f41-r2-source-only]
+    paths:
+      - verification/f41/recovery_r2/r6_preflight_launch.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact source and run original regression controls
+        run: |
+          set -euo pipefail
+          a=verification/f41/aggregation_242
+          r=verification/f41/recovery_r2
+          test "$(git hash-object "$a/check_source.py")" = 2246f4ba20c6b4f52f0f04b081b329f57114a0a2
+          test "$(git hash-object "$a/replay_objects.py")" = f8cac960227eb7105e08b08e0c149a935ed4136d
+          test "$(git hash-object "$a/final_archive_audit_r6.py")" = 98a30414dd837f89e8498ce7f8d365778fde9f43
+          test "$(git hash-object "$r/r5_replay_sources.py")" = c8d3c9918cf54433c97cc65c02cb8be5d93624db
+          test "$(git hash-object .github/workflows/f41-r6-aggregate-replay.yml)" = 8767d11ce504b430f77260aa25fd1ec26ef424b5
+          test "$(git hash-object .github/workflows/f41-r6-final-custody.yml)" = 74f41043e1917ed6ea84e5009abdd581a18b7403
+          python3 -m py_compile "$a/"*.py "$r/"*.py
+          python3 "$a/check_source.py"
+          python3 "$a/replay_sources.py" selftest
+          python3 "$a/replay_objects.py" selftest
+          python3 "$a/final_archive_audit_r6.py" selftest
+      - name: Exercise recovered receipt provenance rejection
+        run: |
+          PYTHONPATH=verification/f41/recovery_r2:verification/f41/aggregation_242 python3 - <<'PY'
+          import copy,hashlib
+          from unittest.mock import patch
+          import r5_replay_sources as r
+          import final_archive_audit_r6 as a
+          raw=b'test-only synthetic archive'
+          entries=[dict(row=i) for i in range(48,242)]
+          for e in entries[31:]:
+              e.update(zip_sha256=hashlib.sha256(raw).hexdigest(),artifact_id=e['row'],independent_receipt={'fixture':e['row']})
+          original=copy.deepcopy(entries)
+          def fresh(i,*args):return raw,copy.deepcopy(original[i-48])
+          with patch.object(r,'r3_receipts',return_value={i:None for i in range(79,186)}), patch.object(r,'historical_attempts',return_value={}), patch.object(r,'r4_index',return_value={}), patch.object(r,'authenticate_r3',side_effect=fresh), patch.object(r,'authenticate_r4',side_effect=fresh):
+              assert [i for i,_ in a.validate_recovered_evidence(entries)]==list(range(79,242))
+              for i,key,value in [(79,'artifact_id',0),(185,'independent_receipt',{}),(186,'zip_sha256','0'*64),(241,'row',240)]:
+                  bad=copy.deepcopy(entries);bad[i-48][key]=value
+                  try:list(a.validate_recovered_evidence(bad))
+                  except AssertionError:pass
+                  else:raise AssertionError('mutation accepted')
+          print('163 synthetic recovered provenance routes; four mutations rejected. No native source or Lean admission.')
+          PY
