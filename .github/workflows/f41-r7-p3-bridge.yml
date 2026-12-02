@@ -1,0 +1,69 @@
+name: F41 R7-P3 partition bridge native preflight
+on:
+  push:
+    branches: [formalization/f41-r2-source-only]
+    paths:
+      - verification/f41/recovery_r2/r7_p3_bridge_launch.json
+permissions:
+  contents: read
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: research
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3d3fa66956bef3a63f90ed9b5325141afaf43cb5
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 6092eebff4761c6664f17a68c1167a5e45bdc9a1
+          path: shard-tools
+          persist-credentials: false
+      - name: Initialize exact original Lean and Mathlib
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 3d3fa66956bef3a63f90ed9b5325141afaf43cb5
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.34.0
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update
+          lake exe cache get
+      - name: Compile universal recombination and exact partition
+        run: |
+          set -euo pipefail
+          tool=../shard-tools/verification/f41/recovery_r2/r7_sharded_row.py
+          test "$(git -C ../shard-tools hash-object verification/f41/recovery_r2/r7_sharded_row.py)" = 3700408172c4d4e0ee222c933c4d4bcb2f1a1cdc
+          mkdir bridge-evidence
+          python3 "$tool" selftest | tee bridge-evidence/selftest.log
+          python3 "$tool" bridge --output bridge-evidence/Bridge.lean
+          lake env lean bridge-evidence/Bridge.lean 2>&1 | tee bridge-evidence/lean.log
+          python3 - <<'PY'
+          import hashlib,json,re
+          from pathlib import Path
+          d=Path('bridge-evidence'); names={'r7TestPartition','r7TestRecombine'}; found={}
+          for line in (d/'lean.log').read_text().splitlines():
+              m=re.fullmatch(r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]",line)
+              if m:n=m[1];a={x.strip() for x in m[2].split(',') if x.strip()}
+              else:
+                  m=re.fullmatch(r"'WeilDefect\.(\w+)' does not depend on any axioms",line)
+                  assert m,line
+                  n=m[1];a=set()
+              assert n in names and n not in found and a<={'propext','Classical.choice','Quot.sound'}
+              found[n]=sorted(a)
+          assert set(found)==names
+          (d/'receipt.json').write_text(json.dumps(dict(schema='F41-R7-P3-bridge-preflight-v1',axioms=found,bridge_sha256=hashlib.sha256((d/'Bridge.lean').read_bytes()).hexdigest(),partition_size=242,block_width=8,admission=False),indent=2,sort_keys=True)+'\n')
+          PY
+      - name: Publish bridge evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f41-r7-p3-bridge-preflight-evidence
+          path: research/bridge-evidence/
+          if-no-files-found: warn
