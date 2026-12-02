@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 234beb6c7287e9b79bb7d9b0301c16fef84e66d7
+          ref: 1a16a6792f82ef25eddf5a9553706c89e21650d6
           path: soundq01
           persist-credentials: false
           sparse-checkout: |
@@ -39,12 +39,12 @@ jobs:
           test "$(git hash-object "$src")" = be7a3580516a932d943b6a38d32b04991c1b1aeb
           cp "$src" research/WeilDefect/Arithmetic/
           src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_02/ActualZetaIV106W02EnergyQ01NFLeaves.lean
-          test "$(git hash-object "$src")" = 21d11e413d266749e6fdc35b5fa83cee0e53155d
+          test "$(git hash-object "$src")" = af3939b31d4474eaf6ab9d9bc7ec5b0d1c7dd793
           cp "$src" evidence/
           dst=research/WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01NFLeaves.lean
           test ! -e "$dst"
           cp "$src" "$dst"
-          test "$(git hash-object "$dst")" = 21d11e413d266749e6fdc35b5fa83cee0e53155d
+          test "$(git hash-object "$dst")" = af3939b31d4474eaf6ab9d9bc7ec5b0d1c7dd793
           test "$(git hash-object research/WeilDefect/Arithmetic/ActualZetaOriginalSharedPiCertified.lean)" = 11a978e6917e0d518d578e4fd684e0771ecf01cc
           test "$(git hash-object research/WeilDefect/Arithmetic/ActualZetaOriginalSharedPiReceipt.lean)" = 1ad514ec6f471cc6454e6a596ade2adfc8e1d983
           test "$(git hash-object research/WeilDefect/Arithmetic/ActualZetaOriginalFixedpointExpRecurrence.lean)" = 9728734bfd9c54c6874547eeb979d309d14e9971
