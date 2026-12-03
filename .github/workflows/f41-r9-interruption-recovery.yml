@@ -320,6 +320,28 @@ jobs:
           python3 ../restore-control/verification/f41/aggregation_242/replay_objects_r7.py selftest
           python3 ../restore-control/verification/f41/aggregation_242/replay_objects_r7.py install-sources
           python3 ../restore-control/verification/f41/aggregation_242/replay_objects_r7.py baseline
+      - name: Authenticate the specific failed R8 jobs before retry
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          PYTHONPATH=../restore-control/verification/f41/recovery_r2 python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import r7_replay_sources as r
+          p=r.read(Path('../restore-control/verification/f41/recovery_r2/r9_recovery_launch.json'))
+          assert p['schema']=='F41-R9-interruption-launch-v1' and p['admission'] is False
+          assert p['r8_run']==47130994986 and p['r8_head']=='85621992b51cd3678bbaaf94d8b158eddddebd8f'
+          run=r.r.api('/actions/runs/47130994986')
+          assert run['head_sha']==p['r8_head'] and run['run_attempt']==1
+          assert run['path'].split('@')[0]=='.github/workflows/f41-r8-object-recovery.yml'
+          assert run['head_branch']==r.BRANCH and run['head_repository']['full_name']==r.r.REPO and run['event']=='push'
+          jobs=r.r.api('/actions/runs/47130994986/attempts/1/jobs?per_page=100')['jobs']
+          assert p['failed_jobs']=={'177':144340330040,'182':144340333232}
+          i=int(os.environ['ROW'])
+          j=[x for x in jobs if x['id']==p['failed_jobs'][str(i)]]
+          assert len(j)==1 and j[0]['name']==f'Recover original row {i}' and j[0]['status']=='completed' and j[0]['conclusion']=='failure'
+          PY
       - name: Compile isolated row with bounded resource diagnostics and exact object closure
         run: |
           set -euo pipefail
