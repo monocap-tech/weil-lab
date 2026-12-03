@@ -21,9 +21,9 @@ def neutralIV106W02QGT_size (a : QGSPoint) : ℕ :=
   a.1.natAbs+a.2.natAbs
 
 def neutralIV106W02QGT_B (L s : ℕ) (A : ℕ → ℕ → QGSPoint) : ℤ :=
-  (Finset.range (2^(L-s))).sup (fun b =>
+  (((Finset.range (2^(L-s))).sup (fun b =>
     (Finset.range (2^s)).sup (fun k =>
-      neutralIV106W02QGT_size (A b k)))
+      neutralIV106W02QGT_size (A b k))) : ℕ) : ℤ)
 
 theorem neutralIV106W02QGT_size_bound (a : QGSPoint) :
     ‖neutralIV106W02QGS_center a‖ ≤ (neutralIV106W02QGT_size a:ℝ) := by
@@ -32,7 +32,18 @@ theorem neutralIV106W02QGT_size_bound (a : QGSPoint) :
   have h := Complex.norm_le_abs_re_add_abs_im (⟨(a.1:ℝ),(a.2:ℝ)⟩:ℂ)
   change _ ≤ |(a.1:ℝ)|+|(a.2:ℝ)| at h
   push_cast
-  rw [← Int.cast_natAbs,← Int.cast_natAbs] at h
+  have habs (z : ℤ) : |(z:ℝ)| = (z.natAbs:ℝ) := by
+    cases z with
+    | ofNat n =>
+      change |((n:ℤ):ℝ)| = (n:ℝ)
+      simp [abs_of_nonneg (show 0 ≤ (n:ℝ) by positivity)]
+    | negSucc n =>
+      have hz : (Int.negSucc n : ℤ) = -((n:ℤ)+1) := by omega
+      have hr : ((Int.negSucc n : ℤ):ℝ) = -((n:ℝ)+1) := by exact_mod_cast hz
+      change |((Int.negSucc n : ℤ):ℝ)| = ((n+1:ℕ):ℝ)
+      simp only [hr, abs_neg, abs_of_nonneg (show 0 ≤ (n:ℝ)+1 by positivity),
+        Nat.cast_add, Nat.cast_one]
+  rw [habs a.1, habs a.2] at h
   exact h
 
 theorem neutralIV106W02QGT_B_bound (L s b k : ℕ)
@@ -68,7 +79,9 @@ theorem neutralIV106W02QGT_E_nonneg (L : ℕ) (p T E0 : ℤ)
   | succ s ih =>
     let e := neutralIV106W02QGT_E L p T E0 A s
     let B := neutralIV106W02QGT_B L s (A s)
-    have hB : 0≤B := by dsimp [B,neutralIV106W02QGT_B]; positivity
+    have hB : 0≤B := by
+      dsimp only [B, neutralIV106W02QGT_B]
+      exact Int.ofNat_zero_le _
     have hn : 0≤T*(B+e) := mul_nonneg hT (add_nonneg hB ih)
     have hnr : (0:ℝ)≤(T*(B+e):ℤ) := by exact_mod_cast hn
     have hpr : (0:ℝ) < (p:ℝ) := by exact_mod_cast hp
