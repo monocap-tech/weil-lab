@@ -147,7 +147,7 @@ theorem neutralIV106W02QGS_induction (L : ℕ) (p : ℤ)
     (hstep : ∀ s < L, ∀ b < 2^(L-(s+1)), ∀ k < 2^(s+1),
       A (s+1) b k =
         neutralIV106W02QGS_step p (2^s) (2^(L-(s+1))) (A s) tw b k)
-    (hsplit : ∀ s < L, ∀ b < 2^(L-(s+1)), ∀ k < 2^s,
+    (hsplit : ∀ s < L, ∀ b < 2^(L-(s+1)), ∀ (k : ℕ), k < 2^s →
       let w := neutralIV106W02QFR_wave ((k:ℝ)/((2^(s+1):ℕ):ℝ)) 1
       neutralIV106W02QGS_exact L (s+1) b k x =
         neutralIV106W02QGS_exact L s (2*b) k x +
