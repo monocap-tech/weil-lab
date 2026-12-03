@@ -1,4 +1,4 @@
-name: IV106 Q01 consolidated global FFT native audit
+name: IV106 Q01 input quantization bridge native audit
 on:
   push:
     branches: [formalization/iv106-w02-residual-fourier]
@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 2d45970055379f7a0b66eac7e3a1410b57900c2c
+          ref: 64a7fbbd2b42e391c8b5a03c02b818af8a6277f2
           path: soundq01
           persist-credentials: false
           sparse-checkout: |
@@ -34,7 +34,7 @@ jobs:
             verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_08
             verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_09
             verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass
-      - name: Authenticate frozen dependencies and seven global FFT candidates
+      - name: Authenticate frozen dependencies, admitted global FFT and input bridge
         shell: bash
         run: |
           set -euo pipefail
@@ -79,12 +79,18 @@ jobs:
           grep -qx 'native_result=success' "$d/run_47001238596_status.txt"
           python3 -m zipfile -t "$d/run_47001238596.zip"
           cp "$d/run_47001238596_status.txt" evidence/
+          d=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence
+          printf '%s  %s\n' eedcfc31cd6eca098219b2de23a52ebc722157b2329ff2e6b6adfbc06fe610ab "$d/run_47148103359.zip" | sha256sum -c -
+          test "$(git hash-object "$d/run_47148103359_status.txt")" = 428cfe905d63fca28b47c06a8c619734848b503d
+          grep -qx 'native_result=success' "$d/run_47148103359_status.txt"
+          python3 -m zipfile -t "$d/run_47148103359.zip"
+          cp "$d/run_47148103359_status.txt" evidence/
           python3 - <<'PY'
           import pathlib,re,json,subprocess,shutil
           p=pathlib.Path('evidence')
           root=pathlib.Path('research')
           srcdir=pathlib.Path('soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass')
-          modules=json.loads('''[{"module":"ActualZetaIV106W02EnergyQ01GlobalStage","sha":"f877afc437d49321e4b6abdab23c0628210c5ceb","names":["neutralIV106W02QGS_center_add","neutralIV106W02QGS_center_sub","neutralIV106W02QGS_cm_bound","neutralIV106W02QGS_rev_even","neutralIV106W02QGS_rev_odd","neutralIV106W02QGS_rev_bound","neutralIV106W02QGS_exact_zero","neutralIV106W02QGS_exact_final","neutralIV106W02QGS_stage_pair","neutralIV106W02QGS_induction"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalArithmetic","sha":"27828fdfab6a96ab767d77e1292a2ed2cf871332","names":["neutralIV106W02QGA_ceil_upper","neutralIV106W02QGA_radius","neutralIV106W02QGA_radius_nonneg","neutralIV106W02QGA_radius_mono","neutralIV106W02QGA_table_bound"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalParity","sha":"d447cde2e947bf2dfaf4eab4e06989dd5ebde9f3","names":["neutralIV106W02QGP_parity","neutralIV106W02QGP_split"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalLoop","sha":"c111352e477bc036c930f860ac5d77443bb537ae","names":["neutralIV106W02QGL_run_eq","neutralIV106W02QGL_stage","neutralIV106W02QGL_addresses","neutralIV106W02QGL_legs_distinct","neutralIV106W02QGL_block_bound"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalBitReverse","sha":"9f4b23306e2b57c0c859116bbc8b23d745daac1f","names":["neutralIV106W02QGB_carry_rev","neutralIV106W02QGB_cursor_rev","neutralIV106W02QGB_rev_high","neutralIV106W02QGB_rev_inv","neutralIV106W02QGB_swap_owner"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalTerminal","sha":"1fc1decc0d1fc814345be8a8de8254f9a70061e5","names":["neutralIV106W02QGT_size_bound","neutralIV106W02QGT_B_bound","neutralIV106W02QGT_E_nonneg","neutralIV106W02QGT_stage_sound","neutralIV106W02QGT_dft_sound"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalReceive","sha":"218f75ba28ce3a8ad8d71bf18f12e2d2f01ee089","names":["neutralIV106W02QGR_rad_sound","neutralIV106W02QGR_root_scaled","neutralIV106W02QGR_phase_root","neutralIV106W02QGR_unscale","neutralIV106W02QGR_table_uniform","neutralIV106W02QGR_wave_pow","neutralIV106W02QGR_dft_scale","neutralIV106W02QGR_sample"]}]''')
+          modules=json.loads('''[{"module":"ActualZetaIV106W02EnergyQ01GlobalStage","sha":"f877afc437d49321e4b6abdab23c0628210c5ceb","names":["neutralIV106W02QGS_center_add","neutralIV106W02QGS_center_sub","neutralIV106W02QGS_cm_bound","neutralIV106W02QGS_rev_even","neutralIV106W02QGS_rev_odd","neutralIV106W02QGS_rev_bound","neutralIV106W02QGS_exact_zero","neutralIV106W02QGS_exact_final","neutralIV106W02QGS_stage_pair","neutralIV106W02QGS_induction"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalArithmetic","sha":"27828fdfab6a96ab767d77e1292a2ed2cf871332","names":["neutralIV106W02QGA_ceil_upper","neutralIV106W02QGA_radius","neutralIV106W02QGA_radius_nonneg","neutralIV106W02QGA_radius_mono","neutralIV106W02QGA_table_bound"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalParity","sha":"d447cde2e947bf2dfaf4eab4e06989dd5ebde9f3","names":["neutralIV106W02QGP_parity","neutralIV106W02QGP_split"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalLoop","sha":"c111352e477bc036c930f860ac5d77443bb537ae","names":["neutralIV106W02QGL_run_eq","neutralIV106W02QGL_stage","neutralIV106W02QGL_addresses","neutralIV106W02QGL_legs_distinct","neutralIV106W02QGL_block_bound"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalBitReverse","sha":"9f4b23306e2b57c0c859116bbc8b23d745daac1f","names":["neutralIV106W02QGB_carry_rev","neutralIV106W02QGB_cursor_rev","neutralIV106W02QGB_rev_high","neutralIV106W02QGB_rev_inv","neutralIV106W02QGB_swap_owner"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalTerminal","sha":"1fc1decc0d1fc814345be8a8de8254f9a70061e5","names":["neutralIV106W02QGT_size_bound","neutralIV106W02QGT_B_bound","neutralIV106W02QGT_E_nonneg","neutralIV106W02QGT_stage_sound","neutralIV106W02QGT_dft_sound"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalReceive","sha":"218f75ba28ce3a8ad8d71bf18f12e2d2f01ee089","names":["neutralIV106W02QGR_rad_sound","neutralIV106W02QGR_root_scaled","neutralIV106W02QGR_phase_root","neutralIV106W02QGR_unscale","neutralIV106W02QGR_table_uniform","neutralIV106W02QGR_wave_pow","neutralIV106W02QGR_dft_scale","neutralIV106W02QGR_sample"]},{"module":"ActualZetaIV106W02EnergyQ01InputBridge","sha":"e3e4d3ac7cab6974ce97e34d8c4e9985a6269eaa","names":["neutralIV106W02QIB_fl_eq","neutralIV106W02QIB_floor_ceil","neutralIV106W02QIB_rat_sound","neutralIV106W02QIB_mid_rad","neutralIV106W02QIB_rad_bounds","neutralIV106W02QIB_center_error","neutralIV106W02QIB_scan_bounds","neutralIV106W02QIB_scan_member","neutralIV106W02QIB_initial"]}]''')
           expected=[]
           for m in modules:
               src=srcdir/(m['module']+'.lean')
@@ -97,7 +103,7 @@ jobs:
               assert not dst.exists(),dst
               shutil.copyfile(src,dst)
               shutil.copyfile(src,p/src.name)
-          assert len(expected)==len(set(expected))==40
+          assert len(expected)==len(set(expected))==49
           pending=['WeilDefect/Arithmetic/'+m['module']+'.lean' for m in modules]
           seen={}
           while pending:
@@ -110,8 +116,8 @@ jobs:
           (p/'reachable_project_sources.json').write_text(json.dumps(seen,sort_keys=True,indent=2)+'\n')
           (p/'modules.json').write_text(json.dumps(modules,indent=2)+'\n')
           (p/'expected_names.json').write_text(json.dumps(expected,indent=2)+'\n')
-          (p/'audit.lean').write_text('import WeilDefect.Arithmetic.ActualZetaIV106W02EnergyQ01GlobalReceive\n'+'\n'.join('#print axioms WeilDefect.'+n for n in expected)+'\n')
-          print('PASS_GLOBAL_FFT_SOURCE_PREFLIGHT',len(expected),len(seen))
+          (p/'audit.lean').write_text('import WeilDefect.Arithmetic.ActualZetaIV106W02EnergyQ01InputBridge\n'+'\n'.join('#print axioms WeilDefect.'+n for n in expected)+'\n')
+          print('PASS_INPUT_BRIDGE_SOURCE_PREFLIGHT',len(expected),len(seen))
           PY
       - name: Install pinned Lean toolchain
         working-directory: research
@@ -124,7 +130,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           lean --version | tee ../evidence/lean-version.txt
           lake --version
-      - name: One fresh global FFT build and strict named audit
+      - name: One fresh input bridge build and strict named audit
         shell: bash
         working-directory: research
         run: |
@@ -134,14 +140,19 @@ jobs:
           for m in Stage Arithmetic Parity Loop BitReverse Terminal Receive; do
             rm -f "$prefix$m.olean"
           done
+          inputobj=.lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01InputBridge.olean
+          rm -f "$inputobj"
           touch ../evidence/fresh.stamp
-          lake build WeilDefect.Arithmetic.ActualZetaIV106W02EnergyQ01GlobalReceive 2>&1 | tee ../evidence/build.log
+          lake build WeilDefect.Arithmetic.ActualZetaIV106W02EnergyQ01InputBridge 2>&1 | tee ../evidence/build.log
           for m in Stage Arithmetic Parity Loop BitReverse Terminal Receive; do
             obj="$prefix$m.olean"
             test -s "$obj"
             test "$obj" -nt ../evidence/fresh.stamp
             cp "$obj" ../evidence/
           done
+          test -s "$inputobj"
+          test "$inputobj" -nt ../evidence/fresh.stamp
+          cp "$inputobj" ../evidence/
           cp lake-manifest.json lean-toolchain ../evidence/
           lake env lean ../evidence/audit.lean 2>&1 | tee ../evidence/axioms.log
           python3 - <<'PY'
@@ -153,17 +164,17 @@ jobs:
           noaxioms=r"'WeilDefect\.(\w+)' does not depend on any axioms"
           ms=list(re.finditer(pattern,s,re.S))
           zs=list(re.finditer(noaxioms,s))
-          assert len(ms)+len(zs)==len(expected)==40
+          assert len(ms)+len(zs)==len(expected)==49
           assert not re.sub(noaxioms,'',re.sub(pattern,'',s,flags=re.S)).strip()
           assert {m[1] for m in ms+zs}==set(expected)
           assert all({x.strip() for x in m[2].split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'} for m in ms)
-          print('Q01 GLOBAL FFT STRICT NAMED AXIOMS PASS 40/40')
+          print('Q01 INPUT BRIDGE STRICT NAMED AXIOMS PASS 49/49')
           PY
           (cd ../evidence && sha256sum *.lean *.olean > sha256.txt)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: iv106-energy-q01-global-fft-evidence
+          name: iv106-energy-q01-input-bridge-evidence
           path: evidence/
           if-no-files-found: error
   custody:
@@ -177,7 +188,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: formalization/iv106-w02-residual-fourier
-      - name: Preserve consolidated native candidate result
+      - name: Preserve input bridge native candidate result
         env:
           GH_TOKEN: ${{ github.token }}
           NATIVE_RESULT: ${{ needs.native.result }}
@@ -190,7 +201,7 @@ jobs:
           meta="$d/run_$GITHUB_RUN_ID"_artifact.json
           archive="$d/run_$GITHUB_RUN_ID".zip
           status="$d/run_$GITHUB_RUN_ID"_status.txt
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-energy-q01-global-fft-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-energy-q01-input-bridge-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
           id=$(jq -er .id "$meta")
           digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
@@ -201,7 +212,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- "$meta" "$archive" "$status"
-          git commit -m 'IV106 preserve Q01 consolidated global FFT native evidence'
+          git commit -m 'IV106 preserve Q01 input bridge native evidence'
           git push origin "HEAD:$GITHUB_REF"
           git fetch origin "$GITHUB_REF"
           test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
