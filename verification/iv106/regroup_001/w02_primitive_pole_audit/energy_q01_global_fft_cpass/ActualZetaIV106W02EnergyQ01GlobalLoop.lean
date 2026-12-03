@@ -47,14 +47,14 @@ def neutralIV106W02QGL_group (a : ℕ → ℕ → QGSPoint)
 theorem neutralIV106W02QGL_stage (p : ℤ) (m stride b j : ℕ)
     (a : ℕ → ℕ → QGSPoint) (tw : ℕ → QGSPoint)
     (ks : List QGLKey) (hn : ks.Nodup) (hmem : (b,j) ∈ ks)
-    (hj : j<m) :
+    (hj : j < m) :
     let v := neutralIV106W02QGL_run (neutralIV106W02QGL_pair p stride tw)
       ks (neutralIV106W02QGL_group a) (b,j)
     v.1 = neutralIV106W02QGS_step p m stride a tw b j ∧
     v.2 = neutralIV106W02QGS_step p m stride a tw b (j+m) := by
   dsimp only
   rw [neutralIV106W02QGL_run_eq _ _ hn,if_pos hmem]
-  have hnot : ¬ j+m<m := by omega
+  have hnot : ¬ j+m < m := by omega
   have he : j+m-m=j := by omega
   simp [neutralIV106W02QGL_pair,neutralIV106W02QGL_group,
     neutralIV106W02QGS_step,hj,hnot,he]
@@ -66,12 +66,12 @@ theorem neutralIV106W02QGL_addresses (b m j : ℕ) :
     (2*b+1)*m+j=b*(2*m)+j+m := by
   constructor <;> ring
 
-theorem neutralIV106W02QGL_legs_distinct (b m j : ℕ) (hm : 0<m) :
+theorem neutralIV106W02QGL_legs_distinct (b m j : ℕ) (hm : 0 < m) :
     b*(2*m)+j ≠ b*(2*m)+j+m := by omega
 
 -- Single pair access stays inside the parent block. In particular,
 -- pair offsets cannot equal an offset in a later block.
-theorem neutralIV106W02QGL_block_bound (b m j : ℕ) (hj : j<m) :
+theorem neutralIV106W02QGL_block_bound (b m j : ℕ) (hj : j < m) :
     b*(2*m) ≤ b*(2*m)+j ∧
     b*(2*m)+j+m < (b+1)*(2*m) := by
   have he : (b+1)*(2*m)=b*(2*m)+2*m := by ring
