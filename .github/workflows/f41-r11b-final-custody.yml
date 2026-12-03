@@ -1,0 +1,64 @@
+name: F41-R11B independent final custody
+on:
+  push:
+    branches: [formalization/f41-r2-source-only]
+    paths:
+      - verification/f41/recovery_r2/r11b_custody_launch.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f41-r11-independent-final-custody
+  cancel-in-progress: false
+jobs:
+  independent:
+    if: github.repository == 'monocap-tech/weil-lab' && github.ref == 'refs/heads/formalization/f41-r2-source-only'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify audit executable and launch binding
+        id: pins
+        run: |
+          set -euo pipefail
+          test "$(git hash-object verification/f41/aggregation_242/final_archive_audit_r11a.py)" = b55385c86bb2ee57e2ca7a11ead7d40533dda27b
+          test "$(git hash-object verification/f41/recovery_r2/r7_replay_sources.py)" = 690975349e5a938f2e0fac4e87482677c72737f8
+          python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          p=json.loads(Path('verification/f41/recovery_r2/r11b_custody_launch.json').read_text())
+          assert p['schema']=='F41-R11B-final-custody-launch-v1'
+          assert type(p['producer_run']) is int and p['producer_run']>0
+          assert re.fullmatch(r'[0-9a-f]{40}',p['producer_head'])
+          assert p['admission'] is False
+          assert p['producer_run']==47215083283
+          assert p['producer_head']=='97af0dc27f804dafcd883a77d11b395d56152e94'
+          assert p['auditor_blob']=='b55385c86bb2ee57e2ca7a11ead7d40533dda27b'
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write(f"run={p['producer_run']}\nhead={p['producer_head']}\n")
+          PY
+          test "$(git hash-object verification/f41/aggregation_242/final_archive_audit_r7.py)" = 2caf9d877cfa9564a94a42bbe494bc9553a9b249
+          python3 verification/f41/aggregation_242/final_archive_audit_r11a.py selftest
+      - name: Independently authenticate original aggregate and recovered source evidence
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ steps.pins.outputs.run }}
+          HEAD_SHA: ${{ steps.pins.outputs.head }}
+        run: |
+          set -euo pipefail
+          git cat-file -e "$HEAD_SHA^{commit}"
+          git checkout --detach "$HEAD_SHA"
+          # Repaired audit code is pinned to the audit launch, not the producer.
+          git restore --source="$GITHUB_SHA" -- verification/f41/aggregation_242/final_archive_audit_r11a.py
+          test "$(git hash-object verification/f41/aggregation_242/final_archive_audit_r11a.py)" = b55385c86bb2ee57e2ca7a11ead7d40533dda27b
+          test "$(git hash-object verification/f41/aggregation_242/final_archive_audit_r7.py)" = 2caf9d877cfa9564a94a42bbe494bc9553a9b249
+          test "$(git hash-object verification/f41/recovery_r2/r7_replay_sources.py)" = 690975349e5a938f2e0fac4e87482677c72737f8
+          python3 verification/f41/aggregation_242/final_archive_audit_r11a.py audit --run "$RUN_ID" --head "$HEAD_SHA" --output final-custody.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f41-r11b-original-242-row-independent-final-custody
+          path: final-custody.json
+          if-no-files-found: error
