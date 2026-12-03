@@ -72,19 +72,27 @@ theorem neutralIV106W02QFE_cm_error (p x y u v : ℤ) (hp : 0 < p) :
       (neutralIV106W02QFE_center x y * neutralIV106W02QFE_center u v) /
         (p:ℂ) := by ring
   rw [he]
+  have hscale : (neutralIV106W02QFE_center x y * neutralIV106W02QFE_center u v) /
+      (p:ℂ) = (neutralIV106W02QFE_center x y * neutralIV106W02QFE_center u v) *
+        (((p:ℝ)⁻¹:ℝ):ℂ) := by
+    rw [div_eq_mul_inv]
+    push_cast <;> rfl
+  rw [hscale]
   apply le_trans (neutralIV106W02QFE_rect _ 1 1 ?_ ?_) (by norm_num)
   · simp only [neutralIV106W02QFE_cm,neutralIV106W02QFE_center,
-      Complex.sub_re,Complex.div_re,Complex.mul_re,Complex.mul_im,
-      Complex.normSq_apply,Complex.intCast_re,Complex.intCast_im]
+      Complex.sub_re,Complex.mul_re,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,
+      mul_zero,sub_zero,zero_mul,add_zero]
     rw [abs_le]
     push_cast at hr
-    constructor <;> field_simp <;> nlinarith [hr.1,hr.2]
+    rw [← div_eq_mul_inv]
+    constructor <;> linarith only [hr.1,hr.2]
   · simp only [neutralIV106W02QFE_cm,neutralIV106W02QFE_center,
-      Complex.sub_im,Complex.div_im,Complex.mul_re,Complex.mul_im,
-      Complex.normSq_apply,Complex.intCast_re,Complex.intCast_im]
+      Complex.sub_im,Complex.mul_re,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,
+      mul_zero,sub_zero,zero_mul,add_zero]
     rw [abs_le]
     push_cast at hi
-    constructor <;> field_simp <;> nlinarith [hi.1,hi.2]
+    rw [← div_eq_mul_inv]
+    constructor <;> linarith only [hi.1,hi.2]
 
 -- A common scaled radius for both outgoing butterfly legs.
 theorem neutralIV106W02QFE_butterfly (x xc y yc w wc c : ℂ)
@@ -127,7 +135,7 @@ theorem neutralIV106W02QFE_twiddle (z zc w wc c : ℂ)
       _ ≤ ‖zc-z‖+‖z‖ := norm_add_le _ _
       _ ≤ P+e := by linarith only [he,hz]
   have hm := neutralIV106W02QFE_mul z zc w wc e (P+e) (d/P) hw he hb hd
-  have ht : (P+e)*(d/P) = d+d*e/P := by field_simp; ring
+  have ht : (P+e)*(d/P) = d+d*e/P := by field_simp <;> ring
   have hh : c-z*w = (c-zc*wc)+(zc*wc-z*w) := by ring
   rw [hh]
   exact (norm_add_le _ _).trans (by linarith only [hc,hm,ht,hC])
