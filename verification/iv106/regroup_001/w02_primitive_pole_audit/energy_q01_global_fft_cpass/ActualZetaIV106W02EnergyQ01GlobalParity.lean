@@ -37,7 +37,10 @@ private theorem qgp_half_even (q : ℕ) :
     neutralIV106W02QFR_wave (1/2) ((2*q:ℕ):ℝ) = 1 := by
   push_cast
   rw [qgp_wave_scale,show (1/2:ℝ)*2=1 by norm_num]
-  simpa using neutralIV106W02QDI_wave_int_shift 0 1 q
+  have H := neutralIV106W02QDI_wave_int_shift 0 1 q
+  norm_num only [Int.cast_one,zero_add] at H
+  rw [H]
+  simp [neutralIV106W02QFR_wave,neutralIV106W02QFR_rate]
 
 private theorem qgp_half_odd (q : ℕ) :
     neutralIV106W02QFR_wave (1/2) ((2*q+1:ℕ):ℝ) = -1 := by
