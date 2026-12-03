@@ -1,5 +1,8 @@
-import Mathlib
-import WeilDefect.NativeHilbertSchmidt
+module
+public import Mathlib
+public import WeilDefect.NativeHilbertSchmidt
+
+public section
 
 namespace WeilDefect
 

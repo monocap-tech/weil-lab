@@ -1,6 +1,9 @@
-import WeilDefect.Screening.FinitePositiveShadows
-import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
-import Mathlib
+module
+public import WeilDefect.Screening.FinitePositiveShadows
+public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+public import Mathlib
+
+@[expose] public section
 
 namespace WeilDefect.WDT15
 

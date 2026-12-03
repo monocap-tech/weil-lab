@@ -1,6 +1,9 @@
-import WeilDefect.Morphology.NeutralCanonicalFormDomain
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-import Mathlib.Topology.MetricSpace.Bounded
+module
+public import WeilDefect.Morphology.NeutralCanonicalFormDomain
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+public import Mathlib.Topology.MetricSpace.Bounded
+
+public section
 
 namespace WeilDefect
 noncomputable section

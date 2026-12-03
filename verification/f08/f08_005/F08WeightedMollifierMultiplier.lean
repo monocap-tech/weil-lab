@@ -1,5 +1,8 @@
-import WeilDefect.Morphology.NeutralCanonicalFormDomain
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+public import WeilDefect.Morphology.NeutralCanonicalFormDomain
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+public section
 
 namespace WeilDefect
 noncomputable section

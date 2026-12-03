@@ -1,5 +1,8 @@
-import WeilDefect.Generated.F08.OriginalMollifierFourierLimit
-import WeilDefect.Generated.F08.OriginalWeightedMollifierMultiplier
+module
+public import WeilDefect.Generated.F08.OriginalMollifierFourierLimit
+public import WeilDefect.Generated.F08.OriginalWeightedMollifierMultiplier
+
+public section
 
 namespace WeilDefect
 noncomputable section

@@ -1,6 +1,9 @@
-import WeilDefect.Generated.F08.NativeLogDilationFactor
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+public import WeilDefect.Generated.F08.NativeLogDilationFactor
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+public section
 
 namespace WeilDefect
 noncomputable section

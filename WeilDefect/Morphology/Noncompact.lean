@@ -1,7 +1,10 @@
-import WeilDefect.Filtration.FiniteNegativeSector
-import WeilDefect.Filtration.CriticalDichotomy
-import WeilDefect.Screening.FinitePositiveShadows
-import WeilDefect.Screening.BackgroundCustody
+module
+public import WeilDefect.Filtration.FiniteNegativeSector
+public import WeilDefect.Filtration.CriticalDichotomy
+public import WeilDefect.Screening.FinitePositiveShadows
+public import WeilDefect.Screening.BackgroundCustody
+
+public section
 
 namespace WeilDefect
 

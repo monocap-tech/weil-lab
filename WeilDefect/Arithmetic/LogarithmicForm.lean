@@ -1,6 +1,9 @@
-import WeilDefect.Arithmetic.PrimeSupport
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+module
+public import WeilDefect.Arithmetic.PrimeSupport
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+public section
 
 namespace WeilDefect
 

@@ -1,4 +1,7 @@
-import WeilDefect.DirichletEnergy
+module
+public import WeilDefect.DirichletEnergy
+
+public section
 
 namespace WeilDefect
 

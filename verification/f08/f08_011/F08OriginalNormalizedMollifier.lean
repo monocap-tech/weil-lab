@@ -1,6 +1,9 @@
-import WeilDefect.Arithmetic.ActualZetaCorrelationFourierAgreement
-import Mathlib.Analysis.Calculus.BumpFunction.Normed
-import Mathlib.Analysis.Fourier.FourierTransform
+module
+public import WeilDefect.Arithmetic.ActualZetaCorrelationFourierAgreement
+public import Mathlib.Analysis.Calculus.BumpFunction.Normed
+public import Mathlib.Analysis.Fourier.FourierTransform
+
+public section
 
 namespace WeilDefect
 noncomputable section

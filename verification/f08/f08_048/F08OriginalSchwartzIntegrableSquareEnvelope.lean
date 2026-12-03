@@ -1,6 +1,9 @@
-import WeilDefect.Generated.F08.OriginalSchwartzNormalizedDifferenceBounds
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+module
+public import WeilDefect.Generated.F08.OriginalSchwartzNormalizedDifferenceBounds
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+public section
 
 namespace WeilDefect
 noncomputable section

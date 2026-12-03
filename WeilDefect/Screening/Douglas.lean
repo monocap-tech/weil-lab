@@ -1,5 +1,8 @@
-import WeilDefect.Screening.DefectIndex
-import Mathlib
+module
+public import WeilDefect.Screening.DefectIndex
+public import Mathlib
+
+public section
 
 namespace WeilDefect.WDT02
 

@@ -1,5 +1,8 @@
-import WeilDefect.Generated.F08.OriginalNormalizedMollifier
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+public import WeilDefect.Generated.F08.OriginalNormalizedMollifier
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+public section
 
 namespace WeilDefect
 noncomputable section

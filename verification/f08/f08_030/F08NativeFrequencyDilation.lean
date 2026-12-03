@@ -1,4 +1,7 @@
-import WeilDefect.Generated.F08.NativeL2PushforwardNorm
+module
+public import WeilDefect.Generated.F08.NativeL2PushforwardNorm
+
+public section
 
 namespace WeilDefect
 noncomputable section

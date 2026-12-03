@@ -1,4 +1,7 @@
-import WeilDefect.Arithmetic.LogarithmicForm
+module
+public import WeilDefect.Arithmetic.LogarithmicForm
+
+public section
 
 namespace WeilDefect
 noncomputable section

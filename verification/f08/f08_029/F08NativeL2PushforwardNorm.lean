@@ -1,4 +1,7 @@
-import WeilDefect.Generated.F08.NativeFrequencyScalingMeasure
+module
+public import WeilDefect.Generated.F08.NativeFrequencyScalingMeasure
+
+public section
 
 namespace WeilDefect
 noncomputable section

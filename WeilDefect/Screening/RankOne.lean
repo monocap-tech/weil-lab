@@ -1,6 +1,9 @@
-import WeilDefect.Screening.Douglas
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.LinearMap
+module
+public import WeilDefect.Screening.Douglas
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+
+public section
 
 namespace WeilDefect
 

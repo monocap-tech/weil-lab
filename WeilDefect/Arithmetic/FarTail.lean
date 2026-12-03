@@ -1,5 +1,8 @@
-import WeilDefect.RationalResponse
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+public import WeilDefect.RationalResponse
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+public section
 
 namespace WeilDefect
 

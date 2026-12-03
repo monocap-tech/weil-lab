@@ -1,4 +1,7 @@
-import WeilDefect.Generated.F08.OriginalSmoothedWindow
+module
+public import WeilDefect.Generated.F08.OriginalSmoothedWindow
+
+public section
 
 namespace WeilDefect
 noncomputable section

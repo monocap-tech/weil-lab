@@ -1,8 +1,11 @@
-import WeilDefect.Generated.F08.ExplicitShrinkingPhysicalMollifier
-import WeilDefect.Generated.F08.OriginalWindowMollifierFourier
-import WeilDefect.Generated.F08.OriginalWindowConvolutionSupport
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+module
+public import WeilDefect.Generated.F08.ExplicitShrinkingPhysicalMollifier
+public import WeilDefect.Generated.F08.OriginalWindowMollifierFourier
+public import WeilDefect.Generated.F08.OriginalWindowConvolutionSupport
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+
+public section
 
 namespace WeilDefect
 noncomputable section

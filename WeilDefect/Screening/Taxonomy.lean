@@ -1,5 +1,8 @@
-import WeilDefect.Screening.GraphNormalForm
-import Mathlib
+module
+public import WeilDefect.Screening.GraphNormalForm
+public import Mathlib
+
+public section
 
 namespace WeilDefect.WDT04
 

@@ -1,9 +1,12 @@
-import WeilDefect.Filtration.RightLimit
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Analysis.Normed.Module.WeakDual
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib
+module
+public import WeilDefect.Filtration.RightLimit
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.Normed.Module.WeakDual
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib
+
+@[expose] public section
 
 namespace WeilDefect.WDT16
 

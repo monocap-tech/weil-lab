@@ -1,6 +1,9 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Order.Filter.AtTopBot.Archimedean
-import Mathlib.Tactic
+module
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Order.Filter.AtTopBot.Archimedean
+public import Mathlib.Tactic
+
+public section
 
 namespace WeilDefect
 

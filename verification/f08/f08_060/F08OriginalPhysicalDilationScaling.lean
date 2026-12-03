@@ -1,5 +1,8 @@
-import WeilDefect.Generated.F08.NativeFrequencyDilationIsometry
-import Mathlib.Analysis.Fourier.FourierTransform
+module
+public import WeilDefect.Generated.F08.NativeFrequencyDilationIsometry
+public import Mathlib.Analysis.Fourier.FourierTransform
+
+public section
 
 namespace WeilDefect
 noncomputable section

@@ -1,4 +1,7 @@
-import WeilDefect.FiniteExponentialIndependence
+module
+public import WeilDefect.FiniteExponentialIndependence
+
+public section
 
 namespace WeilDefect
 

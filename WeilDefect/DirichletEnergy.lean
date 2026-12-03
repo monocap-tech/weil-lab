@@ -1,5 +1,8 @@
-import Mathlib
-import WeilDefect.DirichletResolvent
+module
+public import Mathlib
+public import WeilDefect.DirichletResolvent
+
+public section
 
 namespace WeilDefect
 

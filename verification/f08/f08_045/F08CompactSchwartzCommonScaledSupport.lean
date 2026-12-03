@@ -1,4 +1,7 @@
-import WeilDefect.Generated.F08.CompactSchwartzSupportRadiusAndBound
+module
+public import WeilDefect.Generated.F08.CompactSchwartzSupportRadiusAndBound
+
+public section
 
 namespace WeilDefect
 noncomputable section

@@ -1,0 +1,47 @@
+name: PAL-01 source envelope inventory
+
+on:
+  push:
+    branches:
+      - research/pal-01-wdt17-challenge-draft
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Count submitted Lean sources and violations
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          files = subprocess.check_output(["git", "ls-files", "-z", "--", "*.lean"]).decode().split("\0")
+          paths = [p for p in files if p and not p.startswith(".lake/") and "/.lake/" not in p]
+          missing, oversized, symlinks = [], [], []
+          for path in paths:
+              if os.path.islink(path):
+                  symlinks.append(path)
+                  continue
+              with open(path, encoding="utf-8") as f:
+                  source = f.read()
+              lines = source.splitlines()
+              if len(lines) > 10000:
+                  oversized.append((path, len(lines)))
+              if os.path.basename(path) != "lakefile.lean":
+                  noncomment = source.lstrip()
+                  while noncomment.startswith("--"):
+                      noncomment = noncomment.partition("\n")[2].lstrip()
+                  if not noncomment.startswith("module\n") and not noncomment.startswith("module "):
+                      missing.append(path)
+          print(f"TRACKED_LEAN={len(paths)} MISSING_MODULE={len(missing)} OVER_10000={len(oversized)} SYMLINKS={len(symlinks)}")
+          for kind, items in (("MISSING", missing), ("OVERSIZED", oversized), ("SYMLINK", symlinks)):
+              for item in items:
+                  print(kind, item)
+          PY

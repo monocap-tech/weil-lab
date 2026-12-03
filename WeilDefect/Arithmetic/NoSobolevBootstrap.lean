@@ -1,6 +1,9 @@
-import WeilDefect.Arithmetic.LogarithmicForm
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+public import WeilDefect.Arithmetic.LogarithmicForm
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+public section
 
 namespace WeilDefect
 

@@ -1,4 +1,7 @@
-import WeilDefect.Morphology.NeutralCanonicalFormDomain
+module
+public import WeilDefect.Morphology.NeutralCanonicalFormDomain
+
+public section
 
 namespace WeilDefect
 noncomputable section

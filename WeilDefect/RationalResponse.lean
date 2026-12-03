@@ -1,4 +1,7 @@
-import WeilDefect.PairGeometry
+module
+public import WeilDefect.PairGeometry
+
+public section
 
 namespace WeilDefect
 

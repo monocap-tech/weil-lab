@@ -1,5 +1,8 @@
-import WeilDefect.RationalResponse
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+module
+public import WeilDefect.RationalResponse
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+
+public section
 
 namespace WeilDefect
 
