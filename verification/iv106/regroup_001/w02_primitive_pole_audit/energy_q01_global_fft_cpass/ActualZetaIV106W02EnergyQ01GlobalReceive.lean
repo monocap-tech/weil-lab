@@ -62,9 +62,9 @@ theorem neutralIV106W02QGR_phase_root (v : ℝ) (m : ℤ)
 -- Multiplicative scale cancellation is shared by the twiddle and
 -- output sample interfaces.
 theorem neutralIV106W02QGR_unscale (p : ℤ) (a z : ℂ) (E : ℝ)
-    (hp : 0<p) (h : ‖a-(p:ℂ)*z‖≤E) :
+    (hp : 0 < p) (h : ‖a-(p:ℂ)*z‖≤E) :
     ‖a/(p:ℂ)-z‖≤E/(p:ℝ) := by
-  have hpr : (0:ℝ)<(p:ℝ) := by exact_mod_cast hp
+  have hpr : (0:ℝ) < (p:ℝ) := by exact_mod_cast hp
   have hpc : (p:ℂ)≠0 := by exact_mod_cast hp.ne'
   have he : a/(p:ℂ)-z=(a-(p:ℂ)*z)/(p:ℂ) := by
     field_simp
@@ -76,7 +76,7 @@ theorem neutralIV106W02QGR_unscale (p : ℤ) (a z : ℂ) (E : ℝ)
   exact div_le_div_of_nonneg_right h hpr.le
 
 theorem neutralIV106W02QGR_table_uniform (p d : ℤ) (w : QGSPoint)
-    (r : ℂ) (hp : 0<p) (hd0 : 0≤d) (hr : ‖r‖=1)
+    (r : ℂ) (hp : 0 < p) (hd0 : 0≤d) (hr : ‖r‖=1)
     (hd : ‖neutralIV106W02QGS_center w/(p:ℂ)-r‖≤(d:ℝ)/(p:ℝ))
     (j K : ℕ) (hj : j≤K) :
     ‖neutralIV106W02QGS_center (neutralIV106W02QGA_table p w j)/(p:ℂ)-r^j‖≤
@@ -111,8 +111,8 @@ theorem neutralIV106W02QGR_dft_scale (N : ℕ) (k : ℤ) (p : ℂ)
 -- Consumer signed index reduction, physical scale, rectangular interval.
 theorem neutralIV106W02QGR_sample (N : ℕ) (p : ℤ)
     (a : ℕ → QGSPoint) (x : ℕ → ℂ) (E : ℝ)
-    (hN : N≠0) (hp : 0<p) (k : ℤ)
-    (h : ∀ j<N, ‖neutralIV106W02QGS_center (a j) -
+    (hN : N≠0) (hp : 0 < p) (k : ℤ)
+    (h : ∀ j < N, ‖neutralIV106W02QGS_center (a j) -
       (p:ℂ)*neutralIV106W02QDI_dft N (j:ℤ) x‖≤E) :
     let j := (k%(N:ℤ)).toNat
     let c := neutralIV106W02QGS_center (a j)/(p:ℂ)
@@ -120,12 +120,12 @@ theorem neutralIV106W02QGR_sample (N : ℕ) (p : ℤ)
     c.re-E/(p:ℝ)≤z.re ∧ z.re≤c.re+E/(p:ℝ) ∧
       c.im-E/(p:ℝ)≤z.im ∧ z.im≤c.im+E/(p:ℝ) := by
   dsimp only
-  have hNp : (0:ℤ)<(N:ℤ) := by exact_mod_cast Nat.pos_of_ne_zero hN
+  have hNp : (0:ℤ) < (N:ℤ) := by exact_mod_cast Nat.pos_of_ne_zero hN
   have hmod := Int.emod_nonneg k hNp.ne'
   have hlt := Int.emod_lt_of_pos k hNp
   have hjcast : (((k%(N:ℤ)).toNat:ℕ):ℤ)=k%(N:ℤ) := Int.toNat_of_nonneg hmod
-  have hj : (k%(N:ℤ)).toNat<N := by
-    exact_mod_cast (show (((k%(N:ℤ)).toNat:ℕ):ℤ)<(N:ℤ) by rw [hjcast]; exact hlt)
+  have hj : (k%(N:ℤ)).toNat < N := by
+    exact_mod_cast (show (((k%(N:ℤ)).toNat:ℕ):ℤ) < (N:ℤ) by rw [hjcast]; exact hlt)
   have H := h _ hj
   rw [hjcast,← neutralIV106W02QDI_signed_mod N hN k x] at H
   have H' := neutralIV106W02QGR_unscale p _ _ E hp H
