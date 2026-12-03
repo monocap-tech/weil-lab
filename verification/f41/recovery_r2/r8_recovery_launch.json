@@ -1,0 +1,204 @@
+{
+  "schema": "F41-R8-recovery-launch-v1",
+  "producer_run": 47016661458,
+  "producer_head": "13cb8efdff02fad8670a5ea80df27b0d2713128e",
+  "producer_attempt": 1,
+  "source": {
+    "id": 15678241068,
+    "name": "f41-aggregate-complete-authenticated-replay-sources",
+    "size": 130648156,
+    "sha256": "3a90f50178c0f8ecc784e5bf577c0933d8780088bd09abeb4c2876190eb087d7"
+  },
+  "retained_shards": [
+    {
+      "id": 15678329910,
+      "name": "f41-aggregate-objects-0-15",
+      "size": 9513611,
+      "sha256": "2606112c7835bfa4989802bfdd5cad70ae570ef8a73ac37e8534680c01cb0afd",
+      "row_range": [
+        0,
+        15
+      ],
+      "job_id": 143949246912
+    },
+    {
+      "id": 15678048275,
+      "name": "f41-aggregate-objects-16-31",
+      "size": 9557951,
+      "sha256": "6e4a230939333e4e86c7947f10f2376e45ede48c6e0d7c359728b01f6ce0fe3d",
+      "row_range": [
+        16,
+        31
+      ],
+      "job_id": 143949246930
+    },
+    {
+      "id": 15679754504,
+      "name": "f41-aggregate-objects-32-47",
+      "size": 9550962,
+      "sha256": "dbdcd04e17b0e4a6e9e4f53b5238c645ab29d5d0cac36613c75629add67ebb7d",
+      "row_range": [
+        32,
+        47
+      ],
+      "job_id": 143949246906
+    },
+    {
+      "id": 15679199681,
+      "name": "f41-aggregate-objects-48-63",
+      "size": 9543911,
+      "sha256": "0b44a4e2929375f65145f51917c5852e81da2c1fa8805e901b6e55b302b206ed",
+      "row_range": [
+        48,
+        63
+      ],
+      "job_id": 143949246949
+    },
+    {
+      "id": 15681900099,
+      "name": "f41-aggregate-objects-64-79",
+      "size": 9538981,
+      "sha256": "52d2d0efa95a3bc6ed3e22909483d5765acebed5ea386ffdca6d53033506a3d2",
+      "row_range": [
+        64,
+        79
+      ],
+      "job_id": 143949247060
+    },
+    {
+      "id": 15682181246,
+      "name": "f41-aggregate-objects-80-95",
+      "size": 9534327,
+      "sha256": "0b46ebba49a802ab7911f4d61d8ea175e8bcf097f563d1635b68d2a2c973143c",
+      "row_range": [
+        80,
+        95
+      ],
+      "job_id": 143949246929
+    },
+    {
+      "id": 15683786400,
+      "name": "f41-aggregate-objects-96-111",
+      "size": 9553229,
+      "sha256": "ea2b85ace9500766eff0c152120baf738075b34b755bade6992064a19dfb3beb",
+      "row_range": [
+        96,
+        111
+      ],
+      "job_id": 143949246992
+    },
+    {
+      "id": 15684480502,
+      "name": "f41-aggregate-objects-112-127",
+      "size": 9540542,
+      "sha256": "d8f0c80d40140a391b10d1364d1d55ff5081ede2f565a812ef5428c6ac34a12d",
+      "row_range": [
+        112,
+        127
+      ],
+      "job_id": 143949246970
+    },
+    {
+      "id": 15684783183,
+      "name": "f41-aggregate-objects-128-143",
+      "size": 9531409,
+      "sha256": "067c502bf7dba56135c6edc8b1ac02601a39a2d8cb5843beb2bac5e2c4b3bc6e",
+      "row_range": [
+        128,
+        143
+      ],
+      "job_id": 143949246943
+    },
+    {
+      "id": 15690137856,
+      "name": "f41-aggregate-objects-160-175",
+      "size": 9522536,
+      "sha256": "8f20872c1ed8b6bf963d37e9fa8c9f0535e19a061e4519e47d9a93819d5975ae",
+      "row_range": [
+        160,
+        175
+      ],
+      "job_id": 143949247047
+    },
+    {
+      "id": 15694973847,
+      "name": "f41-aggregate-objects-192-207",
+      "size": 27291400,
+      "sha256": "1e468d5272357f48536532c723d3cf94a8ca0fd49317f272fb9cb0f7937f5817",
+      "row_range": [
+        192,
+        207
+      ],
+      "job_id": 143949249432
+    },
+    {
+      "id": 15704433152,
+      "name": "f41-aggregate-objects-208-223",
+      "size": 27176540,
+      "sha256": "21284275d927a18d851a9a92a9b0ef457267271a22cab0722bf4c977404ed259",
+      "row_range": [
+        208,
+        223
+      ],
+      "job_id": 143949249602
+    },
+    {
+      "id": 15710872391,
+      "name": "f41-aggregate-objects-224-239",
+      "size": 27321617,
+      "sha256": "807784639ca1504e366e837aa3b6a8676436900314d02f0e31954828d4eabe09",
+      "row_range": [
+        224,
+        239
+      ],
+      "job_id": 143949249694
+    },
+    {
+      "id": 15704614435,
+      "name": "f41-aggregate-objects-240-241",
+      "size": 3426649,
+      "sha256": "ef3e46cbc7164c06d717438d42091cfe95ca6833e9d048fd917f1f0fae91c40e",
+      "row_range": [
+        240,
+        241
+      ],
+      "job_id": 143949249753
+    }
+  ],
+  "recover_rows": [
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191
+  ],
+  "workflow_blob": "736101a0d976952b3ad658d5445a617f6c1dced1",
+  "admission": false
+}
