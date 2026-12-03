@@ -33,11 +33,23 @@ theorem neutralIV106W02QGR_root_scaled (P : ℕ) (c s : QISInterval)
   have h₂ := neutralIV106W02QGR_rad_sound P s _ hs
   rw [abs_sub_comm] at h₁ h₂
   push_cast
+  have hre : (neutralIV106W02QFR_wave v 1).re =
+      Real.cos (2*Real.pi*v) := by
+    rw [neutralIV106W02QFR_euler]
+    simp only [mul_one, Complex.sub_re, Complex.mul_re, Complex.ofReal_re,
+      Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, zero_mul,
+      sub_zero]
+  have him : (neutralIV106W02QFR_wave v 1).im =
+      -Real.sin (2*Real.pi*v) := by
+    rw [neutralIV106W02QFR_euler]
+    simp only [mul_one, Complex.sub_im, Complex.mul_im, Complex.ofReal_re,
+      Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, zero_mul,
+      add_zero, zero_sub]
   apply neutralIV106W02QFE_rect
   · simpa [neutralIV106W02QGS_center,neutralIV106W02QFE_center,
-      neutralIV106W02QFR_euler,Complex.mul_re,Complex.mul_im] using h₁
+      Complex.mul_re, hre, him] using h₁
   · simpa [neutralIV106W02QGS_center,neutralIV106W02QFE_center,
-      neutralIV106W02QFR_euler,Complex.mul_re,Complex.mul_im] using h₂
+      Complex.mul_im, hre, him] using h₂
 
 theorem neutralIV106W02QGR_phase_root (v : ℝ) (m : ℤ)
     (c s : QISInterval)
