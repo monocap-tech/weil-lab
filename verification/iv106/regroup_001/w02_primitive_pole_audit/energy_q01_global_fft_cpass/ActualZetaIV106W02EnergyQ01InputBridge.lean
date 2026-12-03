@@ -185,8 +185,11 @@ theorem neutralIV106W02QIB_initial (P D M N : ℕ) (n : ℕ → ℤ)
     exact (neutralIV106W02QIB_center_error P D (n j) hD).trans
       (by exact_mod_cast neutralIV106W02QIB_scan_member P D n M j hm)
   · have hEr : (0:ℝ) ≤ (neutralIV106W02QIB_scan P D n M:ℝ) := by exact_mod_cast hE
-    simpa [neutralIV106W02QIB_paddedCenter,neutralIV106W02QIB_paddedExact,hm,
-      neutralIV106W02QGS_center,neutralIV106W02QFE_center] using hEr
+    have hz : neutralIV106W02QGS_center (0,0) = (0:ℂ) := by
+      apply Complex.ext <;> simp [neutralIV106W02QGS_center,neutralIV106W02QFE_center]
+    simp only [neutralIV106W02QIB_paddedCenter,neutralIV106W02QIB_paddedExact,if_neg hm,
+      hz,sub_zero,norm_zero]
+    exact hEr
 
 #print axioms neutralIV106W02QIB_fl_eq
 #print axioms neutralIV106W02QIB_floor_ceil
