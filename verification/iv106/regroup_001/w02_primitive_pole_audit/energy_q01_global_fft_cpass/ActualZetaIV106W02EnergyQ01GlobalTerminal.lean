@@ -36,7 +36,7 @@ theorem neutralIV106W02QGT_size_bound (a : QGSPoint) :
   exact h
 
 theorem neutralIV106W02QGT_B_bound (L s b k : ℕ)
-    (A : ℕ → ℕ → QGSPoint) (hb : b<2^(L-s)) (hk : k<2^s) :
+    (A : ℕ → ℕ → QGSPoint) (hb : b < 2^(L-s)) (hk : k < 2^s) :
     ‖neutralIV106W02QGS_center (A b k)‖ ≤
       (neutralIV106W02QGT_B L s A:ℝ) := by
   have h₁ : neutralIV106W02QGT_size (A b k) ≤
@@ -60,7 +60,7 @@ def neutralIV106W02QGT_E (L : ℕ) (p T E0 : ℤ)
     2*e+neutralIV106W02QGA_ceil (T*(neutralIV106W02QGT_B L s (A s)+e)) p+2
 
 theorem neutralIV106W02QGT_E_nonneg (L : ℕ) (p T E0 : ℤ)
-    (A : ℕ → ℕ → ℕ → QGSPoint) (hp : 0<p) (hT : 0≤T)
+    (A : ℕ → ℕ → ℕ → QGSPoint) (hp : 0 < p) (hT : 0≤T)
     (h0 : 0≤E0) (s : ℕ) :
     0≤neutralIV106W02QGT_E L p T E0 A s := by
   induction s with
@@ -71,7 +71,7 @@ theorem neutralIV106W02QGT_E_nonneg (L : ℕ) (p T E0 : ℤ)
     have hB : 0≤B := by dsimp [B,neutralIV106W02QGT_B]; positivity
     have hn : 0≤T*(B+e) := mul_nonneg hT (add_nonneg hB ih)
     have hnr : (0:ℝ)≤(T*(B+e):ℤ) := by exact_mod_cast hn
-    have hpr : (0:ℝ)<(p:ℝ) := by exact_mod_cast hp
+    have hpr : (0:ℝ) < (p:ℝ) := by exact_mod_cast hp
     have hc := (div_nonneg hnr hpr.le).trans
       (neutralIV106W02QGA_ceil_upper (T*(B+e)) p hp)
     have hc' : 0≤neutralIV106W02QGA_ceil (T*(B+e)) p := by exact_mod_cast hc
@@ -83,14 +83,14 @@ theorem neutralIV106W02QGT_E_nonneg (L : ℕ) (p T E0 : ℤ)
 -- and executable table correspondence are proved.
 theorem neutralIV106W02QGT_stage_sound (L : ℕ) (p T E0 : ℤ)
     (a tw : ℕ → QGSPoint) (x : ℕ → ℂ)
-    (hp : 0<p) (hT : 0≤T) (h0 : 0≤E0)
-    (hin : ∀ j<2^L, ‖neutralIV106W02QGS_center (a j)-x j‖≤(E0:ℝ))
-    (ht : ∀ s<L, ∀ k<2^s,
+    (hp : 0 < p) (hT : 0≤T) (h0 : 0≤E0)
+    (hin : ∀ j < 2^L, ‖neutralIV106W02QGS_center (a j)-x j‖≤(E0:ℝ))
+    (ht : ∀ s < L, ∀ k < 2^s,
       ‖neutralIV106W02QGS_center (tw (k*2^(L-(s+1))))/(p:ℂ) -
         neutralIV106W02QFR_wave ((k:ℝ)/((2^(s+1):ℕ):ℝ)) 1‖ ≤ (T:ℝ)/(p:ℝ)) :
     let A := neutralIV106W02QGT_array L p a tw
     let E := neutralIV106W02QGT_E L p T E0 A
-    ∀ s≤L, ∀ b<2^(L-s), ∀ k<2^s,
+    ∀ s≤L, ∀ b < 2^(L-s), ∀ k < 2^s,
       ‖neutralIV106W02QGS_center (A s b k) -
         neutralIV106W02QGS_exact L s b k x‖ ≤ (E s:ℝ) := by
   dsimp only
@@ -122,12 +122,12 @@ theorem neutralIV106W02QGT_stage_sound (L : ℕ) (p T E0 : ℤ)
 
 theorem neutralIV106W02QGT_dft_sound (L : ℕ) (p T E0 : ℤ)
     (a tw : ℕ → QGSPoint) (x : ℕ → ℂ)
-    (hp : 0<p) (hT : 0≤T) (h0 : 0≤E0)
-    (hin : ∀ j<2^L, ‖neutralIV106W02QGS_center (a j)-x j‖≤(E0:ℝ))
-    (ht : ∀ s<L, ∀ k<2^s,
+    (hp : 0 < p) (hT : 0≤T) (h0 : 0≤E0)
+    (hin : ∀ j < 2^L, ‖neutralIV106W02QGS_center (a j)-x j‖≤(E0:ℝ))
+    (ht : ∀ s < L, ∀ k < 2^s,
       ‖neutralIV106W02QGS_center (tw (k*2^(L-(s+1))))/(p:ℂ) -
         neutralIV106W02QFR_wave ((k:ℝ)/((2^(s+1):ℕ):ℝ)) 1‖ ≤ (T:ℝ)/(p:ℝ))
-    (k : ℕ) (hk : k<2^L) :
+    (k : ℕ) (hk : k < 2^L) :
     let A := neutralIV106W02QGT_array L p a tw
     let E := neutralIV106W02QGT_E L p T E0 A
     ‖neutralIV106W02QGS_center (A L 0 k) -
