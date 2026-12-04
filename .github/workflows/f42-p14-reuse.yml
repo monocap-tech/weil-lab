@@ -1,0 +1,143 @@
+name: F42 P14 compiled column reuse
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P14_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f42-p14-reuse
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a431f903254000bb5ad8edbc276ccc8599da98f5
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact launch and source guards
+        run: |
+          set -euo pipefail
+          test "$(cat control/verification/f42/p0/P14_LAUNCH.txt)" = 'F42-P14-REUSE'
+          test "$(git rev-parse HEAD)" = a431f903254000bb5ad8edbc276ccc8599da98f5
+          test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+          cd control/verification/f42/p0
+          test "$(git hash-object P07cPackedPilot.lean)" = 986544784c78eef79c712bf1f81977e2771b88f6
+          test "$(git hash-object restore_p07c.py)" = 2be5290c8f63220c58d0149d9708284d96163fa9
+          test "$(git hash-object restore_nf729_p07c.py)" = 57a7e7921f944793e9ca9ba7e4259a2524fddab7
+          test "$(git hash-object P08aBlock000.lean)" = 61aaef1299e64087efe685c653f61372d1d5b952
+          python -m py_compile restore_p07c.py restore_nf729_p07c.py
+      - name: Batch driver regression preflight
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/run_p09_batch.py)" = 43b3edd5fcb3c57646f25cbb4b7c7333d0999ce0
+          test "$(git hash-object control/verification/f42/p0/test_p09_batch.py)" = 143cc9ce6bf6bfaf38a1779f5d76758cf0925f2f
+          python control/verification/f42/p0/test_p09_batch.py 2>&1 | tee p09-regression.log
+      - name: Fetch pinned original archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p archives
+          touch p08b-fetch.log
+          fetch() {
+            local endpoint="$1" dest="$2" attempt
+            for attempt in 1 2 3 4 5; do
+              echo "fetch $endpoint attempt $attempt" | tee -a p08b-fetch.log
+              if gh api "$endpoint" > "$dest.part" 2>>p08b-fetch.log && test -s "$dest.part"; then
+                mv "$dest.part" "$dest"
+                echo "fetch success $endpoint" | tee -a p08b-fetch.log
+                return 0
+              fi
+              rm -f "$dest.part"
+              if (( attempt < 5 )); then sleep "$((attempt * 5))"; fi
+            done
+            echo "fetch exhausted $endpoint" | tee -a p08b-fetch.log
+            return 1
+          }
+          fetch "repos/$GITHUB_REPOSITORY/actions/runs/44767040253/jobs?per_page=100" p08b-producer.json
+          python -c 'import json; j=json.load(open("p08b-producer.json")); assert isinstance(j.get("jobs"),list); assert any(x["id"]==136399712401 and x["conclusion"]=="success" for x in j["jobs"])'
+          for id in 14582437652 14644051272 14584532470 14647164240 14583599789 15789093853  15885105501; do
+            fetch "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" "archives/github-actions-artifact-$id.zip"
+          done
+      - name: Restore original sources
+        run: |
+          set -euo pipefail
+          python control/verification/f42/p0/restore_p07c.py archives . > p07c-source-reuse.json
+      - name: Install pinned compiler environment
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update
+          lake exe cache get
+      - name: Restore historical compiled dependencies
+        run: |
+          set -euo pipefail
+          python control/verification/f42/p0/restore_nf729_p07c.py archives
+      - name: Authenticate and restore the three admitted pilot objects
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,zipfile
+          from pathlib import Path
+          p=Path('archives/github-actions-artifact-15789093853.zip')
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          assert sha(p.read_bytes())=='3555720845e4ce80696b64aa1f5a43463a090169b2690e26a1b213554a341dbb'
+          with zipfile.ZipFile(p) as z:
+              assert len(z.namelist())==len(set(z.namelist())) and z.testzip() is None
+              a=json.loads(z.read('p07c-audit.json'))
+              assert a['required_coordinates']==10 and a['padding']==6 and a['admission'] is False
+              assert len(a['axioms'])==12 and all(set(v)<={'propext','Classical.choice','Quot.sound'} for v in a['axioms'].values())
+              assert sha(z.read('P07cPackedPilot.lean'))==a['source_sha256']
+              assert z.read('P07cPackedPilot.lean')==Path('control/verification/f42/p0/P07cPackedPilot.lean').read_bytes()
+              assert sha(z.read('p07c-cache-reuse.json'))==a['cache_receipt_sha256']
+              old=json.loads(z.read('p07c-cache-reuse.json'))
+              new=json.loads(Path('p07c-cache-reuse.json').read_text())
+              for key in ('source_archive_sha256','object_archive_sha256','environment','source_files','objects'):
+                  assert old[key]==new[key],key
+              root=Path('.lake/build/lib/lean')
+              prefix=root/'WeilDefect/Generated/NF706'
+              expected={str(prefix/(n+'.olean')) for n in ('Common','Block000','P07cPackedPilot')}
+              assert set(a['new_objects'])==expected
+              restored={}
+              for n,d in a['new_objects'].items():
+                  b=z.read(n);assert sha(b)==d
+                  q=root/'P07cPackedPilot.olean' if n.endswith('/P07cPackedPilot.olean') else Path(n)
+                  assert not q.exists()
+                  q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(b)
+                  assert sha(q.read_bytes())==d
+                  restored[str(q)]=d
+              Path('p08a-reuse.json').write_text(json.dumps({'restored':restored,'parent_artifact':15789093853,'admission':False},indent=2))
+          PY
+      - name: Generate and audit complementary capsules
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/generate_p14.py)" = 4c538fdc403b9143245fba119006f9322df40af9
+          test "$(git hash-object control/verification/f42/p0/p13a_bounds.py)" = 81829c1a5481f9f39cdbb068ab9671be0bd09b37
+          mkdir -p p14-evidence
+          python control/verification/f42/p0/generate_p14.py archives . | tee p14-evidence/generation.log
+          test "$(git hash-object control/verification/f42/p0/run_p14.py)" = 37b79c7628de1afff418430e8434f75fe984b359
+          python control/verification/f42/p0/run_p14.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f42-p14-reuse-evidence
+          path: |
+            p14-evidence/
+            p07c-cache-reuse.json
+            p08a-reuse.json
+          include-hidden-files: true
+          if-no-files-found: error
