@@ -29,7 +29,7 @@ jobs:
       - name: Exact launch and source guards
         run: |
           set -euo pipefail
-          test "$(cat control/verification/f42/p0/P07C_LAUNCH.txt)" = 'F42-P08A-BLOCK000-REUSE'
+          test "$(cat control/verification/f42/p0/P08A_LAUNCH.txt)" = 'F42-P08A-BLOCK000-REUSE'
           test "$(git rev-parse HEAD)" = a431f903254000bb5ad8edbc276ccc8599da98f5
           test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
           cd control/verification/f42/p0
