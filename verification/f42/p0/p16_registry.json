@@ -1,0 +1,37 @@
+{
+  "schema": "f42-p16-registry-v1",
+  "base_plan_blob": "463125fd03fea46aad0284f73b980c6af82cebe4",
+  "archives": [
+    {
+      "id": 15885105501,
+      "sha256": "45f8490ff5288738be9eba6539de734408f9d125ff43916236d6cdadff5e299a",
+      "objects": {
+        "P13Bounds": "839678da754ff71d317550083e11158705caefb6dd18d1e9f8629b65dce2845c"
+      }
+    },
+    {
+      "id": 15897527336,
+      "sha256": "1ae12bd2a8540f0e590f821f0db62d748e8782db33872b523d6238a11559d2da",
+      "objects": {
+        "P15Column000": "96305f3e9fb518e5cd53563c72a3e721b2a622e4a18afe4984e464b6e0d5eaa0",
+        "P15Rows002": "f5802e931f9b6e82e634eb9d7c63974aef7ff7bef71d8edc4bf06e8a209de839",
+        "P15Tile002C000": "1bf9bc9eee89fda187f543f0f9acf2c6b93782bfec744ff2de3ad927f008cc57",
+        "P15Column002": "047959079f58fe49b84f6fec72f7376ab169c0eef4cf658d01fecbf2e70601d4",
+        "P15Tile002C002": "8a5084fe24d61c7b6810a4b64db03ab7dba5f77ef3d9c179f6c2f5a74f3e92f5",
+        "P15Rows010": "c140d3a2be8c774f8edaafc42f3170598113ac5f98572797f78714ada77c7e75",
+        "P15Tile010C002": "43fc4ab2e9d62ed0914a906b46678548c2de24456c3b356b02b133f89336c83f",
+        "P15Column030": "7c57e781e75bb5179895bc2e63198be09fce743fc1560ec658abe039ca44ae0a",
+        "P15Rows238": "265c497efed71152835f2fa28c6bb7092ce91bea643565785c6c35c09c35f6b4",
+        "P15Tile238C030": "e11a58d8c2c2cf777eca06e7c90e4d55027b75f320b31ec99e7fc7de38a51eb6"
+      }
+    }
+  ],
+  "completed_tiles": [
+    "P15Tile002C000",
+    "P15Tile002C002",
+    "P15Tile010C002",
+    "P15Tile238C030"
+  ],
+  "admitted": 3180,
+  "remaining": 84787
+}
