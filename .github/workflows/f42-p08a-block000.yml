@@ -1,0 +1,141 @@
+name: F42 P08a Block000 reuse attachment
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P08A_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f42-p08a-block000
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a431f903254000bb5ad8edbc276ccc8599da98f5
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact launch and source guards
+        run: |
+          set -euo pipefail
+          test "$(cat control/verification/f42/p0/P07C_LAUNCH.txt)" = 'F42-P08A-BLOCK000-REUSE'
+          test "$(git rev-parse HEAD)" = a431f903254000bb5ad8edbc276ccc8599da98f5
+          test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+          cd control/verification/f42/p0
+          test "$(git hash-object P07cPackedPilot.lean)" = 986544784c78eef79c712bf1f81977e2771b88f6
+          test "$(git hash-object restore_p07c.py)" = 2be5290c8f63220c58d0149d9708284d96163fa9
+          test "$(git hash-object restore_nf729_p07c.py)" = 57a7e7921f944793e9ca9ba7e4259a2524fddab7
+          test "$(git hash-object P08aBlock000.lean)" = 61aaef1299e64087efe685c653f61372d1d5b952
+          python -m py_compile restore_p07c.py restore_nf729_p07c.py
+      - name: Fetch pinned original archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir archives
+          for id in 14582437652 14644051272 14584532470 14647164240 14583599789 15789093853; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "archives/github-actions-artifact-$id.zip"
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/44767040253/jobs?per_page=100" | python -c 'import json,sys; assert any(j["id"]==136399712401 and j["conclusion"]=="success" for j in json.load(sys.stdin)["jobs"])'
+      - name: Restore original sources
+        run: |
+          set -euo pipefail
+          python control/verification/f42/p0/restore_p07c.py archives . > p07c-source-reuse.json
+      - name: Install pinned compiler environment
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update
+          lake exe cache get
+      - name: Restore historical compiled dependencies
+        run: |
+          set -euo pipefail
+          python control/verification/f42/p0/restore_nf729_p07c.py archives
+      - name: Authenticate and restore the three admitted pilot objects
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,zipfile
+          from pathlib import Path
+          p=Path('archives/github-actions-artifact-15789093853.zip')
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          assert sha(p.read_bytes())=='3555720845e4ce80696b64aa1f5a43463a090169b2690e26a1b213554a341dbb'
+          with zipfile.ZipFile(p) as z:
+              assert len(z.namelist())==len(set(z.namelist())) and z.testzip() is None
+              a=json.loads(z.read('p07c-audit.json'))
+              assert a['required_coordinates']==10 and a['padding']==6 and a['admission'] is False
+              assert len(a['axioms'])==12 and all(set(v)<={'propext','Classical.choice','Quot.sound'} for v in a['axioms'].values())
+              assert sha(z.read('P07cPackedPilot.lean'))==a['source_sha256']
+              assert z.read('P07cPackedPilot.lean')==Path('control/verification/f42/p0/P07cPackedPilot.lean').read_bytes()
+              assert sha(z.read('p07c-cache-reuse.json'))==a['cache_receipt_sha256']
+              old=json.loads(z.read('p07c-cache-reuse.json'))
+              new=json.loads(Path('p07c-cache-reuse.json').read_text())
+              for key in ('source_archive_sha256','object_archive_sha256','environment','source_files','objects'):
+                  assert old[key]==new[key],key
+              root=Path('.lake/build/lib/lean')
+              prefix=root/'WeilDefect/Generated/NF706'
+              expected={str(prefix/(n+'.olean')) for n in ('Common','Block000','P07cPackedPilot')}
+              assert set(a['new_objects'])==expected
+              restored={}
+              for n,d in a['new_objects'].items():
+                  b=z.read(n);assert sha(b)==d
+                  q=root/'P07cPackedPilot.olean' if n.endswith('/P07cPackedPilot.olean') else Path(n)
+                  assert not q.exists()
+                  q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(b)
+                  assert sha(q.read_bytes())==d
+                  restored[str(q)]=d
+              Path('p08a-reuse.json').write_text(json.dumps({'restored':restored,'parent_artifact':15789093853,'admission':False},indent=2))
+          PY
+      - name: Verify downstream import and compile only the incremental attachment
+        run: |
+          set -euo pipefail
+          printf 'import P07cPackedPilot\n#check WeilDefect.f42p07D\n#check WeilDefect.f42p07OriginalHD006\n#check WeilDefect.f42p07OriginalA006\n' > P08aImportCheck.lean
+          lake env lean P08aImportCheck.lean 2>&1 | tee p08a-import.log
+          cp control/verification/f42/p0/P08aBlock000.lean .
+          /usr/bin/time -o p08a-timing.txt -f 'elapsed=%e rss_kb=%M exit=%x' lake env lean -o .lake/build/lib/lean/P08aBlock000.olean P08aBlock000.lean 2>&1 | tee p08a-build.log
+      - name: Strict 23-name audit
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import re,json,hashlib
+          from pathlib import Path
+          names=set(re.findall(r'^#print axioms (\w+)',Path('P08aBlock000.lean').read_text(),re.M))
+          assert len(names)==23
+          found={}
+          for line in Path('p08a-build.log').read_text().splitlines():
+              m=re.search(r"'WeilDefect\.(\w+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",line)
+              if m and m[1] in names:
+                  assert m[1] not in found
+                  found[m[1]]=[s.strip() for s in (m[2] or '').split(',') if s.strip()]
+          assert set(found)==names and all(set(v)<={'propext','Classical.choice','Quot.sound'} for v in found.values())
+          h=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          reuse=json.loads(Path('p08a-reuse.json').read_text())
+          assert all(h(p)==d for p,d in reuse['restored'].items())
+          obj='.lake/build/lib/lean/P08aBlock000.olean'
+          Path('p08a-audit.json').write_text(json.dumps({'axioms':found,'object':{obj:h(obj)},'source_sha256':h('P08aBlock000.lean'),'reuse_sha256':h('p08a-reuse.json'),'required_coordinates':35,'incremental_required':25,'admission':False},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f42-p08a-block000-reuse-evidence
+          path: |
+            p08a-*.json
+            p08a-*.log
+            p08a-timing.txt
+            P08aBlock000.lean
+            .lake/build/lib/lean/P08aBlock000.olean
+          include-hidden-files: true
+          if-no-files-found: error
