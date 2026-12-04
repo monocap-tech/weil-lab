@@ -177,7 +177,7 @@ theorem neutralIV106W02QPE_raw_sound (U : QISInterval) (u : ℝ)
   have h0 : (neutralIV106W02QIB_rat (10^40) 1 1).Contains (10^40)
       (neutralIV106W02QTR_term x 0 0) := by
     rw [show neutralIV106W02QTR_term x 0 0 = (1:ℝ) by simp [neutralIV106W02QTR_term]]
-    exact neutralIV106W02QPA_rat_int_sound (10^40) 1
+    simpa only [Int.cast_one] using neutralIV106W02QPA_rat_int_sound (10^40) 1
   have h1 : a.Contains (10^40) (neutralIV106W02QTR_term x 1 0) := by
     simpa [neutralIV106W02QTR_term] using ha
   have hc := neutralIV106W02QPE_channel_sound (10^40) 0 x _ b hp h0 hb 31
