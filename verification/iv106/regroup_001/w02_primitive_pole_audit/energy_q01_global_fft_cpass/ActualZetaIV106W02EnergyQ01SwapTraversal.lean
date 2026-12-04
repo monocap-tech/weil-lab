@@ -82,7 +82,10 @@ theorem neutralIV106W02QST_prefix_step
         exact hkj hv.symm
       have he : (k ≤ t ∨ r k ≤ t) ↔ (k ≤ i ∨ r k ≤ i) := by omega
       unfold neutralIV106W02QST_prefix
-      rw [he]
+      by_cases ht : k ≤ t ∨ r k ≤ t
+      · rw [if_pos ht,if_pos (he.mp ht)]
+      · have hi' : ¬ (k ≤ i ∨ r k ≤ i) := fun h => ht (he.mpr h)
+        rw [if_neg ht,if_neg hi']
 
 theorem neutralIV106W02QST_prefix_zero (L : ℕ) (a : ℕ → QGSPoint)
     (k : ℕ) (hk : k < 2^L) :
@@ -95,7 +98,7 @@ theorem neutralIV106W02QST_prefix_zero (L : ℕ) (a : ℕ → QGSPoint)
     · rw [hz,neutralIV106W02QBC_rev_zero]
     · have hv := neutralIV106W02QGB_rev_inv L k hk
       rw [hz,neutralIV106W02QBC_rev_zero] at hv
-      rw [← hv,hz]
+      exact congrArg a (hv.symm.trans hz.symm)
   · rfl
 
 -- A single state carries the previous cursor and actual array.
