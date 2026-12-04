@@ -176,7 +176,8 @@ theorem neutralIV106W02QPE_raw_sound (U : QISInterval) (u : ℝ)
   have hb : b.Contains (10^40) (x^2) := neutralIV106W02QPA_sq_sound hp ha
   have h0 : (neutralIV106W02QIB_rat (10^40) 1 1).Contains (10^40)
       (neutralIV106W02QTR_term x 0 0) := by
-    simpa [neutralIV106W02QTR_term] using neutralIV106W02QPA_rat_int_sound (10^40) 1
+    rw [show neutralIV106W02QTR_term x 0 0 = (1:ℝ) by simp [neutralIV106W02QTR_term]]
+    exact neutralIV106W02QPA_rat_int_sound (10^40) 1
   have h1 : a.Contains (10^40) (neutralIV106W02QTR_term x 1 0) := by
     simpa [neutralIV106W02QTR_term] using ha
   have hc := neutralIV106W02QPE_channel_sound (10^40) 0 x _ b hp h0 hb 31
@@ -196,7 +197,7 @@ theorem neutralIV106W02QPE_phase_sound (U : QISInterval) (u : ℝ)
   have h := neutralIV106W02QPE_raw_sound U u hU
   exact neutralIV106W02QTR_phase u (neutralIV106W02QPE_m U)
     (neutralIV106W02QPE_raw U).1 (neutralIV106W02QPE_raw U).2
-    (neutralIV106W02QPE_guard_sound U u hU) h.1 h.2
+    (neutralIV106W02QPE_guard_sound U u hU hg) h.1 h.2
 
 #print axioms neutralIV106W02QPE_den_source
 #print axioms neutralIV106W02QPE_den_pos
