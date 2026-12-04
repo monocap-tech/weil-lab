@@ -1,0 +1,429 @@
+{
+  "schema": "IV106_W02_Q01_REGROUP_CUSTODY_v1",
+  "date": "2026-12-04",
+  "repository": "monocap-tech/weil-lab",
+  "branch": "formalization/iv106-w02-residual-fourier",
+  "source_head": "810a3627414cc010f4e23156e428cc4be964c0b7",
+  "scope": "W02 Q01 global FFT source-model subprogram only; no other IV106 branch census or master adoption",
+  "disposition": "LOCALIZED_GLOBAL_FFT",
+  "next_lawful_action": "CPASS_Q01_BITWISE_FLAT_ARRAY_CORRESPONDENCE",
+  "admitted_local_unique_names": 100,
+  "pending_candidate_names": 0,
+  "qualified_namespace": "WeilDefect",
+  "admitted_modules": [
+    {
+      "module": "ActualZetaIV106W02EnergyQ01GlobalStage",
+      "sha": "f877afc437d49321e4b6abdab23c0628210c5ceb",
+      "names": [
+        "neutralIV106W02QGS_center_add",
+        "neutralIV106W02QGS_center_sub",
+        "neutralIV106W02QGS_cm_bound",
+        "neutralIV106W02QGS_rev_even",
+        "neutralIV106W02QGS_rev_odd",
+        "neutralIV106W02QGS_rev_bound",
+        "neutralIV106W02QGS_exact_zero",
+        "neutralIV106W02QGS_exact_final",
+        "neutralIV106W02QGS_stage_pair",
+        "neutralIV106W02QGS_induction"
+      ],
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01GlobalStage.lean"
+    },
+    {
+      "module": "ActualZetaIV106W02EnergyQ01GlobalArithmetic",
+      "sha": "27828fdfab6a96ab767d77e1292a2ed2cf871332",
+      "names": [
+        "neutralIV106W02QGA_ceil_upper",
+        "neutralIV106W02QGA_radius",
+        "neutralIV106W02QGA_radius_nonneg",
+        "neutralIV106W02QGA_radius_mono",
+        "neutralIV106W02QGA_table_bound"
+      ],
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01GlobalArithmetic.lean"
+    },
+    {
+      "module": "ActualZetaIV106W02EnergyQ01GlobalParity",
+      "sha": "d447cde2e947bf2dfaf4eab4e06989dd5ebde9f3",
+      "names": [
+        "neutralIV106W02QGP_parity",
+        "neutralIV106W02QGP_split"
+      ],
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01GlobalParity.lean"
+    },
+    {
+      "module": "ActualZetaIV106W02EnergyQ01GlobalLoop",
+      "sha": "c111352e477bc036c930f860ac5d77443bb537ae",
+      "names": [
+        "neutralIV106W02QGL_run_eq",
+        "neutralIV106W02QGL_stage",
+        "neutralIV106W02QGL_addresses",
+        "neutralIV106W02QGL_legs_distinct",
+        "neutralIV106W02QGL_block_bound"
+      ],
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01GlobalLoop.lean"
+    },
+    {
+      "module": "ActualZetaIV106W02EnergyQ01GlobalBitReverse",
+      "sha": "9f4b23306e2b57c0c859116bbc8b23d745daac1f",
+      "names": [
+        "neutralIV106W02QGB_carry_rev",
+        "neutralIV106W02QGB_cursor_rev",
+        "neutralIV106W02QGB_rev_high",
+        "neutralIV106W02QGB_rev_inv",
+        "neutralIV106W02QGB_swap_owner"
+      ],
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01GlobalBitReverse.lean"
+    },
+    {
+      "module": "ActualZetaIV106W02EnergyQ01GlobalTerminal",
+      "sha": "1fc1decc0d1fc814345be8a8de8254f9a70061e5",
+      "names": [
+        "neutralIV106W02QGT_size_bound",
+        "neutralIV106W02QGT_B_bound",
+        "neutralIV106W02QGT_E_nonneg",
+        "neutralIV106W02QGT_stage_sound",
+        "neutralIV106W02QGT_dft_sound"
+      ],
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01GlobalTerminal.lean"
+    },
+    {
+      "module": "ActualZetaIV106W02EnergyQ01GlobalReceive",
+      "sha": "218f75ba28ce3a8ad8d71bf18f12e2d2f01ee089",
+      "names": [
+        "neutralIV106W02QGR_rad_sound",
+        "neutralIV106W02QGR_root_scaled",
+        "neutralIV106W02QGR_phase_root",
+        "neutralIV106W02QGR_unscale",
+        "neutralIV106W02QGR_table_uniform",
+        "neutralIV106W02QGR_wave_pow",
+        "neutralIV106W02QGR_dft_scale",
+        "neutralIV106W02QGR_sample"
+      ],
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01GlobalReceive.lean"
+    },
+    {
+      "module": "ActualZetaIV106W02EnergyQ01InputBridge",
+      "sha": "07e63398c1566e107e56c6988fe5116a8172136e",
+      "names": [
+        "neutralIV106W02QIB_fl_eq",
+        "neutralIV106W02QIB_floor_ceil",
+        "neutralIV106W02QIB_rat_sound",
+        "neutralIV106W02QIB_mid_rad",
+        "neutralIV106W02QIB_rad_bounds",
+        "neutralIV106W02QIB_center_error",
+        "neutralIV106W02QIB_scan_bounds",
+        "neutralIV106W02QIB_scan_member",
+        "neutralIV106W02QIB_initial"
+      ],
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01InputBridge.lean"
+    },
+    {
+      "module": "ActualZetaIV106W02EnergyQ01PhaseArithmetic",
+      "sha": "bc621d09f395e1c69ec6c31180cab7b0565d05f5",
+      "names": [
+        "neutralIV106W02QPA_ordered_of_contains",
+        "neutralIV106W02QPA_round_cross",
+        "neutralIV106W02QPA_rat_int",
+        "neutralIV106W02QPA_rat_int_sound",
+        "neutralIV106W02QPA_mul_gate",
+        "neutralIV106W02QPA_mul_sound",
+        "neutralIV106W02QPA_div_gate",
+        "neutralIV106W02QPA_div_sound",
+        "neutralIV106W02QPA_sq_sound"
+      ],
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01PhaseArithmetic.lean"
+    },
+    {
+      "module": "ActualZetaIV106W02EnergyQ01PhasePi",
+      "sha": "4a64568ee0851b2144353cbb70b19a0e6ee68450",
+      "names": [
+        "neutralIV106W02QPP_atan5_eq",
+        "neutralIV106W02QPP_atan239_eq",
+        "neutralIV106W02QPP_pi_eq",
+        "neutralIV106W02QPP_pi_sound"
+      ],
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01PhasePi.lean"
+    },
+    {
+      "module": "ActualZetaIV106W02EnergyQ01PhaseEvaluator",
+      "sha": "6e3acf3fa8d9a5225225f09a799512ba5c498cc8",
+      "names": [
+        "neutralIV106W02QPE_den_source",
+        "neutralIV106W02QPE_den_pos",
+        "neutralIV106W02QPE_term_step",
+        "neutralIV106W02QPE_channel_sound",
+        "neutralIV106W02QPE_angle_sound",
+        "neutralIV106W02QPE_guard_sound",
+        "neutralIV106W02QPE_raw_sound",
+        "neutralIV106W02QPE_factorial_guard",
+        "neutralIV106W02QPE_phase_sound"
+      ],
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01PhaseEvaluator.lean"
+    },
+    {
+      "module": "ActualZetaIV106W02EnergyQ01PhaseRoot",
+      "sha": "62ec2287ca1dae1896490ab66bff57b20c6f9fe8",
+      "names": [
+        "neutralIV106W02QPR_root_sound",
+        "neutralIV106W02QPR_guard8192",
+        "neutralIV106W02QPR_guard262144",
+        "neutralIV106W02QPR_rect8192_eq",
+        "neutralIV106W02QPR_rect262144_eq",
+        "neutralIV106W02QPR_data8192",
+        "neutralIV106W02QPR_data262144",
+        "neutralIV106W02QPR_root8192",
+        "neutralIV106W02QPR_root262144"
+      ],
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01PhaseRoot.lean"
+    },
+    {
+      "module": "ActualZetaIV106W02EnergyQ01TwiddleStage",
+      "sha": "541c2055ab39ee518c50d1f1533162397cda01b1",
+      "names": [
+        "neutralIV106W02QTS_cm_eq",
+        "neutralIV106W02QTS_ceil_eq",
+        "neutralIV106W02QTS_prefix_eq",
+        "neutralIV106W02QTS_prefix_instance",
+        "neutralIV106W02QTS_powers",
+        "neutralIV106W02QTS_half",
+        "neutralIV106W02QTS_index_bound",
+        "neutralIV106W02QTS_index_eq",
+        "neutralIV106W02QTS_frequency",
+        "neutralIV106W02QTS_T_nonneg",
+        "neutralIV106W02QTS_table_sound",
+        "neutralIV106W02QTS_receiver_sound",
+        "neutralIV106W02QTS_receiver8192",
+        "neutralIV106W02QTS_receiver262144"
+      ],
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01TwiddleStage.lean"
+    },
+    {
+      "module": "ActualZetaIV106W02EnergyQ01TwiddleRadius",
+      "sha": "c092b686501047e4efb2bb3e323e35baac45111d",
+      "names": [
+        "neutralIV106W02QTRad_ceil_one",
+        "neutralIV106W02QTRad_first",
+        "neutralIV106W02QTRad_shifted",
+        "neutralIV106W02QTRad_formula",
+        "neutralIV106W02QTRad_T8192",
+        "neutralIV106W02QTRad_T262144"
+      ],
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01TwiddleRadius.lean"
+    }
+  ],
+  "postflights": [
+    {
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/POSTFLIGHT_05.md",
+      "blob": "4fd6bc0b2b659b6c4894c3b36e8b82a5049cf6ba",
+      "cumulative_local_admission": 40
+    },
+    {
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/POSTFLIGHT_INPUT_BRIDGE_02.md",
+      "blob": "ba23e10f35adeb3269b7af2402c8de8021362ce2",
+      "cumulative_local_admission": 49
+    },
+    {
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/POSTFLIGHT_PHASE_03.md",
+      "blob": "d694743a1dce47212f1618e1d0fc3a3366e818fa",
+      "cumulative_local_admission": 80
+    },
+    {
+      "path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/POSTFLIGHT_TWIDDLE_01.md",
+      "blob": "51bf13c50466409b2f2694fa6eab4a1a3a491c54",
+      "cumulative_local_admission": 100
+    }
+  ],
+  "latest_native": {
+    "run": 47366210916,
+    "native_job": 145156568109,
+    "custody_job": 145159589558,
+    "artifact": 15857401237,
+    "trigger": "91492795f4418cdd41ebd2566e9c88f99346c025",
+    "candidate": "67ee29beb470fe38382d8e7b042329a38b4fbf65",
+    "custody_head": "427516c2507326d5fcda844123099254ccfeddb6",
+    "workflow_path": ".github/workflows/iv106-w02-energy-q01-global-fft.yml",
+    "workflow_blob": "43355c45ad25dee3b03a78dfc36085b301275233",
+    "research_checkout": "018f7e59f4129ce521cd3ae86d1afd59d3b64b5f",
+    "lean": "4.34.0",
+    "lean_commit": "293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+    "audit": "100/100",
+    "reachable_project_sources": 40,
+    "build_jobs": 8963,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "archive_sha256": "5537da6f0f03d840846924bdba959c146b1cb3e29bc578d3cc3d2f78a433dc80"
+  },
+  "receipts": [
+    {
+      "native_result": "success",
+      "run_id": "46992276591",
+      "workflow_head": "b1f7f6d734f0b0a22e4e3f8cef9fd7809f2ac6e8",
+      "artifact_id": "15667745354",
+      "sha256": "6529db7a67ccf52ee54055da3ead2a0f7fbcbdfd8928f20d2747f0741f7b876b",
+      "disposition": "upstream_success",
+      "receipt_blob": "36c4e32e7224814d4dd2c38a576c48d0824f3dfd",
+      "receipt_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_08/evidence/run_46992276591_status.txt",
+      "archive_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_08/evidence/run_46992276591.zip",
+      "artifact_metadata_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_08/evidence/run_46992276591_artifact.json"
+    },
+    {
+      "native_result": "success",
+      "run_id": "47001238596",
+      "workflow_head": "fef04a3ac5662e3aa6f3b7e7664cba885f20070c",
+      "artifact_id": "15669297741",
+      "sha256": "12a899d84ec09bd0ae3f419f94a519fe668fac3fef9ab5e08e071eb2014053c7",
+      "disposition": "upstream_success",
+      "receipt_blob": "cd5a98bd032d3593373468b75279648630027065",
+      "receipt_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_09/evidence/run_47001238596_status.txt",
+      "archive_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_09/evidence/run_47001238596.zip",
+      "artifact_metadata_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_09/evidence/run_47001238596_artifact.json"
+    },
+    {
+      "native_result": "success",
+      "run_id": "47148103359",
+      "workflow_head": "57d493ba5c00e6e918c7d489d1a6868522529feb",
+      "artifact_id": "15748671981",
+      "sha256": "eedcfc31cd6eca098219b2de23a52ebc722157b2329ff2e6b6adfbc06fe610ab",
+      "disposition": "admitted_40",
+      "receipt_blob": "428cfe905d63fca28b47c06a8c619734848b503d",
+      "receipt_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47148103359_status.txt",
+      "archive_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47148103359.zip",
+      "artifact_metadata_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47148103359_artifact.json"
+    },
+    {
+      "native_result": "success",
+      "run_id": "47235972344",
+      "workflow_head": "5b0950e230087122af529b662f8839a6fa66082f",
+      "artifact_id": "15788248042",
+      "sha256": "24bc11b6435a31f36df3089910f6880d917a41da19114fc89db924f959e80e7e",
+      "disposition": "admitted_49",
+      "receipt_blob": "31d883aa29d15d46a856d4f34f2b929adc8cfd81",
+      "receipt_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47235972344_status.txt",
+      "archive_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47235972344.zip",
+      "artifact_metadata_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47235972344_artifact.json"
+    },
+    {
+      "native_result": "failure",
+      "run_id": "47243428055",
+      "workflow_head": "26629803ab2539d1f2702ef9cd4d6518bac048d4",
+      "artifact_id": "15794520189",
+      "sha256": "54c60e168196db5f4ff03e0a606bd587a00ed5b3db631cc59378200ccaf76050",
+      "disposition": "failure_preserved",
+      "receipt_blob": "6c5eeceae9037da183c075af71ef3fcaa4b4ca11",
+      "receipt_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47243428055_status.txt",
+      "archive_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47243428055.zip",
+      "artifact_metadata_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47243428055_artifact.json"
+    },
+    {
+      "native_result": "failure",
+      "run_id": "47265794075",
+      "workflow_head": "08b47aae61f51d25c418e058d351fe6c30b2474c",
+      "artifact_id": "15809520936",
+      "sha256": "e6295500523ac1d3a371b828c5918d6b0f7e3f7c17b560a05b590110f09a619a",
+      "disposition": "failure_preserved",
+      "receipt_blob": "65ebc1563fd4f090b986445cabc5377f2c65f751",
+      "receipt_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47265794075_status.txt",
+      "archive_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47265794075.zip",
+      "artifact_metadata_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47265794075_artifact.json"
+    },
+    {
+      "native_result": "success",
+      "run_id": "47295437892",
+      "workflow_head": "ec2f365e337f7cff4e4d65259ae84c85f06b0870",
+      "artifact_id": "15820979754",
+      "sha256": "1c180a82331fe75363f081531e4fa4747f315c3b4b99f9a0dbdcf3cd3e360878",
+      "disposition": "admitted_80",
+      "receipt_blob": "5e3bca82613cc20eb0bede20893f2e90ddad6f51",
+      "receipt_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47295437892_status.txt",
+      "archive_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47295437892.zip",
+      "artifact_metadata_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47295437892_artifact.json"
+    },
+    {
+      "native_result": "success",
+      "run_id": "47366210916",
+      "workflow_head": "91492795f4418cdd41ebd2566e9c88f99346c025",
+      "artifact_id": "15857401237",
+      "sha256": "5537da6f0f03d840846924bdba959c146b1cb3e29bc578d3cc3d2f78a433dc80",
+      "disposition": "admitted_100",
+      "receipt_blob": "bf190494420330c43a04b3173f9716d822d79279",
+      "receipt_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47366210916_status.txt",
+      "archive_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47366210916.zip",
+      "artifact_metadata_path": "verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47366210916_artifact.json"
+    }
+  ],
+  "source_pins": {
+    "fft_js": "77f79ac1a690d987c3b8f94d6268d173ca7b42fd",
+    "gamma_js": "3ba0c4c3f6e333198ded1177102cef4518b9efd3",
+    "symbol_js": "3401a9f37e4db93d1f5dd54212369d4f8ee297c0",
+    "phase_extraction": [
+      1994,
+      3147
+    ],
+    "fft_loop_span": [
+      2696,
+      3809
+    ],
+    "pilot_csv": "b1044be3ed62d62ba8c21df699731c724a2e9745"
+  },
+  "input_pins_as_declared_by_frozen_source": [
+    {
+      "witness": "coarse",
+      "q_blob": "297fba324d16560980e7224249d94868313afba3",
+      "q_raw_sha256": "74908d19ccb71c3d752798958bda14b7708f3c396347037ae7b972d7cb9b5797",
+      "z_blob": "970de7940eeead9abbcedbd97dce632495f782d9",
+      "z_raw_sha256": "56ffeea6bfc18e76e58c52f6c2c68495d5f70898225b16e04c75530b932a3246"
+    },
+    {
+      "witness": "refined",
+      "q_blob": "0f03d1d21a2def4c987c981a27f479876015bc40",
+      "q_raw_sha256": "e2d8f12d5b8a2cb8bc118f7b0f613cb2aac2d27748c0a9c4daa9d81749fbe6a3",
+      "z_blob": "effe9a7df9ea4ba09226494231a8a0dfc29b2227",
+      "z_raw_sha256": "dbdd5aaafe1cbd51a3082edd3dd115e411fa086aa1eea4172832864fb58a0ae0"
+    }
+  ],
+  "model": {
+    "P": "10^40",
+    "den": "2^1074",
+    "dimensions": [
+      {
+        "N": 8192,
+        "L": 13,
+        "d": 34,
+        "T": 151514
+      },
+      {
+        "N": 262144,
+        "L": 18,
+        "d": 34,
+        "T": 4849626
+      }
+    ],
+    "transforms": {
+      "short": 8,
+      "long": 2,
+      "tables": 2,
+      "butterflies": 5144576
+    },
+    "pilot_rows": 18,
+    "full_energy_evaluated": false
+  },
+  "open": [
+    "bounded JS Number/bitwise carry and termination",
+    "conditional swap schedule realizes reversal",
+    "flat-array indexing, nested schedule coverage/nodup, disjoint writes",
+    "exact pre-stage B scan and E recurrence",
+    "integrated source-model FFT and signed sample receiver",
+    "authenticated raw binary64 decode and neutral reconstruction",
+    "full downstream interval consumer guards and coverage",
+    "directed full production replay",
+    "energy theorem attachment and later IV106 adoption"
+  ],
+  "custody_limitations": [
+    "Receipt blobs and source manifest re-fetched at source_head; ordered source inventory reconciled at PFA and latest imported audit. Latest native/custody success previously reconciled with logs; runner checked archive SHA256, ZIP integrity and remote digest after push. No separate archive-byte rehash in this handoff.",
+    "Input pins copied from exact executable, raw input bytes not re-decoded or rehashed here.",
+    "Upstream receipt counts are not added to 100; no deduplication against wider IV106 or other branches.",
+    "No verified ECMAScript interpreter, production replay, energy/positivity theorem, RH result, or master adoption asserted."
+  ]
+}
