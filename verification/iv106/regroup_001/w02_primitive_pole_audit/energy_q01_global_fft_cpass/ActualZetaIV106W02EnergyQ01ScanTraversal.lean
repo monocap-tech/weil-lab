@@ -34,10 +34,22 @@ theorem neutralIV106W02QSC_scan_sup (a : ℕ → QGSPoint) (n : ℕ) :
   induction n with
   | zero => simp [neutralIV106W02QSC_scan]
   | succ n ih =>
+    have hr : Finset.range (n+1) = insert n (Finset.range n) := by
+      ext k
+      simp only [Finset.mem_range,Finset.mem_insert]
+      omega
     rw [neutralIV106W02QSC_scan,ih,neutralIV106W02QSC_size_eq,
-      Finset.range_succ,Finset.sup_insert]
+      hr,Finset.sup_insert]
     simp only [sup_eq_max]
-    omega
+    let x : ℕ := (Finset.range n).sup (fun k => neutralIV106W02QGT_size (a k))
+    let y : ℕ := neutralIV106W02QGT_size (a n)
+    change max (x:ℤ) (y:ℤ) = ((max y x : ℕ):ℤ)
+    by_cases h : x ≤ y
+    · have hz : (x:ℤ) ≤ (y:ℤ) := by exact_mod_cast h
+      simp only [max_eq_right hz,max_eq_left h]
+    · have h' : y ≤ x := by omega
+      have hz : (y:ℤ) ≤ (x:ℤ) := by exact_mod_cast h'
+      simp only [max_eq_left hz,max_eq_right h']
 
 theorem neutralIV106W02QSC_product (L s : ℕ) (hs : s≤L) :
     (2^s:ℕ)*2^(L-s)=2^L := by
@@ -50,7 +62,7 @@ theorem neutralIV106W02QSC_product (L s : ℕ) (hs : s≤L) :
 -- bound or a changed precision rule.
 theorem neutralIV106W02QSC_flat_sup (m q : ℕ)
     (a : ℕ → QGSPoint) (A : ℕ → ℕ → QGSPoint)
-    (hm : 0<m) (ha : ∀ b<q, ∀ k<m, a (b*m+k)=A b k) :
+    (hm : 0 < m) (ha : ∀ b < q, ∀ k < m, a (b*m+k)=A b k) :
     (Finset.range (m*q)).sup (fun t => neutralIV106W02QGT_size (a t)) =
     (Finset.range q).sup (fun b =>
       (Finset.range m).sup (fun k => neutralIV106W02QGT_size (A b k))) := by
