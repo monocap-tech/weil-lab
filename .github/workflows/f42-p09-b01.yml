@@ -38,6 +38,12 @@ jobs:
           test "$(git hash-object restore_nf729_p07c.py)" = 57a7e7921f944793e9ca9ba7e4259a2524fddab7
           test "$(git hash-object P08aBlock000.lean)" = 61aaef1299e64087efe685c653f61372d1d5b952
           python -m py_compile restore_p07c.py restore_nf729_p07c.py
+      - name: Batch driver regression preflight
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/run_p09_batch.py)" = 43b3edd5fcb3c57646f25cbb4b7c7333d0999ce0
+          test "$(git hash-object control/verification/f42/p0/test_p09_batch.py)" = 143cc9ce6bf6bfaf38a1779f5d76758cf0925f2f
+          python control/verification/f42/p0/test_p09_batch.py 2>&1 | tee p09-regression.log
       - name: Fetch pinned original archives
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -187,6 +193,7 @@ jobs:
             p09-evidence/
             p09-parent.json
             p09-import.log
+            p09-regression.log
             p08b-fetch.log
             p08b-producer.json
             p08b-inventory.jsonl
