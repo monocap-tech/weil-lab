@@ -7,9 +7,10 @@ namespace WeilDefect
 theorem neutralIV106W02QFS_encode (m b k : ℕ)
     (hm : 0 < m) (hk : k < m) :
     (b*m+k)/m=b ∧ (b*m+k)%m=k := by
-  have he : b*m+k=k+b*m := by omega
-  rw [he,Nat.add_mul_div_left _ _ hm,Nat.add_mul_mod_self_left,
-    Nat.div_eq_of_lt hk,Nat.mod_eq_of_lt hk,zero_add]
+  have he : b*m+k=k+m*b := by rw [Nat.mul_comm b m, Nat.add_comm]
+  constructor
+  · rw [he,Nat.add_mul_div_left _ _ hm,Nat.div_eq_of_lt hk,zero_add]
+  · rw [he,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt hk]
 
 theorem neutralIV106W02QFS_decode (m q a : ℕ)
     (hm : 0 < m) (ha : a < m*q) :
@@ -17,13 +18,14 @@ theorem neutralIV106W02QFS_decode (m q a : ℕ)
   refine ⟨?_,Nat.mod_lt _ hm,?_⟩
   · exact (Nat.div_lt_iff_lt_mul hm).2 (by simpa [Nat.mul_comm] using ha)
   · have hd := Nat.mod_add_div a m
+    rw [Nat.mul_comm (a/m) m]
     omega
 
 theorem neutralIV106W02QFS_address_bound (h q b j : ℕ)
     (hb : b < q) (hj : j < h) :
     b*(2*h)+j < (2*h)*q ∧
     b*(2*h)+j+h < (2*h)*q := by
-  have h₁ := (neutralIV106W02QGL_block_bound b h j).2
+  have h₁ := (neutralIV106W02QGL_block_bound b h j hj).2
   have h₂ : (b+1)*(2*h) ≤ q*(2*h) :=
     Nat.mul_le_mul_right _ (by omega)
   rw [Nat.mul_comm (2*h) q]
@@ -252,9 +254,11 @@ theorem neutralIV106W02QFS_stage_sound (L s : ℕ) (p : ℤ)
     have H := neutralIV106W02QGL_addresses c h j
     have hc₁ : 2*c < 2^(L-s) := by omega
     have hc₂ : 2*c+1 < 2^(L-s) := by omega
-    unfold neutralIV106W02QFS_group neutralIV106W02QGL_group
-    dsimp only
-    rw [← H.1,← H.2,ha _ hc₁ _ hj,ha _ hc₂ _ hj]
+    change (a (c*(2*h)+j),a (c*(2*h)+j+h)) =
+      (A (2*c) j,A (2*c+1) j)
+    exact Prod.ext
+      ((congrArg a H.1.symm).trans (ha (2*c) hc₁ j hj))
+      ((congrArg a H.2.symm).trans (ha (2*c+1) hc₂ j hj))
   -- First commute with the actual initial flat grouping; then use
   -- membership in the unique schedule to read exactly that pair.
   have hn := neutralIV106W02QFS_schedule_nodup h q hh
