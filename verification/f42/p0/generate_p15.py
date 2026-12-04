@@ -55,10 +55,10 @@ def rows(g,rowmod):
    ops.append((i,kind,n,x))
  finish(rowmod,l,ns)
  return ops
-def product(t,ops,p):
- b=t['block'];positions=t['positions'];w=len(positions);start=positions[0]
- colmod=t['column_module'];rowmod=t['row_module']
- wanted={(q['index'],q['kind']) for q in t['products']}
+def product(plan,ops,p):
+ b=plan['block'];positions=plan['positions'];w=len(positions);start=positions[0]
+ colmod=plan['column_module'];rowmod=plan['row_module']
+ wanted={(q['index'],q['kind']) for q in plan['products']}
  l=begin([colmod,rowmod]);ns=[]
  for i,kind,n,x in ops:
   if (i,kind) not in wanted: continue
@@ -76,7 +76,7 @@ def product(t,ops,p):
   th(l,ns,t+'Original',f'(j : Fin WIDTH) : nf703OriginalCache.{gate} = true :=\n  neutralNF704{kind}_of_packed_receipt nf702OriginalInputs nf703OriginalCache {i} p13ix {n} (fun j k => p13Y k j) {t}Target {n}Projection p13DProjection {t}TargetProjection {t}Coordinates j')
  l=[rewrite_col(x,b,w,start) for x in l]
  ns=[rewrite_col(x,b,w,start) for x in ns]
- finish(t['module'],l,ns,sum(len(q['required']) for q in t['products']))
+ finish(plan['module'],l,ns,sum(len(q['required']) for q in plan['products']))
 u,a,g,tiles=build();validate(u,a,tiles)
 wanted=sys.argv[3:]
 assert wanted and len(set(wanted))==len(wanted)
