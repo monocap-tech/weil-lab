@@ -26,12 +26,6 @@ for n in range(6,10):
             else:
                 prefix=rest=indent
             lines += [prefix+f"let k : Fin {width} := ⟨j.val - {start}, by omega⟩",rest+f"have hk : {ix} k = j := by",rest+"  apply Fin.ext",rest+("  change j.val - 0 = j.val" if b==0 else f"  change {start} + (j.val - {start}) = j.val"),rest+"  omega",rest+f"simpa only [hk] using {term} k"]
-            if b<30:
-                # Explicitly focus the remaining case without growing nesting.
-                lines += [indent+"· skip"]
-                # Instead use a single linear tactic sequence with the first goal solved.
-                lines.pop()
-                # Lean permits the next unbulleted tactic on the remaining goal.
         lines.append("")
 for kind in ("HD","A"):
     name=f"f42p10{kind}_slice"; names.append(name)
@@ -42,7 +36,7 @@ for kind in ("HD","A"):
     lines += [f"theorem {name} (i j : Fin 242) {hyp} :",f"    nf703OriginalCache.{kind}Gate nf702OriginalInputs i j = true := by"]
     for n in range(6,9):
         extra="" if kind=="HD" else " (by omega)"
-        lines += [f"  by_cases h{n} : {v}.val = {n}",f"  · have he : {v} = ({n} : Fin 242) := Fin.ext h{n}",f"    simpa only [he] using f42p10{kind}{n:03d} {arg}{extra}"]
-    lines += [f"  have he : {v} = (9 : Fin 242) := Fin.ext (by omega)",f"  simpa only [he] using f42p10{kind}009 {arg}{extra}",""]
+        lines += [f"  by_cases h{n} : {v}.val = {n}",f"  · have he : {v} = ({n} : Fin 242) := Fin.ext h{n}",f"    rw [he]",f"    exact f42p10{kind}{n:03d} {arg}{extra}"]
+    lines += [f"  have he : {v} = (9 : Fin 242) := Fin.ext (by omega)",f"  rw [he]",f"  exact f42p10{kind}009 {arg}{extra}",""]
 lines += [f"#print axioms {n}" for n in names]+["end WeilDefect",""]
 Path(sys.argv[1]).write_text("\n".join(lines))
