@@ -1,0 +1,37 @@
+# IV106 Q01 — Gate 0 / EC: bitwise and flat-array traversal
+
+Disposition: GATE0_TRAVERSAL_FROZEN; EC_TRAVERSAL_SOURCE_AUTHORIZED.
+Parent C-pass ad84cbe0fbebc21e2b32da2941c084eef6e19bc7, blob fd61d9a7c973917eac05aebae577cbc8a824b077. Admission authority POSTFLIGHT_TWIDDLE_01.md blob 51bf13c50466409b2f2694fa6eab4a1a3a491c54; 100 scoped names preserved. Source executable 77f79ac1a690d987c3b8f94d6268d173ca7b42fd, fft span 2925..3809. Research checkout 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f. Latest run 47366210916, receipt bf190494420330c43a04b3173f9716d822d79279, archive SHA256 5537da6f0f03d840846924bdba959c146b1cb3e29bc578d3cc3d2f78a433dc80. Regroup snapshot remains unchanged.
+
+## Gate 0 target
+For L=13,18, N=2^L, P=10^40, and arbitrary already-quantized integer pair input a with valid indices 0<=i<N, define a separately executable-shaped model of actual JS traversal, parameterized by table tw and T. On every completed stage s<=L prove both:
+(1) for b<2^(L-s), k<2^s, flat_s(b*2^s+k)=QGT_array L P a tw s b k;
+(2) err_s=QGT_E L P T E0 (QGT_array L P a tw) s.
+The stage-zero state is the actual modeled mask/swap traversal, not an assumed reversed array. err_0=E0. The source stage update must use the pre-stage flat maximum and actual signed integer ceiling; two butterfly writes read old x and old second leg and use the same rounded product. No out-of-domain reads or writes. All stages and all positions, not just endpoints or samples. Generic proofs allowed, restricted source interpretation for the two production dimensions. Input/phase/table identities already admitted, no new analytic error assumptions.
+
+## EC module plan (names provisional until exact inventory freeze)
+A. ActualZetaIV106W02EnergyQ01BitwiseCarry:
+- Implement independently specified AND/XOR/right-shift mask operations using Nat bitwise primitives or bounded BitVec/testBit semantics; no definitional substitution of QGB_carry for source loop.
+- For u<2^(d+1), mask 2^d, prove guard zero iff u<mask and toggling equals u+mask or u-mask on respective branches. Establish shift on positive powers of two. Prove power-of-two shape guard for actual N; explicit range argument for JS ToInt32 and signed shift on nonnegative operands. Width<=18 suffices; Number counters exact in these ranges. Record source semantics inspection separately from kernel proof.
+- Model bounded descending-mask loop returning Option Nat (or result with explicit success). The exhaustion/zero-mask case is failure, not a successful value. For width w with u<2^w-1, prove success and equality to QGB_carry w u, using strictly decreasing width and u-mask<2^(w-1)-1 in set-bit branch. Prove rev_w(2^w-1)=2^w-1 and rev_w(0)=0. For 0<i<N, rev_L(i-1) is not all ones by rev_inv. Thus every actual outer iteration terminates successfully before zero mask and cursor equals rev_L(i). Model outer cursor from previous actual cursor, not from direct reversal.
+
+B. ActualZetaIV106W02EnergyQ01SwapTraversal:
+- Model simultaneous swap flat function using two pre-write values, and actual conditional i<j, with i=1..N-1 and cursor from A. If A exposes optional success, propagate failure rather than silently defaulting.
+- Prove prefix invariant on all k<N: after indices 1..t, flat(k)=a(rev_L k) if 1<=min(k,rev_L k)<=t, else a(k). Fixed points unchanged, nonfixed pairs exclude zero. May use equivalent predicate; prove any triggered pair meeting k has its smaller endpoint at i, and other writes leave k unchanged. At t=N-1 prove exact reversal on domain, then stage-zero coordinate identity. No assumption about data distinctness.
+
+C. ActualZetaIV106W02EnergyQ01FlatStage:
+- For h>0, q blocks, m=2h, N=m*q, define pair key (b,j), b<q,j<h, addresses b*m+j and b*m+j+h. Prove address range, uniqueness/disjointness and inverse recovery using quotient/remainder. Every valid address is exactly one leg. Reuse QGL_addresses, legs_distinct, block_bound.
+- Define actual nested order via list ranges or flattened t=0..q*h-1 with key (t/h,t%h); prove exact order, coverage and Nodup. For flattened scheduling, explicitly prove correspondence to incrementing i by m and j by one/resetting at h. No assumption of arbitrary schedule when establishing actual source schedule.
+- Define source flat butterfly read and two writes explicitly, using table at natural j*N/m and QTS_cmSource, p>0. At power-of-two stages QTS_index_eq binds exact stride. For every valid key prove group projection commutes with a single flat write, including unchanged off-pair legs, then with list traversal. Apply QGL_run_eq/QGL_stage to obtain exact QGS_step at both legs and all output coordinates. Treat total function extension only as modeling convenience; all consumed indices bounded.
+- Freeze source range proof: for supported N<=2^18, stage m=2..N, terminating m=2N<=2^19, i+j+h<N, counters exact, j*N<2^35<2^53, quotient integral and exactly representable. Integer BigInt arithmetic retained, no floating centre arithmetic.
+
+D. ActualZetaIV106W02EnergyQ01ScanTraversal:
+- Define source size via signed abs branch and prove equals QGT_size (cast where necessary). Define prefix max scan starting zero over N flat positions; prove equals range sup by induction. Under flat/group coordinate relation, use full address bijection to show exact equality to QGT_B (nested sup), not only an upper estimate.
+- Source error successor exactly 2*E+QPA_ce(T*(B+E),P)+2 before stage writes. QTS_ceil_eq establishes QGT_E recurrence under p>0. Keep pre-stage B and prior E, not output scan.
+- Define modeled stage loop/state from actual swap traversal and successive flat stages, L steps, with explicit guard/shape success. Prove simultaneous stage array and error invariant above, using A-C and scan equality. Concrete supported dimensions must be instantiated or explicitly checked under the proved bounds. No assumption of desired state equality in receiver. Preserve full stage history if used as receipt model; hashes not semantic evidence.
+
+## Acceptance and custody
+PASS_TRAVERSAL_MODEL requires native checked arithmetic/bitwise bridge, mask termination, actual swap realization, exact nested schedule and flat writes, exact pre-stage max and error/state invariant for both supported dimensions. Source-level ECMAScript interpretation must be explicitly bounded and reviewed; not a universal interpreter claim. Group ready modules into one native wave if dependency-ready; split only to isolate concrete failure or dependency. No fixed declaration count before construction. Preserve all fourteen prior source pins and 100 named statements, prior upstream pins, predecessor archive/receipt and failure records. Freeze ordered new inventory and dormant workflow; PFA before activation; fresh object builds, exact imported-name audit (propext, Classical.choice, Quot.sound only), native/custody evidence and semantic postflight required. No untrusted evaluation or production-array exhaustive proof required. Do not claim a verified model merely from source inspection.
+
+Gate remains LOCALIZED_GLOBAL_FFT until integrated DFT/sample receiver and source correspondence complete; actual binary64 decoder and neutral reconstruction, full coefficient consumers/J/Jp guards, directed replay and energy attachment separate. No master adoption or positivity promotion. Gate record only: zero candidate source changes, zero dispatch, zero replay, zero admission.
+NLA: EC_IMPLEMENT_Q01_BITWISE_CARRY.
