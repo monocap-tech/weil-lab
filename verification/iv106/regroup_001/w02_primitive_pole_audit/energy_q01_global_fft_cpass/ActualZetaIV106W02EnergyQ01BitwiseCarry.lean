@@ -23,7 +23,7 @@ theorem neutralIV106W02QBC_and_mask (d u : ℕ)
       (Nat.le_of_not_gt h) hu
     apply Nat.eq_of_testBit_eq
     intro i
-    rw [Nat.testBit_and, Nat.testBit_two_pow, Nat.testBit_two_pow]
+    rw [Nat.testBit_and, Nat.testBit_two_pow]
     by_cases hi : d=i
     · subst i
       simp [ht]
@@ -109,8 +109,9 @@ theorem neutralIV106W02QBC_loop_sound (w u : ℕ)
     rw [neutralIV106W02QBC_shift]
     by_cases h : u < 2^d
     · simp only [neutralIV106W02QBC_loop, if_neg hpos.ne',
-        neutralIV106W02QBC_and_mask d u hb,if_pos h,if_pos rfl,
+        neutralIV106W02QBC_and_mask d u hb,if_pos h,
         neutralIV106W02QBC_xor_add d u h,neutralIV106W02QGB_carry]
+      <;> simp
     · have hsub : u-2^d < 2^d-1 := by omega
       simp only [neutralIV106W02QBC_loop,if_neg hpos.ne',
         neutralIV106W02QBC_and_mask d u hb,if_neg h,
