@@ -1,0 +1,276 @@
+name: IV106 Q01 consolidated raw input native audit wave 01
+on:
+  push:
+    branches: [formalization/iv106-w02-residual-fourier]
+    paths: ['.github/workflows/iv106-w02-energy-q01-global-fft.yml']
+permissions:
+  contents: read
+concurrency:
+  group: iv106-w02-residual-fourier
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: b16bbade1ce363d81e53692520156ad0372b88cc
+          path: soundq01
+          persist-credentials: false
+          sparse-checkout: |
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_01
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_02
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_03
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_04
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_05
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_06
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_07
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_08
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_09
+            verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass
+      - name: Authenticate frozen dependencies, admitted integrated receiver and raw input candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          d=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_08/evidence
+          printf '%s  %s\n' 6529db7a67ccf52ee54055da3ead2a0f7fbcbdfd8928f20d2747f0741f7b876b "$d/run_46992276591.zip" | sha256sum -c -
+          grep -qx 'native_result=success' "$d/run_46992276591_status.txt"
+          cp "$d/run_46992276591_status.txt" evidence/
+          src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_01/ActualZetaIV106W02EnergyQ01IntervalSound.lean
+          test "$(git hash-object "$src")" = be7a3580516a932d943b6a38d32b04991c1b1aeb
+          cp "$src" research/WeilDefect/Arithmetic/
+          src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_02/ActualZetaIV106W02EnergyQ01NFLeaves.lean
+          test "$(git hash-object "$src")" = af3939b31d4474eaf6ab9d9bc7ec5b0d1c7dd793
+          cp "$src" research/WeilDefect/Arithmetic/
+          src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_03/ActualZetaIV106W02EnergyQ01LogSound.lean
+          test "$(git hash-object "$src")" = 2332aa6771c2cfc9f789d8137a3ab7e36e2c3588
+          cp "$src" research/WeilDefect/Arithmetic/
+          src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_04/ActualZetaIV106W02EnergyQ01TrigSound.lean
+          test "$(git hash-object "$src")" = 8a8b7f880c18b7f89c0d236ca44c80f3e2981596
+          cp "$src" research/WeilDefect/Arithmetic/
+          src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_05/ActualZetaIV106W02EnergyQ01FourierBasis.lean
+          test "$(git hash-object "$src")" = 00d4b007370bb6a5c31ab1d1db8edb84a0863405
+          cp "$src" research/WeilDefect/Arithmetic/
+          src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_06/ActualZetaIV106W02EnergyQ01FourierAssembly.lean
+          test "$(git hash-object "$src")" = 37484ea7e493635502c1c3e8c0669ada03587e27
+          cp "$src" research/WeilDefect/Arithmetic/
+          src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_07/ActualZetaIV106W02EnergyQ01DFTIndex.lean
+          test "$(git hash-object "$src")" = 3cd1683021743267b468ba40ecedaf37907bd58c
+          cp "$src" research/WeilDefect/Arithmetic/
+          src=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_09/ActualZetaIV106W02EnergyQ01FFTError.lean
+          test "$(git hash-object "$src")" = 392855f4a30873732751686e965a1f90a26ea76c
+          cp "$src" evidence/
+          dst=research/WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01FFTError.lean
+          test ! -e "$dst"
+          cp "$src" "$dst"
+          test "$(git hash-object "$dst")" = 392855f4a30873732751686e965a1f90a26ea76c
+          test "$(git hash-object research/WeilDefect/Arithmetic/ActualZetaOriginalSharedPiCertified.lean)" = 11a978e6917e0d518d578e4fd684e0771ecf01cc
+          if grep -En '\b(sorry|admit|axiom|native_decide)\b' "$dst"; then exit 1; fi
+          d=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_09/evidence
+          printf '%s  %s\n' 12a899d84ec09bd0ae3f419f94a519fe668fac3fef9ab5e08e071eb2014053c7 "$d/run_47001238596.zip" | sha256sum -c -
+          test "$(git hash-object "$d/run_47001238596_status.txt")" = cd5a98bd032d3593373468b75279648630027065
+          grep -qx 'native_result=success' "$d/run_47001238596_status.txt"
+          python3 -m zipfile -t "$d/run_47001238596.zip"
+          cp "$d/run_47001238596_status.txt" evidence/
+          d=soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence
+          printf '%s  %s\n' eedcfc31cd6eca098219b2de23a52ebc722157b2329ff2e6b6adfbc06fe610ab "$d/run_47148103359.zip" | sha256sum -c -
+          test "$(git hash-object "$d/run_47148103359_status.txt")" = 428cfe905d63fca28b47c06a8c619734848b503d
+          grep -qx 'native_result=success' "$d/run_47148103359_status.txt"
+          python3 -m zipfile -t "$d/run_47148103359.zip"
+          cp "$d/run_47148103359_status.txt" evidence/
+          printf '%s  %s\n' 24bc11b6435a31f36df3089910f6880d917a41da19114fc89db924f959e80e7e "$d/run_47235972344.zip" | sha256sum -c -
+          test "$(git hash-object "$d/run_47235972344_status.txt")" = 31d883aa29d15d46a856d4f34f2b929adc8cfd81
+          grep -qx 'native_result=success' "$d/run_47235972344_status.txt"
+          python3 -m zipfile -t "$d/run_47235972344.zip"
+          cp "$d/run_47235972344_status.txt" evidence/
+          printf '%s  %s\n' 54c60e168196db5f4ff03e0a606bd587a00ed5b3db631cc59378200ccaf76050 "$d/run_47243428055.zip" | sha256sum -c -
+          test "$(git hash-object "$d/run_47243428055_status.txt")" = 6c5eeceae9037da183c075af71ef3fcaa4b4ca11
+          grep -qx 'native_result=failure' "$d/run_47243428055_status.txt"
+          python3 -m zipfile -t "$d/run_47243428055.zip"
+          cp "$d/run_47243428055_status.txt" evidence/
+          printf '%s  %s\n' e6295500523ac1d3a371b828c5918d6b0f7e3f7c17b560a05b590110f09a619a "$d/run_47265794075.zip" | sha256sum -c -
+          test "$(git hash-object "$d/run_47265794075_status.txt")" = 65ebc1563fd4f090b986445cabc5377f2c65f751
+          grep -qx 'native_result=failure' "$d/run_47265794075_status.txt"
+          python3 -m zipfile -t "$d/run_47265794075.zip"
+          cp "$d/run_47265794075_status.txt" evidence/
+          printf '%s  %s\n' 1c180a82331fe75363f081531e4fa4747f315c3b4b99f9a0dbdcf3cd3e360878 "$d/run_47295437892.zip" | sha256sum -c -
+          test "$(git hash-object "$d/run_47295437892_status.txt")" = 5e3bca82613cc20eb0bede20893f2e90ddad6f51
+          grep -qx 'native_result=success' "$d/run_47295437892_status.txt"
+          python3 -m zipfile -t "$d/run_47295437892.zip"
+          cp "$d/run_47295437892_status.txt" evidence/
+          printf '%s  %s\n' 5537da6f0f03d840846924bdba959c146b1cb3e29bc578d3cc3d2f78a433dc80 "$d/run_47366210916.zip" | sha256sum -c -
+          test "$(git hash-object "$d/run_47366210916_status.txt")" = bf190494420330c43a04b3173f9716d822d79279
+          grep -qx 'native_result=success' "$d/run_47366210916_status.txt"
+          python3 -m zipfile -t "$d/run_47366210916.zip"
+          cp "$d/run_47366210916_status.txt" evidence/
+          printf '%s  %s\n' 6856792c070d52b3230e128f839d3c5a7be3ffb752e146fc35f3d4e959c2be5e "$d/run_47416490823.zip" | sha256sum -c -
+          test "$(git hash-object "$d/run_47416490823_status.txt")" = eea11f04138a3ae06f345db110285d52c8e33788
+          grep -qx 'native_result=failure' "$d/run_47416490823_status.txt"
+          python3 -m zipfile -t "$d/run_47416490823.zip"
+          cp "$d/run_47416490823_status.txt" evidence/
+          printf '%s  %s\n' 84d1e4c8c580dab978ab238c91c0685cbbfc01155ba8436fa9787d8f3c0bd2bb "$d/run_47420858131.zip" | sha256sum -c -
+          test "$(git hash-object "$d/run_47420858131_status.txt")" = 6f6c81ebdae7102c33d25ffc5759b56c596bb53d
+          grep -qx 'native_result=failure' "$d/run_47420858131_status.txt"
+          python3 -m zipfile -t "$d/run_47420858131.zip"
+          cp "$d/run_47420858131_status.txt" evidence/
+          printf '%s  %s\n' f5d90e66e6224cde3a095b442ab643a81a9e60faba85ffcf3cab7df16c654cfc "$d/run_47428894393.zip" | sha256sum -c -
+          test "$(git hash-object "$d/run_47428894393_status.txt")" = d48040973b8ce2a1f76406f42cc21a9b128cca80
+          grep -qx 'native_result=failure' "$d/run_47428894393_status.txt"
+          python3 -m zipfile -t "$d/run_47428894393.zip"
+          cp "$d/run_47428894393_status.txt" evidence/
+          printf '%s  %s\n' bba9cd715566ad245e3af99183846de300fc17b6b6b1bd3cd34877d840797cda "$d/run_47436279375.zip" | sha256sum -c -
+          test "$(git hash-object "$d/run_47436279375_status.txt")" = 19a2fc88dce35cee979f2af6db386f2241596490
+          grep -qx 'native_result=failure' "$d/run_47436279375_status.txt"
+          python3 -m zipfile -t "$d/run_47436279375.zip"
+          cp "$d/run_47436279375_status.txt" evidence/
+          printf '%s  %s\n' 3ac1fa68da05fb223c603406e654a8aac0c365dd0c0a39cd4cec1fe5cf9fddb2 "$d/run_47442759306.zip" | sha256sum -c -
+          test "$(git hash-object "$d/run_47442759306_status.txt")" = 37bce8e81abf2e98e996c05fc94a410c50cf622d
+          grep -qx 'native_result=failure' "$d/run_47442759306_status.txt"
+          python3 -m zipfile -t "$d/run_47442759306.zip"
+          cp "$d/run_47442759306_status.txt" evidence/
+          printf '%s  %s\n' 2014afe5484d73c3308393d43409018eeeac64ae75b4ff6da7239dfd4ef13770 "$d/run_47455429251.zip" | sha256sum -c -
+          test "$(git hash-object "$d/run_47455429251_status.txt")" = e814648ab5e3cb7b0fe2c9940a3aa9d56ee6b568
+          grep -qx 'native_result=success' "$d/run_47455429251_status.txt"
+          python3 -m zipfile -t "$d/run_47455429251.zip"
+          cp "$d/run_47455429251_status.txt" evidence/
+          printf '%s  %s\n' 1033f44e9d1030e5fbbf6e54174b7aaa323181d2683bbf0055bd36b9037dafac "$d/run_47494991335.zip" | sha256sum -c -
+          test "$(git hash-object "$d/run_47494991335_status.txt")" = 9202cafccb450a84f15434ca58dd92d0e6850e95
+          grep -qx 'native_result=success' "$d/run_47494991335_status.txt"
+          python3 -m zipfile -t "$d/run_47494991335.zip"
+          cp "$d/run_47494991335_status.txt" evidence/
+          python3 - <<'PY'
+          import pathlib,re,json,subprocess,shutil
+          p=pathlib.Path('evidence')
+          root=pathlib.Path('research')
+          srcdir=pathlib.Path('soundq01/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass')
+          modules=json.loads('''[{"module":"ActualZetaIV106W02EnergyQ01GlobalStage","sha":"f877afc437d49321e4b6abdab23c0628210c5ceb","names":["neutralIV106W02QGS_center_add","neutralIV106W02QGS_center_sub","neutralIV106W02QGS_cm_bound","neutralIV106W02QGS_rev_even","neutralIV106W02QGS_rev_odd","neutralIV106W02QGS_rev_bound","neutralIV106W02QGS_exact_zero","neutralIV106W02QGS_exact_final","neutralIV106W02QGS_stage_pair","neutralIV106W02QGS_induction"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalArithmetic","sha":"27828fdfab6a96ab767d77e1292a2ed2cf871332","names":["neutralIV106W02QGA_ceil_upper","neutralIV106W02QGA_radius","neutralIV106W02QGA_radius_nonneg","neutralIV106W02QGA_radius_mono","neutralIV106W02QGA_table_bound"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalParity","sha":"d447cde2e947bf2dfaf4eab4e06989dd5ebde9f3","names":["neutralIV106W02QGP_parity","neutralIV106W02QGP_split"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalLoop","sha":"c111352e477bc036c930f860ac5d77443bb537ae","names":["neutralIV106W02QGL_run_eq","neutralIV106W02QGL_stage","neutralIV106W02QGL_addresses","neutralIV106W02QGL_legs_distinct","neutralIV106W02QGL_block_bound"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalBitReverse","sha":"9f4b23306e2b57c0c859116bbc8b23d745daac1f","names":["neutralIV106W02QGB_carry_rev","neutralIV106W02QGB_cursor_rev","neutralIV106W02QGB_rev_high","neutralIV106W02QGB_rev_inv","neutralIV106W02QGB_swap_owner"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalTerminal","sha":"1fc1decc0d1fc814345be8a8de8254f9a70061e5","names":["neutralIV106W02QGT_size_bound","neutralIV106W02QGT_B_bound","neutralIV106W02QGT_E_nonneg","neutralIV106W02QGT_stage_sound","neutralIV106W02QGT_dft_sound"]},{"module":"ActualZetaIV106W02EnergyQ01GlobalReceive","sha":"218f75ba28ce3a8ad8d71bf18f12e2d2f01ee089","names":["neutralIV106W02QGR_rad_sound","neutralIV106W02QGR_root_scaled","neutralIV106W02QGR_phase_root","neutralIV106W02QGR_unscale","neutralIV106W02QGR_table_uniform","neutralIV106W02QGR_wave_pow","neutralIV106W02QGR_dft_scale","neutralIV106W02QGR_sample"]},{"module":"ActualZetaIV106W02EnergyQ01InputBridge","sha":"07e63398c1566e107e56c6988fe5116a8172136e","names":["neutralIV106W02QIB_fl_eq","neutralIV106W02QIB_floor_ceil","neutralIV106W02QIB_rat_sound","neutralIV106W02QIB_mid_rad","neutralIV106W02QIB_rad_bounds","neutralIV106W02QIB_center_error","neutralIV106W02QIB_scan_bounds","neutralIV106W02QIB_scan_member","neutralIV106W02QIB_initial"]},{"module":"ActualZetaIV106W02EnergyQ01PhaseArithmetic","sha":"bc621d09f395e1c69ec6c31180cab7b0565d05f5","names":["neutralIV106W02QPA_ordered_of_contains","neutralIV106W02QPA_round_cross","neutralIV106W02QPA_rat_int","neutralIV106W02QPA_rat_int_sound","neutralIV106W02QPA_mul_gate","neutralIV106W02QPA_mul_sound","neutralIV106W02QPA_div_gate","neutralIV106W02QPA_div_sound","neutralIV106W02QPA_sq_sound"]},{"module":"ActualZetaIV106W02EnergyQ01PhasePi","sha":"4a64568ee0851b2144353cbb70b19a0e6ee68450","names":["neutralIV106W02QPP_atan5_eq","neutralIV106W02QPP_atan239_eq","neutralIV106W02QPP_pi_eq","neutralIV106W02QPP_pi_sound"]},{"module":"ActualZetaIV106W02EnergyQ01PhaseEvaluator","sha":"6e3acf3fa8d9a5225225f09a799512ba5c498cc8","names":["neutralIV106W02QPE_den_source","neutralIV106W02QPE_den_pos","neutralIV106W02QPE_term_step","neutralIV106W02QPE_channel_sound","neutralIV106W02QPE_angle_sound","neutralIV106W02QPE_guard_sound","neutralIV106W02QPE_raw_sound","neutralIV106W02QPE_factorial_guard","neutralIV106W02QPE_phase_sound"]},{"module":"ActualZetaIV106W02EnergyQ01PhaseRoot","sha":"62ec2287ca1dae1896490ab66bff57b20c6f9fe8","names":["neutralIV106W02QPR_root_sound","neutralIV106W02QPR_guard8192","neutralIV106W02QPR_guard262144","neutralIV106W02QPR_rect8192_eq","neutralIV106W02QPR_rect262144_eq","neutralIV106W02QPR_data8192","neutralIV106W02QPR_data262144","neutralIV106W02QPR_root8192","neutralIV106W02QPR_root262144"]},{"module":"ActualZetaIV106W02EnergyQ01TwiddleStage","sha":"541c2055ab39ee518c50d1f1533162397cda01b1","names":["neutralIV106W02QTS_cm_eq","neutralIV106W02QTS_ceil_eq","neutralIV106W02QTS_prefix_eq","neutralIV106W02QTS_prefix_instance","neutralIV106W02QTS_powers","neutralIV106W02QTS_half","neutralIV106W02QTS_index_bound","neutralIV106W02QTS_index_eq","neutralIV106W02QTS_frequency","neutralIV106W02QTS_T_nonneg","neutralIV106W02QTS_table_sound","neutralIV106W02QTS_receiver_sound","neutralIV106W02QTS_receiver8192","neutralIV106W02QTS_receiver262144"]},{"module":"ActualZetaIV106W02EnergyQ01TwiddleRadius","sha":"c092b686501047e4efb2bb3e323e35baac45111d","names":["neutralIV106W02QTRad_ceil_one","neutralIV106W02QTRad_first","neutralIV106W02QTRad_shifted","neutralIV106W02QTRad_formula","neutralIV106W02QTRad_T8192","neutralIV106W02QTRad_T262144"]},{"module":"ActualZetaIV106W02EnergyQ01BitwiseCarry","sha":"f7bfaef277ac045130b26497f3204b245b03b1ad","names":["neutralIV106W02QBC_and_mask","neutralIV106W02QBC_xor_add","neutralIV106W02QBC_xor_sub","neutralIV106W02QBC_shift","neutralIV106W02QBC_shape","neutralIV106W02QBC_operand_bounds","neutralIV106W02QBC_loop_sound","neutralIV106W02QBC_rev_zero","neutralIV106W02QBC_rev_ones","neutralIV106W02QBC_not_all_ones","neutralIV106W02QBC_cursor_sound","neutralIV106W02QBC_cursor8192","neutralIV106W02QBC_cursor262144"]},{"module":"ActualZetaIV106W02EnergyQ01SwapTraversal","sha":"b92840aa43e6d8d243240db454b62bea2fd97606","names":["neutralIV106W02QST_swap_left","neutralIV106W02QST_swap_right","neutralIV106W02QST_swap_other","neutralIV106W02QST_swap_skip","neutralIV106W02QST_prefix_step","neutralIV106W02QST_prefix_zero","neutralIV106W02QST_run_prefix","neutralIV106W02QST_final","neutralIV106W02QST_stage_zero"]},{"module":"ActualZetaIV106W02EnergyQ01FlatStage","sha":"c7e7c3952c52f448cb53bad6fe64095efc371d36","names":["neutralIV106W02QFS_encode","neutralIV106W02QFS_decode","neutralIV106W02QFS_address_bound","neutralIV106W02QFS_address_inj","neutralIV106W02QFS_pair_disjoint","neutralIV106W02QFS_cover_address","neutralIV106W02QFS_schedule_mem","neutralIV106W02QFS_key_injective","neutralIV106W02QFS_schedule_nodup","neutralIV106W02QFS_key_next","neutralIV106W02QFS_schedule_end","neutralIV106W02QFS_write_group","neutralIV106W02QFS_run_group","neutralIV106W02QFS_stage_sound"]},{"module":"ActualZetaIV106W02EnergyQ01ScanTraversal","sha":"74e46668792d0cd9074b7203061c0ebfffb56b62","names":["neutralIV106W02QSC_abs_eq","neutralIV106W02QSC_size_eq","neutralIV106W02QSC_scan_sup","neutralIV106W02QSC_product","neutralIV106W02QSC_flat_sup","neutralIV106W02QSC_scan_eq","neutralIV106W02QSC_stage_ranges","neutralIV106W02QSC_error_eq","neutralIV106W02QSC_run_sound","neutralIV106W02QSC_run_stop","neutralIV106W02QSC_receiver8192","neutralIV106W02QSC_receiver262144"]},{"module":"ActualZetaIV106W02EnergyQ01SignedSample","sha":"c4cffb2a6cbb916ba8d6dc973ccde09b79b82a76","names":["neutralIV106W02QSS_rem_bounds","neutralIV106W02QSS_rem_sign","neutralIV106W02QSS_rem_decomp","neutralIV106W02QSS_shift_bounds","neutralIV106W02QSS_normalized_eq","neutralIV106W02QSS_index_sound","neutralIV106W02QSS_sample_ordered","neutralIV106W02QSS_sample_sound"]},{"module":"ActualZetaIV106W02EnergyQ01IntegratedReceive","sha":"18e9212fb4439e8e733269323ee0154c6f5d525f","names":["neutralIV106W02QIR_input_scale","neutralIV106W02QIR_terminal","neutralIV106W02QIR_receiver_sound","neutralIV106W02QIR_receiver8192","neutralIV106W02QIR_receiver262144"]},{"module":"ActualZetaIV106W02EnergyQ01Binary64Bitfields","sha":"1b3fa2ca13f2fdd6198ac77f6de00833ca953cb2","names":["neutralIV106W02QBF_word_bound","neutralIV106W02QBF_field_bounds","neutralIV106W02QBF_field_reconstruct","neutralIV106W02QBF_low_mask","neutralIV106W02QBF_source_sign","neutralIV106W02QBF_source_exp","neutralIV106W02QBF_source_frac","neutralIV106W02QBF_sign_truth","neutralIV106W02QBF_word_fields"]},{"module":"ActualZetaIV106W02EnergyQ01Binary64Value","sha":"2dbe7a68e26253bf4f63bc2c147ee9cb61424767","names":["neutralIV106W02QBV_shift","neutralIV106W02QBV_hidden_bit","neutralIV106W02QBV_normal_algebra","neutralIV106W02QBV_magnitude_scaled","neutralIV106W02QBV_reject","neutralIV106W02QBV_success","neutralIV106W02QBV_decode_sound","neutralIV106W02QBV_signed_zero","neutralIV106W02QBV_bytes_sound"]},{"module":"ActualZetaIV106W02EnergyQ01ByteDecode","sha":"90130a9ddfb3117132c16abda4ef2d2581f7c435","names":["neutralIV106W02QBD_address","neutralIV106W02QBD_word_bound","neutralIV106W02QBD_push_length","neutralIV106W02QBD_push_old","neutralIV106W02QBD_push_new","neutralIV106W02QBD_run_sound","neutralIV106W02QBD_run_complete","neutralIV106W02QBD_decode_success","neutralIV106W02QBD_decode_failure","neutralIV106W02QBD_decode_sound","neutralIV106W02QBD_decode_empty"]},{"module":"ActualZetaIV106W02EnergyQ01NeutralInput","sha":"3ef54a50977a5bb273817baca16d8c14c12b1510","names":["neutralIV106W02QNA_slice_sound","neutralIV106W02QNA_sum_eq","neutralIV106W02QNA_sum_congr","neutralIV106W02QNA_cell_sound","neutralIV106W02QNA_concat_length","neutralIV106W02QNA_concat_old","neutralIV106W02QNA_concat_new","neutralIV106W02QNA_run_sound","neutralIV106W02QNA_row_neutral","neutralIV106W02QNA_last_unique","neutralIV106W02QNA_physical_neutral","neutralIV106W02QNA_channel_sound","neutralIV106W02QNA_channel_cover","neutralIV106W02QNA_flat_cover","neutralIV106W02QNA_assemble_sound","neutralIV106W02QNA_assemble_failure"]},{"module":"ActualZetaIV106W02EnergyQ01InputReceive","sha":"c4ffa43d640d0378503dc17736c438643a045ede","names":["neutralIV106W02QIN_decoded_value","neutralIV106W02QIN_scale_neg_sum","neutralIV106W02QIN_five_receivers","neutralIV106W02QIN_terminal","neutralIV106W02QIN_read_valid","neutralIV106W02QIN_read_success","neutralIV106W02QIN_read_failure","neutralIV106W02QIN_read_sound","neutralIV106W02QIN_channel_physical","neutralIV106W02QIN_contrast_physical","neutralIV106W02QIN_last_physical"]}]''')
+          expected=[]
+          for m in modules:
+              src=srcdir/(m['module']+'.lean')
+              assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==m['sha']
+              body=src.read_text()
+              assert not re.search(r'\b(sorry|admit|axiom|native_decide)\b',body)
+              assert re.findall(r'^#print axioms (\w+)\s*$',body,re.M)==m['names']
+              expected.extend(m['names'])
+              dst=root/'WeilDefect/Arithmetic'/src.name
+              assert not dst.exists(),dst
+              shutil.copyfile(src,dst)
+              shutil.copyfile(src,p/src.name)
+          assert len(expected)==len(set(expected))==217
+          pending=['WeilDefect/Arithmetic/'+m['module']+'.lean' for m in modules]
+          seen={}
+          while pending:
+              name=pending.pop()
+              if name in seen: continue
+              f=root/name
+              assert f.is_file(),name
+              seen[name]=subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
+              pending.extend(imp.replace('.','/')+'.lean' for imp in re.findall(r'^\s*import\s+(WeilDefect\.[\w.]+)',f.read_text(),re.M))
+          (p/'reachable_project_sources.json').write_text(json.dumps(seen,sort_keys=True,indent=2)+'\n')
+          (p/'modules.json').write_text(json.dumps(modules,indent=2)+'\n')
+          (p/'expected_names.json').write_text(json.dumps(expected,indent=2)+'\n')
+          (p/'audit.lean').write_text('import WeilDefect.Arithmetic.ActualZetaIV106W02EnergyQ01InputReceive\n'+'\n'.join('#print axioms WeilDefect.'+n for n in expected)+'\n')
+          print('PASS_RAW_INPUT_SOURCE_PREFLIGHT',len(expected),len(seen))
+          PY
+      - name: Install pinned Lean toolchain
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/iv106-elan.sh
+          sh /tmp/iv106-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version | tee ../evidence/lean-version.txt
+          lake --version
+      - name: One fresh consolidated raw input build and strict named audit
+        shell: bash
+        working-directory: research
+        run: |
+          set -euo pipefail
+          lake exe cache get 2>&1 | tee ../evidence/cache.log
+          prefix=.lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaIV106W02EnergyQ01
+          modules=(GlobalStage GlobalArithmetic GlobalParity GlobalLoop GlobalBitReverse GlobalTerminal GlobalReceive InputBridge PhaseArithmetic PhasePi PhaseEvaluator PhaseRoot TwiddleStage TwiddleRadius BitwiseCarry SwapTraversal FlatStage ScanTraversal SignedSample IntegratedReceive Binary64Bitfields Binary64Value ByteDecode NeutralInput InputReceive)
+          test "${#modules[@]}" -eq 25
+          for m in "${modules[@]}"; do
+            rm -f "$prefix$m.olean"
+          done
+          touch ../evidence/fresh.stamp
+          lake build WeilDefect.Arithmetic.ActualZetaIV106W02EnergyQ01InputReceive 2>&1 | tee ../evidence/build.log
+          for m in "${modules[@]}"; do
+            obj="$prefix$m.olean"
+            test -s "$obj"
+            test "$obj" -nt ../evidence/fresh.stamp
+            cp "$obj" ../evidence/
+          done
+          cp lake-manifest.json lean-toolchain ../evidence/
+          lake env lean ../evidence/audit.lean 2>&1 | tee ../evidence/axioms.log
+          python3 - <<'PY'
+          import pathlib,re,json
+          p=pathlib.Path('../evidence')
+          expected=json.loads((p/'expected_names.json').read_text())
+          s=(p/'axioms.log').read_text()
+          pattern=r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]"
+          noaxioms=r"'WeilDefect\.(\w+)' does not depend on any axioms"
+          ms=list(re.finditer(pattern,s,re.S))
+          zs=list(re.finditer(noaxioms,s))
+          assert len(ms)+len(zs)==len(expected)==217
+          assert not re.sub(noaxioms,'',re.sub(pattern,'',s,flags=re.S)).strip()
+          assert {m[1] for m in ms+zs}==set(expected)
+          assert all({x.strip() for x in m[2].split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'} for m in ms)
+          print('Q01 RAW INPUT STRICT NAMED AXIOMS PASS 217/217')
+          PY
+          (cd ../evidence && sha256sum *.lean *.olean > sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-energy-q01-raw-input-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'skipped' && needs.native.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-residual-fourier
+      - name: Preserve consolidated raw input native candidate result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence"
+          mkdir -p "$d"
+          meta="$d/run_$GITHUB_RUN_ID"_artifact.json
+          archive="$d/run_$GITHUB_RUN_ID".zip
+          status="$d/run_$GITHUB_RUN_ID"_status.txt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-energy-q01-raw-input-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve Q01 consolidated raw input native evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
