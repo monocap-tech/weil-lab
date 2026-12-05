@@ -1,0 +1,74 @@
+name: F42 P17 complete product reconciliation
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P17_RECONCILE_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source identities
+        run: |
+          set -euo pipefail
+          cd verification/f42/p0
+          test "$(git hash-object plan_p15.py)" = 463125fd03fea46aad0284f73b980c6af82cebe4
+          test "$(git hash-object run_p09_batch.py)" = 43b3edd5fcb3c57646f25cbb4b7c7333d0999ce0
+          test "$(git hash-object reconcile_p17_products.py)" = ed7200aa0e5ff45914bec3f4810e1eb01f49a899
+          test "$(git hash-object p16_registry.json)" = bd7504e3488f71374b3a6ddf99d901af1669e1b4
+          test "$(git hash-object p17_product_archives_complete.json)" = dcc1dc463b4003d0904552707f8ef9d93b4e1c13
+          test "$(cat P17_RECONCILE_LAUNCH.txt)" = F42-P17-RECONCILE
+      - name: Download all pinned production archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p archives p17-evidence
+          python - <<'PY'
+          import concurrent.futures,hashlib,json,os,subprocess,time
+          from pathlib import Path
+          index=json.loads(Path("verification/f42/p0/p17_product_archives_complete.json").read_text())
+          assert [x["batch"] for x in index["archives"]]==list(range(114))
+          def fetch(x):
+              p=Path("archives")/f'github-actions-artifact-{x["id"]}.zip'
+              endpoint=f'repos/{os.environ["GITHUB_REPOSITORY"]}/actions/artifacts/{x["id"]}/zip'
+              for attempt in range(5):
+                  with p.open("wb") as f:
+                      r=subprocess.run(["gh","api",endpoint],stdout=f)
+                  if r.returncode==0 and hashlib.sha256(p.read_bytes()).hexdigest()==x["sha256"]:
+                      return x["batch"]
+                  p.unlink(missing_ok=True)
+                  time.sleep(5*(attempt+1))
+              raise RuntimeError(endpoint)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+              for n in ex.map(fetch,index["archives"]): print("authenticated archive",n,flush=True)
+          PY
+      - name: Reconcile original coordinate inventory
+        run: |
+          set -euo pipefail
+          python verification/f42/p0/reconcile_p17_products.py verification/f42/p0/p17_product_archives_complete.json archives p17-evidence/receipts.json | tee p17-evidence/audit.log
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("p17-evidence/receipts.json").read_text())
+          assert r["batches"]==list(range(114))
+          assert r["tiles"]==1823 and r["new_coordinates"]==84787
+          assert r["reconciled"]==87967 and r["remaining"]==0
+          assert r["admission"] is False
+          print("FULL_RECONCILIATION_PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f42-p17-complete-reconciliation
+          path: p17-evidence/
+          if-no-files-found: error
