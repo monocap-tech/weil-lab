@@ -40,16 +40,17 @@ theorem neutralIV106W02QSC_scan_sup (a : ℕ → QGSPoint) (n : ℕ) :
       omega
     rw [neutralIV106W02QSC_scan,ih,neutralIV106W02QSC_size_eq,
       hr,Finset.sup_insert]
-    simp only [sup_eq_max]
     let x : ℕ := (Finset.range n).sup (fun k => neutralIV106W02QGT_size (a k))
     let y : ℕ := neutralIV106W02QGT_size (a n)
-    change max (x:ℤ) (y:ℤ) = ((max y x : ℕ):ℤ)
+    change max (x:ℤ) (y:ℤ) = ((y ⊔ x : ℕ):ℤ)
     by_cases h : x ≤ y
     · have hz : (x:ℤ) ≤ (y:ℤ) := by exact_mod_cast h
-      simp only [max_eq_right hz,max_eq_left h]
+      have hyx : y ⊔ x = y := le_antisymm (sup_le le_rfl h) le_sup_left
+      rw [max_eq_right hz,hyx]
     · have h' : y ≤ x := by omega
       have hz : (y:ℤ) ≤ (x:ℤ) := by exact_mod_cast h'
-      simp only [max_eq_left hz,max_eq_right h']
+      have hyx : y ⊔ x = x := le_antisymm (sup_le h' le_rfl) le_sup_right
+      rw [max_eq_left hz,hyx]
 
 theorem neutralIV106W02QSC_product (L s : ℕ) (hs : s≤L) :
     (2^s:ℕ)*2^(L-s)=2^L := by
@@ -89,7 +90,7 @@ theorem neutralIV106W02QSC_flat_sup (m q : ℕ)
     have hmul : (b+1)*m≤q*m := Nat.mul_le_mul_right m (by omega)
     have he : (b+1)*m=b*m+m := by ring
     rw [he] at hmul
-    have ht : b*m+k<m*q := by rw [Nat.mul_comm m q]; omega
+    have ht : b * m + k < m * q := by rw [Nat.mul_comm m q]; omega
     rw [← ha b hb' k hk']
     exact Finset.le_sup (f := fun t => neutralIV106W02QGT_size (a t))
       (Finset.mem_range.mpr ht)
