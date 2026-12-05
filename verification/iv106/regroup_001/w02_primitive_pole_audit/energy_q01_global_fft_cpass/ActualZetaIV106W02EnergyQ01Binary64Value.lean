@@ -150,8 +150,11 @@ theorem neutralIV106W02QBV_signed_zero (w : ℕ) (hw : w < 2^64)
     unfold neutralIV106W02QBV_numerator
     rw [neutralIV106W02QBF_source_exp,neutralIV106W02QBF_source_frac,he,hm]
     simp [neutralIV106W02QBV_magnitude]
-  exact ⟨hn,by
-    simpa using (neutralIV106W02QBV_decode_sound w hw 0 hn).2.2⟩
+  have hv := (neutralIV106W02QBV_decode_sound w hw 0 hn).2.2
+  have hz : ((0:ℤ):ℝ)/((2^1074:ℕ):ℝ) = 0 := by
+    rw [Int.cast_zero,zero_div]
+  rw [hz] at hv
+  exact ⟨hn,hv⟩
 
 theorem neutralIV106W02QBV_bytes_sound (b : QBFWordBytes) :
     let w := neutralIV106W02QBF_word b
