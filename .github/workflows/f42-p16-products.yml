@@ -1,0 +1,156 @@
+name: F42 P16 product production
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P16_PRODUCTS_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f42-p16-products
+  cancel-in-progress: false
+jobs:
+  products:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        batch: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a431f903254000bb5ad8edbc276ccc8599da98f5
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact launch and source guards
+        run: |
+          set -euo pipefail
+          test "$(cat control/verification/f42/p0/P16_PRODUCTS_LAUNCH.txt)" = 'F42-P16-PRODUCTS'
+          test "$(git rev-parse HEAD)" = a431f903254000bb5ad8edbc276ccc8599da98f5
+          test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+          cd control/verification/f42/p0
+          test "$(git hash-object P07cPackedPilot.lean)" = 986544784c78eef79c712bf1f81977e2771b88f6
+          test "$(git hash-object restore_p07c.py)" = 2be5290c8f63220c58d0149d9708284d96163fa9
+          test "$(git hash-object restore_nf729_p07c.py)" = 57a7e7921f944793e9ca9ba7e4259a2524fddab7
+          test "$(git hash-object P08aBlock000.lean)" = 61aaef1299e64087efe685c653f61372d1d5b952
+          python -m py_compile restore_p07c.py restore_nf729_p07c.py
+      - name: Batch driver regression preflight
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/run_p09_batch.py)" = 43b3edd5fcb3c57646f25cbb4b7c7333d0999ce0
+          test "$(git hash-object control/verification/f42/p0/test_p09_batch.py)" = 143cc9ce6bf6bfaf38a1779f5d76758cf0925f2f
+          python control/verification/f42/p0/test_p09_batch.py 2>&1 | tee p09-regression.log
+      - name: Fetch pinned original archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p archives
+          touch p08b-fetch.log
+          fetch() {
+            local endpoint="$1" dest="$2" attempt
+            for attempt in 1 2 3 4 5; do
+              echo "fetch $endpoint attempt $attempt" | tee -a p08b-fetch.log
+              if gh api "$endpoint" > "$dest.part" 2>>p08b-fetch.log && test -s "$dest.part"; then
+                mv "$dest.part" "$dest"
+                echo "fetch success $endpoint" | tee -a p08b-fetch.log
+                return 0
+              fi
+              rm -f "$dest.part"
+              if (( attempt < 5 )); then sleep "$((attempt * 5))"; fi
+            done
+            echo "fetch exhausted $endpoint" | tee -a p08b-fetch.log
+            return 1
+          }
+          fetch "repos/$GITHUB_REPOSITORY/actions/runs/44767040253/jobs?per_page=100" p08b-producer.json
+          python -c 'import json; j=json.load(open("p08b-producer.json")); assert isinstance(j.get("jobs"),list); assert any(x["id"]==136399712401 and x["conclusion"]=="success" for x in j["jobs"])'
+          for id in 14582437652 14644051272 14584532470 14647164240 14583599789 15789093853  15885105501 15897527336 15902268206 15902782112 15903905660 15904155697 15902838946 15902828174 15902828463 15903378100 15902824683 15904443018 15903893848 15904363998 15904693969 15904759594; do
+            fetch "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" "archives/github-actions-artifact-$id.zip"
+          done
+      - name: Restore original sources
+        run: |
+          set -euo pipefail
+          python control/verification/f42/p0/restore_p07c.py archives . > p07c-source-reuse.json
+      - name: Install pinned compiler environment
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update
+          lake exe cache get
+      - name: Restore historical compiled dependencies
+        run: |
+          set -euo pipefail
+          python control/verification/f42/p0/restore_nf729_p07c.py archives
+      - name: Authenticate and restore the three admitted pilot objects
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,zipfile
+          from pathlib import Path
+          p=Path('archives/github-actions-artifact-15789093853.zip')
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          assert sha(p.read_bytes())=='3555720845e4ce80696b64aa1f5a43463a090169b2690e26a1b213554a341dbb'
+          with zipfile.ZipFile(p) as z:
+              assert len(z.namelist())==len(set(z.namelist())) and z.testzip() is None
+              a=json.loads(z.read('p07c-audit.json'))
+              assert a['required_coordinates']==10 and a['padding']==6 and a['admission'] is False
+              assert len(a['axioms'])==12 and all(set(v)<={'propext','Classical.choice','Quot.sound'} for v in a['axioms'].values())
+              assert sha(z.read('P07cPackedPilot.lean'))==a['source_sha256']
+              assert z.read('P07cPackedPilot.lean')==Path('control/verification/f42/p0/P07cPackedPilot.lean').read_bytes()
+              assert sha(z.read('p07c-cache-reuse.json'))==a['cache_receipt_sha256']
+              old=json.loads(z.read('p07c-cache-reuse.json'))
+              new=json.loads(Path('p07c-cache-reuse.json').read_text())
+              for key in ('source_archive_sha256','object_archive_sha256','environment','source_files','objects'):
+                  assert old[key]==new[key],key
+              root=Path('.lake/build/lib/lean')
+              prefix=root/'WeilDefect/Generated/NF706'
+              expected={str(prefix/(n+'.olean')) for n in ('Common','Block000','P07cPackedPilot')}
+              assert set(a['new_objects'])==expected
+              restored={}
+              for n,d in a['new_objects'].items():
+                  b=z.read(n);assert sha(b)==d
+                  q=root/'P07cPackedPilot.olean' if n.endswith('/P07cPackedPilot.olean') else Path(n)
+                  assert not q.exists()
+                  q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(b)
+                  assert sha(q.read_bytes())==d
+                  restored[str(q)]=d
+              Path('p08a-reuse.json').write_text(json.dumps({'restored':restored,'parent_artifact':15789093853,'admission':False},indent=2))
+          PY
+      - name: Authenticate operand registry and compile assigned products
+        run: |
+          set -euo pipefail
+          cd control/verification/f42/p0
+          test "$(git hash-object generate_p15.py)" = 48922ead3986f8cabe7be3f7d6b3cd567fb96b4e
+          test "$(git hash-object p13a_bounds.py)" = 81829c1a5481f9f39cdbb068ab9671be0bd09b37
+          test "$(git hash-object plan_p15.py)" = 463125fd03fea46aad0284f73b980c6af82cebe4
+          test "$(git hash-object p16_registry.json)" = bd7504e3488f71374b3a6ddf99d901af1669e1b4
+          test "$(git hash-object restore_p16.py)" = b7b1e568f4d92d79c4bb061de4398af24c383a12
+          test "$(git hash-object p16_operand_archives.json)" = 1fc90bb41494a123878ebf658b3c55919453dec7
+          test "$(git hash-object audit_p16_operands.py)" = 9f301e5267fe7bb4097bd56cf50ac469534dcd72
+          test "$(git hash-object run_p16_products.py)" = cce0618b67fd21c8acc02b65db27c95fd962a3c4
+          cd ../../../..
+          mkdir -p p16-products
+          python control/verification/f42/p0/audit_p16_operands.py archives p16_registry_complete.json | tee p16-products/registry-audit.log
+          cp p16_registry_complete.json p16-products/
+          python control/verification/f42/p0/run_p16_products.py ${{ matrix.batch }} | tee p16-products/generation.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f42-p16-products-${{ matrix.batch }}
+          path: |
+            p16-products/
+            p07c-cache-reuse.json
+            p08a-reuse.json
+          include-hidden-files: true
+          if-no-files-found: error
