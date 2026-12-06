@@ -22,13 +22,11 @@ theorem neutralIV106W02QFX_rescale (m : ℤ) :
   have hd : (154742504910672534362390528:ℝ) = (2:ℝ)^87 := by norm_num
   have hp : (2:ℝ)^1074 =
       (2:ℝ)^987 * (154742504910672534362390528:ℝ) := by
-    rw [hd, ← pow_add]
-    rfl
+    rw [hd, ← pow_add] <;> rfl
   have hd0 : (154742504910672534362390528:ℝ) ≠ 0 := by norm_num
   have hp0 : (2:ℝ)^987 ≠ 0 := pow_ne_zero _ (by norm_num)
   rw [hp]
-  apply (div_eq_div_iff (mul_ne_zero hp0 hd0) hd0).2
-  ring
+  field_simp [hp0, hd0] <;> ring
 
 -- Exact equality to the input of the already admitted QFC reconstruction,
 -- including zeros outside the finite parent support.
