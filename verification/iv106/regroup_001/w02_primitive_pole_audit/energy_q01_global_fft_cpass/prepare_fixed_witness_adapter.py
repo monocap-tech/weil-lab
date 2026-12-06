@@ -100,7 +100,7 @@ def main():
     stage(ARITH + name, (candidate/ROOT/"energy_q01_soundness_06"/name).read_bytes(),
           "37484ea7e493635502c1c3e8c0669ada03587e27")
     b = (candidate/ROOT/"energy_q01_global_fft_cpass"/(MODULE+".lean")).read_bytes()
-    stage(ARITH+MODULE+".lean", b, "e0d82309b21e2b512c24a81ebf013cebc84a8041")
+    stage(ARITH+MODULE+".lean", b, "94ad9b4b95674602c4b00d39724d5ea99d136d14")
     require(re.findall(r"^#print axioms (\w+)\s*$", b.decode(), re.M) == NAMES,
             "adapter audit names")
     require(not re.search(r"\b(sorry|admit|axiom|native_decide)\b", b.decode()),
