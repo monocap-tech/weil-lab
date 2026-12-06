@@ -41,7 +41,9 @@ theorem neutralIV106W02QFX_parent_physical (xs : List ℤ) :
   · simp only [neutralIV106W02QIR_physical, neutralIV106W02QDI_pad,
       if_pos hj, neutralIV106W02QFC_extend, dif_pos hj,
       neutralIV106W02QAC_parent, neutralIV106W02QAC_real,
-      neutralIV106W02QFX_parent, neutralIV106W02QFX_rescale]
+      neutralIV106W02QFX_parent]
+    exact_mod_cast (congrArg (fun x : ℝ => (x : ℂ))
+      (neutralIV106W02QFX_rescale (neutralIV106W02QAC_lookupD 0 xs j)))
   · simp only [neutralIV106W02QIR_physical, neutralIV106W02QDI_pad, if_neg hj]
 
 -- The same equality at the row-major flattened contrast input.
@@ -64,7 +66,10 @@ theorem neutralIV106W02QFX_contrast_physical (xs : List (List ℤ)) :
     have hj : r%32<32 := Nat.mod_lt r (by decide)
     simp only [if_pos hr, neutralIV106W02QFC_extendQ, dif_pos hi,
       dif_pos hj, neutralIV106W02QAC_contrast, neutralIV106W02QAC_real,
-      neutralIV106W02QFX_contrast, neutralIV106W02QFX_rescale]
+      neutralIV106W02QFX_contrast]
+    exact_mod_cast (congrArg (fun x : ℝ => (x : ℂ))
+      (neutralIV106W02QFX_rescale (neutralIV106W02QAC_lookupD 0
+        (neutralIV106W02QAC_lookupD [] xs (r/32)) (r%32))))
   · simp only [if_neg hr]
 
 -- Pair the receiver with its exact physical ownership. The receiver
