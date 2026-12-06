@@ -68,6 +68,7 @@ def neutralIV106W02QBD_run (b : QBDRaw) : ℕ → Option QBDSequence
         | some n => some (neutralIV106W02QBD_push a n)
       else none
 
+set_option maxRecDepth 4096 in
 theorem neutralIV106W02QBD_run_sound (b : QBDRaw) (k : ℕ)
     (a : QBDSequence) (ha : neutralIV106W02QBD_run b k = some a) :
     a.length=k ∧ 8*k≤b.length ∧
@@ -82,13 +83,13 @@ theorem neutralIV106W02QBD_run_sound (b : QBDRaw) (k : ℕ)
     omega
   | succ k ih =>
     cases hp : neutralIV106W02QBD_run b k with
-    | none => simp [neutralIV106W02QBD_run,hp] at ha
+    | none => simp only [neutralIV106W02QBD_run,hp,reduceCtorEq] at ha
     | some p =>
       obtain ⟨hlen,hbound,hdata⟩ := ih p hp
       by_cases hb : 8*(k+1) ≤ b.length
       · cases hn : neutralIV106W02QBV_numerator
           (neutralIV106W02QBD_wordAt b k) with
-        | none => simp [neutralIV106W02QBD_run,hp,hb,hn] at ha
+        | none => simp only [neutralIV106W02QBD_run,hp,if_pos hb,hn,reduceCtorEq] at ha
         | some n =>
           simp only [neutralIV106W02QBD_run,hp,if_pos hb,hn,
             Option.some.injEq] at ha
@@ -104,7 +105,7 @@ theorem neutralIV106W02QBD_run_sound (b : QBDRaw) (k : ℕ)
             rw [hlen] at hnew
             rw [hnew]
             exact hn
-      · simp [neutralIV106W02QBD_run,hp,hb] at ha
+      · simp only [neutralIV106W02QBD_run,hp,if_neg hb,reduceCtorEq] at ha
 
 theorem neutralIV106W02QBD_run_complete (b : QBDRaw) (k : ℕ)
     (hb : 8*k≤b.length) (hf : neutralIV106W02QBD_finite b k) :
@@ -120,7 +121,7 @@ theorem neutralIV106W02QBD_run_complete (b : QBDRaw) (k : ℕ)
       (neutralIV106W02QBD_wordAt b k)
       (neutralIV106W02QBD_word_bound b k)).2 (hf k (by omega))
     refine ⟨neutralIV106W02QBD_push a n,?_⟩
-    rw [neutralIV106W02QBD_run,ha,if_pos hb,hn]
+    simp only [neutralIV106W02QBD_run,ha,if_pos hb,hn]
 
 -- The source checks raw.length % 8 before reading any words.
 def neutralIV106W02QBD_decode (b : QBDRaw) : Option QBDSequence :=
