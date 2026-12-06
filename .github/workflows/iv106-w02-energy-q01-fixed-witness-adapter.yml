@@ -1,4 +1,4 @@
-name: IV106 Q01 fixed witness adapter focused native development 01
+name: IV106 Q01 fixed witness adapter focused native development 02
 on:
   push:
     branches: [formalization/iv106-w02-residual-fourier]
@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: d2bfd27beea4780be5ce449b7c1336264cfd5df8
+          ref: 4def6174fcf985b4d69c41f8761e95e0b4b66186
           path: candidate
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -24,6 +24,8 @@ jobs:
             /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_attachment_01/evidence/run_46829777028_status.txt
             /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47494991335.zip
             /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47494991335_status.txt
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47625107133.zip
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47625107133_status.txt
             /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_08/evidence/run_46992276591.zip
             /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_08/evidence/run_46992276591_status.txt
             /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_*/*.lean
@@ -75,6 +77,18 @@ jobs:
               (p('evidence')/f'run_{run}_status.txt').write_bytes(status)
               zs.append(z)
               print('PREDECESSOR PASS',run,count,flush=True)
+          failure=base/'energy_q01_global_fft_cpass'/'evidence'
+          failed_status=(failure/'run_47625107133_status.txt').read_bytes()
+          failed_zip=(failure/'run_47625107133.zip').read_bytes()
+          assert blob(failed_status)=='1457b8971ee505203cc4afcac12d06d987449b6b'
+          assert blob(failed_zip)=='918240b0fb9b2eba5c4bf2c55512344b5c3293e4'
+          assert hashlib.sha256(failed_zip).hexdigest()=='a65dea91ebb2276123662b244b454b1747a541a1ada2a73232a8461185141044'
+          assert {'native_result=failure','run_id=47625107133'}<=set(failed_status.decode().splitlines())
+          with zipfile.ZipFile(failure/'run_47625107133.zip') as failed:
+              assert failed.testzip() is None
+              assert blob(failed.read('adapter/ActualZetaIV106W02EnergyQ01FixedWitnessAdapter.lean'))=='e0d82309b21e2b512c24a81ebf013cebc84a8041'
+          (p('evidence')/'run_47625107133_status.txt').write_bytes(failed_status)
+          print('PREDECESSOR FAILURE RECEIPT PASS 47625107133',flush=True)
           w,f,c=zs
           raw=w.read('source_manifest.json')
           assert blob(raw)=='78411b06407c3839a95d589d2c1f3c128093e082'
@@ -113,7 +127,7 @@ jobs:
         run: |
           set -euo pipefail
           d=candidate/verification/iv106/regroup_001/w02_primitive_pole_audit
-          test "$(git hash-object "$d/energy_q01_global_fft_cpass/prepare_fixed_witness_adapter.py")" = 8562d13f58c37024d770ff5f6e4216f6edb735e0
+          test "$(git hash-object "$d/energy_q01_global_fft_cpass/prepare_fixed_witness_adapter.py")" = f71ef40adf1ca2a9d2cfb1d48c06cda5d93706cb
           python3 "$d/energy_q01_global_fft_cpass/prepare_fixed_witness_adapter.py" research candidate \
             "$d/energy_q01_attachment_01/evidence/run_46829777028.zip" \
             "$d/energy_q01_global_fft_cpass/evidence/run_47494991335.zip" \
