@@ -1,0 +1,214 @@
+name: IV106 Q01 fixed witness adapter focused native development 01
+on:
+  push:
+    branches: [formalization/iv106-w02-residual-fourier]
+    paths: ['.github/workflows/iv106-w02-energy-q01-fixed-witness-adapter.yml']
+permissions:
+  contents: read
+concurrency:
+  group: iv106-w02-residual-fourier
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: d2bfd27beea4780be5ce449b7c1336264cfd5df8
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_attachment_01/evidence/run_46829777028.zip
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_attachment_01/evidence/run_46829777028_status.txt
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47494991335.zip
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47494991335_status.txt
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_08/evidence/run_46992276591.zip
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_08/evidence/run_46992276591_status.txt
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_*/*.lean
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01FixedWitnessAdapter.lean
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/prepare_fixed_witness_adapter.py
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          path: research
+          persist-credentials: true
+      - name: Authenticate archives and assemble pinned historical sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python3 - <<'PY' | tee evidence/bootstrap.log
+          import hashlib, json, pathlib, re, subprocess, zipfile
+          p=pathlib.Path
+          root=p('research')
+          base=p('candidate/verification/iv106/regroup_001/w02_primitive_pole_audit')
+          specs=[
+              ('energy_q01_attachment_01',46829777028,'0f7b815d3e6412ced56c2f9cdbb56b9bde55273e2d4697832c628fdf8478f48c','1f339849afe764e6267a7daeac8f63d03430ce04','190893ed041ba33fe0d6f940f4ed27f80347ce14','qwitness/',6),
+              ('energy_q01_global_fft_cpass',47494991335,'1033f44e9d1030e5fbbf6e54174b7aaa323181d2683bbf0055bd36b9037dafac','9202cafccb450a84f15434ca58dd92d0e6850e95','756e3676eaa0939a245b21a642f3db54913d73c3','',161),
+              ('energy_q01_soundness_08',46992276591,'6529db7a67ccf52ee54055da3ead2a0f7fbcbdfd8928f20d2747f0741f7b876b','36c4e32e7224814d4dd2c38a576c48d0824f3dfd','f57ee4f6a784dd423cb8e774f2eaea114456df3b','',8)]
+          def blob(b):
+              return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          def git(*args):
+              return subprocess.check_output(['git','-C',str(root),*args])
+          zs=[]
+          for folder,run,digest,statuspin,zpin,prefix,count in specs:
+              d=base/folder/'evidence'
+              status=(d/f'run_{run}_status.txt').read_bytes()
+              data=(d/f'run_{run}.zip').read_bytes()
+              assert blob(status)==statuspin and blob(data)==zpin
+              assert hashlib.sha256(data).hexdigest()==digest
+              assert {'native_result=success',f'run_id={run}',f'sha256={digest}'}<=set(status.decode().splitlines())
+              z=zipfile.ZipFile(d/f'run_{run}.zip')
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              names=json.loads(z.read(prefix+'expected_names.json'))
+              log=z.read(prefix+'axioms.log').decode()
+              pat=r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]"
+              noax=r"'WeilDefect\.(\w+)' does not depend on any axioms"
+              ms=re.findall(pat,log)
+              ns=re.findall(noax,log)
+              assert len(ms)+len(ns)==len(names)==len(set(names))==count
+              assert {m[0] for m in ms}|set(ns)==set(names)
+              assert not re.sub(noax,'',re.sub(pat,'',log)).strip()
+              assert all({x.strip() for x in a.split(',') if x.strip()}<={'propext','Classical.choice','Quot.sound'} for _,a in ms)
+              (p('evidence')/f'run_{run}_status.txt').write_bytes(status)
+              zs.append(z)
+              print('PREDECESSOR PASS',run,count,flush=True)
+          w,f,c=zs
+          raw=w.read('source_manifest.json')
+          assert blob(raw)=='78411b06407c3839a95d589d2c1f3c128093e082'
+          m=json.loads(raw)
+          assert m==json.loads(c.read('historical_assembly/source_manifest.json'))
+          assert git('rev-parse','HEAD').decode().strip()==m['research']['ref']
+          assert git('rev-parse','HEAD^{tree}').decode().strip()==m['research']['tree']
+          assert (root/'lean-toolchain').read_bytes()==f.read('lean-toolchain')
+          manifest=w.read('lake-manifest.json')
+          assert manifest==f.read('lake-manifest.json')==c.read('lake-manifest.json')
+          assert not (root/'lake-manifest.json').exists() or (root/'lake-manifest.json').read_bytes()==manifest
+          (root/'lake-manifest.json').write_bytes(manifest)
+          for name,pin in m['research']['base_pins'].items():
+              assert blob((root/name).read_bytes())==pin
+          files=m['files']
+          assert len(files)==len({x['dest'] for x in files})==138
+          assert len({x['ref'] for x in files})==94
+          assert all(not (root/x['dest']).exists() for x in files)
+          # Recover source bytes only. The authenticated predecessor archives
+          # already attest their earlier audits; no rerun of those 29 jobs.
+          for ref in dict.fromkeys(x['ref'] for x in files):
+              if subprocess.run(['git','-C',str(root),'cat-file','-e',ref+'^{commit}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode:
+                  subprocess.run(['git','-C',str(root),'fetch','--no-tags','--depth=1','origin',ref],check=True)
+              assert git('rev-parse',ref+'^{commit}').decode().strip()==ref
+          for x in files:
+              data=git('show',x['ref']+':'+x['path'])
+              assert blob(data)==x['sha'],x
+              dst=root/x['dest']
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              dst.write_bytes(data)
+          (p('evidence')/'source_manifest.json').write_bytes(raw)
+          print('HISTORICAL SOURCE PINS PASS',len(files),flush=True)
+          PY
+      - name: Merge exact predecessor source closures and adapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=candidate/verification/iv106/regroup_001/w02_primitive_pole_audit
+          test "$(git hash-object "$d/energy_q01_global_fft_cpass/prepare_fixed_witness_adapter.py")" = 8562d13f58c37024d770ff5f6e4216f6edb735e0
+          python3 "$d/energy_q01_global_fft_cpass/prepare_fixed_witness_adapter.py" research candidate \
+            "$d/energy_q01_attachment_01/evidence/run_46829777028.zip" \
+            "$d/energy_q01_global_fft_cpass/evidence/run_47494991335.zip" \
+            "$d/energy_q01_soundness_08/evidence/run_46992276591.zip" \
+            evidence/adapter 2>&1 | tee evidence/preflight.log
+      - name: Install pinned Lean toolchain
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/iv106-elan.sh
+          sh /tmp/iv106-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version | tee ../evidence/lean-version.txt
+          lake --version
+      - name: Focused adapter build and seven-name strict audit
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp lake-manifest.json ../evidence/lake-manifest.json
+          cp lean-toolchain ../evidence/lean-toolchain
+          lake exe cache get 2>&1 | tee ../evidence/cache.log
+          cmp lake-manifest.json ../evidence/lake-manifest.json
+          mod=WeilDefect.Arithmetic.ActualZetaIV106W02EnergyQ01FixedWitnessAdapter
+          obj=".lake/build/lib/lean/${mod//./\/}.olean"
+          # Only the new target is required to be fresh. Dependencies use
+          # ordinary Lake build scheduling; cold runners still compile them.
+          rm -f "$obj"
+          touch ../evidence/adapter/fresh.stamp
+          lake build "$mod" 2>&1 | tee ../evidence/adapter/build.log
+          test -s "$obj"
+          test "$obj" -nt ../evidence/adapter/fresh.stamp
+          cp "$obj" ../evidence/adapter/
+          lake env lean ../evidence/adapter/audit.lean 2>&1 | tee ../evidence/adapter/axioms.log
+          python3 - <<'PY'
+          import pathlib,re,json
+          p=pathlib.Path('../evidence/adapter')
+          names=json.loads((p/'expected_names.json').read_text())
+          s=(p/'axioms.log').read_text()
+          pat=r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]"
+          noax=r"'WeilDefect\.(\w+)' does not depend on any axioms"
+          ms=re.findall(pat,s)
+          ns=re.findall(noax,s)
+          assert len(ms)+len(ns)==len(names)==len(set(names))==7
+          assert {m[0] for m in ms}|set(ns)==set(names)
+          assert not re.sub(noax,'',re.sub(pat,'',s)).strip()
+          assert all({x.strip() for x in a.split(',') if x.strip()}<={'propext','Classical.choice','Quot.sound'} for _,a in ms)
+          print('Q01 FIXED WITNESS ADAPTER STRICT NAMED AXIOMS PASS 7/7')
+          PY
+          (cd ../evidence/adapter && sha256sum *.lean *.olean > sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-energy-q01-fixed-witness-adapter-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'skipped' && needs.native.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-residual-fourier
+      - name: Preserve focused native result without promoting it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence"
+          mkdir -p "$d"
+          meta="$d/run_$GITHUB_RUN_ID"_artifact.json
+          archive="$d/run_$GITHUB_RUN_ID".zip
+          status="$d/run_$GITHUB_RUN_ID"_status.txt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-energy-q01-fixed-witness-adapter-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve Q01 fixed witness adapter native development evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
