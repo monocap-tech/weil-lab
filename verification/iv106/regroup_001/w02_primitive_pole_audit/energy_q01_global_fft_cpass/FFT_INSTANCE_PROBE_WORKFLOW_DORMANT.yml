@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 19507d032f6734fd45e79e3e253ab3de9b82e5ed
+          ref: a8da90e929a7e791a6a013dbb869771bb216f04d
           path: candidate
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -157,7 +157,7 @@ jobs:
         run: |
           set -euo pipefail
           d=candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass
-          test "$(git hash-object "$d/prepare_fft_instance_probe.py")" = 646d9694904fca0a9097cd97860b76065a59d55f
+          test "$(git hash-object "$d/prepare_fft_instance_probe.py")" = 42b00f0a218c635b17416e04825d255504681909
           python3 "$d/prepare_fft_instance_probe.py" research candidate evidence/probe 2>&1 | tee evidence/probe_preflight.log
       - name: Build pinned upstream integer model only
         working-directory: research
@@ -187,25 +187,29 @@ jobs:
           build_probe() {
             local part="$1" mod="$prefix$1" obj
             obj="$lib/$mod.olean"
-            rm -f "$obj"
+            rm -f "$obj" || return 1
             local begin end rc=0
             begin=$(date +%s)
             /usr/bin/time -v -o "$p/${part}_time.txt" timeout --kill-after=10s 120s \
               lake env lean "$ar/$mod.lean" -o "$obj" > "$p/${part}_build.log" 2>&1 || rc=$?
             end=$(date +%s)
-            printf '%s\n' "$rc" > "$p/${part}_exit.txt"
-            printf '%s\n' "$((end-begin))" > "$p/${part}_seconds.txt"
-            cat "$p/${part}_build.log"
+            printf '%s\n' "$rc" > "$p/${part}_exit.txt" || return 1
+            printf '%s\n' "$((end-begin))" > "$p/${part}_seconds.txt" || return 1
+            cat "$p/${part}_build.log" || return 1
             test "$rc" -eq 0 || return "$rc"
             test -s "$obj" || return 1
             cp "$obj" "$p/" || return 1
             wc -c "$ar/$mod.lean" "$obj" > "$p/${part}_sizes.txt" || return 1
           }
           audit_route() {
-            local part="$1" rc=0
+            local part="$1" rc=0 begin end
+            begin=$(date +%s)
             /usr/bin/time -v -o "$p/${part}_audit_time.txt" timeout --kill-after=10s 120s \
               lake env lean "$p/${part}_audit.lean" > "$p/${part}_axioms.log" 2>&1 || rc=$?
-            cat "$p/${part}_axioms.log"
+            end=$(date +%s)
+            printf '%s\n' "$rc" > "$p/${part}_audit_exit.txt" || return 1
+            printf '%s\n' "$((end-begin))" > "$p/${part}_audit_seconds.txt" || return 1
+            cat "$p/${part}_axioms.log" || return 1
             test "$rc" -eq 0 || return "$rc"
             python3 - "$p" "$part" <<'PY'
           import json,pathlib,re,sys
@@ -232,15 +236,17 @@ jobs:
           if run_route ProbeEval; then a=1; fi
           printf '%s\n' "$a" > "$p/eval_pass.txt"
           # B is mandatory on A failure, or if A changed-target time is
-          # near the frozen cap (>=90s). Composition was checked in Core.
-          if test "$a" -eq 0 || test "$(cat "$p/ProbeEval_seconds.txt")" -ge 90; then
+          # near the frozen cap (>=90s) in either target build or audit.
+          if test "$a" -eq 0 || test "$(cat "$p/ProbeEval_seconds.txt")" -ge 90 || test "$(cat "$p/ProbeEval_audit_seconds.txt")" -ge 90; then
             if run_route ProbeCheck; then b=1; fi
             printf '%s\n' "$b" > "$p/check_pass.txt"
           else
             echo NOT_REQUIRED > "$p/check_pass.txt"
           fi
           if test "$a" -eq 1 && test "$b" -eq 1; then
-            if test "$(cat "$p/ProbeCheck_seconds.txt")" -lt "$(cat "$p/ProbeEval_seconds.txt")"; then
+            atotal=$(($(cat "$p/ProbeEval_seconds.txt")+$(cat "$p/ProbeEval_audit_seconds.txt")))
+            btotal=$(($(cat "$p/ProbeCheck_seconds.txt")+$(cat "$p/ProbeCheck_audit_seconds.txt")))
+            if test "$btotal" -lt "$atotal"; then
               echo CANDIDATE_S_CHECK > "$p/disposition.txt"
             else echo CANDIDATE_S_EVAL > "$p/disposition.txt"; fi
           elif test "$a" -eq 1; then echo CANDIDATE_S_EVAL > "$p/disposition.txt"
