@@ -74,8 +74,8 @@ theorem neutralIV106W02QFP_table_step (j : ℕ) :
       neutralIV106W02QTS_table 8192 (j+1) := by
   unfold neutralIV106W02QFP_next neutralIV106W02QTS_table
   rw [neutralIV106W02QFP_root.1]
-  rw [neutralIV106W02QTS_cm_eq _ _ _ (by norm_num [neutralIV106W02QFP_p])]
-  rfl
+  rw [neutralIV106W02QTS_cm_eq neutralIV106W02QFP_p _ _
+    (by norm_num [neutralIV106W02QFP_p])] <;> rfl
 
 theorem neutralIV106W02QFP_advance_model (n j : ℕ) :
     neutralIV106W02QFP_advance n (neutralIV106W02QTS_table 8192 j) =
@@ -84,8 +84,7 @@ theorem neutralIV106W02QFP_advance_model (n j : ℕ) :
   | zero => simp [neutralIV106W02QFP_advance]
   | succ n ih =>
     rw [neutralIV106W02QFP_advance,neutralIV106W02QFP_table_step,ih]
-    congr 1
-    omega
+    congr 1 <;> omega
 
 theorem neutralIV106W02QFP_block_model (xs ys : ℕ → QGSPoint) (n j : ℕ) :
     neutralIV106W02QFP_block xs ys n j (neutralIV106W02QTS_table 8192 j) =
@@ -130,7 +129,8 @@ theorem neutralIV106W02QFP_pair_model (xs ys : ℕ → QGSPoint)
   have hn : ¬ j+4096<4096 := by omega
   have hs : j+4096-4096=j := by omega
   simp [neutralIV106W02QFP_row,neutralIV106W02QGS_step,hj,hn,hs,
-    neutralIV106W02QTS_cm_eq _ _ _ (by norm_num [neutralIV106W02QFP_p])]
+    neutralIV106W02QTS_cm_eq neutralIV106W02QFP_p _ _
+      (by norm_num [neutralIV106W02QFP_p])]
 
 theorem neutralIV106W02QFP_error_model (B : ℤ) :
     neutralIV106W02QFP_error B =
@@ -138,8 +138,8 @@ theorem neutralIV106W02QFP_error_model (B : ℤ) :
         (10^40) + 2 := by
   unfold neutralIV106W02QFP_error
   rw [neutralIV106W02QFP_root.2,
-    neutralIV106W02QTS_ceil_eq _ _ (by norm_num [neutralIV106W02QFP_p])]
-  rfl
+    neutralIV106W02QTS_ceil_eq _ neutralIV106W02QFP_p
+      (by norm_num [neutralIV106W02QFP_p])] <;> rfl
 
 theorem neutralIV106W02QFP_scan_comp (xs ys : ℕ → QGSPoint) (a b j : ℕ) :
     neutralIV106W02QFP_scan xs ys (a+b) j =
@@ -159,7 +159,8 @@ theorem neutralIV106W02QFP_scan_comp (xs ys : ℕ → QGSPoint) (a b j : ℕ) :
     simp only [neutralIV106W02QFP_scan]
     rw [ih]
     have h : j+1+a=j+(a+1) := by omega
-    rw [h,max_assoc]
+    rw [h]
+    exact (max_assoc _ _ _).symm
 
 #print axioms neutralIV106W02QFP_root
 #print axioms neutralIV106W02QFP_table_zero
