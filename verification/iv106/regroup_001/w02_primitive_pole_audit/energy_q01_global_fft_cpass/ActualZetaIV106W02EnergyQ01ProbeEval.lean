@@ -22,15 +22,15 @@ theorem neutralIV106W02QFA_model :
     neutralIV106W02QFA_actual.2.2.1 = neutralIV106W02QFP_scan x y 64 0 ∧
     neutralIV106W02QFA_actual.2.2.2 =
       neutralIV106W02QFP_error (neutralIV106W02QFP_scan x y 64 0) := by
-  dsimp only [neutralIV106W02QFA_actual]
-  rw [← neutralIV106W02QFP_table_zero,neutralIV106W02QFP_advance_model,
-    neutralIV106W02QFP_block_model,neutralIV106W02QFP_block_model]
   have hc := neutralIV106W02QFP_block_comp neutralIV106W02QFP_x
     neutralIV106W02QFP_y 32 32 0 (neutralIV106W02QTS_table 8192 0)
-  rw [neutralIV106W02QFP_advance_model,neutralIV106W02QFP_block_model,
-    neutralIV106W02QFP_block_model,neutralIV106W02QFP_block_model] at hc
   have hb := neutralIV106W02QFP_scan_comp neutralIV106W02QFP_x neutralIV106W02QFP_y 32 32 0
-  exact ⟨hc.symm,rfl,hb.symm,congrArg neutralIV106W02QFP_error hb.symm⟩
+  dsimp only [neutralIV106W02QFA_actual]
+  refine ⟨?_,?_,hb.symm,congrArg neutralIV106W02QFP_error hb.symm⟩
+  · rw [← neutralIV106W02QFP_table_zero]
+    simpa only [neutralIV106W02QFP_advance_model,neutralIV106W02QFP_block_model,
+      Nat.zero_add] using hc.symm
+  · rw [← neutralIV106W02QFP_table_zero,neutralIV106W02QFP_advance_model] <;> rfl
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
