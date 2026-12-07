@@ -63,8 +63,7 @@ theorem neutralIV106W02QFB_model (c : QFPClaim) (h : neutralIV106W02QFB_accept c
       _ = _ := by rw [hleft,hright,hz, hc]
   refine ⟨?_,?_,hB.trans hb.symm,hE.trans (congrArg neutralIV106W02QFP_error hb.symm)⟩
   · rw [hrow,← neutralIV106W02QFP_table_zero,neutralIV106W02QFP_block_model]
-  · rw [hz,← neutralIV106W02QFP_table_zero,neutralIV106W02QFP_advance_model]
-    rfl
+  · rw [hz,← neutralIV106W02QFP_table_zero,neutralIV106W02QFP_advance_model] <;> rfl
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
