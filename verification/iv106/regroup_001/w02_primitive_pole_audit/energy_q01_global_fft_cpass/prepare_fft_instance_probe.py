@@ -5,10 +5,10 @@ research,candidate,evidence=map(pathlib.Path,sys.argv[1:])
 base=candidate/'verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass'
 prefix='ActualZetaIV106W02EnergyQ01'
 pins={
-    prefix+'ProbeCore.lean':'82140564a5799d39aac6ef1e4d70147514fe2c4e',
+    prefix+'ProbeCore.lean':'3b13bd59d3c90e5e2e48e7ff0ea0d59de2e4e241',
     prefix+'ProbeFixture.lean':'e68f80c4cf39164265b2385764723292784b95f1',
-    prefix+'ProbeEval.lean':'9411e31e68232d8fd22f979d05669f88ac699d2b',
-    prefix+'ProbeCheck.lean':'239aefc0fc4aaff38e8b9a2b765245b4b81d4790',
+    prefix+'ProbeEval.lean':'790085f5958174a9b0caa19ea2f572bf7c8893ba',
+    prefix+'ProbeCheck.lean':'41ca836ceb07c4d9837b65c0d53e605cb81bda4b',
     'generate_fft_probe_fixture.py':'0fc7b615852ecc00ee2cdef66cd23ebc10f58918',
 }
 def blob(b):
