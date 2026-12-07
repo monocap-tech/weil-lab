@@ -1,0 +1,302 @@
+name: IV106 Q01 bounded synthetic FFT instance checker probe 01
+on:
+  push:
+    branches: [formalization/iv106-w02-residual-fourier]
+    paths: ['.github/workflows/iv106-w02-energy-q01-fft-instance-probe.yml']
+permissions:
+  contents: read
+concurrency:
+  group: iv106-w02-residual-fourier
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: a8da90e929a7e791a6a013dbb869771bb216f04d
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_attachment_01/evidence/run_46829777028.zip
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_attachment_01/evidence/run_46829777028_status.txt
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47494991335.zip
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47494991335_status.txt
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47625107133.zip
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47625107133_status.txt
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_08/evidence/run_46992276591.zip
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_08/evidence/run_46992276591_status.txt
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_soundness_*/*.lean
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01FixedWitnessAdapter.lean
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/prepare_fixed_witness_adapter.py
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47653602602.zip
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence/run_47653602602_status.txt
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01ProbeCore.lean
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01ProbeFixture.lean
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01ProbeEval.lean
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/ActualZetaIV106W02EnergyQ01ProbeCheck.lean
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/prepare_fft_instance_probe.py
+            /verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/generate_fft_probe_fixture.py
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 018f7e59f4129ce521cd3ae86d1afd59d3b64b5f
+          path: research
+          persist-credentials: true
+      - name: Authenticate archives and assemble pinned historical sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python3 - <<'PY' | tee evidence/bootstrap.log
+          import hashlib, json, pathlib, re, subprocess, zipfile
+          p=pathlib.Path
+          root=p('research')
+          base=p('candidate/verification/iv106/regroup_001/w02_primitive_pole_audit')
+          specs=[
+              ('energy_q01_attachment_01',46829777028,'0f7b815d3e6412ced56c2f9cdbb56b9bde55273e2d4697832c628fdf8478f48c','1f339849afe764e6267a7daeac8f63d03430ce04','190893ed041ba33fe0d6f940f4ed27f80347ce14','qwitness/',6),
+              ('energy_q01_global_fft_cpass',47494991335,'1033f44e9d1030e5fbbf6e54174b7aaa323181d2683bbf0055bd36b9037dafac','9202cafccb450a84f15434ca58dd92d0e6850e95','756e3676eaa0939a245b21a642f3db54913d73c3','',161),
+              ('energy_q01_soundness_08',46992276591,'6529db7a67ccf52ee54055da3ead2a0f7fbcbdfd8928f20d2747f0741f7b876b','36c4e32e7224814d4dd2c38a576c48d0824f3dfd','f57ee4f6a784dd423cb8e774f2eaea114456df3b','',8)]
+          def blob(b):
+              return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          def git(*args):
+              return subprocess.check_output(['git','-C',str(root),*args])
+          zs=[]
+          for folder,run,digest,statuspin,zpin,prefix,count in specs:
+              d=base/folder/'evidence'
+              status=(d/f'run_{run}_status.txt').read_bytes()
+              data=(d/f'run_{run}.zip').read_bytes()
+              assert blob(status)==statuspin and blob(data)==zpin
+              assert hashlib.sha256(data).hexdigest()==digest
+              assert {'native_result=success',f'run_id={run}',f'sha256={digest}'}<=set(status.decode().splitlines())
+              z=zipfile.ZipFile(d/f'run_{run}.zip')
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              names=json.loads(z.read(prefix+'expected_names.json'))
+              log=z.read(prefix+'axioms.log').decode()
+              pat=r"'WeilDefect\.(\w+)' depends on axioms: \[([^\]]*)\]"
+              noax=r"'WeilDefect\.(\w+)' does not depend on any axioms"
+              ms=re.findall(pat,log)
+              ns=re.findall(noax,log)
+              assert len(ms)+len(ns)==len(names)==len(set(names))==count
+              assert {m[0] for m in ms}|set(ns)==set(names)
+              assert not re.sub(noax,'',re.sub(pat,'',log)).strip()
+              assert all({x.strip() for x in a.split(',') if x.strip()}<={'propext','Classical.choice','Quot.sound'} for _,a in ms)
+              (p('evidence')/f'run_{run}_status.txt').write_bytes(status)
+              zs.append(z)
+              print('PREDECESSOR PASS',run,count,flush=True)
+          failure=base/'energy_q01_global_fft_cpass'/'evidence'
+          failed_status=(failure/'run_47625107133_status.txt').read_bytes()
+          failed_zip=(failure/'run_47625107133.zip').read_bytes()
+          assert blob(failed_status)=='1457b8971ee505203cc4afcac12d06d987449b6b'
+          assert blob(failed_zip)=='918240b0fb9b2eba5c4bf2c55512344b5c3293e4'
+          assert hashlib.sha256(failed_zip).hexdigest()=='a65dea91ebb2276123662b244b454b1747a541a1ada2a73232a8461185141044'
+          assert {'native_result=failure','run_id=47625107133'}<=set(failed_status.decode().splitlines())
+          with zipfile.ZipFile(failure/'run_47625107133.zip') as failed:
+              assert failed.testzip() is None
+              assert blob(failed.read('adapter/ActualZetaIV106W02EnergyQ01FixedWitnessAdapter.lean'))=='e0d82309b21e2b512c24a81ebf013cebc84a8041'
+          (p('evidence')/'run_47625107133_status.txt').write_bytes(failed_status)
+          print('PREDECESSOR FAILURE RECEIPT PASS 47625107133',flush=True)
+          w,f,c=zs
+          raw=w.read('source_manifest.json')
+          assert blob(raw)=='78411b06407c3839a95d589d2c1f3c128093e082'
+          m=json.loads(raw)
+          assert m==json.loads(c.read('historical_assembly/source_manifest.json'))
+          assert git('rev-parse','HEAD').decode().strip()==m['research']['ref']
+          assert git('rev-parse','HEAD^{tree}').decode().strip()==m['research']['tree']
+          assert (root/'lean-toolchain').read_bytes()==f.read('lean-toolchain')
+          manifest=w.read('lake-manifest.json')
+          assert manifest==f.read('lake-manifest.json')==c.read('lake-manifest.json')
+          assert not (root/'lake-manifest.json').exists() or (root/'lake-manifest.json').read_bytes()==manifest
+          (root/'lake-manifest.json').write_bytes(manifest)
+          for name,pin in m['research']['base_pins'].items():
+              assert blob((root/name).read_bytes())==pin
+          files=m['files']
+          assert len(files)==len({x['dest'] for x in files})==138
+          assert len({x['ref'] for x in files})==94
+          assert all(not (root/x['dest']).exists() for x in files)
+          # Recover source bytes only. The authenticated predecessor archives
+          # already attest their earlier audits; no rerun of those 29 jobs.
+          for ref in dict.fromkeys(x['ref'] for x in files):
+              if subprocess.run(['git','-C',str(root),'cat-file','-e',ref+'^{commit}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode:
+                  subprocess.run(['git','-C',str(root),'fetch','--no-tags','--depth=1','origin',ref],check=True)
+              assert git('rev-parse',ref+'^{commit}').decode().strip()==ref
+          for x in files:
+              data=git('show',x['ref']+':'+x['path'])
+              assert blob(data)==x['sha'],x
+              dst=root/x['dest']
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              dst.write_bytes(data)
+          (p('evidence')/'source_manifest.json').write_bytes(raw)
+          print('HISTORICAL SOURCE PINS PASS',len(files),flush=True)
+          PY
+      - name: Merge exact predecessor source closures and adapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=candidate/verification/iv106/regroup_001/w02_primitive_pole_audit
+          test "$(git hash-object "$d/energy_q01_global_fft_cpass/prepare_fixed_witness_adapter.py")" = f71ef40adf1ca2a9d2cfb1d48c06cda5d93706cb
+          python3 "$d/energy_q01_global_fft_cpass/prepare_fixed_witness_adapter.py" research candidate \
+            "$d/energy_q01_attachment_01/evidence/run_46829777028.zip" \
+            "$d/energy_q01_global_fft_cpass/evidence/run_47494991335.zip" \
+            "$d/energy_q01_soundness_08/evidence/run_46992276591.zip" \
+            evidence/adapter 2>&1 | tee evidence/preflight.log
+      - name: Install pinned Lean toolchain
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/iv106-elan.sh
+          sh /tmp/iv106-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version | tee ../evidence/lean-version.txt
+          lake --version
+      - name: Authenticate probe sources and exact synthetic fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass
+          test "$(git hash-object "$d/prepare_fft_instance_probe.py")" = 42b00f0a218c635b17416e04825d255504681909
+          python3 "$d/prepare_fft_instance_probe.py" research candidate evidence/probe 2>&1 | tee evidence/probe_preflight.log
+      - name: Build pinned upstream integer model only
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp lake-manifest.json ../evidence/lake-manifest.json
+          cp lean-toolchain ../evidence/lean-toolchain
+          lake exe cache get 2>&1 | tee ../evidence/cache.log
+          cmp lake-manifest.json ../evidence/lake-manifest.json
+          /usr/bin/time -v -o ../evidence/probe/dependency_time.txt lake build \
+            WeilDefect.Arithmetic.ActualZetaIV106W02EnergyQ01ScanTraversal \
+            WeilDefect.Arithmetic.ActualZetaIV106W02EnergyQ01TwiddleRadius \
+            2>&1 | tee ../evidence/probe/dependency_build.log
+      - name: Bounded kernel probe and conditional checker fallback
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=../evidence/probe
+          ar=WeilDefect/Arithmetic
+          prefix=ActualZetaIV106W02EnergyQ01
+          lib=.lake/build/lib/lean/$ar
+          mkdir -p "$lib"
+          # The new modules are checked from source. No standalone object from
+          # an external archive is restored as a proof substitute.
+          build_probe() {
+            local part="$1" mod="$prefix$1" obj
+            obj="$lib/$mod.olean"
+            rm -f "$obj" || return 1
+            local begin end rc=0
+            begin=$(date +%s)
+            /usr/bin/time -v -o "$p/${part}_time.txt" timeout --kill-after=10s 120s \
+              lake env lean "$ar/$mod.lean" -o "$obj" > "$p/${part}_build.log" 2>&1 || rc=$?
+            end=$(date +%s)
+            printf '%s\n' "$rc" > "$p/${part}_exit.txt" || return 1
+            printf '%s\n' "$((end-begin))" > "$p/${part}_seconds.txt" || return 1
+            cat "$p/${part}_build.log" || return 1
+            test "$rc" -eq 0 || return "$rc"
+            test -s "$obj" || return 1
+            cp "$obj" "$p/" || return 1
+            wc -c "$ar/$mod.lean" "$obj" > "$p/${part}_sizes.txt" || return 1
+          }
+          audit_route() {
+            local part="$1" rc=0 begin end
+            begin=$(date +%s)
+            /usr/bin/time -v -o "$p/${part}_audit_time.txt" timeout --kill-after=10s 120s \
+              lake env lean "$p/${part}_audit.lean" > "$p/${part}_axioms.log" 2>&1 || rc=$?
+            end=$(date +%s)
+            printf '%s\n' "$rc" > "$p/${part}_audit_exit.txt" || return 1
+            printf '%s\n' "$((end-begin))" > "$p/${part}_audit_seconds.txt" || return 1
+            cat "$p/${part}_axioms.log" || return 1
+            test "$rc" -eq 0 || return "$rc"
+            python3 - "$p" "$part" <<'PY'
+          import json,pathlib,re,sys
+          p=pathlib.Path(sys.argv[1]); part=sys.argv[2]
+          names=json.loads((p/(part+'_names.json')).read_text())
+          log=(p/(part+'_axioms.log')).read_text()
+          pattern=r"'WeilDefect\.(\w+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+          ms=re.findall(pattern,log)
+          assert [m[0] for m in ms]==names and len(names)==len(set(names))
+          assert not re.sub(pattern,'',log).strip()
+          assert all({x.strip() for x in a.split(',') if x.strip()}<={'propext','Classical.choice','Quot.sound'} for _,a in ms)
+          print('STRICT PROBE AUDIT PASS',part,len(names))
+          PY
+          }
+          run_route() {
+            local part="$1"
+            build_probe "$part" || return $?
+            audit_route "$part" || return $?
+          }
+          # Shared dependencies failing is not evidence against either route.
+          if ! build_probe ProbeCore; then echo HOLD_SHARED_CORE > "$p/disposition.txt"; exit 1; fi
+          if ! build_probe ProbeFixture; then echo HOLD_SHARED_FIXTURE > "$p/disposition.txt"; exit 1; fi
+          a=0; b=0
+          if run_route ProbeEval; then a=1; fi
+          printf '%s\n' "$a" > "$p/eval_pass.txt"
+          # B is mandatory on A failure, or if A changed-target time is
+          # near the frozen cap (>=90s) in either target build or audit.
+          if test "$a" -eq 0 || test "$(cat "$p/ProbeEval_seconds.txt")" -ge 90 || test "$(cat "$p/ProbeEval_audit_seconds.txt")" -ge 90; then
+            if run_route ProbeCheck; then b=1; fi
+            printf '%s\n' "$b" > "$p/check_pass.txt"
+          else
+            echo NOT_REQUIRED > "$p/check_pass.txt"
+          fi
+          if test "$a" -eq 1 && test "$b" -eq 1; then
+            atotal=$(($(cat "$p/ProbeEval_seconds.txt")+$(cat "$p/ProbeEval_audit_seconds.txt")))
+            btotal=$(($(cat "$p/ProbeCheck_seconds.txt")+$(cat "$p/ProbeCheck_audit_seconds.txt")))
+            if test "$btotal" -lt "$atotal"; then
+              echo CANDIDATE_S_CHECK > "$p/disposition.txt"
+            else echo CANDIDATE_S_EVAL > "$p/disposition.txt"; fi
+          elif test "$a" -eq 1; then echo CANDIDATE_S_EVAL > "$p/disposition.txt"
+          elif test "$b" -eq 1; then echo CANDIDATE_S_CHECK > "$p/disposition.txt"
+          else echo HOLD_BOTH_PROBE > "$p/disposition.txt"; exit 1; fi
+          cat "$p/disposition.txt"
+          (cd "$p" && sha256sum *.lean *.olean > sha256.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iv106-energy-q01-fft-instance-probe-evidence
+          path: evidence/
+          if-no-files-found: error
+  custody:
+    needs: native
+    if: always() && needs.native.result != 'skipped' && needs.native.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: formalization/iv106-w02-residual-fourier
+      - name: Preserve bounded probe result without promoting it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RESULT: ${{ needs.native.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d="verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass/evidence"
+          mkdir -p "$d"
+          meta="$d/run_$GITHUB_RUN_ID"_artifact.json
+          archive="$d/run_$GITHUB_RUN_ID".zip
+          status="$d/run_$GITHUB_RUN_ID"_status.txt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e '[.artifacts[] | select(.name=="iv106-energy-q01-fft-instance-probe-evidence" and .expired==false)] | if length==1 then .[0] else error("artifact count") end' > "$meta"
+          id=$(jq -er .id "$meta")
+          digest=$(jq -er '.digest | select(startswith("sha256:")) | sub("^sha256:";"")' "$meta")
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+          test "$(wc -c < "$archive")" -eq "$(jq -er .size_in_bytes "$meta")"
+          printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+          python3 -m zipfile -t "$archive"
+          printf 'native_result=%s\nrun_id=%s\nworkflow_head=%s\nartifact_id=%s\nsha256=%s\n' "$NATIVE_RESULT" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$id" "$digest" > "$status"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$meta" "$archive" "$status"
+          git commit -m 'IV106 preserve Q01 bounded FFT probe evidence'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin "$GITHUB_REF"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          test "$(git show "FETCH_HEAD:$archive" | sha256sum | cut -d' ' -f1)" = "$digest"
