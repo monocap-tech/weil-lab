@@ -34,7 +34,9 @@ def main():
     with zipfile.ZipFile(base/'evidence/run_47653602602.zip') as z:
         assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))==20
         names=json.loads(z.read('adapter/expected_names.json'))
-        assert len(names)==7
+        assert names==['neutralIV106W02QFX_'+k for k in
+            ('rescale','parent_physical','contrast_physical','parent_link',
+             'contrast_link','coarse','refined')]
         audit(z.read('adapter/axioms.log').decode(),names)
         assert blob(z.read('adapter/'+prefix+'FixedWitnessAdapter.lean'))=='94ad9b4b95674602c4b00d39724d5ea99d136d14'
     (evidence/'run_47653602602_status.txt').write_bytes(receipt)
@@ -73,7 +75,10 @@ def main():
     prior=json.loads((evidence.parent/'adapter/reachable_project_sources.json').read_text())
     fftzip=base/'evidence/run_47494991335.zip'
     with zipfile.ZipFile(fftzip) as zf:
-        prior.update(json.loads(zf.read('reachable_project_sources.json')))
+        fft_pins=json.loads(zf.read('reachable_project_sources.json'))
+        assert len(fft_pins)==46
+        assert all(prior[k]==fft_pins[k] for k in prior.keys() & fft_pins.keys())
+        prior.update(fft_pins)
     prior.update({'WeilDefect/Arithmetic/'+k:v for k,v in pins.items() if k.endswith('.lean')})
     closure={}
     for route in ('ProbeEval','ProbeCheck'):
