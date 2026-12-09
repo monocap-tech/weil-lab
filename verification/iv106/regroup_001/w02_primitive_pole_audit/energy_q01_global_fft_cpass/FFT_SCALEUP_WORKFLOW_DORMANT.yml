@@ -18,7 +18,7 @@ jobs:
         run: echo "IV106_SCALEUP_JOB_START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 17a217536e0d5a72d2783d4b9fa5a38ab2a12b17
+          ref: 230a4619d56e2426eabb0d7f6791ec5eb4abf365
           path: candidate
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -186,10 +186,10 @@ jobs:
         run: |
           set -euo pipefail
           d="candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass"
-          test "$(git -C candidate rev-parse HEAD)" = 17a217536e0d5a72d2783d4b9fa5a38ab2a12b17
-          test "$(git hash-object "$d/ActualZetaIV106W02EnergyQ01ScaleCore.lean")" = b997ecd9e24381db4ede6cc90a7a106c87664e69
+          test "$(git -C candidate rev-parse HEAD)" = 230a4619d56e2426eabb0d7f6791ec5eb4abf365
+          test "$(git hash-object "$d/ActualZetaIV106W02EnergyQ01ScaleCore.lean")" = cdebb6b544c9dbae02533ee55ecbe7039cc11b2b
           test "$(git hash-object "$d/generate_fft_scaleup.py")" = 69ebdc6b42bcabe184e2d5cf0826d4e523c50a39
-          test "$(git hash-object "$d/run_fft_scaleup.py")" = a4cff70dd5bd25c593bd0be4d86e7226e305693f
+          test "$(git hash-object "$d/run_fft_scaleup.py")" = f0245639bb90770f49dd5f991e2a07dfa9f6ca59
           test "$(git hash-object "$d/FFT_SCALEUP_EXPECTED_NAMES.json")" = 464d9823e3f9cc45a5e4db9883c535d5663488e7
           mkdir -p evidence/scaleup_inputs
           cp "$d/ActualZetaIV106W02EnergyQ01ScaleCore.lean" "$d/generate_fft_scaleup.py" "$d/run_fft_scaleup.py" "$d/FFT_SCALEUP_EXPECTED_NAMES.json" evidence/scaleup_inputs/
