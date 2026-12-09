@@ -32,7 +32,7 @@ def neutralIV106W02QSU_chunk (h q C start : ℕ) (a z out : ℕ → QGSPoint)
     neutralIV106W02QSC_size (a (neutralIV106W02QSU_v h (start+i.val)))=B
 
 def neutralIV106W02QSU_tableChunk (N m C start : ℕ) (z : ℕ → QGSPoint) : Prop :=
-  ∀ i : Fin C, start+i.val+1<m →
+  ∀ i : Fin C, (start + i.val + 1 < m) →
     z (start+i.val+1)=neutralIV106W02QTS_cmSource neutralIV106W02QSU_p
       (z (start+i.val)) (neutralIV106W02QPR_root N)
 
@@ -48,18 +48,18 @@ def neutralIV106W02QSU_radius (T B E : ℤ) : ℤ :=
 
 theorem neutralIV106W02QSU_table_cover (N m C K : ℕ) (z : ℕ → QGSPoint)
     (hc : 0<C) (H : ∀ c : Fin K, neutralIV106W02QSU_tableChunk N m C (c.val*C) z)
-    (j : ℕ) (hj : j<C*K) (hm : j+1<m) :
+    (j : ℕ) (hj : j<C*K) (hm : j + 1 < m) :
     z (j+1)=neutralIV106W02QTS_cmSource neutralIV106W02QSU_p
       (z j) (neutralIV106W02QPR_root N) := by
   obtain ⟨hb,hi,he⟩ := neutralIV106W02QFS_decode C K j hc hj
   have H' := H ⟨j/C,hb⟩ ⟨j%C,hi⟩
-  change (j/C)*C+j%C+1<m → _ at H'
+  change ((j / C) * C + j % C + 1 < m) → _ at H'
   rw [he] at H'
   exact H' hm
 
 theorem neutralIV106W02QSU_table_anchor (N m : ℕ) (z : ℕ → QGSPoint)
     (hz : z 0=(neutralIV106W02QSU_p,0))
-    (H : ∀ j, j+1<m →
+    (H : ∀ j, (j + 1 < m) →
       z (j+1)=neutralIV106W02QTS_cmSource neutralIV106W02QSU_p
         (z j) (neutralIV106W02QPR_root N)) :
     ∀ j<m, z j=neutralIV106W02QTS_table N j := by
@@ -192,7 +192,7 @@ theorem neutralIV106W02QSU_stage (L s : ℕ) (a z out : ℕ → QGSPoint)
         neutralIV106W02QTS_cm_eq _ _ _ hp,q]
     · rw [he,P.2.1,show b*(2*h)+j+h=b*(2*h)+(j+h) by omega,H₂]
       simp [neutralIV106W02QGS_step,A,h,hn,hsub,ha,hb',
-        neutralIV106W02QTS_cm_eq _ _ _ hp,q]
+        neutralIV106W02QTS_cm_eq _ _ _ hp,q] <;> simp only [Nat.add_assoc]
   · rw [hr,hscan] <;> rfl
 
 theorem neutralIV106W02QSU_input_cover (h q C K : ℕ) (a : ℕ → QGSPoint)
