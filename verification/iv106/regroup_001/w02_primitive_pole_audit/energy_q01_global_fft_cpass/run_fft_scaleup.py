@@ -45,7 +45,7 @@ def run(tag,args,cap=120):
     log=logs/(tag+'.log'); tm=logs/(tag+'.time')
     begin=time.monotonic(); stopped=None
     with log.open('wb') as f:
-        proc=subprocess.Popen(['/usr/bin/time','-v','-o',str(tm),*args],cwd=root,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
+        proc=subprocess.Popen(['/usr/bin/time','-v','-o',str(tm),*args],cwd=root,stdout=f,stderr=subprocess.STDOUT,start_new_session=True,env={**os.environ,'LC_ALL':'C'})
         while proc.poll() is None:
             if time.monotonic()-begin>=cap: stopped='target wall cap'
             elif time.time()>=deadline: stopped='global wall cap'
@@ -65,11 +65,14 @@ def run(tag,args,cap=120):
     persist()
     if stopped: raise Stop('L_RESOURCE',tag+': '+stopped)
     if proc.returncode:
+        if proc.returncode<0 or proc.returncode in (137,143):
+            raise Stop('B_NATIVE',tag+' externally terminated without authenticated resource cause')
         if re.search(r'heartbeats|maximum recursion depth|out of memory|cannot allocate memory',txt,re.I):
             raise Stop('L_RESOURCE',tag+' resource failure')
         if re.search(r'unknown module prefix|object file .* does not exist|no such file or directory',txt,re.I):
             raise Stop('B_NATIVE',tag+' missing dependency')
         raise Stop('L_RELATION',tag+' failed; inspect exact log')
+    if not mt: raise Stop('B_NATIVE',tag+' missing peak RSS measurement')
     return sec
 
 def verify_previous():
@@ -86,7 +89,7 @@ def verify_previous():
         assert blob(core)=='3b13bd59d3c90e5e2e48e7ff0ea0d59de2e4e241'
         assert core==(arith/(pre+'ProbeCore.lean')).read_bytes()
         names=json.loads(z.read('probe/ProbeEval_names.json'))
-        assert names[:10]==expected['ProbeCore'] and len(names)==18
+        assert names==expected['ProbeCore']+['neutralIV106W02QFA_'+k for k in ('model','positive','rejectOutput','rejectLength','rejectCheckpoint','rejectRadius','quantization','ids')]
         strict(z.read('probe/ProbeEval_axioms.log').decode(),names)
     (ev/'predecessor_status.txt').write_bytes(receipt)
 
@@ -128,13 +131,38 @@ def compile_target(name):
         except AssertionError: raise Stop('B_NATIVE','strict audit failed '+name)
     built.add(name);persist()
 
-def verify_generated():
+def verify_generated(phase,C=None):
+    first={n for n in expected if n!='ProbeCore' and not n.startswith(('ScaleDataA13','ScaleS12','ScaleFinal'))}
+    required=first if phase==1 else first|{n for n in expected if n.startswith(('ScaleDataA13',f'ScaleS12C{C}')) or n==f'ScaleFinal{C}'}
+    actual={}
     for f in src.glob('*.lean'):
         name=f.stem[len(pre):]
-        if not f.stem.startswith(pre) or name not in expected:
+        if not f.stem.startswith(pre) or name not in required:
             raise Stop('B_NATIVE','unexpected generated module '+f.name)
-        if re.findall(r'^theorem (\w+)\b',f.read_text(),re.M)!=expected[name]:
-            raise Stop('B_NATIVE','generated audit mismatch '+name)
+        s=f.read_text();actual[name]=s
+        if re.findall(r'^theorem (\w+)\b',s,re.M)!=expected[name] or re.search(r'\b(sorry|admit|axiom|native_decide|unsafe)\b',s):
+            raise Stop('B_NATIVE','generated audit or source-token mismatch '+name)
+    if set(actual)!=required: raise Stop('B_NATIVE','incomplete generated inventory')
+    obj=json.loads(fixture.read_text())
+    fields={'A11','A12','Z','max11','B11','E12'}
+    if phase==2: fields|={'A13','max12','B12','E13'}
+    if set(obj)!=fields: raise Stop('B_NATIVE','fixture field inventory mismatch')
+    for label in ('A11','A12','Z')+(('A13',) if phase==2 else ()):
+        vals=[]
+        for g in range(4 if label=='Z' else 8):
+            blocks=re.findall(r' : List QGSPoint := \[\n(.*?)\n\]',actual[f'ScaleData{label}{g:02d}'],re.S)
+            if len(blocks)!=16: raise Stop('B_NATIVE','literal tile count '+label)
+            for block in blocks:
+                points=[[int(x),int(y)] for x,y in re.findall(r'\((-?\d+),(-?\d+)\)',block)]
+                if len(points)!=64: raise Stop('B_NATIVE','literal point count '+label)
+                vals.extend(points)
+        if vals!=obj[label]: raise Stop('B_NATIVE','literal coordinate mismatch '+label)
+    if phase==2:
+        old=json.loads((ev/'fixture_stage1.json').read_text())
+        if set(old)!=fields-{'A13','max12','B12','E13'} or any(obj[k]!=v for k,v in old.items()):
+            raise Stop('B_NATIVE','stage-one fixture values changed')
+    route[f'generated_phase{phase}']=dict(modules=len(actual),names=sum(len(expected[n]) for n in actual),literal_coordinates=sum(2*len(obj[k]) for k in ('A11','A12','Z')+(('A13',) if phase==2 else ())))
+    persist()
 
 def pilot(C):
     m=2*C
@@ -165,7 +193,7 @@ def main():
     verify_previous()
     (src/(pre+'ScaleCore.lean')).write_bytes((base/(pre+'ScaleCore.lean')).read_bytes())
     run('generate_stage1',[sys.executable,str(base/'generate_fft_scaleup.py'),'stage1',str(src),str(fixture)])
-    verify_generated()
+    verify_generated(1)
     # Full stage-one literal directory is common setup for both pilots.
     for n in ('ProbeCore','ScaleCore','ScaleDataA11','ScaleDataA12','ScaleDataZ'): compile_target(n)
     route['shared_setup_seconds']=sum(v['seconds'] for k,v in results.items())
@@ -180,12 +208,13 @@ def main():
         try:
             q=pilot(1024)
             route['pilot1024']=q
-            if q['per_pair']<=.8*p['per_pair'] and not q['near_cap']: C=1024
+            route['forecast1024_seconds']=forecast(1024,q)
+            if q['per_pair']<=.8*p['per_pair'] and not q['near_cap'] and route['forecast1024_seconds']<=deadline-time.time(): C=1024
         except Stop as e:
-            if e.kind!='L_RESOURCE': raise
+            if e.kind!='L_RESOURCE' or not any(n in e.detail for n in ('ScaleS11C1024Chunk00','ScalePilot1024','ScalePrefix2048')): raise
             route['pilot1024_resource_stop']=e.detail
     else: route['pilot1024']='NOT_AUTHORIZED_BY_COST_RESERVE'
-    route['selected']=C
+    route['selected_provisional']=C
     route['forecast_selected_seconds']=forecast(C,route.get('pilot1024') if C==1024 else p)
     persist()
     if route['forecast_selected_seconds']>deadline-time.time():
@@ -197,16 +226,19 @@ def main():
     (ev/'fixture_stage1.json').write_bytes(fixture.read_bytes())
     run('generate_stage2',[sys.executable,str(base/'generate_fft_scaleup.py'),'stage2',str(src),str(fixture),'--chunk',str(C)])
     route['stage1_fixture_sha256']=before
-    verify_generated()
+    verify_generated(2,C)
     for n in built:
         f=arith/(pre+n+'.lean')
         obj=lib/(pre+n+'.olean')
         r=results[n+'_build']
         assert digest(f.read_bytes())==r['source_sha256'] and digest(obj.read_bytes())==r['object_sha256'],n
+        if n!='ProbeCore': assert (src/(pre+n+'.lean')).read_bytes()==f.read_bytes(),n
     compile_target(f'ScaleFinal{C}')
     route['verified_modules']=sorted(built)
     route['audited_names']=sum(len(expected[n]) for n in built)
     route['production_execution']=False
+    route['selected']=C
+    route['uncompressed_scaleup_evidence_bytes']=sum(f.stat().st_size for f in ev.rglob('*') if f.is_file())
     persist()
     (ev/'disposition.txt').write_text('CANDIDATE_S_STAGE\n')
 

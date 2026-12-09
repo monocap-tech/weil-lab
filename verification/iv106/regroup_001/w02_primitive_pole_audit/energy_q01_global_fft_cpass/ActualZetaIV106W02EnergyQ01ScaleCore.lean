@@ -69,8 +69,7 @@ theorem neutralIV106W02QSU_table_anchor (N m : ℕ) (z : ℕ → QGSPoint)
   | succ j ih =>
     intro hj
     rw [H j hj,ih (by omega),neutralIV106W02QTS_cm_eq _ _ _
-      (by norm_num [neutralIV106W02QSU_p])]
-    rfl
+      (by norm_num [neutralIV106W02QSU_p])] <;> rfl
 
 theorem neutralIV106W02QSU_pair_mono (h q : ℕ) (a z out : ℕ → QGSPoint)
     (B D : ℤ) (b j : ℕ) (H : neutralIV106W02QSU_pair h q a z out B b j)
@@ -194,8 +193,7 @@ theorem neutralIV106W02QSU_stage (L s : ℕ) (a z out : ℕ → QGSPoint)
     · rw [he,P.2.1,show b*(2*h)+j+h=b*(2*h)+(j+h) by omega,H₂]
       simp [neutralIV106W02QGS_step,A,h,hn,hsub,ha,hb',
         neutralIV106W02QTS_cm_eq _ _ _ hp,q]
-  · rw [hr,hscan]
-    rfl
+  · rw [hr,hscan] <;> rfl
 
 theorem neutralIV106W02QSU_input_cover (h q C K : ℕ) (a : ℕ → QGSPoint)
     (hh : 0<h) (hc : 0<C) (hshape : C*K=h*q)
