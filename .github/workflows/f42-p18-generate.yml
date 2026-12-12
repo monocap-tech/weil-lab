@@ -1,0 +1,57 @@
+name: F42 P18 assembly generation preflight
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P18_GENERATE_LAUNCH.txt']
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and validate complete routing and assembly
+        run: |
+          set -euo pipefail
+          cd verification/f42/p0
+          test "$(git hash-object plan_p15.py)" = 463125fd03fea46aad0284f73b980c6af82cebe4
+          test "$(git hash-object plan_p18_routes.py)" = b3e66f956157313e576e0d1769ce0c189e5f7c54
+          test "$(git hash-object generate_p18_assembly.py)" = 07c84499e15bb1339a58febaf49be64463db2bd6
+          mkdir -p p18-generated
+          python plan_p18_routes.py p18-generated/routes.json
+          python generate_p18_assembly.py p18-generated/routes.json p18-generated
+          python - <<'PY'
+          import json,hashlib,re
+          from pathlib import Path
+          from plan_p15 import build
+          p=Path("p18-generated")
+          r=json.loads((p/"routes.json").read_text())
+          inv=json.loads((p/"inventory.json").read_text())
+          u,a,g,t=build()
+          assert r["routed"]==len(u)==87967 and r["unresolved"]==0
+          assert len(inv)==61
+          names=[]
+          for x in inv:
+              s=(p/(x["module"]+".lean")).read_text()
+              assert re.findall(r"^theorem (\w+) ",s,re.M)==x["axiom_names"]
+              assert re.findall(r"^#print axioms (\w+)$",s,re.M)==x["axiom_names"]
+              assert re.findall(r"^import (\w+)$",s,re.M)==x["imports"]
+              names.extend(x["axiom_names"])
+              x["source_sha256"]=hashlib.sha256(s.encode()).hexdigest()
+          assert set(names)=={f"p18{k}{n:03d}" for k in ("HD","A") for n in range(242)}
+          assert len(names)==484
+          receipt=dict(admission=False,lean_compiled=False,routed=87967,groups=61,declarations=484,modules=inv)
+          (p/"generation-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          print("P18_GENERATION_PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f42-p18-assembly-generation
+          path: verification/f42/p0/p18-generated/
+          if-no-files-found: error
