@@ -2,7 +2,7 @@ name: F42 P18 complementary assembly regression
 on:
   push:
     branches: [formalization/f42-p07c-packed-pilot]
-    paths: ['verification/f42/p0/P18_COMPLEMENT_LAUNCH.txt']
+    paths: ['verification/f42/p0/P18_COMPLEMENT_REPAIR_LAUNCH.txt']
 permissions:
   contents: read
   actions: read
@@ -34,7 +34,7 @@ jobs:
       - name: Exact launch and source guards
         run: |
           set -euo pipefail
-          test "$(cat control/verification/f42/p0/P18_COMPLEMENT_LAUNCH.txt)" = 'F42-P18-COMPLEMENT'
+          test "$(cat control/verification/f42/p0/P18_COMPLEMENT_REPAIR_LAUNCH.txt)" = 'F42-P18-COMPLEMENT-REPAIR'
           test "$(git rev-parse HEAD)" = a431f903254000bb5ad8edbc276ccc8599da98f5
           test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
           cd control/verification/f42/p0
@@ -73,7 +73,27 @@ jobs:
           }
           fetch "repos/$GITHUB_REPOSITORY/actions/runs/44767040253/jobs?per_page=100" p08b-producer.json
           python -c 'import json; j=json.load(open("p08b-producer.json")); assert isinstance(j.get("jobs"),list); assert any(x["id"]==136399712401 and x["conclusion"]=="success" for x in j["jobs"])'
-          for id in 14582437652 14644051272 14584532470 14647164240 14583599789 15789093853  15885105501 15897527336 15902268206 15902782112 15903905660 15904155697 15902838946 15902828174 15902828463 15903378100 15902824683 15904443018 15903893848 15904363998 15904693969 15904759594 16592289021 15941731849 15884103802 15908137090 15908665230 15907599791 15908396249 15920987240 15921615231; do
+          for id in 14582437652 14644051272 14584532470 14647164240 14583599789 15789093853  15885105501 15897527336 15902268206 15902782112 15903905660 15904155697 15902838946 15902828174 15902828463 15903378100 15902824683 15904443018 15903893848 15904363998 15904693969 15904759594 16592289021 15941731849 15884103802; do
+            fetch "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" "archives/github-actions-artifact-$id.zip"
+          done
+          ids=$(PYTHONPATH=control/verification/f42/p0 python - ${{ matrix.group }} <<'PY'
+          import sys,json
+          from pathlib import Path
+          from plan_p15 import build,validate
+          base=Path("control/verification/f42/p0")
+          u,a,g,t=build();validate(u,a,t)
+          done=set(json.loads((base/"p16_registry.json").read_text())["completed_tiles"])
+          remaining=[x for x in t if x["module"] not in done]
+          group=int(sys.argv[1])
+          batches={i//16 for i,x in enumerate(remaining) if x["indices"][0]==group}
+          index=json.loads((base/"p17_product_archives_complete.json").read_text())
+          assert index["run"]==47461659831 and batches
+          ids=[str(e["id"]) for e in index["archives"] if e["batch"] in batches]
+          assert len(ids)==len(batches)
+          print(" ".join(ids))
+          PY
+          )
+          for id in $ids; do
             fetch "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" "archives/github-actions-artifact-$id.zip"
           done
       - name: Restore original sources
@@ -138,7 +158,7 @@ jobs:
           test "$(git hash-object restore_p16.py)" = b7b1e568f4d92d79c4bb061de4398af24c383a12
           test "$(git hash-object p16_operand_archives.json)" = 1fc90bb41494a123878ebf658b3c55919453dec7
           test "$(git hash-object audit_p16_operands.py)" = 9f301e5267fe7bb4097bd56cf50ac469534dcd72
-          test "$(git hash-object run_p18_complement.py)" = e63f3eaa51eb10c3ffd6f6be8a673458cc5c6602
+          test "$(git hash-object run_p18_complement.py)" = 6a5695210261a78d0e79f5c5dd3da70b6c2e31c2
           test "$(git hash-object p17_product_archives_complete.json)" = dcc1dc463b4003d0904552707f8ef9d93b4e1c13
           cd ../../../..
           mkdir -p p18-complement
