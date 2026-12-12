@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Restore a single complementary group, without rerunning numerical proofs."""
-import hashlib,json,sys,zipfile,tempfile,shutil,re
+import hashlib,json,sys,zipfile,tempfile,shutil,re,copy
 from pathlib import Path
 from plan_p15 import build,validate
 from restore_p16 import restore
@@ -11,7 +11,8 @@ group=int(sys.argv[1])
 u,a,g,tiles=build();validate(u,a,tiles)
 indices=next(x for x in g if x[0]==group)
 selected=[t for t in tiles if t["indices"]==indices]
-reg=json.loads(Path("p16_registry_complete.json").read_text())
+original_reg=json.loads(Path("p16_registry_complete.json").read_text())
+reg=copy.deepcopy(original_reg)
 index=json.loads((base/"p17_product_archives_complete.json").read_text())
 assert index["run"]==47461659831
 out=Path("p18-complement");out.mkdir(exist_ok=True)
@@ -39,7 +40,7 @@ for b in sorted(batches):
   read=lambda n:z.read("p16-products/"+n)
   get=lambda n:json.loads(read(n))
   assert get("selected-plan.json")==json.loads(json.dumps(expected))
-  assert get("p16_registry_complete.json")==reg
+  assert get("p16_registry_complete.json")==original_reg
   inv=get("inventory.json");s=get("summary.json")
   assert s["batch"]==b and s["admission"] is False
   assert len(inv)==len(s["results"])==len(expected)
