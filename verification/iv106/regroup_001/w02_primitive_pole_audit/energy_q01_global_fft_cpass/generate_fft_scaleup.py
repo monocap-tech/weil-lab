@@ -155,7 +155,7 @@ def terminal(root,C,meta):
     body+=cap(f'final{C}Stage2',f'∀ i<8192, {d} i={M2} i',
         f'intro i hi\nexact ({S2}.1 i hi).trans ({Q}stage_congr 13 12 {b} {M1} {z} {w} (by decide) {Q}final{C}Stage1 {Q}prefix4096 i hi)')
     stmt=f'{R1}=neutralIV106W02QSC_error {Q}p (neutralIV106W02QTS_T 8192) 1 8192 {a} ∧ {R2}=neutralIV106W02QSC_error {Q}p (neutralIV106W02QTS_T 8192) {R1} 8192 {M1}'
-    proof=f'rw [neutralIV106W02QFP_root.2]\nrefine ⟨{S1}.2.2,?_⟩\nrw [{S2}.2.2]\nunfold neutralIV106W02QSC_error\nrw [{Q}scan_congr {b} {M1} 8192 {Q}final{C}Stage1]'
+    proof=f'rw [neutralIV106W02QFP_root.2]\nrefine ⟨{S1}.2.2,?_⟩\nrw [{S2}.2.2]\nunfold neutralIV106W02QSC_error\nrw [{Q}scan_congr {b} {M1} 8192 {Q}final{C}Stage1] <;> simp only [neutralIV106W02QFP_T]'
     body+=cap(f'final{C}Radii',stmt,proof)
     # Same assembled output and inherited radius are used by the second-stage proof.
     I=Q+f's11c{C}Ids';K=N//(2*C)
