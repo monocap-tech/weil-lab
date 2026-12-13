@@ -53,9 +53,9 @@ with ExitStack() as stack:
   r=next(x for x in generation["modules"] if x["module"]==name)
   assert r["indices"]==inds and rec["module"]==name and rec["status"]=="PASS"
   assert rec["coordinates"]==sum(484-i for i in inds) and rec["restored"]==len(rr)
-  expected={"P13Bounds"}|{f"P15Column{b:03d}" for b in range(31)}|{f"P15Rows{group:03d}"}
-  if group==0: expected|={f"P15Tile000C{b:03d}" for b in range(31)}
-  else: expected|={x["module"] for x in t if x["indices"]==inds}|{"P13Column001","P13Rows002005","P13Tile002005001"}
+  expected={"P13Bounds"}|{f"P15Rows{group:03d}"}
+  if group==0: expected|={f"P15Tile000C{b:03d}" for b in range(31)}|{f"P15Column{b:03d}" for b in range(31)}
+  else: expected|={x[k] for x in t if x["indices"]==inds for k in ("module","column_module")}|{"P13Column001","P13Rows002005","P13Tile002005001"}
   assert set(rr)==expected and set(r["imports"])<=expected
   src=z.read(prefix+name+".lean");obj=z.read(prefix+".lake/build/lib/lean/"+name+".olean")
   assert h(src)==rec["source_sha256"]==r["source_sha256"] and src==gen.read(name+".lean")
