@@ -62,7 +62,7 @@ theorem neutralIV106W02QSU_table_anchor (N m : ℕ) (z : ℕ → QGSPoint)
     (H : ∀ j, (j + 1 < m) →
       z (j+1)=neutralIV106W02QTS_cmSource neutralIV106W02QSU_p
         (z j) (neutralIV106W02QPR_root N)) :
-    ∀ j<m, z j=neutralIV106W02QTS_table N j := by
+    ∀ j : ℕ, j < m → z j = neutralIV106W02QTS_table N j := by
   intro j
   induction j with
   | zero => intro _; exact hz
