@@ -15,19 +15,19 @@ for i in batches[batch]:
  n=f"P23Vector{i:03d}"
  th=f"p23Vector{i:03d}"
  src=f"""import WeilDefect.Generated.NF702Inputs.Data
- import WeilDefect.Generated.NF703Cache.Data
- 
- namespace WeilDefect
- set_option maxRecDepth 100000
- set_option maxHeartbeats 0
- 
- theorem {th} :
-     nf703OriginalCache.vectorGate nf702OriginalInputs ({i} : Fin 242) = true := by
-   decide +kernel
- 
- #print axioms {th}
- end WeilDefect
- """
+import WeilDefect.Generated.NF703Cache.Data
+
+namespace WeilDefect
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+theorem {th} :
+    nf703OriginalCache.vectorGate nf702OriginalInputs ({i} : Fin 242) = true := by
+  decide +kernel
+
+#print axioms {th}
+end WeilDefect
+"""
  p=Path(n+".lean");p.write_text(src);shutil.copy2(p,out/p.name)
  obj=Path(".lake/build/lib/lean")/(n+".olean")
  compile_one(p,obj,out/"lean.log",out/"lean.time")
