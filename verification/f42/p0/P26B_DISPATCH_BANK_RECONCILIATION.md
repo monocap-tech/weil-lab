@@ -1,0 +1,11 @@
+# F42 P26b — bounded dependency isolation and NF691 reconciliation checkpoint
+
+Status: DISPATCHED_PENDING; no payment admission. P25 remains frozen.
+
+## Gate 0 / EC
+Target: qualify literal original fastPayGate on row 0 without broad RowClosure build. Route: bounded native certification of one row; production only after successful native result and evidence reconciliation. Preserve exact NF702/NF703 objects and gate; no replacement mathematics. P26a run 49421630358 failed/interrupted (row 0 job 152267917072, exit 143 after 9337-job successful build, no artifact); no counterexample inferred.
+
+Driver commit 2d35758f5d40fe3b5a6cb3de56516c64b60dff90, blob a02417a72bb3a31b4336b7fe9697bb3cdaea6447; workflow commit 68c88a71cbc784b3af208c1a094c16a06c1ef5dd; launch 9277e02bbba604160350ea300a2b51bfefe640fb; native run 49499384526 observed queued. Restore original source and compiled objects with unchanged receipt pin; require minimal IntegerPayments owner object; no broad lake build. Compile exact original gate via decide +kernel with existing 900-second bound; audit standard axioms; export failure logs or success receipt. Parameter theorem is deferred (not discharged) because its named owner is RowClosure. Stop at one-row pass, missing owner/import, timeout/resource failure, or proof failure; no bulk launch here.
+
+## Independent bank track
+NF697 run 44598398608 at 6222b83fbc68946cd195aca3a92c72d920a76ca2: producer and independent consumer jobs successful. Workflow explicitly audits nf691OriginalCoverage and nf691OriginalLookup_eq over the original shaped bank (7835 keys, 37994 rows, 490 chunks), and 92 concrete bank table soundness theorems / 601 moment rows. Compiled bank artifact 14571810925, API SHA256 77111b4957562eac2d24f47ffea3b7028c530a165516cbba86852f86540408a5; attachment audit artifact 14572123915, API SHA256 d31cc2f5354464faf26eade4f88a80be956dfb893e9dbef35c3c13eb1b94498a. Both nonexpired at inspection. Scope explicitly excludes full moment validity and physical entry custody. Do not infer full bank soundness from coverage. Next bank obligation: reconcile the actual NF692 receipt inventory and concrete attachment closure against all original slots. Archive bytes not independently inspected in this pass; no new bank admission. No NF712 or literal signed Weil form closure.
