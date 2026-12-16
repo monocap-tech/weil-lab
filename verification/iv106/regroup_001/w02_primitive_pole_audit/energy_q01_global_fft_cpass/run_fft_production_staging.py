@@ -112,8 +112,12 @@ def cost(n):
 def reserve():
     cats={k:max([cost(n) for n in built if classify(n)==k] or [120]) for k in ('data','quant','perm','table')}
     pending=[n for n in expected if n not in built]
-    forecast=2*sum(cats[classify(n)] for n in pending if classify(n)!='assembly')+4*240+300
+    pending_assembly=sum(1 for n in pending if classify(n)=='assembly')
+    assembly_reserve=240*pending_assembly
+    forecast=2*sum(cats[classify(n)] for n in pending if classify(n)!='assembly')+assembly_reserve+300
     route['planning_seconds']=forecast;route['planning_class_costs']=cats
+    route['remaining_assembly_modules']=pending_assembly
+    route['assembly_reserve_seconds']=assembly_reserve
     route['remaining_modules']=len(pending);save()
     if forecast>deadline-time.time():raise Stop('L_RESOURCE','remaining bounded schedule reserve')
 def main():
