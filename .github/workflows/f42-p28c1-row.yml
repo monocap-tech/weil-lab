@@ -1,0 +1,140 @@
+name: F42 P28c1 original row-zero local bindings
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P28C1_ROW_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f42-p28c1-row
+  cancel-in-progress: false
+jobs:
+  row-zero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a431f903254000bb5ad8edbc276ccc8599da98f5
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact launch and source guards
+        run: |
+          set -euo pipefail
+          test "$(cat control/verification/f42/p0/P28C1_ROW_LAUNCH.txt)" = 'F42-P28C1-ROW'
+          test "$(git rev-parse HEAD)" = a431f903254000bb5ad8edbc276ccc8599da98f5
+          test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+          cd control/verification/f42/p0
+          test "$(git hash-object P07cPackedPilot.lean)" = 986544784c78eef79c712bf1f81977e2771b88f6
+          test "$(git hash-object restore_p07c.py)" = 2be5290c8f63220c58d0149d9708284d96163fa9
+          test "$(git hash-object restore_nf729_p07c.py)" = 57a7e7921f944793e9ca9ba7e4259a2524fddab7
+          test "$(git hash-object P08aBlock000.lean)" = 61aaef1299e64087efe685c653f61372d1d5b952
+          python -m py_compile restore_p07c.py restore_nf729_p07c.py
+      - name: Batch driver regression preflight
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/run_p09_batch.py)" = 43b3edd5fcb3c57646f25cbb4b7c7333d0999ce0
+          test "$(git hash-object control/verification/f42/p0/test_p09_batch.py)" = 143cc9ce6bf6bfaf38a1779f5d76758cf0925f2f
+          python control/verification/f42/p0/test_p09_batch.py 2>&1 | tee p09-regression.log
+      - name: Fetch pinned original archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p archives
+          touch p08b-fetch.log
+          fetch() {
+            local endpoint="$1" dest="$2" attempt
+            for attempt in 1 2 3 4 5; do
+              echo "fetch $endpoint attempt $attempt" | tee -a p08b-fetch.log
+              if gh api "$endpoint" > "$dest.part" 2>>p08b-fetch.log && test -s "$dest.part"; then
+                mv "$dest.part" "$dest"
+                echo "fetch success $endpoint" | tee -a p08b-fetch.log
+                return 0
+              fi
+              rm -f "$dest.part"
+              if (( attempt < 5 )); then sleep "$((attempt * 5))"; fi
+            done
+            echo "fetch exhausted $endpoint" | tee -a p08b-fetch.log
+            return 1
+          }
+          fetch "repos/$GITHUB_REPOSITORY/actions/runs/44767040253/jobs?per_page=100" p08b-producer.json
+          python -c 'import json; j=json.load(open("p08b-producer.json")); assert isinstance(j.get("jobs"),list); assert any(x["id"]==136399712401 and x["conclusion"]=="success" for x in j["jobs"])'
+          for id in 14582437652 14644051272 14584532470 14647164240 14583599789 16957955993 16957507832 16962416366 16957895782; do
+            fetch "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" "archives/github-actions-artifact-$id.zip"
+          done
+      - name: Restore original sources
+        run: |
+          set -euo pipefail
+          python control/verification/f42/p0/restore_p07c.py archives . > p07c-source-reuse.json
+      - name: Install pinned compiler environment
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update
+          lake exe cache get
+      - name: Restore historical compiled dependencies
+        run: |
+          set -euo pipefail
+          python control/verification/f42/p0/restore_nf729_p07c.py archives
+      - name: Restore certified bridge and exact scalar candidate
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/restore_p28c.py)" = e211776d3f8def6c4d9a2ebbe767b14208df7876
+          test "$(git hash-object control/verification/f42/p0/run_p28c1.py)" = 2dc432ac5ca2b7da4f97e5c98ccf39254b123a80
+          python -m py_compile control/verification/f42/p0/restore_p28c.py control/verification/f42/p0/run_p28c1.py
+          python -u control/verification/f42/p0/restore_p28c.py
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('p28c-evidence/restore.json') != ''
+        with:
+          name: f42-p28c1-restore
+          path: |
+            p28c-evidence/restore.json
+            p28c-evidence/P28Row000.lean
+            p28c-evidence/p28a-receipt.json
+            p28c-evidence/column-inventory.json
+            p07c-cache-reuse.json
+          if-no-files-found: error
+      - name: Compile and audit literal
+        run: |
+          set -euo pipefail
+          python -u control/verification/f42/p0/run_p28c1.py literal
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('p28c-evidence/literal/receipt.json') != ''
+        with:
+          name: f42-p28c1-literal
+          path: p28c-evidence/literal/
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Compile and audit parameters
+        run: |
+          set -euo pipefail
+          python -u control/verification/f42/p0/run_p28c1.py parameters
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('p28c-evidence/parameters/receipt.json') != ''
+        with:
+          name: f42-p28c1-parameters
+          path: p28c-evidence/parameters/
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Compile and audit vectors
+        run: |
+          set -euo pipefail
+          python -u control/verification/f42/p0/run_p28c1.py vectors
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('p28c-evidence/vectors/receipt.json') != ''
+        with:
+          name: f42-p28c1-vectors
+          path: p28c-evidence/vectors/
+          include-hidden-files: true
+          if-no-files-found: error
