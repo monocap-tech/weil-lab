@@ -1,0 +1,41 @@
+name: F42 P28a exact scalar receipt reconciliation
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P28A_SCALAR_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f42-p28a-scalar
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Reconcile exact historical scalar receipts and generate row pilot
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(cat verification/f42/p0/P28A_SCALAR_LAUNCH.txt)" = F42-P28A-SCALAR
+          test "$(git hash-object verification/f42/p0/run_p28_scalar_reconciliation.py)" = 99c59a8cf3a2947d65d39c4e5397787b8f3ca14c
+          mkdir -p p28-evidence
+          python3 -m py_compile verification/f42/p0/run_p28_scalar_reconciliation.py
+          python3 verification/f42/p0/run_p28_scalar_reconciliation.py 2>&1 | tee p28-evidence/native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f42-p28a-scalar-evidence
+          path: |
+            p28-evidence/receipt.json
+            p28-evidence/native.log
+            p28-evidence/P28Row000.lean
+            p28-evidence/column-inventory.json
+            p28-evidence/WeilDefect/
+          if-no-files-found: error
