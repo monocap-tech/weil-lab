@@ -1,0 +1,38 @@
+name: F42 P27 independent receiver archive reconciliation
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P27_RECEIVER_AUDIT_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f42-p27-receiver-audit
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Reconcile exact archive bytes, declarations and disjoint slot inventories
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(cat verification/f42/p0/P27_RECEIVER_AUDIT_LAUNCH.txt)" = F42-P27-RECEIVER-AUDIT
+          test "$(git hash-object verification/f42/p0/audit_p27_receiver_archives.py)" = 49fd9d2bbc0bbf530060c9ab6337b6c6e90ec332
+          mkdir -p receiver-audit
+          python3 -m py_compile verification/f42/p0/audit_p27_receiver_archives.py
+          python3 verification/f42/p0/audit_p27_receiver_archives.py 2>&1 | tee receiver-audit/native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f42-p27-receiver-audit
+          path: |
+            receiver-audit/receipt.json
+            receiver-audit/native.log
+          if-no-files-found: error
