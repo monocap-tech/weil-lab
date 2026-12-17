@@ -1,0 +1,39 @@
+name: F42 P29a terminal frontier reconciliation
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P29A_FRONTIER_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f42-p29a-frontier
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Reconcile original payment terminal, physical entry prefix and bank coverage
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(cat verification/f42/p0/P29A_FRONTIER_LAUNCH.txt)" = F42-P29A-FRONTIER
+          test "$(git hash-object verification/f42/p0/audit_p29a_terminal_frontier.py)" = b33045e75d393238b4eb50f0a1aa9f6d688ac7f2
+          mkdir -p p29-evidence
+          python3 -m py_compile verification/f42/p0/audit_p29a_terminal_frontier.py
+          python3 -u verification/f42/p0/audit_p29a_terminal_frontier.py 2>&1 | tee p29-evidence/native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f42-p29a-frontier-evidence
+          path: |
+            p29-evidence/receipt.json
+            p29-evidence/unrecovered-bank-slots.json
+            p29-evidence/native.log
+          if-no-files-found: error
