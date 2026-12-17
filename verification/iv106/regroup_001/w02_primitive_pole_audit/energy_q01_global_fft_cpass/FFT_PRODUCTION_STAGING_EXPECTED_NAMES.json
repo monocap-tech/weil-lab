@@ -5,7 +5,8 @@
     "neutralIV106W02QPS_ceil",
     "neutralIV106W02QPS_zero",
     "neutralIV106W02QPS_scanOne",
-    "neutralIV106W02QPS_largeRoot"
+    "neutralIV106W02QPS_largeRoot",
+    "neutralIV106W02QPS_tableAttach"
   ],
   "ScaleDataProdAQ0000": [],
   "ScaleDataProdAQ00": [],
@@ -107,6 +108,8 @@
     "neutralIV106W02QPS_E0C"
   ],
   "ProdParentAssembly": [
+    "neutralIV106W02QPS_parentIdsOK",
+    "neutralIV106W02QPS_parentSlots",
     "neutralIV106W02QPS_parentFamily",
     "neutralIV106W02QPS_parentAll",
     "neutralIV106W02QPS_parentZero"
@@ -324,6 +327,7 @@
     "neutralIV106W02QPS_table63"
   ],
   "ProdTableAssembly": [
+    "neutralIV106W02QPS_tableIdsOK",
     "neutralIV106W02QPS_tableFamily",
     "neutralIV106W02QPS_tablePrefix"
   ],
@@ -341,6 +345,7 @@
     "neutralIV106W02QPS_wrongSeam",
     "neutralIV106W02QPS_wrongRoot",
     "neutralIV106W02QPS_missingTable",
-    "neutralIV106W02QPS_duplicateTable"
+    "neutralIV106W02QPS_duplicateTable",
+    "neutralIV106W02QPS_wrongTableLength"
   ]
 }

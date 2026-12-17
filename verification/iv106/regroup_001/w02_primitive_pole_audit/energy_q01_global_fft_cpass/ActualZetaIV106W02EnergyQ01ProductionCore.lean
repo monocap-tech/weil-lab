@@ -72,4 +72,32 @@ theorem neutralIV106W02QPS_largeRoot :
     neutralIV106W02QTS_T 262144=4849626 :=
   ⟨neutralIV106W02QPR_data262144.1,neutralIV106W02QTRad_T262144⟩
 
+-- Slot inventory is consumed by the checked assembly, not merely logged.
+def neutralIV106W02QPS_coverage (K : ℕ) (ids : List ℕ) : Prop :=
+  ids.length = K ∧ ∀ c : Fin K, ids.getD c.val 0 = c.val
+
+def neutralIV106W02QPS_tableCoverage (ids : List ℕ) (m : ℕ) : Prop :=
+  neutralIV106W02QPS_coverage 64 ids ∧ m = 256*ids.length
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
+theorem neutralIV106W02QPS_tableAttach (ids : List ℕ) (m : ℕ) (z : ℕ → QGSPoint)
+    (hs : neutralIV106W02QPS_tableCoverage ids m)
+    (H : ∀ c : Fin 64, neutralIV106W02QSU_tableChunk 262144 m 256
+      ((ids.getD c.val 0)*256) z)
+    (hz : z 0=(neutralIV106W02QSU_p,0)) :
+    ∀ j<m, z j=neutralIV106W02QTS_table 262144 j := by
+  have hlen : ids.length = 64 := hs.1.1
+  have hm : m = 256*ids.length := hs.2
+  have hfamily : ∀ c : Fin 64, neutralIV106W02QSU_tableChunk 262144 m 256
+      (c.val*256) z := by
+    intro c
+    have hc := H c
+    rw [hs.1.2 c] at hc
+    exact hc
+  refine neutralIV106W02QSU_table_anchor 262144 m z hz ?_
+  intro j hj
+  exact neutralIV106W02QSU_table_cover 262144 m 256 64 z
+    (by decide) hfamily j (by omega) hj
+
 end WeilDefect

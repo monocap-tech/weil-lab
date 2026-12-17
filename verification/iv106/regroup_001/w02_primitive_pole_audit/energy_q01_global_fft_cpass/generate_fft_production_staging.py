@@ -89,12 +89,20 @@ def main():
         body+=thm('E0'+name,f'neutralIV106W02QIB_scan (10^40) (2^1074) {n} {len(ms)}=1',
                   f'apply {Q}scanOne {n} {len(ms)} {i} (by decide)\ndecide +kernel')
     emit(r,'ProdRadii',['ProductionCore'],body)
-    body=f'def {Q}parentOut (i : ℕ) : QGSPoint :=\n  match i/1024 with\n'
-    for k,(lab,_,_) in enumerate(apm): body+=f'  | {k} => {SU+lab} (i%1024)\n'
+    parent_ids=[start//1024 for _,start,C in apm]
+    assert all(start%1024==0 and C==1024 for _,start,C in apm)
+    body=f'def {Q}parentIds : List ℕ := ['+','.join(map(str,parent_ids))+']\n'
+    body+=thm('parentIdsOK',f'{Q}coverage 8 {Q}parentIds',
+              f'unfold {Q}coverage\ndecide +kernel')
+    body+=f'def {Q}parentOut (i : ℕ) : QGSPoint :=\n  match i/1024 with\n'
+    for k,(lab,_,_) in zip(parent_ids,apm): body+=f'  | {k} => {SU+lab} (i%1024)\n'
     body+='  | _ => (0,0)\n'
-    body+=thm('parentFamily',f'∀ c : Fin 8, ∀ i : Fin 1024, {Q}perm 13 665 {nA} (c.val*1024+i.val) = (match c.val with\n'+
-              '\n'.join(f'  | {k} => {SU+lab} i.val' for k,(lab,_,_) in enumerate(apm))+'\n  | _ => (0,0))',
+    match_cases='\n'.join(f'  | {k} => {SU+lab} i.val' for k,(lab,_,_) in zip(parent_ids,apm))+'\n  | _ => (0,0))'
+    slot=f'({Q}parentIds.getD c.val 0)'
+    body+=thm('parentSlots',f'∀ c : Fin 8, ∀ i : Fin 1024, {Q}perm 13 665 {nA} ({slot}*1024+i.val) = (match {slot} with\n'+match_cases,
               'intro c\nfin_cases c <;> first'+''.join(f' | exact {Q+lab}OK' for lab,_,_ in apm))
+    body+=thm('parentFamily',f'∀ c : Fin 8, ∀ i : Fin 1024, {Q}perm 13 665 {nA} (c.val*1024+i.val) = (match c.val with\n'+match_cases,
+              f'intro c i\nhave H := {Q}parentSlots c i\nrw [{Q}parentIdsOK.2 c] at H\nexact H')
     # Keep the assembly as the exact family plus a pointwise reconstruction
     # using the admitted finite decode and a finite case split.
     body+=thm('parentAll',f'∀ i<8192, {Q}perm 13 665 {nA} i={Q}parentOut i',
@@ -125,16 +133,23 @@ def main():
     z=[(P,0)]
     for _ in range(16383): z.append(cm(z[-1],ROOT))
     data(r,'ProdZ',z)
-    for k in range(64):
-        emit(r,f'ProdTable{k:02d}',['ProductionCore','ScaleDataProdZ'],
-             thm(f'table{k:02d}',f'{SU}tableChunk 262144 16384 256 {k*256} {SU}ProdZ',
+    table_chunks=[(f'ProdTable{k:02d}',k*256) for k in range(64)]
+    table_ids=[start//256 for _,start in table_chunks]
+    assert all(start%256==0 for _,start in table_chunks)
+    body=f'def {Q}tableIds : List ℕ := ['+','.join(map(str,table_ids))+']\n'
+    body+=f'def {Q}tableCount : ℕ := {len(z)}\n'
+    # The same chunk rows generate both the check modules and the slot family.
+    for k,(label,start) in zip(table_ids,table_chunks):
+        emit(r,label,['ProductionCore','ScaleDataProdZ'],
+             thm(f'table{k:02d}',f'{SU}tableChunk 262144 {len(z)} 256 {start} {SU}ProdZ',
                  f'simp only [{SU}tableChunk,{Q}largeRoot.1]\ndecide +kernel'))
-    body=thm('tableFamily',f'∀ c : Fin 64, {SU}tableChunk 262144 16384 256 (c.val*256) {SU}ProdZ',
-              'intro c\nfin_cases c <;> first'+''.join(f' | exact {Q}table{k:02d}' for k in range(64)))
+    body+=thm('tableIdsOK',f'{Q}tableCoverage {Q}tableIds {Q}tableCount',
+              f'unfold {Q}tableCoverage {Q}coverage\ndecide +kernel')
+    body+=thm('tableFamily',f'∀ c : Fin 64, {SU}tableChunk 262144 {Q}tableCount 256 (({Q}tableIds.getD c.val 0)*256) {SU}ProdZ',
+              'intro c\nfin_cases c <;> first'+''.join(f' | exact {Q}table{k:02d}' for k in table_ids))
     body+=thm('tablePrefix',f'∀ j<16384, {SU}ProdZ j=neutralIV106W02QTS_table 262144 j',
-              f'apply {SU}table_anchor 262144 16384 {SU}ProdZ\n· decide +kernel\n· intro j hj\n'
-              f'  exact {SU}table_cover 262144 16384 256 64 {SU}ProdZ (by decide) {Q}tableFamily j (by omega) hj')
-    emit(r,'ProdTableAssembly',[f'ProdTable{k:02d}' for k in range(64)],body)
+              f'exact {Q}tableAttach {Q}tableIds {Q}tableCount {SU}ProdZ {Q}tableIdsOK {Q}tableFamily (by decide +kernel)')
+    emit(r,'ProdTableAssembly',[label for label,_ in table_chunks],body)
     # Mutations are explicit contradictions at named positions, not merely
     # external validator return flags.
     controls=[
@@ -144,14 +159,15 @@ def main():
       ('wrongPadding',f'neutralIV106W02QIB_paddedCenter (10^40) (2^1074) 665 {nA} 665 ≠ (1,0)','decide +kernel'),
       ('wrongRev',f'{Q}perm 13 665 {nA} 16 ≠ {Q}perm 12 665 {nA} 16','decide +kernel'),
       ('wrongE0',f'(0:ℤ) ≠ neutralIV106W02QIB_scan (10^40) (2^1074) {nA} 665',f'rw [{Q}E0A]\ndecide +kernel'),
-      ('missingInput',f'¬ ((List.range 8).take 7=List.range 8)','decide +kernel'),
-      ('duplicateInput',f'¬ (0::(List.range 8).dropLast=List.range 8)','decide +kernel'),
+      ('missingInput',f'¬ {Q}coverage 8 ({Q}parentIds.take 7)',f'unfold {Q}coverage\ndecide +kernel'),
+      ('duplicateInput',f'¬ {Q}coverage 8 (0::{Q}parentIds.dropLast)',f'unfold {Q}coverage\ndecide +kernel'),
       ('wrongAnchor',f'(({SU}ProdZ 0).1+1,({SU}ProdZ 0).2) ≠ ({SU}p,0)','decide +kernel'),
       ('wrongTransition',f'(({SU}ProdZ 1).1+1,({SU}ProdZ 1).2) ≠ neutralIV106W02QTS_cmSource {SU}p ({SU}ProdZ 0) (neutralIV106W02QPR_root 262144)',f'rw [{Q}largeRoot.1]\ndecide +kernel'),
       ('wrongSeam',f'(({SU}ProdZ 256).1+1,({SU}ProdZ 256).2) ≠ neutralIV106W02QTS_cmSource {SU}p ({SU}ProdZ 255) (neutralIV106W02QPR_root 262144)',f'rw [{Q}largeRoot.1]\ndecide +kernel'),
       ('wrongRoot',f'neutralIV106W02QPR_root 8192 ≠ neutralIV106W02QPR_root 262144',f'rw [neutralIV106W02QFP_root.1,{Q}largeRoot.1]\ndecide +kernel'),
-      ('missingTable','¬ ((List.range 64).take 63=List.range 64)','decide +kernel'),
-      ('duplicateTable','¬ (0::(List.range 64).dropLast=List.range 64)','decide +kernel')]
+      ('missingTable',f'¬ {Q}tableCoverage ({Q}tableIds.take 63) {Q}tableCount',f'unfold {Q}tableCoverage {Q}coverage\ndecide +kernel'),
+      ('duplicateTable',f'¬ {Q}tableCoverage (0::{Q}tableIds.dropLast) {Q}tableCount',f'unfold {Q}tableCoverage {Q}coverage\ndecide +kernel'),
+      ('wrongTableLength',f'¬ {Q}tableCoverage {Q}tableIds ({Q}tableCount-1)',f'unfold {Q}tableCoverage {Q}coverage\ndecide +kernel')]
     emit(r,'ProdControls',['ProdParentAssembly','ProdContrastAssembly','ProdTableAssembly'],
          ''.join(thm(*c) for c in controls))
     args.fixture.write_bytes(packed(dict(source_sha256=sha(b),parent=a,contrast_selected={str(i):q[i] for i in sorted({i for _,s,c in cq for i in range(s,s+c)}|{rev(18,i) for _,s,c in cpm for i in range(s,s+c) if rev(18,i)<len(q)})},table=z))+b'\n')
