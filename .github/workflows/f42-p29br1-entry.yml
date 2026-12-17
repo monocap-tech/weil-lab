@@ -1,0 +1,373 @@
+name: F42 P29b-R1 shared entry owner and pilots
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P29BR1_ENTRY_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f42-p29br1-entry
+  cancel-in-progress: false
+jobs:
+  entry-owner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3d3fa66956bef3a63f90ed9b5325141afaf43cb5
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          persist-credentials: false
+      - name: Restore exact original full numeric payload and accepted compact coverage source
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p WeilDefect/Generated/NF690
+          fetch() {
+            local id="$1" name="$2" digest="$3" dest="$4"
+            curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$name.zip"
+            echo "$digest  $name.zip" | sha256sum -c -
+            unzip -q "$name.zip" -d "$dest"
+          }
+          fetch 14551493244 compact 37be910efa7d204c9db35f62bf9d5f818ece77c7026d94d9c84e4ddba0df41a5 WeilDefect/Generated
+          fetch 14558233793 payload 2327fbf952d4894c9f28f81cad9e94d226c93131d9ef2fafa14c35f482211b70 WeilDefect/Generated/NF690
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          root=Path('WeilDefect/Generated')
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          d=root/'NF690'
+          m=json.loads((d/'manifest.json').read_text())
+          assert (m['keys'],m['rows'],m['chunks'],m['chunk_width'])==(7835,37994,490,16)
+          assert [r['index'] for r in m['slots']]==list(range(7835))
+          assert len({tuple(r['key']) for r in m['slots']})==7835
+          assert sum(r['rows'] for r in m['slots'])==37994
+          assert m['metadata_sha256']==sha(root/'NF679/Metadata.lean')
+          assert m['compact_manifest_sha256']==sha(root/'NF687/manifest.json')
+          for name in ('NF682','NF687','NF690'):
+              p=root/name
+              for f in json.loads((p/'manifest.json').read_text())['files']:
+                  assert sha(p/f['file'])==f['sha256']
+                  if 'bytes' in f: assert (p/f['file']).stat().st_size==f['bytes']
+          assert {f'Chunk{i:03d}.lean' for i in range(490)}|{'Bank.lean','Coverage.lean'} <= {f['file'] for f in m['files']}
+          out=root/'NF691'
+          out.mkdir(exist_ok=True)
+          (out/'OriginalLookup.lean').write_text("""import WeilDefect.Generated.NF690.Coverage
+          import WeilDefect.Arithmetic.ActualZetaOriginalPhysicalBlockLocalLookup
+
+          namespace WeilDefect
+
+          def nf691OriginalLookup : NF622Moments :=
+            neutralNF691Lookup nf687Read nf687Size nf690Payload
+
+          theorem nf691OriginalLookup_eq :
+              neutralNF624Lookup nf690OriginalBank (neutralNF624Index nf690OriginalBank) =
+                nf691OriginalLookup :=
+            neutralNF691Lookup_eq nf687Read nf687Size nf690Payload
+
+          theorem nf691OriginalCoverage :
+              neutralNF624CoverageCheck nf690OriginalBank (neutralNF624Index nf690OriginalBank)=true :=
+            nf690OriginalCoverage
+
+          #print axioms nf691OriginalLookup_eq
+          #print axioms nf691OriginalCoverage
+
+          end WeilDefect
+          """)
+          print('NF691 authenticated all 490 original chunks and exact coverage sources')
+          PY
+      - name: Install pinned Lean and Mathlib cache
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update
+          lake exe cache get
+      - name: Bind independently restored exact bank source and Lean environment
+        run: python scripts/nf697_compiled_bank_binding.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: nf697-audited-compiled-bank
+          path: compiled-bank
+          run-id: 44598398608
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify producer binding and audit before restoring compiled objects
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          a=json.loads(Path('compiled-bank/nf697-bank-binding.json').read_text())
+          b=json.loads(Path('nf697-bank-binding.json').read_text())
+          for x in (a,b):
+              f=x.pop('fingerprint')
+              assert hashlib.sha256(json.dumps(x,sort_keys=True,separators=(',',':')).encode()).hexdigest()==f
+          assert a['schema']==b['schema'] and a['environment']==b['environment']
+          assert all(b['files'].get(k)==v for k,v in a['files'].items())
+          extra=set(b['files'])-set(a['files'])
+          assert extra=={'WeilDefect/Arithmetic/ActualZetaOriginalPhysicalTriangularCacheAssembly.lean'},extra
+          # Existing source closure must not reference the newly added module.
+          assert all('ActualZetaOriginalPhysicalTriangularCacheAssembly' not in Path(p).read_text()
+                     for p in a['files'] if p.endswith('.lean'))
+          print('NF705 all producer sources unchanged; exactly one new independent theorem module')
+          PY
+          (cd compiled-bank && sha256sum -c nf697-project-build.sha256)
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('compiled-bank/nf691-complete-audit.json')
+          m=json.loads(p.read_text())
+          assert (m['keys'],m['rows'],m['chunks'])==(7835,37994,490)
+          assert len(m['theorems'])==14
+          assert {'nf691OriginalCoverage','nf691OriginalLookup_eq'}<=set(m['theorems'])
+          assert all(set(a)<={'propext','Classical.choice','Quot.sound'} for a in m['theorems'].values())
+          PY
+          tar -xzf compiled-bank/nf697-project-build.tar.gz
+          test ! -e .lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaOriginalPhysicalTriangularCacheAssembly.olean
+      - name: Authenticate exact original inputs and compiled input checkpoint
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(cat control/verification/f42/p0/P29BR1_ENTRY_LAUNCH.txt)" = F42-P29BR1-ENTRY
+          test "$(git rev-parse HEAD)" = 3d3fa66956bef3a63f90ed9b5325141afaf43cb5
+          test "$(git hash-object control/verification/f42/p0/run_p29br1_entry_pilot.py)" = b538300ba242c26b50214d1f2c82a7cbcc8ff083
+          test "$(git hash-object control/verification/f42/p0/run_p09_batch.py)" = 43b3edd5fcb3c57646f25cbb4b7c7333d0999ce0
+          mkdir -p original-input compiled-input
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/14582437652/zip" > original-input.zip
+          echo '258637da71e96468ed7c6ac5b0a4480ce06cdee9989aef8e71a4cd09059789e0  original-input.zip' | sha256sum -c -
+          unzip -q original-input.zip -d original-input
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/14583599789/zip" > compiled-input.zip
+          echo 'da9b0d3bea1fbe76f77b1116a9812e352a36592d229d2b38ebd4a1c1141fb132  compiled-input.zip' | sha256sum -c -
+          unzip -q compiled-input.zip -d compiled-input
+          python - <<'PY'
+          import hashlib,json,shutil
+          from pathlib import Path
+          sha=lambda p:hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+          d=[p.parent for p in Path('original-input').rglob('manifest.json') if p.parent.name=='NF702Inputs']
+          assert len(d)==1
+          d=d[0];m=json.loads((d/'manifest.json').read_text())
+          q=json.loads(Path('compiled-input/nf707-input-binding.json').read_text())
+          assert q['input_manifest_sha256']==sha(d/'manifest.json')
+          assert q['bank_source_environment']==json.loads(Path('nf697-bank-binding.json').read_text())
+          assert q['compiled_tar_sha256']==sha(Path('compiled-input/nf707-input-build.tar.gz'))
+          root=Path('WeilDefect/Generated/NF702Inputs')
+          shutil.copytree(d,root)
+          for v in m['files']: assert sha(root/v['file'])==v['sha256']
+          assert len(q['input_sources'])==62
+          for k,v in q['input_sources'].items():assert sha(Path(k))==v
+          print('P29b exact original input checkpoint binding PASS')
+          PY
+          (cd compiled-input && sha256sum -c nf707-input-build.sha256)
+          tar -xzf compiled-input/nf707-input-build.tar.gz
+          test -f .lake/build/lib/lean/WeilDefect/Generated/NF702Inputs/Data.olean
+      - name: Exact owner driver guard
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/run_p29br1_owner.py)" = 95589e989783614f08e9e615328c9f827fb3d8d3
+          python3 -m py_compile control/verification/f42/p0/run_p29br1_owner.py control/verification/f42/p0/run_p29br1_entry_pilot.py
+      - name: Produce only missing entry-owner dependency closure
+        run: |
+          set -euo pipefail
+          python3 -u control/verification/f42/p0/run_p29br1_owner.py produce
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('p29b-owner/receipt.json') != ''
+        with:
+          name: f42-p29br1-owner
+          path: p29b-owner/
+          include-hidden-files: true
+          if-no-files-found: error
+  entry:
+    needs: entry-owner
+    name: entry-pilot (${{ matrix.row }})
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        row: [48, 121, 241]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3d3fa66956bef3a63f90ed9b5325141afaf43cb5
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          persist-credentials: false
+      - name: Restore exact original full numeric payload and accepted compact coverage source
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p WeilDefect/Generated/NF690
+          fetch() {
+            local id="$1" name="$2" digest="$3" dest="$4"
+            curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$name.zip"
+            echo "$digest  $name.zip" | sha256sum -c -
+            unzip -q "$name.zip" -d "$dest"
+          }
+          fetch 14551493244 compact 37be910efa7d204c9db35f62bf9d5f818ece77c7026d94d9c84e4ddba0df41a5 WeilDefect/Generated
+          fetch 14558233793 payload 2327fbf952d4894c9f28f81cad9e94d226c93131d9ef2fafa14c35f482211b70 WeilDefect/Generated/NF690
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          root=Path('WeilDefect/Generated')
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          d=root/'NF690'
+          m=json.loads((d/'manifest.json').read_text())
+          assert (m['keys'],m['rows'],m['chunks'],m['chunk_width'])==(7835,37994,490,16)
+          assert [r['index'] for r in m['slots']]==list(range(7835))
+          assert len({tuple(r['key']) for r in m['slots']})==7835
+          assert sum(r['rows'] for r in m['slots'])==37994
+          assert m['metadata_sha256']==sha(root/'NF679/Metadata.lean')
+          assert m['compact_manifest_sha256']==sha(root/'NF687/manifest.json')
+          for name in ('NF682','NF687','NF690'):
+              p=root/name
+              for f in json.loads((p/'manifest.json').read_text())['files']:
+                  assert sha(p/f['file'])==f['sha256']
+                  if 'bytes' in f: assert (p/f['file']).stat().st_size==f['bytes']
+          assert {f'Chunk{i:03d}.lean' for i in range(490)}|{'Bank.lean','Coverage.lean'} <= {f['file'] for f in m['files']}
+          out=root/'NF691'
+          out.mkdir(exist_ok=True)
+          (out/'OriginalLookup.lean').write_text("""import WeilDefect.Generated.NF690.Coverage
+          import WeilDefect.Arithmetic.ActualZetaOriginalPhysicalBlockLocalLookup
+
+          namespace WeilDefect
+
+          def nf691OriginalLookup : NF622Moments :=
+            neutralNF691Lookup nf687Read nf687Size nf690Payload
+
+          theorem nf691OriginalLookup_eq :
+              neutralNF624Lookup nf690OriginalBank (neutralNF624Index nf690OriginalBank) =
+                nf691OriginalLookup :=
+            neutralNF691Lookup_eq nf687Read nf687Size nf690Payload
+
+          theorem nf691OriginalCoverage :
+              neutralNF624CoverageCheck nf690OriginalBank (neutralNF624Index nf690OriginalBank)=true :=
+            nf690OriginalCoverage
+
+          #print axioms nf691OriginalLookup_eq
+          #print axioms nf691OriginalCoverage
+
+          end WeilDefect
+          """)
+          print('NF691 authenticated all 490 original chunks and exact coverage sources')
+          PY
+      - name: Install pinned Lean and Mathlib cache
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update
+          lake exe cache get
+      - name: Bind independently restored exact bank source and Lean environment
+        run: python scripts/nf697_compiled_bank_binding.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: nf697-audited-compiled-bank
+          path: compiled-bank
+          run-id: 44598398608
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify producer binding and audit before restoring compiled objects
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          a=json.loads(Path('compiled-bank/nf697-bank-binding.json').read_text())
+          b=json.loads(Path('nf697-bank-binding.json').read_text())
+          for x in (a,b):
+              f=x.pop('fingerprint')
+              assert hashlib.sha256(json.dumps(x,sort_keys=True,separators=(',',':')).encode()).hexdigest()==f
+          assert a['schema']==b['schema'] and a['environment']==b['environment']
+          assert all(b['files'].get(k)==v for k,v in a['files'].items())
+          extra=set(b['files'])-set(a['files'])
+          assert extra=={'WeilDefect/Arithmetic/ActualZetaOriginalPhysicalTriangularCacheAssembly.lean'},extra
+          # Existing source closure must not reference the newly added module.
+          assert all('ActualZetaOriginalPhysicalTriangularCacheAssembly' not in Path(p).read_text()
+                     for p in a['files'] if p.endswith('.lean'))
+          print('NF705 all producer sources unchanged; exactly one new independent theorem module')
+          PY
+          (cd compiled-bank && sha256sum -c nf697-project-build.sha256)
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('compiled-bank/nf691-complete-audit.json')
+          m=json.loads(p.read_text())
+          assert (m['keys'],m['rows'],m['chunks'])==(7835,37994,490)
+          assert len(m['theorems'])==14
+          assert {'nf691OriginalCoverage','nf691OriginalLookup_eq'}<=set(m['theorems'])
+          assert all(set(a)<={'propext','Classical.choice','Quot.sound'} for a in m['theorems'].values())
+          PY
+          tar -xzf compiled-bank/nf697-project-build.tar.gz
+          test ! -e .lake/build/lib/lean/WeilDefect/Arithmetic/ActualZetaOriginalPhysicalTriangularCacheAssembly.olean
+      - name: Authenticate exact original inputs and compiled input checkpoint
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(cat control/verification/f42/p0/P29BR1_ENTRY_LAUNCH.txt)" = F42-P29BR1-ENTRY
+          test "$(git rev-parse HEAD)" = 3d3fa66956bef3a63f90ed9b5325141afaf43cb5
+          test "$(git hash-object control/verification/f42/p0/run_p29br1_entry_pilot.py)" = b538300ba242c26b50214d1f2c82a7cbcc8ff083
+          test "$(git hash-object control/verification/f42/p0/run_p09_batch.py)" = 43b3edd5fcb3c57646f25cbb4b7c7333d0999ce0
+          mkdir -p original-input compiled-input
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/14582437652/zip" > original-input.zip
+          echo '258637da71e96468ed7c6ac5b0a4480ce06cdee9989aef8e71a4cd09059789e0  original-input.zip' | sha256sum -c -
+          unzip -q original-input.zip -d original-input
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/14583599789/zip" > compiled-input.zip
+          echo 'da9b0d3bea1fbe76f77b1116a9812e352a36592d229d2b38ebd4a1c1141fb132  compiled-input.zip' | sha256sum -c -
+          unzip -q compiled-input.zip -d compiled-input
+          python - <<'PY'
+          import hashlib,json,shutil
+          from pathlib import Path
+          sha=lambda p:hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+          d=[p.parent for p in Path('original-input').rglob('manifest.json') if p.parent.name=='NF702Inputs']
+          assert len(d)==1
+          d=d[0];m=json.loads((d/'manifest.json').read_text())
+          q=json.loads(Path('compiled-input/nf707-input-binding.json').read_text())
+          assert q['input_manifest_sha256']==sha(d/'manifest.json')
+          assert q['bank_source_environment']==json.loads(Path('nf697-bank-binding.json').read_text())
+          assert q['compiled_tar_sha256']==sha(Path('compiled-input/nf707-input-build.tar.gz'))
+          root=Path('WeilDefect/Generated/NF702Inputs')
+          shutil.copytree(d,root)
+          for v in m['files']: assert sha(root/v['file'])==v['sha256']
+          assert len(q['input_sources'])==62
+          for k,v in q['input_sources'].items():assert sha(Path(k))==v
+          print('P29b exact original input checkpoint binding PASS')
+          PY
+          (cd compiled-input && sha256sum -c nf707-input-build.sha256)
+          tar -xzf compiled-input/nf707-input-build.tar.gz
+          test -f .lake/build/lib/lean/WeilDefect/Generated/NF702Inputs/Data.olean
+      - name: Exact owner driver guard
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/run_p29br1_owner.py)" = 95589e989783614f08e9e615328c9f827fb3d8d3
+          python3 -m py_compile control/verification/f42/p0/run_p29br1_owner.py control/verification/f42/p0/run_p29br1_entry_pilot.py
+      - name: Authenticate shared entry-owner checkpoint
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 -u control/verification/f42/p0/run_p29br1_owner.py restore
+      - name: Compile bounded original entry pilot
+        run: |
+          set -euo pipefail
+          python3 -u control/verification/f42/p0/run_p29br1_entry_pilot.py ${{ matrix.row }}
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('p29b-evidence/receipt.json') != ''
+        with:
+          name: f42-p29br1-entry-${{ matrix.row }}
+          path: |
+            p29b-evidence/
+            p29b-owner-restore/receipt.json
+          include-hidden-files: true
+          if-no-files-found: error
