@@ -108,7 +108,7 @@ try:
             assert axioms(member(q,"tranche-axioms.log"),m["theorems"])==a["theorems"]
             ids={v["slot"] for v in m["tables"]};assert len(ids)==g["tables"] and ids==set(bygroup[f"batch{b}"]) and ids<=missing and not ids&seen
             for n,h in m["files"].items():
-                assert H(member(z,n))==h
+                assert H(z.read(n))==h
                 path=f"WeilDefect/Generated/NF618W02Batch{b}/{n}"
                 assert ck["sources"][path]==h
             for v in m["tables"]:
@@ -117,7 +117,7 @@ try:
                 assert list(map(Fraction,v["key"]))==list(map(Fraction,t["key"]))
                 assert H(slot_literal(i,v["chunk"],v["offset"]))==v["source_row_sha256"]
                 assert H(member(bank,v["chunk"]+".lean"))==v["chunk_sha256"]
-                src=member(z,v["module"]).decode()
+                src=z.read(v["module"]).decode()
                 assert v["concrete"] in a["theorems"] and set(v["targets"])<=set(a["theorems"])
                 assert " ".join(f"theorem {v['concrete']} : neutralNF690TableSound (neutralNF624BankRead nf690OriginalBank {i})".split()) in " ".join(src.split())
             # Check actual compiled tar bytes and every object receipt without installing any object.
