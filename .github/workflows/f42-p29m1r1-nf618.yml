@@ -1,0 +1,39 @@
+name: F42 P29m1-R1 historical NF618 bank reconciliation
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P29M1R1_NF618_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f42-p29m1r1-nf618
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Authenticate exact full-bank historical partition and bounded checkpoint archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(cat verification/f42/p0/P29M1R1_NF618_LAUNCH.txt)" = F42-P29M1R1-NF618
+          test "$(git hash-object verification/f42/p0/audit_p29m1r1_nf618_recovery.py)" = 6ca21639ae4bdc363071a6b335180b89484a86b3
+          mkdir -p p29m1-evidence
+          python3 -m py_compile verification/f42/p0/audit_p29m1r1_nf618_recovery.py
+          python3 -u verification/f42/p0/audit_p29m1r1_nf618_recovery.py 2>&1 | tee p29m1-evidence/native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f42-p29m1r1-nf618-reconciliation
+          path: |
+            p29m1-evidence/receipt.json
+            p29m1-evidence/native.log
+            p29m1-evidence/historical-ledger.json
+          if-no-files-found: error
