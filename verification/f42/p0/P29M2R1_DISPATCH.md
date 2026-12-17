@@ -1,0 +1,5 @@
+# F42 P29m2 preflight failure / R1 dispatch
+
+M2 native run 50106149093 job 154490500438 failed after successful exact historical ledger and fourth-root reconciliation and M1 receipt readback. First W02 producer source binding failed on missing key WeilDefect/Generated/NF618W02Batch25/Seed.lean. Historical tranche01 checkpoint at 5ddce003dbf5712d073fe465b691c31dbf7a4af4, custody/run_46290038369-attempt_1/tranche-checkpoint.json, explicitly uses NF618W02Segmented, including Seed.lean and AuditBatch25.lean. Batches 26 and 27 have their normal batch namespace. No new W02 batch admitted. Failure artifact 17140951451 SHA256 a165fe2f5fb66d3025bcb9f95ec0d58374a1271d515302b6fe315a78280ff4ea.
+
+R1 uses exact historical Batch25 namespace, all other checks unchanged. Driver 3e200e3cef57660a81d9b1b33030d2cac2eaf978, workflow 249f8a46d436b7cd3a443c18c6bbd373b40cd5a9, launch 3019f4e837a214b91cadc22e4d4e1850a910f891. Native discovery [{"id":50106462289,"status":"in_progress","conclusion":null}]. Conservative F42 historical coverage remains 4489/7835 slots and 20879/37994 rows, physical entries 48/242. No live moment rebind or universal theorem claim. R3 remains separate. 
