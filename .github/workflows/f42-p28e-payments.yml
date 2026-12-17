@@ -1,0 +1,253 @@
+name: F42 P28e-f complete original payment closure
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P28E_PAYMENTS_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f42-p28e-payments
+  cancel-in-progress: false
+jobs:
+  payment-shard:
+    name: payment-shard (${{ matrix.shard }})
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a431f903254000bb5ad8edbc276ccc8599da98f5
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact launch and source guards
+        run: |
+          set -euo pipefail
+          test "$(cat control/verification/f42/p0/P28E_PAYMENTS_LAUNCH.txt)" = 'F42-P28E-PAYMENTS'
+          test "$(git rev-parse HEAD)" = a431f903254000bb5ad8edbc276ccc8599da98f5
+          test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+          cd control/verification/f42/p0
+          test "$(git hash-object P07cPackedPilot.lean)" = 986544784c78eef79c712bf1f81977e2771b88f6
+          test "$(git hash-object restore_p07c.py)" = 2be5290c8f63220c58d0149d9708284d96163fa9
+          test "$(git hash-object restore_nf729_p07c.py)" = 57a7e7921f944793e9ca9ba7e4259a2524fddab7
+          test "$(git hash-object P08aBlock000.lean)" = 61aaef1299e64087efe685c653f61372d1d5b952
+          python -m py_compile restore_p07c.py restore_nf729_p07c.py
+      - name: Batch driver regression preflight
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/run_p09_batch.py)" = 43b3edd5fcb3c57646f25cbb4b7c7333d0999ce0
+          test "$(git hash-object control/verification/f42/p0/test_p09_batch.py)" = 143cc9ce6bf6bfaf38a1779f5d76758cf0925f2f
+          python control/verification/f42/p0/test_p09_batch.py 2>&1 | tee p09-regression.log
+      - name: Fetch pinned original archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p archives
+          touch p08b-fetch.log
+          fetch() {
+            local endpoint="$1" dest="$2" attempt
+            for attempt in 1 2 3 4 5; do
+              echo "fetch $endpoint attempt $attempt" | tee -a p08b-fetch.log
+              if gh api "$endpoint" > "$dest.part" 2>>p08b-fetch.log && test -s "$dest.part"; then
+                mv "$dest.part" "$dest"
+                echo "fetch success $endpoint" | tee -a p08b-fetch.log
+                return 0
+              fi
+              rm -f "$dest.part"
+              if (( attempt < 5 )); then sleep "$((attempt * 5))"; fi
+            done
+            echo "fetch exhausted $endpoint" | tee -a p08b-fetch.log
+            return 1
+          }
+          fetch "repos/$GITHUB_REPOSITORY/actions/runs/44767040253/jobs?per_page=100" p08b-producer.json
+          python -c 'import json; j=json.load(open("p08b-producer.json")); assert isinstance(j.get("jobs"),list); assert any(x["id"]==136399712401 and x["conclusion"]=="success" for x in j["jobs"])'
+          for id in 14582437652 14644051272 14584532470 14647164240 14583599789 16957955993 16957507832 16962416366 16957895782 17021558929 17021927775 17023475928 17080041288 17079626619 17080006522 17079626658 17079876128 17087408761 17087194180 17087874334 14472975687; do
+            fetch "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" "archives/github-actions-artifact-$id.zip"
+          done
+      - name: Restore original sources
+        run: |
+          set -euo pipefail
+          python control/verification/f42/p0/restore_p07c.py archives . > p07c-source-reuse.json
+      - name: Install pinned compiler environment
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update
+          lake exe cache get
+      - name: Restore historical compiled dependencies
+        run: |
+          set -euo pipefail
+          python control/verification/f42/p0/restore_nf729_p07c.py archives
+      - name: Restore certified bridge and exact scalar candidate
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/restore_p28c.py)" = e211776d3f8def6c4d9a2ebbe767b14208df7876
+          test "$(git hash-object control/verification/f42/p0/run_p28c1.py)" = 2dc432ac5ca2b7da4f97e5c98ccf39254b123a80
+          python -m py_compile control/verification/f42/p0/restore_p28c.py control/verification/f42/p0/run_p28c1.py
+          python -u control/verification/f42/p0/restore_p28c.py
+      - name: Restore accepted literal, parameter and vector checkpoints
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/restore_p28c1.py)" = f06df03fda21a9768c8a90e9930bc5b4fdaf9ef9
+          test "$(git hash-object control/verification/f42/p0/run_p28c2.py)" = d4343f5636c12a2f9e9057342d1208c07ede8cca
+          python -m py_compile control/verification/f42/p0/restore_p28c1.py control/verification/f42/p0/run_p28c2.py
+          python -u control/verification/f42/p0/restore_p28c1.py
+      - name: Restore local fields and conditional row-zero assembly
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/restore_p28c2.py)" = 684f010d9a753c452149d308e3a1d4dfda7b9b3e
+          test "$(git hash-object control/verification/f42/p0/run_p28d_columns.py)" = 24b387aa316456eae37c00087da3d84e13598f8e
+          python -m py_compile control/verification/f42/p0/restore_p28c2.py control/verification/f42/p0/run_p28d_columns.py
+          python -u control/verification/f42/p0/restore_p28c2.py
+      - name: Restore complete column fan-in, shared masses and unconditional row zero
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/restore_p28d.py)" = 284b73ffbf17e7d80a44ecdd582650e8db9b06ab
+          test "$(git hash-object control/verification/f42/p0/run_p28e_payments.py)" = eafb5021eb86ab890345961d5c2e67051d31f4b4
+          python -m py_compile control/verification/f42/p0/restore_p28d.py control/verification/f42/p0/run_p28e_payments.py
+          python -u control/verification/f42/p0/restore_p28d.py
+      - name: Certify original payment row shard
+        run: |
+          set -euo pipefail
+          python -u control/verification/f42/p0/run_p28e_payments.py shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('p28e-evidence/**/receipt.json') != ''
+        with:
+          name: f42-p28e-shard-${{ matrix.shard }}
+          path: p28e-evidence/
+          include-hidden-files: true
+          if-no-files-found: error
+  terminal:
+    needs: payment-shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a431f903254000bb5ad8edbc276ccc8599da98f5
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact launch and source guards
+        run: |
+          set -euo pipefail
+          test "$(cat control/verification/f42/p0/P28E_PAYMENTS_LAUNCH.txt)" = 'F42-P28E-PAYMENTS'
+          test "$(git rev-parse HEAD)" = a431f903254000bb5ad8edbc276ccc8599da98f5
+          test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+          cd control/verification/f42/p0
+          test "$(git hash-object P07cPackedPilot.lean)" = 986544784c78eef79c712bf1f81977e2771b88f6
+          test "$(git hash-object restore_p07c.py)" = 2be5290c8f63220c58d0149d9708284d96163fa9
+          test "$(git hash-object restore_nf729_p07c.py)" = 57a7e7921f944793e9ca9ba7e4259a2524fddab7
+          test "$(git hash-object P08aBlock000.lean)" = 61aaef1299e64087efe685c653f61372d1d5b952
+          python -m py_compile restore_p07c.py restore_nf729_p07c.py
+      - name: Batch driver regression preflight
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/run_p09_batch.py)" = 43b3edd5fcb3c57646f25cbb4b7c7333d0999ce0
+          test "$(git hash-object control/verification/f42/p0/test_p09_batch.py)" = 143cc9ce6bf6bfaf38a1779f5d76758cf0925f2f
+          python control/verification/f42/p0/test_p09_batch.py 2>&1 | tee p09-regression.log
+      - name: Fetch pinned original archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p archives
+          touch p08b-fetch.log
+          fetch() {
+            local endpoint="$1" dest="$2" attempt
+            for attempt in 1 2 3 4 5; do
+              echo "fetch $endpoint attempt $attempt" | tee -a p08b-fetch.log
+              if gh api "$endpoint" > "$dest.part" 2>>p08b-fetch.log && test -s "$dest.part"; then
+                mv "$dest.part" "$dest"
+                echo "fetch success $endpoint" | tee -a p08b-fetch.log
+                return 0
+              fi
+              rm -f "$dest.part"
+              if (( attempt < 5 )); then sleep "$((attempt * 5))"; fi
+            done
+            echo "fetch exhausted $endpoint" | tee -a p08b-fetch.log
+            return 1
+          }
+          fetch "repos/$GITHUB_REPOSITORY/actions/runs/44767040253/jobs?per_page=100" p08b-producer.json
+          python -c 'import json; j=json.load(open("p08b-producer.json")); assert isinstance(j.get("jobs"),list); assert any(x["id"]==136399712401 and x["conclusion"]=="success" for x in j["jobs"])'
+          for id in 14582437652 14644051272 14584532470 14647164240 14583599789 16957955993 16957507832 16962416366 16957895782 17021558929 17021927775 17023475928 17080041288 17079626619 17080006522 17079626658 17079876128 17087408761 17087194180 17087874334 14472975687; do
+            fetch "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" "archives/github-actions-artifact-$id.zip"
+          done
+      - name: Restore original sources
+        run: |
+          set -euo pipefail
+          python control/verification/f42/p0/restore_p07c.py archives . > p07c-source-reuse.json
+      - name: Install pinned compiler environment
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update
+          lake exe cache get
+      - name: Restore historical compiled dependencies
+        run: |
+          set -euo pipefail
+          python control/verification/f42/p0/restore_nf729_p07c.py archives
+      - name: Restore certified bridge and exact scalar candidate
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/restore_p28c.py)" = e211776d3f8def6c4d9a2ebbe767b14208df7876
+          test "$(git hash-object control/verification/f42/p0/run_p28c1.py)" = 2dc432ac5ca2b7da4f97e5c98ccf39254b123a80
+          python -m py_compile control/verification/f42/p0/restore_p28c.py control/verification/f42/p0/run_p28c1.py
+          python -u control/verification/f42/p0/restore_p28c.py
+      - name: Restore accepted literal, parameter and vector checkpoints
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/restore_p28c1.py)" = f06df03fda21a9768c8a90e9930bc5b4fdaf9ef9
+          test "$(git hash-object control/verification/f42/p0/run_p28c2.py)" = d4343f5636c12a2f9e9057342d1208c07ede8cca
+          python -m py_compile control/verification/f42/p0/restore_p28c1.py control/verification/f42/p0/run_p28c2.py
+          python -u control/verification/f42/p0/restore_p28c1.py
+      - name: Restore local fields and conditional row-zero assembly
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/restore_p28c2.py)" = 684f010d9a753c452149d308e3a1d4dfda7b9b3e
+          test "$(git hash-object control/verification/f42/p0/run_p28d_columns.py)" = 24b387aa316456eae37c00087da3d84e13598f8e
+          python -m py_compile control/verification/f42/p0/restore_p28c2.py control/verification/f42/p0/run_p28d_columns.py
+          python -u control/verification/f42/p0/restore_p28c2.py
+      - name: Restore complete column fan-in, shared masses and unconditional row zero
+        run: |
+          set -euo pipefail
+          test "$(git hash-object control/verification/f42/p0/restore_p28d.py)" = 284b73ffbf17e7d80a44ecdd582650e8db9b06ab
+          test "$(git hash-object control/verification/f42/p0/run_p28e_payments.py)" = eafb5021eb86ab890345961d5c2e67051d31f4b4
+          python -m py_compile control/verification/f42/p0/restore_p28d.py control/verification/f42/p0/run_p28e_payments.py
+          python -u control/verification/f42/p0/restore_p28d.py
+      - name: Authenticate every shard and assemble universal original payment gate
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python -u control/verification/f42/p0/run_p28e_payments.py terminal
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('p28e-evidence/terminal/receipt.json') != ''
+        with:
+          name: f42-p28f-terminal
+          path: p28e-evidence/terminal/
+          include-hidden-files: true
+          if-no-files-found: error
