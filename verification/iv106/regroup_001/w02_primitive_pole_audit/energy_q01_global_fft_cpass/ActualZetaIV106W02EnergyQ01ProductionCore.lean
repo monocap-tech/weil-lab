@@ -50,7 +50,7 @@ theorem neutralIV106W02QPS_zero (L M : ℕ) (n : ℕ → ℤ) (hM : M≤2^L) :
         (neutralIV106W02QIB_paddedCenter (10^40) (2^1074) M n)
         (neutralIV106W02QTS_table (2^L)) 0 =
         some (f,neutralIV106W02QIB_scan (10^40) (2^1074) n M) ∧
-      ∀ k<2^L, f k=neutralIV106W02QPS_perm L M n k := by
+      ∀ k : ℕ, k < 2^L → f k=neutralIV106W02QPS_perm L M n k := by
   obtain ⟨f,hf,he⟩ := neutralIV106W02QST_final L
     (neutralIV106W02QIB_paddedCenter (10^40) (2^1074) M n)
   have hg : ¬ (M>2^L ∨ ((2^L:ℕ) &&& (2^L-1))≠0) := by
@@ -86,7 +86,7 @@ theorem neutralIV106W02QPS_tableAttach (ids : List ℕ) (m : ℕ) (z : ℕ → Q
     (H : ∀ c : Fin 64, neutralIV106W02QSU_tableChunk 262144 m 256
       ((ids.getD c.val 0)*256) z)
     (hz : z 0=(neutralIV106W02QSU_p,0)) :
-    ∀ j<m, z j=neutralIV106W02QTS_table 262144 j := by
+    ∀ j : ℕ, j < m → z j=neutralIV106W02QTS_table 262144 j := by
   have hlen : ids.length = 64 := hs.1.1
   have hm : m = 256*ids.length := hs.2
   have hfamily : ∀ c : Fin 64, neutralIV106W02QSU_tableChunk 262144 m 256

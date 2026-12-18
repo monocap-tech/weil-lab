@@ -105,7 +105,7 @@ def main():
               f'intro c i\nhave H := {Q}parentSlots c i\nrw [{Q}parentIdsOK.2 c] at H\nexact H')
     # Keep the assembly as the exact family plus a pointwise reconstruction
     # using the admitted finite decode and a finite case split.
-    body+=thm('parentAll',f'∀ i<8192, {Q}perm 13 665 {nA} i={Q}parentOut i',
+    body+=thm('parentAll',f'∀ i : ℕ, i < 8192 → {Q}perm 13 665 {nA} i={Q}parentOut i',
               'intro i hi\nobtain ⟨hc,hr,he⟩ := neutralIV106W02QFS_decode 1024 8 i (by decide) hi\n'
               f'have H := {Q}parentFamily ⟨i/1024,hc⟩ ⟨i%1024,hr⟩\n'
               f'change {Q}perm 13 665 {nA} ((i/1024)*1024+i%1024) = _ at H\n'
@@ -116,7 +116,7 @@ def main():
                 f'(neutralIV106W02QIB_scan (10^40) (2^1074) {n} {M}) '
                 f'(neutralIV106W02QIB_paddedCenter (10^40) (2^1074) {M} {n}) '
                 f'(neutralIV106W02QTS_table (2^{L})) 0')
-    body+=thm('parentZero',f'∃ f : ℕ → QGSPoint, {runexpr(13,665,nA)}=some (f,1) ∧ ∀ i<8192, f i={Q}parentOut i',
+    body+=thm('parentZero',f'∃ f : ℕ → QGSPoint, {runexpr(13,665,nA)}=some (f,1) ∧ ∀ i : ℕ, i < 8192 → f i={Q}parentOut i',
               f'obtain ⟨f,hf,h⟩ := {Q}zero 13 665 {nA} (by decide)\n'
               f'rw [{Q}E0A] at hf\nexact ⟨f,hf,fun i hi => (h i hi).trans ({Q}parentAll i hi)⟩')
     emit(r,'ProdParentAssembly',['ProdRadii']+[lab+'Check' for lab,_,_ in aq+apm],body)
@@ -147,7 +147,7 @@ def main():
               f'unfold {Q}tableCoverage {Q}coverage\ndecide +kernel')
     body+=thm('tableFamily',f'∀ c : Fin 64, {SU}tableChunk 262144 {Q}tableCount 256 (({Q}tableIds.getD c.val 0)*256) {SU}ProdZ',
               'intro c\nfin_cases c <;> first'+''.join(f' | exact {Q}table{k:02d}' for k in table_ids))
-    body+=thm('tablePrefix',f'∀ j<16384, {SU}ProdZ j=neutralIV106W02QTS_table 262144 j',
+    body+=thm('tablePrefix',f'∀ j : ℕ, j < 16384 → {SU}ProdZ j=neutralIV106W02QTS_table 262144 j',
               f'exact {Q}tableAttach {Q}tableIds {Q}tableCount {SU}ProdZ {Q}tableIdsOK {Q}tableFamily (by decide +kernel)')
     emit(r,'ProdTableAssembly',[label for label,_ in table_chunks],body)
     # Mutations are explicit contradictions at named positions, not merely
