@@ -1,0 +1,37 @@
+name: F42 P29d M4 independent terminal and predecessor postflight
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P29D_M4_POSTFLIGHT_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f42-p29d-m4-postflight
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Independently authenticate final entry terminal and NF618 Wave01 predecessor receipts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(cat verification/f42/p0/P29D_M4_POSTFLIGHT_LAUNCH.txt)" = F42-P29D-M4-POSTFLIGHT
+          test "$(git hash-object verification/f42/p0/audit_p29d_m4_postflight.py)" = a45b5965ae2ff718ce312b24aaf0f6f3dbbce982
+          test "$(git hash-object verification/f42/p0/NF618Wave01PFAPostflightM4.py)" = 030bd1823807db68e7607c0edf19cbfce0a13c7e
+          test "$(git hash-object verification/f42/p0/run_p09_batch.py)" = 43b3edd5fcb3c57646f25cbb4b7c7333d0999ce0
+          python3 -m py_compile verification/f42/p0/audit_p29d_m4_postflight.py verification/f42/p0/NF618Wave01PFAPostflightM4.py
+          python3 -u verification/f42/p0/audit_p29d_m4_postflight.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f42-p29d-m4-postflight
+          path: p29-postflight/
+          if-no-files-found: error
