@@ -1,0 +1,44 @@
+name: F42 P29m6 Wave01 independent acceptance and Batch01 static plan
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P29M6_NF618_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f42-p29m6
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Independently authenticate Wave01 production and update exact residual partition
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(cat verification/f42/p0/P29M6_NF618_LAUNCH.txt)" = F42-P29M6-NF618
+          test "$(git hash-object verification/f42/p0/audit_p29m6_wave01.py)" = 168514c80fa67cbde1bd196239bd1d9fa792db85
+          test "$(git hash-object verification/f42/p0/plan_p29m6_batch01.py)" = 0d5dc0bce8cd8f7b04c2b7f05ec14b89b8345989
+          test "$(git hash-object verification/f42/p0/NF618Wave01PFAPostflightM4.py)" = 030bd1823807db68e7607c0edf19cbfce0a13c7e
+          python3 -m py_compile verification/f42/p0/audit_p29m6_wave01.py verification/f42/p0/plan_p29m6_batch01.py verification/f42/p0/NF618Wave01PFAPostflightM4.py
+          python3 -u verification/f42/p0/audit_p29m6_wave01.py
+      - name: Bind Batch01 exact source and dependency plan without selected compilation
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 -u verification/f42/p0/plan_p29m6_batch01.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f42-p29m6-wave01-acceptance
+          path: |
+            p29m6-evidence/*.json
+          if-no-files-found: error
