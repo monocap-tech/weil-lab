@@ -10,11 +10,11 @@ evidence/run_51835126006.zip, 28133404 bytes, SHA256 6ec62619ef5c46a37d204d46658
 
 ## Native results
 
-Bootstrap, adapter preflight PASS_STATIC_SOURCE_PREFLIGHT 514 7, Lean 4.34.0 (293d5d0c), dependency closure wall 21:23.87. Generated sources reproduce the PFA 06 aggregate eda37fd6b6d4bb07f4672f705e2d3110302c6abac480280dbfdaf1f93245479d exactly; fixture SHA256 56d1f979…c0e8 unchanged.
+Bootstrap, adapter preflight PASS_STATIC_SOURCE_PREFLIGHT 514 7, Lean 4.34.0 (293d5d0c), dependency closure wall 21:23.87. Generated sources reproduce the PFA 06 aggregate eda37fd6b6d4bb07f4672f705e2d3110302c6abac480280dbfdaf1f93245479d exactly; fixture SHA256 56d1f979…8c0e unchanged.
 
 All 144 build targets exit 0 with a fresh object, none stopped; every retained object's SHA256 matches its measurement record. Strict named audits: all 89 audit modules, 116/116 ordered names, axioms only within [propext, Classical.choice, Quot.sound], sorryAx 0, no extra output. This includes the 15 negative controls in ProdControls, ProductionCore tableAttach and zero, ProdParentAssembly parentAll and parentZero, ProdContrastAssembly contrastZero, ProdTableAssembly tablePrefix and the 64 table chunks. Routing: CANDIDATE_BOUNDED_STAGING_CHECKS, actual_objects_retained 144, production_execution false, production butterflies 0. Evidence 118226010 bytes raw, compressed estimate 28141866 (archive 28133404).
 
-The EC 06 repair is confirmed: ProdContrastAssembly built in 4.5 s (run 51829329114: over 120 s). The slowest target is ProdParentAssembly at 36.4 s build plus audit, peak RSS 9360648 KiB, which still carries the old rewrite pattern; it passed and was left unchanged.
+The EC 06 repair is confirmed: ProdContrastAssembly built in 4.5 s (run 51829329114: over 120 s). The slowest target is ProdParentAssembly at 36.4 s build (40.6 s with its audit), peak RSS 9360648 KiB, which still carries the old rewrite pattern; it passed and was left unchanged.
 
 ## Measured costs (first real D_PLAN input)
 
