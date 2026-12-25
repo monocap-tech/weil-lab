@@ -155,6 +155,16 @@ def check_job_log(text,expect,upload):
     a=[int(m[1]) for x in body if (m:=re.search(r"Artifact ID is (\d+)$",x.strip()))]
     need(len(c)==1 and d==[upload[1]] and a==[upload[0]],"job log upload record")
     return c[0]
+def fetch_log(job,rec):
+    """Job log text, or None with a recorded gap if the logs endpoint refuses; then the job's step conclusions must all be success."""
+    p=subprocess.run(["gh","api",f"repos/{REPO}/actions/jobs/{job}/logs"],capture_output=True)
+    if p.returncode==0:return p.stdout.decode(errors="replace")
+    err=p.stderr.decode(errors="replace").strip()[:300]
+    print("job log",job,"not retrievable:",err,flush=True)
+    j=api(f"actions/jobs/{job}")
+    need(j["conclusion"]=="success" and all(x["conclusion"] in ("success","skipped") for x in j["steps"]) and any(x["conclusion"]=="success" for x in j["steps"]),"job step conclusions "+str(job))
+    rec.setdefault("unverified",[]).append({"job_log":job,"reason":err,"fallback":"job and step conclusions from the jobs API; archive file count not cross-checked against the log"})
+    return None
 # ---------- API ----------
 REPO=os.environ.get("GITHUB_REPOSITORY","")
 def api(path):return json.loads(subprocess.check_output(["gh","api",f"repos/{REPO}/{path}"]))
@@ -227,10 +237,10 @@ def main():
                 need(len(hits)==1,"historical source "+n);sources[n]=s.read(hits[0])
         need(all(m in set(order) and next(v for v in plan["selected_order"] if v["module"]==m)["source"]["sha256"]==sh and nm in mnames for _,m,nm,sh in g["records"]),"historical slot records")
         # 4. Static validation archive and job log.
-        slog=subprocess.run(["gh","api",f"repos/{REPO}/actions/jobs/{M7_JOBS['static']}/logs"],capture_output=True,check=True).stdout.decode(errors="replace")
-        sn=check_job_log(slog,[f"P29m7 static gate PASS {len(order)} {len(pred)} {len(plan['audit']['theorems'])}"],(M7S_ID,M7S_PIN))
+        slog=fetch_log(M7_JOBS['static'],rec)
+        sn=check_job_log(slog,[f"P29m7 static gate PASS {len(order)} {len(pred)} {len(plan['audit']['theorems'])}"],(M7S_ID,M7S_PIN)) if slog is not None else None
         with artifact(M7S_ID,M7S_NAME,M7S_PIN,M7_RUN,M7_HEAD) as z:
-            need(len(files(z))==sn,"static archive file count")
+            need(sn is None or len(files(z))==sn,"static archive file count")
             sv=json.loads(z.read("wave01-static-validation.json"))
             need(sv=={"standing":"PASS_PINNED_PYTHON_SYNTAX_ONLY","activation":M7_HEAD,"plan":WAVE01_PLAN,"adapter":"b51bc733c6ccc635227e18248abfce095b9c7031","replay":"f051e36b98a1d5a701bd9116e187e6f82374094d","monitor":"3f28bc604bc22e24acf6a105f16dd72ce7b22d57","selected_compilation":0,"new_admissions":0},"static activation gate")
             q=json.loads(z.read("batch01-static/receipt.json"))
@@ -242,11 +252,11 @@ def main():
             ref={k:z5.read("wave01/"+k) for k in ("static-plan.json","dependency-graph.json","wave01-new-predecessor-binding.json","wave01-prior-object-binding.json","wave01-native-pfa-summary.json")}
             ref_inv=json.loads(z5.read("wave01/export-inventory.json"))
         # 6. Production candidate archive.
-        rlog=subprocess.run(["gh","api",f"repos/{REPO}/actions/jobs/{M7_JOBS['replay']}/logs"],capture_output=True,check=True).stdout.decode(errors="replace")
+        rlog=fetch_log(M7_JOBS['replay'],rec)
         lines=[f"P29m7 selected module PASS {i+1} {n}" for i,n in enumerate(order)]+[f"P29m7 production candidate PASS {len(order)} {len(plan['audit']['theorems'])}; independent acceptance required"]
-        rn=check_job_log(rlog,lines,(M7_ID,M7_PIN))
+        rn=check_job_log(rlog,lines,(M7_ID,M7_PIN)) if rlog is not None else None
         z=artifact(M7_ID,M7_NAME,M7_PIN,M7_RUN,M7_HEAD)
-        need(len(files(z))==rn,"production archive file count")
+        need(rn is None or len(files(z))==rn,"production archive file count")
         pf=validate(z,M7_HEAD,"success")
         need(pf["standing"]=="PASS_INDEPENDENT_WAVE01_NATIVE_PFA_RECEIPT_POSTFLIGHT" and pf["predecessors"]==len(pred),"replayed predecessor-stage postflight")
         need(z.read("wave01/static-plan.json")==ref["static-plan.json"] and blob(ref["static-plan.json"])==WAVE01_PLAN,"Wave01 plan bytes")
