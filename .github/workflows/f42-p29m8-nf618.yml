@@ -1,0 +1,52 @@
+name: F42 P29m8 Batch01 independent acceptance and next static plan
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P29M8_NF618_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f42-p29m8
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dea274a9554f9705bea2202b82c72e144b15d159
+          path: historical
+          persist-credentials: false
+          sparse-checkout: |
+            custody/run_46076027949-attempt_1
+      - name: Independently authenticate Batch01 production and update exact residual partition
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(cat verification/f42/p0/P29M8_NF618_LAUNCH.txt)" = F42-P29M8-NF618
+          test "$(git hash-object verification/f42/p0/audit_p29m8_batch01.py)" = 289837fa493884f787f99ba9324eca8b177a4dca
+          test "$(git hash-object verification/f42/p0/plan_p29m8_next.py)" = 317a1476d35cce48e3e7deba6f324c2a13428b1d
+          test "$(git hash-object verification/f42/p0/NF618Wave01PFAPostflightM4.py)" = 030bd1823807db68e7607c0edf19cbfce0a13c7e
+          test "$(git -C historical rev-parse HEAD)" = dea274a9554f9705bea2202b82c72e144b15d159
+          python3 -m py_compile verification/f42/p0/audit_p29m8_batch01.py verification/f42/p0/plan_p29m8_next.py verification/f42/p0/NF618Wave01PFAPostflightM4.py
+          python3 -u verification/f42/p0/audit_p29m8_batch01.py historical/custody/run_46076027949-attempt_1
+      - name: Bind next residual batch exact source and dependency plan without selected compilation
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 -u verification/f42/p0/plan_p29m8_next.py historical/custody/run_46076027949-attempt_1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f42-p29m8-batch01-acceptance
+          path: |
+            p29m8-evidence/*.json
+          if-no-files-found: error
