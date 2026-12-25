@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Dormant bounded native staging runner. Activation requires separate PFA."""
-import hashlib,json,os,pathlib,re,shutil,signal,subprocess,sys,time
+import hashlib,json,os,pathlib,re,shutil,signal,subprocess,sys,time,zlib
 
 P=pathlib.Path
 root,base,ev=map(lambda x:P(x).resolve(),sys.argv[1:])
@@ -77,9 +77,21 @@ def verify_source(name,f):
     if re.findall(r'^theorem (\w+)\b',s,re.M)!=expected[name] or re.search(r'\b(sorry|admit|axiom|native_decide|unsafe)\b',s):
         raise Stop('B_NATIVE','source/inventory '+name)
     return b,s
+packed_cache={}
+def packed(f):
+    # Deflate level 6 (the upload-artifact default) plus a per-entry allowance,
+    # cached per path/size/mtime so each object is compressed once.
+    st=f.stat();k=(str(f),st.st_size,st.st_mtime_ns)
+    if k not in packed_cache:packed_cache[k]=len(zlib.compress(f.read_bytes(),6))+2*len(str(f.relative_to(ev)))+128
+    return packed_cache[k]
 def archive_guard():
-    count=sum(f.stat().st_size for f in ev.rglob('*') if f.is_file())
-    if count>80*1024**2:raise Stop('L_RESOURCE','changed evidence exceeds 80 MiB uncompressed')
+    # The custody cap is on the compressed archive (90 MiB); guard the
+    # compressed estimate at 80 MiB, and keep a coarse uncompressed ceiling.
+    files=[f for f in ev.rglob('*') if f.is_file()]
+    raw=sum(f.stat().st_size for f in files);est=sum(packed(f) for f in files)
+    route['evidence_bytes_uncompressed']=raw;route['evidence_bytes_packed_estimate']=est
+    if est>80*1024**2:raise Stop('L_RESOURCE','changed evidence exceeds 80 MiB compressed estimate')
+    if raw>640*1024**2:raise Stop('L_RESOURCE','changed evidence exceeds 640 MiB uncompressed')
 def build(name):
     if name in built:return
     if name not in expected:raise Stop('B_NATIVE','unfrozen module '+name)
