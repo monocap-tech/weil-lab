@@ -1,0 +1,52 @@
+name: F42 P29m12 Batch04 independent acceptance and next static plan
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P29M12_NF618_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f42-p29m12
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dea274a9554f9705bea2202b82c72e144b15d159
+          path: historical
+          persist-credentials: false
+          sparse-checkout: |
+            custody/run_46076027949-attempt_1
+      - name: Independently authenticate Batch04 production and update exact residual partition
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(cat verification/f42/p0/P29M12_NF618_LAUNCH.txt)" = F42-P29M12-NF618
+          test "$(git hash-object verification/f42/p0/audit_p29m12_batch04.py)" = cc053528564f4083c6bcc289996c19140913ec59
+          test "$(git hash-object verification/f42/p0/plan_p29m12_next.py)" = a13240fdd827b6e68525014d3d558696de551f8e
+          test "$(git hash-object verification/f42/p0/NF618Wave01PFAPostflightM4.py)" = 030bd1823807db68e7607c0edf19cbfce0a13c7e
+          test "$(git -C historical rev-parse HEAD)" = dea274a9554f9705bea2202b82c72e144b15d159
+          python3 -m py_compile verification/f42/p0/audit_p29m12_batch04.py verification/f42/p0/plan_p29m12_next.py verification/f42/p0/NF618Wave01PFAPostflightM4.py
+          python3 -u verification/f42/p0/audit_p29m12_batch04.py historical/custody/run_46076027949-attempt_1
+      - name: Bind next residual batch exact source and dependency plan, or record why none is plannable, without selected compilation
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 -u verification/f42/p0/plan_p29m12_next.py historical/custody/run_46076027949-attempt_1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f42-p29m12-batch04-acceptance
+          path: |
+            p29m12-evidence/*.json
+          if-no-files-found: error
