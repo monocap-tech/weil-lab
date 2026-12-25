@@ -124,7 +124,7 @@ def main():
              f'(∀ i : Fin 1024, f i.val={SU}ProdCP00 i.val) ∧ '
              f'(∀ i : Fin 1024, f (261120+i.val)={SU}ProdCP01 i.val)',
              f'obtain ⟨f,hf,h⟩ := {Q}zero 18 21280 {nQ} (by decide)\n'
-             f'rw [{Q}E0C] at hf\nrefine ⟨f,hf,?_,?_⟩\n'
+             f'refine ⟨f,hf.trans (by rw [{Q}E0C]),?_,?_⟩\n'
              f'· intro i\n  have hi : i.val<262144 := by have := i.isLt; omega\n'
              f'  exact (h i.val hi).trans (by simpa only [zero_add] using {Q}ProdCP00OK i)\n'
              f'· intro i\n  have hi : 261120+i.val<262144 := by have := i.isLt; omega\n'
