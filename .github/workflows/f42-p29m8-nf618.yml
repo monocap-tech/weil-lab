@@ -30,8 +30,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          test "$(cat verification/f42/p0/P29M8_NF618_LAUNCH.txt)" = F42-P29M8-NF618-R1
-          test "$(git hash-object verification/f42/p0/audit_p29m8_batch01.py)" = 83252a8854187f7f9cb2d653d555891ae3366e5c
+          test "$(cat verification/f42/p0/P29M8_NF618_LAUNCH.txt)" = F42-P29M8-NF618-R2
+          test "$(git hash-object verification/f42/p0/audit_p29m8_batch01.py)" = 6fdd6862687a382e660dbd96282c275681064a1b
           test "$(git hash-object verification/f42/p0/plan_p29m8_next.py)" = 317a1476d35cce48e3e7deba6f324c2a13428b1d
           test "$(git hash-object verification/f42/p0/NF618Wave01PFAPostflightM4.py)" = 030bd1823807db68e7607c0edf19cbfce0a13c7e
           test "$(git -C historical rev-parse HEAD)" = dea274a9554f9705bea2202b82c72e144b15d159

@@ -157,7 +157,7 @@ def check_job_log(text,expect,upload):
     return c[0]
 def fetch_log(job,rec):
     """Job log text, or None with a recorded gap if the logs endpoint refuses; then the job's step conclusions must all be success."""
-    p=subprocess.run(["gh","api",f"repos/{REPO}/actions/jobs/{job}/logs"],capture_output=True)
+    p=subprocess.run(["gh","api","--allow-escape-sequences",f"repos/{REPO}/actions/jobs/{job}/logs"],capture_output=True)
     if p.returncode==0:return p.stdout.decode(errors="replace")
     err=p.stderr.decode(errors="replace").strip()[:300]
     print("job log",job,"not retrievable:",err,flush=True)
