@@ -1,0 +1,3579 @@
+{
+ "cB": {
+  "ProductionCore": [
+   "neutralIV106W02QPS_divScale",
+   "neutralIV106W02QPS_floor",
+   "neutralIV106W02QPS_ceil",
+   "neutralIV106W02QPS_zero",
+   "neutralIV106W02QPS_scanOne",
+   "neutralIV106W02QPS_largeRoot",
+   "neutralIV106W02QPS_tableAttach"
+  ],
+  "PilotCore": [
+   "neutralIV106W02QPP_step",
+   "neutralIV106W02QPP_advance"
+  ],
+  "ScaleDataZ00": [],
+  "ScaleDataZ01": [],
+  "ScaleDataZ02": [],
+  "ScaleDataZ03": [],
+  "ScaleDataZ": [],
+  "ScaleTable00": [
+   "neutralIV106W02QSU_table00"
+  ],
+  "ScaleTable01": [
+   "neutralIV106W02QSU_table01"
+  ],
+  "ScaleTable02": [
+   "neutralIV106W02QSU_table02"
+  ],
+  "ScaleTable03": [
+   "neutralIV106W02QSU_table03"
+  ],
+  "ScaleTable04": [
+   "neutralIV106W02QSU_table04"
+  ],
+  "ScaleTable05": [
+   "neutralIV106W02QSU_table05"
+  ],
+  "ScaleTable06": [
+   "neutralIV106W02QSU_table06"
+  ],
+  "ScaleTable07": [
+   "neutralIV106W02QSU_table07"
+  ],
+  "ScaleTable08": [
+   "neutralIV106W02QSU_table08"
+  ],
+  "ScaleTable09": [
+   "neutralIV106W02QSU_table09"
+  ],
+  "ScaleTable10": [
+   "neutralIV106W02QSU_table10"
+  ],
+  "ScaleTable11": [
+   "neutralIV106W02QSU_table11"
+  ],
+  "ScaleTable12": [
+   "neutralIV106W02QSU_table12"
+  ],
+  "ScaleTable13": [
+   "neutralIV106W02QSU_table13"
+  ],
+  "ScaleTable14": [
+   "neutralIV106W02QSU_table14"
+  ],
+  "ScaleTable15": [
+   "neutralIV106W02QSU_table15"
+  ],
+  "ScalePrefix4096": [
+   "neutralIV106W02QSU_tableFamily16",
+   "neutralIV106W02QSU_prefix4096"
+  ],
+  "ScaleDataWcBS0100": [],
+  "ScaleDataWcBS0101": [],
+  "ScaleDataWcBS0102": [],
+  "ScaleDataWcBS0103": [],
+  "ScaleDataWcBS0104": [],
+  "ScaleDataWcBS0105": [],
+  "ScaleDataWcBS0106": [],
+  "ScaleDataWcBS0107": [],
+  "ScaleDataWcBS01": [],
+  "WcBInput": [],
+  "WcBRadii": [
+   "neutralIV106W02QPW_cB_E0"
+  ],
+  "ScaleDataWcBAQ0000": [],
+  "ScaleDataWcBAQ00": [],
+  "WcBAQ00Check": [
+   "neutralIV106W02QPW_cB_WcBAQ00OK"
+  ],
+  "ScaleDataWcBAQ0100": [],
+  "ScaleDataWcBAQ01": [],
+  "WcBAQ01Check": [
+   "neutralIV106W02QPW_cB_WcBAQ01OK"
+  ],
+  "ScaleDataWcBAQ0200": [],
+  "ScaleDataWcBAQ02": [],
+  "WcBAQ02Check": [
+   "neutralIV106W02QPW_cB_WcBAQ02OK"
+  ],
+  "ScaleDataWcBAQ0300": [],
+  "ScaleDataWcBAQ03": [],
+  "WcBAQ03Check": [
+   "neutralIV106W02QPW_cB_WcBAQ03OK"
+  ],
+  "ScaleDataWcBAQ0400": [],
+  "ScaleDataWcBAQ04": [],
+  "WcBAQ04Check": [
+   "neutralIV106W02QPW_cB_WcBAQ04OK"
+  ],
+  "ScaleDataWcBAQ0500": [],
+  "ScaleDataWcBAQ05": [],
+  "WcBAQ05Check": [
+   "neutralIV106W02QPW_cB_WcBAQ05OK"
+  ],
+  "ScaleDataWcBAP0000": [],
+  "ScaleDataWcBAP00": [],
+  "WcBAP00Check": [
+   "neutralIV106W02QPW_cB_WcBAP00OK"
+  ],
+  "ScaleDataWcBAP0100": [],
+  "ScaleDataWcBAP01": [],
+  "WcBAP01Check": [
+   "neutralIV106W02QPW_cB_WcBAP01OK"
+  ],
+  "ScaleDataWcBAP0200": [],
+  "ScaleDataWcBAP02": [],
+  "WcBAP02Check": [
+   "neutralIV106W02QPW_cB_WcBAP02OK"
+  ],
+  "ScaleDataWcBAP0300": [],
+  "ScaleDataWcBAP03": [],
+  "WcBAP03Check": [
+   "neutralIV106W02QPW_cB_WcBAP03OK"
+  ],
+  "ScaleDataWcBAP0400": [],
+  "ScaleDataWcBAP04": [],
+  "WcBAP04Check": [
+   "neutralIV106W02QPW_cB_WcBAP04OK"
+  ],
+  "ScaleDataWcBAP0500": [],
+  "ScaleDataWcBAP05": [],
+  "WcBAP05Check": [
+   "neutralIV106W02QPW_cB_WcBAP05OK"
+  ],
+  "ScaleDataWcBAP0600": [],
+  "ScaleDataWcBAP06": [],
+  "WcBAP06Check": [
+   "neutralIV106W02QPW_cB_WcBAP06OK"
+  ],
+  "ScaleDataWcBAP0700": [],
+  "ScaleDataWcBAP07": [],
+  "WcBAP07Check": [
+   "neutralIV106W02QPW_cB_WcBAP07OK"
+  ],
+  "WcBParentAssembly": [
+   "neutralIV106W02QPW_cB_parentIdsOK",
+   "neutralIV106W02QPW_cB_parentSlots",
+   "neutralIV106W02QPW_cB_parentFamily",
+   "neutralIV106W02QPW_cB_parentAll",
+   "neutralIV106W02QPW_cB_parentZero"
+  ],
+  "WcBS00Chunk0": [
+   "neutralIV106W02QPW_cB_s00chunk0"
+  ],
+  "WcBS00Chunk1": [
+   "neutralIV106W02QPW_cB_s00chunk1"
+  ],
+  "WcBS00Chunk2": [
+   "neutralIV106W02QPW_cB_s00chunk2"
+  ],
+  "WcBS00Chunk3": [
+   "neutralIV106W02QPW_cB_s00chunk3"
+  ],
+  "WcBS00Assembly": [
+   "neutralIV106W02QPW_cB_s00Family",
+   "neutralIV106W02QPW_cB_s00Pairs",
+   "neutralIV106W02QPW_cB_s00Stage"
+  ],
+  "ScaleDataWcBS0200": [],
+  "ScaleDataWcBS0201": [],
+  "ScaleDataWcBS0202": [],
+  "ScaleDataWcBS0203": [],
+  "ScaleDataWcBS0204": [],
+  "ScaleDataWcBS0205": [],
+  "ScaleDataWcBS0206": [],
+  "ScaleDataWcBS0207": [],
+  "ScaleDataWcBS02": [],
+  "WcBS01Chunk0": [
+   "neutralIV106W02QPW_cB_s01chunk0"
+  ],
+  "WcBS01Chunk1": [
+   "neutralIV106W02QPW_cB_s01chunk1"
+  ],
+  "WcBS01Chunk2": [
+   "neutralIV106W02QPW_cB_s01chunk2"
+  ],
+  "WcBS01Chunk3": [
+   "neutralIV106W02QPW_cB_s01chunk3"
+  ],
+  "WcBS01Assembly": [
+   "neutralIV106W02QPW_cB_s01Family",
+   "neutralIV106W02QPW_cB_s01Pairs",
+   "neutralIV106W02QPW_cB_s01Stage"
+  ],
+  "ScaleDataWcBS0300": [],
+  "ScaleDataWcBS0301": [],
+  "ScaleDataWcBS0302": [],
+  "ScaleDataWcBS0303": [],
+  "ScaleDataWcBS0304": [],
+  "ScaleDataWcBS0305": [],
+  "ScaleDataWcBS0306": [],
+  "ScaleDataWcBS0307": [],
+  "ScaleDataWcBS03": [],
+  "WcBS02Chunk0": [
+   "neutralIV106W02QPW_cB_s02chunk0"
+  ],
+  "WcBS02Chunk1": [
+   "neutralIV106W02QPW_cB_s02chunk1"
+  ],
+  "WcBS02Chunk2": [
+   "neutralIV106W02QPW_cB_s02chunk2"
+  ],
+  "WcBS02Chunk3": [
+   "neutralIV106W02QPW_cB_s02chunk3"
+  ],
+  "WcBS02Assembly": [
+   "neutralIV106W02QPW_cB_s02Family",
+   "neutralIV106W02QPW_cB_s02Pairs",
+   "neutralIV106W02QPW_cB_s02Stage"
+  ],
+  "ScaleDataWcBS0400": [],
+  "ScaleDataWcBS0401": [],
+  "ScaleDataWcBS0402": [],
+  "ScaleDataWcBS0403": [],
+  "ScaleDataWcBS0404": [],
+  "ScaleDataWcBS0405": [],
+  "ScaleDataWcBS0406": [],
+  "ScaleDataWcBS0407": [],
+  "ScaleDataWcBS04": [],
+  "WcBS03Chunk0": [
+   "neutralIV106W02QPW_cB_s03chunk0"
+  ],
+  "WcBS03Chunk1": [
+   "neutralIV106W02QPW_cB_s03chunk1"
+  ],
+  "WcBS03Chunk2": [
+   "neutralIV106W02QPW_cB_s03chunk2"
+  ],
+  "WcBS03Chunk3": [
+   "neutralIV106W02QPW_cB_s03chunk3"
+  ],
+  "WcBS03Assembly": [
+   "neutralIV106W02QPW_cB_s03Family",
+   "neutralIV106W02QPW_cB_s03Pairs",
+   "neutralIV106W02QPW_cB_s03Stage"
+  ],
+  "ScaleDataWcBS0500": [],
+  "ScaleDataWcBS0501": [],
+  "ScaleDataWcBS0502": [],
+  "ScaleDataWcBS0503": [],
+  "ScaleDataWcBS0504": [],
+  "ScaleDataWcBS0505": [],
+  "ScaleDataWcBS0506": [],
+  "ScaleDataWcBS0507": [],
+  "ScaleDataWcBS05": [],
+  "WcBS04Chunk0": [
+   "neutralIV106W02QPW_cB_s04chunk0"
+  ],
+  "WcBS04Chunk1": [
+   "neutralIV106W02QPW_cB_s04chunk1"
+  ],
+  "WcBS04Chunk2": [
+   "neutralIV106W02QPW_cB_s04chunk2"
+  ],
+  "WcBS04Chunk3": [
+   "neutralIV106W02QPW_cB_s04chunk3"
+  ],
+  "WcBS04Assembly": [
+   "neutralIV106W02QPW_cB_s04Family",
+   "neutralIV106W02QPW_cB_s04Pairs",
+   "neutralIV106W02QPW_cB_s04Stage"
+  ],
+  "ScaleDataWcBS0600": [],
+  "ScaleDataWcBS0601": [],
+  "ScaleDataWcBS0602": [],
+  "ScaleDataWcBS0603": [],
+  "ScaleDataWcBS0604": [],
+  "ScaleDataWcBS0605": [],
+  "ScaleDataWcBS0606": [],
+  "ScaleDataWcBS0607": [],
+  "ScaleDataWcBS06": [],
+  "WcBS05Chunk0": [
+   "neutralIV106W02QPW_cB_s05chunk0"
+  ],
+  "WcBS05Chunk1": [
+   "neutralIV106W02QPW_cB_s05chunk1"
+  ],
+  "WcBS05Chunk2": [
+   "neutralIV106W02QPW_cB_s05chunk2"
+  ],
+  "WcBS05Chunk3": [
+   "neutralIV106W02QPW_cB_s05chunk3"
+  ],
+  "WcBS05Assembly": [
+   "neutralIV106W02QPW_cB_s05Family",
+   "neutralIV106W02QPW_cB_s05Pairs",
+   "neutralIV106W02QPW_cB_s05Stage"
+  ],
+  "ScaleDataWcBS0700": [],
+  "ScaleDataWcBS0701": [],
+  "ScaleDataWcBS0702": [],
+  "ScaleDataWcBS0703": [],
+  "ScaleDataWcBS0704": [],
+  "ScaleDataWcBS0705": [],
+  "ScaleDataWcBS0706": [],
+  "ScaleDataWcBS0707": [],
+  "ScaleDataWcBS07": [],
+  "WcBS06Chunk0": [
+   "neutralIV106W02QPW_cB_s06chunk0"
+  ],
+  "WcBS06Chunk1": [
+   "neutralIV106W02QPW_cB_s06chunk1"
+  ],
+  "WcBS06Chunk2": [
+   "neutralIV106W02QPW_cB_s06chunk2"
+  ],
+  "WcBS06Chunk3": [
+   "neutralIV106W02QPW_cB_s06chunk3"
+  ],
+  "WcBS06Assembly": [
+   "neutralIV106W02QPW_cB_s06Family",
+   "neutralIV106W02QPW_cB_s06Pairs",
+   "neutralIV106W02QPW_cB_s06Stage"
+  ],
+  "ScaleDataWcBS0800": [],
+  "ScaleDataWcBS0801": [],
+  "ScaleDataWcBS0802": [],
+  "ScaleDataWcBS0803": [],
+  "ScaleDataWcBS0804": [],
+  "ScaleDataWcBS0805": [],
+  "ScaleDataWcBS0806": [],
+  "ScaleDataWcBS0807": [],
+  "ScaleDataWcBS08": [],
+  "WcBS07Chunk0": [
+   "neutralIV106W02QPW_cB_s07chunk0"
+  ],
+  "WcBS07Chunk1": [
+   "neutralIV106W02QPW_cB_s07chunk1"
+  ],
+  "WcBS07Chunk2": [
+   "neutralIV106W02QPW_cB_s07chunk2"
+  ],
+  "WcBS07Chunk3": [
+   "neutralIV106W02QPW_cB_s07chunk3"
+  ],
+  "WcBS07Assembly": [
+   "neutralIV106W02QPW_cB_s07Family",
+   "neutralIV106W02QPW_cB_s07Pairs",
+   "neutralIV106W02QPW_cB_s07Stage"
+  ],
+  "ScaleDataWcBS0900": [],
+  "ScaleDataWcBS0901": [],
+  "ScaleDataWcBS0902": [],
+  "ScaleDataWcBS0903": [],
+  "ScaleDataWcBS0904": [],
+  "ScaleDataWcBS0905": [],
+  "ScaleDataWcBS0906": [],
+  "ScaleDataWcBS0907": [],
+  "ScaleDataWcBS09": [],
+  "WcBS08Chunk0": [
+   "neutralIV106W02QPW_cB_s08chunk0"
+  ],
+  "WcBS08Chunk1": [
+   "neutralIV106W02QPW_cB_s08chunk1"
+  ],
+  "WcBS08Chunk2": [
+   "neutralIV106W02QPW_cB_s08chunk2"
+  ],
+  "WcBS08Chunk3": [
+   "neutralIV106W02QPW_cB_s08chunk3"
+  ],
+  "WcBS08Assembly": [
+   "neutralIV106W02QPW_cB_s08Family",
+   "neutralIV106W02QPW_cB_s08Pairs",
+   "neutralIV106W02QPW_cB_s08Stage"
+  ],
+  "ScaleDataWcBS1000": [],
+  "ScaleDataWcBS1001": [],
+  "ScaleDataWcBS1002": [],
+  "ScaleDataWcBS1003": [],
+  "ScaleDataWcBS1004": [],
+  "ScaleDataWcBS1005": [],
+  "ScaleDataWcBS1006": [],
+  "ScaleDataWcBS1007": [],
+  "ScaleDataWcBS10": [],
+  "WcBS09Chunk0": [
+   "neutralIV106W02QPW_cB_s09chunk0"
+  ],
+  "WcBS09Chunk1": [
+   "neutralIV106W02QPW_cB_s09chunk1"
+  ],
+  "WcBS09Chunk2": [
+   "neutralIV106W02QPW_cB_s09chunk2"
+  ],
+  "WcBS09Chunk3": [
+   "neutralIV106W02QPW_cB_s09chunk3"
+  ],
+  "WcBS09Assembly": [
+   "neutralIV106W02QPW_cB_s09Family",
+   "neutralIV106W02QPW_cB_s09Pairs",
+   "neutralIV106W02QPW_cB_s09Stage"
+  ],
+  "ScaleDataWcBS1100": [],
+  "ScaleDataWcBS1101": [],
+  "ScaleDataWcBS1102": [],
+  "ScaleDataWcBS1103": [],
+  "ScaleDataWcBS1104": [],
+  "ScaleDataWcBS1105": [],
+  "ScaleDataWcBS1106": [],
+  "ScaleDataWcBS1107": [],
+  "ScaleDataWcBS11": [],
+  "WcBS10Chunk0": [
+   "neutralIV106W02QPW_cB_s10chunk0"
+  ],
+  "WcBS10Chunk1": [
+   "neutralIV106W02QPW_cB_s10chunk1"
+  ],
+  "WcBS10Chunk2": [
+   "neutralIV106W02QPW_cB_s10chunk2"
+  ],
+  "WcBS10Chunk3": [
+   "neutralIV106W02QPW_cB_s10chunk3"
+  ],
+  "WcBS10Assembly": [
+   "neutralIV106W02QPW_cB_s10Family",
+   "neutralIV106W02QPW_cB_s10Pairs",
+   "neutralIV106W02QPW_cB_s10Stage"
+  ],
+  "ScaleDataWcBS1200": [],
+  "ScaleDataWcBS1201": [],
+  "ScaleDataWcBS1202": [],
+  "ScaleDataWcBS1203": [],
+  "ScaleDataWcBS1204": [],
+  "ScaleDataWcBS1205": [],
+  "ScaleDataWcBS1206": [],
+  "ScaleDataWcBS1207": [],
+  "ScaleDataWcBS12": [],
+  "WcBS11Chunk0": [
+   "neutralIV106W02QPW_cB_s11chunk0"
+  ],
+  "WcBS11Chunk1": [
+   "neutralIV106W02QPW_cB_s11chunk1"
+  ],
+  "WcBS11Chunk2": [
+   "neutralIV106W02QPW_cB_s11chunk2"
+  ],
+  "WcBS11Chunk3": [
+   "neutralIV106W02QPW_cB_s11chunk3"
+  ],
+  "WcBS11Assembly": [
+   "neutralIV106W02QPW_cB_s11Family",
+   "neutralIV106W02QPW_cB_s11Pairs",
+   "neutralIV106W02QPW_cB_s11Stage"
+  ],
+  "ScaleDataWcBS1300": [],
+  "ScaleDataWcBS1301": [],
+  "ScaleDataWcBS1302": [],
+  "ScaleDataWcBS1303": [],
+  "ScaleDataWcBS1304": [],
+  "ScaleDataWcBS1305": [],
+  "ScaleDataWcBS1306": [],
+  "ScaleDataWcBS1307": [],
+  "ScaleDataWcBS13": [],
+  "WcBS12Chunk0": [
+   "neutralIV106W02QPW_cB_s12chunk0"
+  ],
+  "WcBS12Chunk1": [
+   "neutralIV106W02QPW_cB_s12chunk1"
+  ],
+  "WcBS12Chunk2": [
+   "neutralIV106W02QPW_cB_s12chunk2"
+  ],
+  "WcBS12Chunk3": [
+   "neutralIV106W02QPW_cB_s12chunk3"
+  ],
+  "WcBS12Assembly": [
+   "neutralIV106W02QPW_cB_s12Family",
+   "neutralIV106W02QPW_cB_s12Pairs",
+   "neutralIV106W02QPW_cB_s12Stage"
+  ],
+  "WcBChain": [
+   "neutralIV106W02QPW_cB_hz",
+   "neutralIV106W02QPW_cB_hT",
+   "neutralIV106W02QPW_cB_run00",
+   "neutralIV106W02QPW_cB_run01",
+   "neutralIV106W02QPW_cB_run02",
+   "neutralIV106W02QPW_cB_run03",
+   "neutralIV106W02QPW_cB_run04",
+   "neutralIV106W02QPW_cB_run05",
+   "neutralIV106W02QPW_cB_run06",
+   "neutralIV106W02QPW_cB_run07",
+   "neutralIV106W02QPW_cB_run08",
+   "neutralIV106W02QPW_cB_run09",
+   "neutralIV106W02QPW_cB_run10",
+   "neutralIV106W02QPW_cB_run11",
+   "neutralIV106W02QPW_cB_run12",
+   "neutralIV106W02QPW_cB_run13",
+   "neutralIV106W02QPW_cB_wrongRadius",
+   "neutralIV106W02QPW_cB_wrongOutput"
+  ]
+ },
+ "cC": {
+  "ProductionCore": [
+   "neutralIV106W02QPS_divScale",
+   "neutralIV106W02QPS_floor",
+   "neutralIV106W02QPS_ceil",
+   "neutralIV106W02QPS_zero",
+   "neutralIV106W02QPS_scanOne",
+   "neutralIV106W02QPS_largeRoot",
+   "neutralIV106W02QPS_tableAttach"
+  ],
+  "PilotCore": [
+   "neutralIV106W02QPP_step",
+   "neutralIV106W02QPP_advance"
+  ],
+  "ScaleDataZ00": [],
+  "ScaleDataZ01": [],
+  "ScaleDataZ02": [],
+  "ScaleDataZ03": [],
+  "ScaleDataZ": [],
+  "ScaleTable00": [
+   "neutralIV106W02QSU_table00"
+  ],
+  "ScaleTable01": [
+   "neutralIV106W02QSU_table01"
+  ],
+  "ScaleTable02": [
+   "neutralIV106W02QSU_table02"
+  ],
+  "ScaleTable03": [
+   "neutralIV106W02QSU_table03"
+  ],
+  "ScaleTable04": [
+   "neutralIV106W02QSU_table04"
+  ],
+  "ScaleTable05": [
+   "neutralIV106W02QSU_table05"
+  ],
+  "ScaleTable06": [
+   "neutralIV106W02QSU_table06"
+  ],
+  "ScaleTable07": [
+   "neutralIV106W02QSU_table07"
+  ],
+  "ScaleTable08": [
+   "neutralIV106W02QSU_table08"
+  ],
+  "ScaleTable09": [
+   "neutralIV106W02QSU_table09"
+  ],
+  "ScaleTable10": [
+   "neutralIV106W02QSU_table10"
+  ],
+  "ScaleTable11": [
+   "neutralIV106W02QSU_table11"
+  ],
+  "ScaleTable12": [
+   "neutralIV106W02QSU_table12"
+  ],
+  "ScaleTable13": [
+   "neutralIV106W02QSU_table13"
+  ],
+  "ScaleTable14": [
+   "neutralIV106W02QSU_table14"
+  ],
+  "ScaleTable15": [
+   "neutralIV106W02QSU_table15"
+  ],
+  "ScalePrefix4096": [
+   "neutralIV106W02QSU_tableFamily16",
+   "neutralIV106W02QSU_prefix4096"
+  ],
+  "ScaleDataWcCS0100": [],
+  "ScaleDataWcCS0101": [],
+  "ScaleDataWcCS0102": [],
+  "ScaleDataWcCS0103": [],
+  "ScaleDataWcCS0104": [],
+  "ScaleDataWcCS0105": [],
+  "ScaleDataWcCS0106": [],
+  "ScaleDataWcCS0107": [],
+  "ScaleDataWcCS01": [],
+  "WcCInput": [],
+  "WcCRadii": [
+   "neutralIV106W02QPW_cC_E0"
+  ],
+  "ScaleDataWcCAQ0000": [],
+  "ScaleDataWcCAQ00": [],
+  "WcCAQ00Check": [
+   "neutralIV106W02QPW_cC_WcCAQ00OK"
+  ],
+  "ScaleDataWcCAQ0100": [],
+  "ScaleDataWcCAQ01": [],
+  "WcCAQ01Check": [
+   "neutralIV106W02QPW_cC_WcCAQ01OK"
+  ],
+  "ScaleDataWcCAQ0200": [],
+  "ScaleDataWcCAQ02": [],
+  "WcCAQ02Check": [
+   "neutralIV106W02QPW_cC_WcCAQ02OK"
+  ],
+  "ScaleDataWcCAQ0300": [],
+  "ScaleDataWcCAQ03": [],
+  "WcCAQ03Check": [
+   "neutralIV106W02QPW_cC_WcCAQ03OK"
+  ],
+  "ScaleDataWcCAQ0400": [],
+  "ScaleDataWcCAQ04": [],
+  "WcCAQ04Check": [
+   "neutralIV106W02QPW_cC_WcCAQ04OK"
+  ],
+  "ScaleDataWcCAQ0500": [],
+  "ScaleDataWcCAQ05": [],
+  "WcCAQ05Check": [
+   "neutralIV106W02QPW_cC_WcCAQ05OK"
+  ],
+  "ScaleDataWcCAP0000": [],
+  "ScaleDataWcCAP00": [],
+  "WcCAP00Check": [
+   "neutralIV106W02QPW_cC_WcCAP00OK"
+  ],
+  "ScaleDataWcCAP0100": [],
+  "ScaleDataWcCAP01": [],
+  "WcCAP01Check": [
+   "neutralIV106W02QPW_cC_WcCAP01OK"
+  ],
+  "ScaleDataWcCAP0200": [],
+  "ScaleDataWcCAP02": [],
+  "WcCAP02Check": [
+   "neutralIV106W02QPW_cC_WcCAP02OK"
+  ],
+  "ScaleDataWcCAP0300": [],
+  "ScaleDataWcCAP03": [],
+  "WcCAP03Check": [
+   "neutralIV106W02QPW_cC_WcCAP03OK"
+  ],
+  "ScaleDataWcCAP0400": [],
+  "ScaleDataWcCAP04": [],
+  "WcCAP04Check": [
+   "neutralIV106W02QPW_cC_WcCAP04OK"
+  ],
+  "ScaleDataWcCAP0500": [],
+  "ScaleDataWcCAP05": [],
+  "WcCAP05Check": [
+   "neutralIV106W02QPW_cC_WcCAP05OK"
+  ],
+  "ScaleDataWcCAP0600": [],
+  "ScaleDataWcCAP06": [],
+  "WcCAP06Check": [
+   "neutralIV106W02QPW_cC_WcCAP06OK"
+  ],
+  "ScaleDataWcCAP0700": [],
+  "ScaleDataWcCAP07": [],
+  "WcCAP07Check": [
+   "neutralIV106W02QPW_cC_WcCAP07OK"
+  ],
+  "WcCParentAssembly": [
+   "neutralIV106W02QPW_cC_parentIdsOK",
+   "neutralIV106W02QPW_cC_parentSlots",
+   "neutralIV106W02QPW_cC_parentFamily",
+   "neutralIV106W02QPW_cC_parentAll",
+   "neutralIV106W02QPW_cC_parentZero"
+  ],
+  "WcCS00Chunk0": [
+   "neutralIV106W02QPW_cC_s00chunk0"
+  ],
+  "WcCS00Chunk1": [
+   "neutralIV106W02QPW_cC_s00chunk1"
+  ],
+  "WcCS00Chunk2": [
+   "neutralIV106W02QPW_cC_s00chunk2"
+  ],
+  "WcCS00Chunk3": [
+   "neutralIV106W02QPW_cC_s00chunk3"
+  ],
+  "WcCS00Assembly": [
+   "neutralIV106W02QPW_cC_s00Family",
+   "neutralIV106W02QPW_cC_s00Pairs",
+   "neutralIV106W02QPW_cC_s00Stage"
+  ],
+  "ScaleDataWcCS0200": [],
+  "ScaleDataWcCS0201": [],
+  "ScaleDataWcCS0202": [],
+  "ScaleDataWcCS0203": [],
+  "ScaleDataWcCS0204": [],
+  "ScaleDataWcCS0205": [],
+  "ScaleDataWcCS0206": [],
+  "ScaleDataWcCS0207": [],
+  "ScaleDataWcCS02": [],
+  "WcCS01Chunk0": [
+   "neutralIV106W02QPW_cC_s01chunk0"
+  ],
+  "WcCS01Chunk1": [
+   "neutralIV106W02QPW_cC_s01chunk1"
+  ],
+  "WcCS01Chunk2": [
+   "neutralIV106W02QPW_cC_s01chunk2"
+  ],
+  "WcCS01Chunk3": [
+   "neutralIV106W02QPW_cC_s01chunk3"
+  ],
+  "WcCS01Assembly": [
+   "neutralIV106W02QPW_cC_s01Family",
+   "neutralIV106W02QPW_cC_s01Pairs",
+   "neutralIV106W02QPW_cC_s01Stage"
+  ],
+  "ScaleDataWcCS0300": [],
+  "ScaleDataWcCS0301": [],
+  "ScaleDataWcCS0302": [],
+  "ScaleDataWcCS0303": [],
+  "ScaleDataWcCS0304": [],
+  "ScaleDataWcCS0305": [],
+  "ScaleDataWcCS0306": [],
+  "ScaleDataWcCS0307": [],
+  "ScaleDataWcCS03": [],
+  "WcCS02Chunk0": [
+   "neutralIV106W02QPW_cC_s02chunk0"
+  ],
+  "WcCS02Chunk1": [
+   "neutralIV106W02QPW_cC_s02chunk1"
+  ],
+  "WcCS02Chunk2": [
+   "neutralIV106W02QPW_cC_s02chunk2"
+  ],
+  "WcCS02Chunk3": [
+   "neutralIV106W02QPW_cC_s02chunk3"
+  ],
+  "WcCS02Assembly": [
+   "neutralIV106W02QPW_cC_s02Family",
+   "neutralIV106W02QPW_cC_s02Pairs",
+   "neutralIV106W02QPW_cC_s02Stage"
+  ],
+  "ScaleDataWcCS0400": [],
+  "ScaleDataWcCS0401": [],
+  "ScaleDataWcCS0402": [],
+  "ScaleDataWcCS0403": [],
+  "ScaleDataWcCS0404": [],
+  "ScaleDataWcCS0405": [],
+  "ScaleDataWcCS0406": [],
+  "ScaleDataWcCS0407": [],
+  "ScaleDataWcCS04": [],
+  "WcCS03Chunk0": [
+   "neutralIV106W02QPW_cC_s03chunk0"
+  ],
+  "WcCS03Chunk1": [
+   "neutralIV106W02QPW_cC_s03chunk1"
+  ],
+  "WcCS03Chunk2": [
+   "neutralIV106W02QPW_cC_s03chunk2"
+  ],
+  "WcCS03Chunk3": [
+   "neutralIV106W02QPW_cC_s03chunk3"
+  ],
+  "WcCS03Assembly": [
+   "neutralIV106W02QPW_cC_s03Family",
+   "neutralIV106W02QPW_cC_s03Pairs",
+   "neutralIV106W02QPW_cC_s03Stage"
+  ],
+  "ScaleDataWcCS0500": [],
+  "ScaleDataWcCS0501": [],
+  "ScaleDataWcCS0502": [],
+  "ScaleDataWcCS0503": [],
+  "ScaleDataWcCS0504": [],
+  "ScaleDataWcCS0505": [],
+  "ScaleDataWcCS0506": [],
+  "ScaleDataWcCS0507": [],
+  "ScaleDataWcCS05": [],
+  "WcCS04Chunk0": [
+   "neutralIV106W02QPW_cC_s04chunk0"
+  ],
+  "WcCS04Chunk1": [
+   "neutralIV106W02QPW_cC_s04chunk1"
+  ],
+  "WcCS04Chunk2": [
+   "neutralIV106W02QPW_cC_s04chunk2"
+  ],
+  "WcCS04Chunk3": [
+   "neutralIV106W02QPW_cC_s04chunk3"
+  ],
+  "WcCS04Assembly": [
+   "neutralIV106W02QPW_cC_s04Family",
+   "neutralIV106W02QPW_cC_s04Pairs",
+   "neutralIV106W02QPW_cC_s04Stage"
+  ],
+  "ScaleDataWcCS0600": [],
+  "ScaleDataWcCS0601": [],
+  "ScaleDataWcCS0602": [],
+  "ScaleDataWcCS0603": [],
+  "ScaleDataWcCS0604": [],
+  "ScaleDataWcCS0605": [],
+  "ScaleDataWcCS0606": [],
+  "ScaleDataWcCS0607": [],
+  "ScaleDataWcCS06": [],
+  "WcCS05Chunk0": [
+   "neutralIV106W02QPW_cC_s05chunk0"
+  ],
+  "WcCS05Chunk1": [
+   "neutralIV106W02QPW_cC_s05chunk1"
+  ],
+  "WcCS05Chunk2": [
+   "neutralIV106W02QPW_cC_s05chunk2"
+  ],
+  "WcCS05Chunk3": [
+   "neutralIV106W02QPW_cC_s05chunk3"
+  ],
+  "WcCS05Assembly": [
+   "neutralIV106W02QPW_cC_s05Family",
+   "neutralIV106W02QPW_cC_s05Pairs",
+   "neutralIV106W02QPW_cC_s05Stage"
+  ],
+  "ScaleDataWcCS0700": [],
+  "ScaleDataWcCS0701": [],
+  "ScaleDataWcCS0702": [],
+  "ScaleDataWcCS0703": [],
+  "ScaleDataWcCS0704": [],
+  "ScaleDataWcCS0705": [],
+  "ScaleDataWcCS0706": [],
+  "ScaleDataWcCS0707": [],
+  "ScaleDataWcCS07": [],
+  "WcCS06Chunk0": [
+   "neutralIV106W02QPW_cC_s06chunk0"
+  ],
+  "WcCS06Chunk1": [
+   "neutralIV106W02QPW_cC_s06chunk1"
+  ],
+  "WcCS06Chunk2": [
+   "neutralIV106W02QPW_cC_s06chunk2"
+  ],
+  "WcCS06Chunk3": [
+   "neutralIV106W02QPW_cC_s06chunk3"
+  ],
+  "WcCS06Assembly": [
+   "neutralIV106W02QPW_cC_s06Family",
+   "neutralIV106W02QPW_cC_s06Pairs",
+   "neutralIV106W02QPW_cC_s06Stage"
+  ],
+  "ScaleDataWcCS0800": [],
+  "ScaleDataWcCS0801": [],
+  "ScaleDataWcCS0802": [],
+  "ScaleDataWcCS0803": [],
+  "ScaleDataWcCS0804": [],
+  "ScaleDataWcCS0805": [],
+  "ScaleDataWcCS0806": [],
+  "ScaleDataWcCS0807": [],
+  "ScaleDataWcCS08": [],
+  "WcCS07Chunk0": [
+   "neutralIV106W02QPW_cC_s07chunk0"
+  ],
+  "WcCS07Chunk1": [
+   "neutralIV106W02QPW_cC_s07chunk1"
+  ],
+  "WcCS07Chunk2": [
+   "neutralIV106W02QPW_cC_s07chunk2"
+  ],
+  "WcCS07Chunk3": [
+   "neutralIV106W02QPW_cC_s07chunk3"
+  ],
+  "WcCS07Assembly": [
+   "neutralIV106W02QPW_cC_s07Family",
+   "neutralIV106W02QPW_cC_s07Pairs",
+   "neutralIV106W02QPW_cC_s07Stage"
+  ],
+  "ScaleDataWcCS0900": [],
+  "ScaleDataWcCS0901": [],
+  "ScaleDataWcCS0902": [],
+  "ScaleDataWcCS0903": [],
+  "ScaleDataWcCS0904": [],
+  "ScaleDataWcCS0905": [],
+  "ScaleDataWcCS0906": [],
+  "ScaleDataWcCS0907": [],
+  "ScaleDataWcCS09": [],
+  "WcCS08Chunk0": [
+   "neutralIV106W02QPW_cC_s08chunk0"
+  ],
+  "WcCS08Chunk1": [
+   "neutralIV106W02QPW_cC_s08chunk1"
+  ],
+  "WcCS08Chunk2": [
+   "neutralIV106W02QPW_cC_s08chunk2"
+  ],
+  "WcCS08Chunk3": [
+   "neutralIV106W02QPW_cC_s08chunk3"
+  ],
+  "WcCS08Assembly": [
+   "neutralIV106W02QPW_cC_s08Family",
+   "neutralIV106W02QPW_cC_s08Pairs",
+   "neutralIV106W02QPW_cC_s08Stage"
+  ],
+  "ScaleDataWcCS1000": [],
+  "ScaleDataWcCS1001": [],
+  "ScaleDataWcCS1002": [],
+  "ScaleDataWcCS1003": [],
+  "ScaleDataWcCS1004": [],
+  "ScaleDataWcCS1005": [],
+  "ScaleDataWcCS1006": [],
+  "ScaleDataWcCS1007": [],
+  "ScaleDataWcCS10": [],
+  "WcCS09Chunk0": [
+   "neutralIV106W02QPW_cC_s09chunk0"
+  ],
+  "WcCS09Chunk1": [
+   "neutralIV106W02QPW_cC_s09chunk1"
+  ],
+  "WcCS09Chunk2": [
+   "neutralIV106W02QPW_cC_s09chunk2"
+  ],
+  "WcCS09Chunk3": [
+   "neutralIV106W02QPW_cC_s09chunk3"
+  ],
+  "WcCS09Assembly": [
+   "neutralIV106W02QPW_cC_s09Family",
+   "neutralIV106W02QPW_cC_s09Pairs",
+   "neutralIV106W02QPW_cC_s09Stage"
+  ],
+  "ScaleDataWcCS1100": [],
+  "ScaleDataWcCS1101": [],
+  "ScaleDataWcCS1102": [],
+  "ScaleDataWcCS1103": [],
+  "ScaleDataWcCS1104": [],
+  "ScaleDataWcCS1105": [],
+  "ScaleDataWcCS1106": [],
+  "ScaleDataWcCS1107": [],
+  "ScaleDataWcCS11": [],
+  "WcCS10Chunk0": [
+   "neutralIV106W02QPW_cC_s10chunk0"
+  ],
+  "WcCS10Chunk1": [
+   "neutralIV106W02QPW_cC_s10chunk1"
+  ],
+  "WcCS10Chunk2": [
+   "neutralIV106W02QPW_cC_s10chunk2"
+  ],
+  "WcCS10Chunk3": [
+   "neutralIV106W02QPW_cC_s10chunk3"
+  ],
+  "WcCS10Assembly": [
+   "neutralIV106W02QPW_cC_s10Family",
+   "neutralIV106W02QPW_cC_s10Pairs",
+   "neutralIV106W02QPW_cC_s10Stage"
+  ],
+  "ScaleDataWcCS1200": [],
+  "ScaleDataWcCS1201": [],
+  "ScaleDataWcCS1202": [],
+  "ScaleDataWcCS1203": [],
+  "ScaleDataWcCS1204": [],
+  "ScaleDataWcCS1205": [],
+  "ScaleDataWcCS1206": [],
+  "ScaleDataWcCS1207": [],
+  "ScaleDataWcCS12": [],
+  "WcCS11Chunk0": [
+   "neutralIV106W02QPW_cC_s11chunk0"
+  ],
+  "WcCS11Chunk1": [
+   "neutralIV106W02QPW_cC_s11chunk1"
+  ],
+  "WcCS11Chunk2": [
+   "neutralIV106W02QPW_cC_s11chunk2"
+  ],
+  "WcCS11Chunk3": [
+   "neutralIV106W02QPW_cC_s11chunk3"
+  ],
+  "WcCS11Assembly": [
+   "neutralIV106W02QPW_cC_s11Family",
+   "neutralIV106W02QPW_cC_s11Pairs",
+   "neutralIV106W02QPW_cC_s11Stage"
+  ],
+  "ScaleDataWcCS1300": [],
+  "ScaleDataWcCS1301": [],
+  "ScaleDataWcCS1302": [],
+  "ScaleDataWcCS1303": [],
+  "ScaleDataWcCS1304": [],
+  "ScaleDataWcCS1305": [],
+  "ScaleDataWcCS1306": [],
+  "ScaleDataWcCS1307": [],
+  "ScaleDataWcCS13": [],
+  "WcCS12Chunk0": [
+   "neutralIV106W02QPW_cC_s12chunk0"
+  ],
+  "WcCS12Chunk1": [
+   "neutralIV106W02QPW_cC_s12chunk1"
+  ],
+  "WcCS12Chunk2": [
+   "neutralIV106W02QPW_cC_s12chunk2"
+  ],
+  "WcCS12Chunk3": [
+   "neutralIV106W02QPW_cC_s12chunk3"
+  ],
+  "WcCS12Assembly": [
+   "neutralIV106W02QPW_cC_s12Family",
+   "neutralIV106W02QPW_cC_s12Pairs",
+   "neutralIV106W02QPW_cC_s12Stage"
+  ],
+  "WcCChain": [
+   "neutralIV106W02QPW_cC_hz",
+   "neutralIV106W02QPW_cC_hT",
+   "neutralIV106W02QPW_cC_run00",
+   "neutralIV106W02QPW_cC_run01",
+   "neutralIV106W02QPW_cC_run02",
+   "neutralIV106W02QPW_cC_run03",
+   "neutralIV106W02QPW_cC_run04",
+   "neutralIV106W02QPW_cC_run05",
+   "neutralIV106W02QPW_cC_run06",
+   "neutralIV106W02QPW_cC_run07",
+   "neutralIV106W02QPW_cC_run08",
+   "neutralIV106W02QPW_cC_run09",
+   "neutralIV106W02QPW_cC_run10",
+   "neutralIV106W02QPW_cC_run11",
+   "neutralIV106W02QPW_cC_run12",
+   "neutralIV106W02QPW_cC_run13",
+   "neutralIV106W02QPW_cC_wrongRadius",
+   "neutralIV106W02QPW_cC_wrongOutput"
+  ]
+ },
+ "cD": {
+  "ProductionCore": [
+   "neutralIV106W02QPS_divScale",
+   "neutralIV106W02QPS_floor",
+   "neutralIV106W02QPS_ceil",
+   "neutralIV106W02QPS_zero",
+   "neutralIV106W02QPS_scanOne",
+   "neutralIV106W02QPS_largeRoot",
+   "neutralIV106W02QPS_tableAttach"
+  ],
+  "PilotCore": [
+   "neutralIV106W02QPP_step",
+   "neutralIV106W02QPP_advance"
+  ],
+  "ScaleDataZ00": [],
+  "ScaleDataZ01": [],
+  "ScaleDataZ02": [],
+  "ScaleDataZ03": [],
+  "ScaleDataZ": [],
+  "ScaleTable00": [
+   "neutralIV106W02QSU_table00"
+  ],
+  "ScaleTable01": [
+   "neutralIV106W02QSU_table01"
+  ],
+  "ScaleTable02": [
+   "neutralIV106W02QSU_table02"
+  ],
+  "ScaleTable03": [
+   "neutralIV106W02QSU_table03"
+  ],
+  "ScaleTable04": [
+   "neutralIV106W02QSU_table04"
+  ],
+  "ScaleTable05": [
+   "neutralIV106W02QSU_table05"
+  ],
+  "ScaleTable06": [
+   "neutralIV106W02QSU_table06"
+  ],
+  "ScaleTable07": [
+   "neutralIV106W02QSU_table07"
+  ],
+  "ScaleTable08": [
+   "neutralIV106W02QSU_table08"
+  ],
+  "ScaleTable09": [
+   "neutralIV106W02QSU_table09"
+  ],
+  "ScaleTable10": [
+   "neutralIV106W02QSU_table10"
+  ],
+  "ScaleTable11": [
+   "neutralIV106W02QSU_table11"
+  ],
+  "ScaleTable12": [
+   "neutralIV106W02QSU_table12"
+  ],
+  "ScaleTable13": [
+   "neutralIV106W02QSU_table13"
+  ],
+  "ScaleTable14": [
+   "neutralIV106W02QSU_table14"
+  ],
+  "ScaleTable15": [
+   "neutralIV106W02QSU_table15"
+  ],
+  "ScalePrefix4096": [
+   "neutralIV106W02QSU_tableFamily16",
+   "neutralIV106W02QSU_prefix4096"
+  ],
+  "ScaleDataWcDS0100": [],
+  "ScaleDataWcDS0101": [],
+  "ScaleDataWcDS0102": [],
+  "ScaleDataWcDS0103": [],
+  "ScaleDataWcDS0104": [],
+  "ScaleDataWcDS0105": [],
+  "ScaleDataWcDS0106": [],
+  "ScaleDataWcDS0107": [],
+  "ScaleDataWcDS01": [],
+  "WcDInput": [],
+  "WcDRadii": [
+   "neutralIV106W02QPW_cD_E0"
+  ],
+  "ScaleDataWcDAQ0000": [],
+  "ScaleDataWcDAQ00": [],
+  "WcDAQ00Check": [
+   "neutralIV106W02QPW_cD_WcDAQ00OK"
+  ],
+  "ScaleDataWcDAQ0100": [],
+  "ScaleDataWcDAQ01": [],
+  "WcDAQ01Check": [
+   "neutralIV106W02QPW_cD_WcDAQ01OK"
+  ],
+  "ScaleDataWcDAQ0200": [],
+  "ScaleDataWcDAQ02": [],
+  "WcDAQ02Check": [
+   "neutralIV106W02QPW_cD_WcDAQ02OK"
+  ],
+  "ScaleDataWcDAQ0300": [],
+  "ScaleDataWcDAQ03": [],
+  "WcDAQ03Check": [
+   "neutralIV106W02QPW_cD_WcDAQ03OK"
+  ],
+  "ScaleDataWcDAQ0400": [],
+  "ScaleDataWcDAQ04": [],
+  "WcDAQ04Check": [
+   "neutralIV106W02QPW_cD_WcDAQ04OK"
+  ],
+  "ScaleDataWcDAQ0500": [],
+  "ScaleDataWcDAQ05": [],
+  "WcDAQ05Check": [
+   "neutralIV106W02QPW_cD_WcDAQ05OK"
+  ],
+  "ScaleDataWcDAP0000": [],
+  "ScaleDataWcDAP00": [],
+  "WcDAP00Check": [
+   "neutralIV106W02QPW_cD_WcDAP00OK"
+  ],
+  "ScaleDataWcDAP0100": [],
+  "ScaleDataWcDAP01": [],
+  "WcDAP01Check": [
+   "neutralIV106W02QPW_cD_WcDAP01OK"
+  ],
+  "ScaleDataWcDAP0200": [],
+  "ScaleDataWcDAP02": [],
+  "WcDAP02Check": [
+   "neutralIV106W02QPW_cD_WcDAP02OK"
+  ],
+  "ScaleDataWcDAP0300": [],
+  "ScaleDataWcDAP03": [],
+  "WcDAP03Check": [
+   "neutralIV106W02QPW_cD_WcDAP03OK"
+  ],
+  "ScaleDataWcDAP0400": [],
+  "ScaleDataWcDAP04": [],
+  "WcDAP04Check": [
+   "neutralIV106W02QPW_cD_WcDAP04OK"
+  ],
+  "ScaleDataWcDAP0500": [],
+  "ScaleDataWcDAP05": [],
+  "WcDAP05Check": [
+   "neutralIV106W02QPW_cD_WcDAP05OK"
+  ],
+  "ScaleDataWcDAP0600": [],
+  "ScaleDataWcDAP06": [],
+  "WcDAP06Check": [
+   "neutralIV106W02QPW_cD_WcDAP06OK"
+  ],
+  "ScaleDataWcDAP0700": [],
+  "ScaleDataWcDAP07": [],
+  "WcDAP07Check": [
+   "neutralIV106W02QPW_cD_WcDAP07OK"
+  ],
+  "WcDParentAssembly": [
+   "neutralIV106W02QPW_cD_parentIdsOK",
+   "neutralIV106W02QPW_cD_parentSlots",
+   "neutralIV106W02QPW_cD_parentFamily",
+   "neutralIV106W02QPW_cD_parentAll",
+   "neutralIV106W02QPW_cD_parentZero"
+  ],
+  "WcDS00Chunk0": [
+   "neutralIV106W02QPW_cD_s00chunk0"
+  ],
+  "WcDS00Chunk1": [
+   "neutralIV106W02QPW_cD_s00chunk1"
+  ],
+  "WcDS00Chunk2": [
+   "neutralIV106W02QPW_cD_s00chunk2"
+  ],
+  "WcDS00Chunk3": [
+   "neutralIV106W02QPW_cD_s00chunk3"
+  ],
+  "WcDS00Assembly": [
+   "neutralIV106W02QPW_cD_s00Family",
+   "neutralIV106W02QPW_cD_s00Pairs",
+   "neutralIV106W02QPW_cD_s00Stage"
+  ],
+  "ScaleDataWcDS0200": [],
+  "ScaleDataWcDS0201": [],
+  "ScaleDataWcDS0202": [],
+  "ScaleDataWcDS0203": [],
+  "ScaleDataWcDS0204": [],
+  "ScaleDataWcDS0205": [],
+  "ScaleDataWcDS0206": [],
+  "ScaleDataWcDS0207": [],
+  "ScaleDataWcDS02": [],
+  "WcDS01Chunk0": [
+   "neutralIV106W02QPW_cD_s01chunk0"
+  ],
+  "WcDS01Chunk1": [
+   "neutralIV106W02QPW_cD_s01chunk1"
+  ],
+  "WcDS01Chunk2": [
+   "neutralIV106W02QPW_cD_s01chunk2"
+  ],
+  "WcDS01Chunk3": [
+   "neutralIV106W02QPW_cD_s01chunk3"
+  ],
+  "WcDS01Assembly": [
+   "neutralIV106W02QPW_cD_s01Family",
+   "neutralIV106W02QPW_cD_s01Pairs",
+   "neutralIV106W02QPW_cD_s01Stage"
+  ],
+  "ScaleDataWcDS0300": [],
+  "ScaleDataWcDS0301": [],
+  "ScaleDataWcDS0302": [],
+  "ScaleDataWcDS0303": [],
+  "ScaleDataWcDS0304": [],
+  "ScaleDataWcDS0305": [],
+  "ScaleDataWcDS0306": [],
+  "ScaleDataWcDS0307": [],
+  "ScaleDataWcDS03": [],
+  "WcDS02Chunk0": [
+   "neutralIV106W02QPW_cD_s02chunk0"
+  ],
+  "WcDS02Chunk1": [
+   "neutralIV106W02QPW_cD_s02chunk1"
+  ],
+  "WcDS02Chunk2": [
+   "neutralIV106W02QPW_cD_s02chunk2"
+  ],
+  "WcDS02Chunk3": [
+   "neutralIV106W02QPW_cD_s02chunk3"
+  ],
+  "WcDS02Assembly": [
+   "neutralIV106W02QPW_cD_s02Family",
+   "neutralIV106W02QPW_cD_s02Pairs",
+   "neutralIV106W02QPW_cD_s02Stage"
+  ],
+  "ScaleDataWcDS0400": [],
+  "ScaleDataWcDS0401": [],
+  "ScaleDataWcDS0402": [],
+  "ScaleDataWcDS0403": [],
+  "ScaleDataWcDS0404": [],
+  "ScaleDataWcDS0405": [],
+  "ScaleDataWcDS0406": [],
+  "ScaleDataWcDS0407": [],
+  "ScaleDataWcDS04": [],
+  "WcDS03Chunk0": [
+   "neutralIV106W02QPW_cD_s03chunk0"
+  ],
+  "WcDS03Chunk1": [
+   "neutralIV106W02QPW_cD_s03chunk1"
+  ],
+  "WcDS03Chunk2": [
+   "neutralIV106W02QPW_cD_s03chunk2"
+  ],
+  "WcDS03Chunk3": [
+   "neutralIV106W02QPW_cD_s03chunk3"
+  ],
+  "WcDS03Assembly": [
+   "neutralIV106W02QPW_cD_s03Family",
+   "neutralIV106W02QPW_cD_s03Pairs",
+   "neutralIV106W02QPW_cD_s03Stage"
+  ],
+  "ScaleDataWcDS0500": [],
+  "ScaleDataWcDS0501": [],
+  "ScaleDataWcDS0502": [],
+  "ScaleDataWcDS0503": [],
+  "ScaleDataWcDS0504": [],
+  "ScaleDataWcDS0505": [],
+  "ScaleDataWcDS0506": [],
+  "ScaleDataWcDS0507": [],
+  "ScaleDataWcDS05": [],
+  "WcDS04Chunk0": [
+   "neutralIV106W02QPW_cD_s04chunk0"
+  ],
+  "WcDS04Chunk1": [
+   "neutralIV106W02QPW_cD_s04chunk1"
+  ],
+  "WcDS04Chunk2": [
+   "neutralIV106W02QPW_cD_s04chunk2"
+  ],
+  "WcDS04Chunk3": [
+   "neutralIV106W02QPW_cD_s04chunk3"
+  ],
+  "WcDS04Assembly": [
+   "neutralIV106W02QPW_cD_s04Family",
+   "neutralIV106W02QPW_cD_s04Pairs",
+   "neutralIV106W02QPW_cD_s04Stage"
+  ],
+  "ScaleDataWcDS0600": [],
+  "ScaleDataWcDS0601": [],
+  "ScaleDataWcDS0602": [],
+  "ScaleDataWcDS0603": [],
+  "ScaleDataWcDS0604": [],
+  "ScaleDataWcDS0605": [],
+  "ScaleDataWcDS0606": [],
+  "ScaleDataWcDS0607": [],
+  "ScaleDataWcDS06": [],
+  "WcDS05Chunk0": [
+   "neutralIV106W02QPW_cD_s05chunk0"
+  ],
+  "WcDS05Chunk1": [
+   "neutralIV106W02QPW_cD_s05chunk1"
+  ],
+  "WcDS05Chunk2": [
+   "neutralIV106W02QPW_cD_s05chunk2"
+  ],
+  "WcDS05Chunk3": [
+   "neutralIV106W02QPW_cD_s05chunk3"
+  ],
+  "WcDS05Assembly": [
+   "neutralIV106W02QPW_cD_s05Family",
+   "neutralIV106W02QPW_cD_s05Pairs",
+   "neutralIV106W02QPW_cD_s05Stage"
+  ],
+  "ScaleDataWcDS0700": [],
+  "ScaleDataWcDS0701": [],
+  "ScaleDataWcDS0702": [],
+  "ScaleDataWcDS0703": [],
+  "ScaleDataWcDS0704": [],
+  "ScaleDataWcDS0705": [],
+  "ScaleDataWcDS0706": [],
+  "ScaleDataWcDS0707": [],
+  "ScaleDataWcDS07": [],
+  "WcDS06Chunk0": [
+   "neutralIV106W02QPW_cD_s06chunk0"
+  ],
+  "WcDS06Chunk1": [
+   "neutralIV106W02QPW_cD_s06chunk1"
+  ],
+  "WcDS06Chunk2": [
+   "neutralIV106W02QPW_cD_s06chunk2"
+  ],
+  "WcDS06Chunk3": [
+   "neutralIV106W02QPW_cD_s06chunk3"
+  ],
+  "WcDS06Assembly": [
+   "neutralIV106W02QPW_cD_s06Family",
+   "neutralIV106W02QPW_cD_s06Pairs",
+   "neutralIV106W02QPW_cD_s06Stage"
+  ],
+  "ScaleDataWcDS0800": [],
+  "ScaleDataWcDS0801": [],
+  "ScaleDataWcDS0802": [],
+  "ScaleDataWcDS0803": [],
+  "ScaleDataWcDS0804": [],
+  "ScaleDataWcDS0805": [],
+  "ScaleDataWcDS0806": [],
+  "ScaleDataWcDS0807": [],
+  "ScaleDataWcDS08": [],
+  "WcDS07Chunk0": [
+   "neutralIV106W02QPW_cD_s07chunk0"
+  ],
+  "WcDS07Chunk1": [
+   "neutralIV106W02QPW_cD_s07chunk1"
+  ],
+  "WcDS07Chunk2": [
+   "neutralIV106W02QPW_cD_s07chunk2"
+  ],
+  "WcDS07Chunk3": [
+   "neutralIV106W02QPW_cD_s07chunk3"
+  ],
+  "WcDS07Assembly": [
+   "neutralIV106W02QPW_cD_s07Family",
+   "neutralIV106W02QPW_cD_s07Pairs",
+   "neutralIV106W02QPW_cD_s07Stage"
+  ],
+  "ScaleDataWcDS0900": [],
+  "ScaleDataWcDS0901": [],
+  "ScaleDataWcDS0902": [],
+  "ScaleDataWcDS0903": [],
+  "ScaleDataWcDS0904": [],
+  "ScaleDataWcDS0905": [],
+  "ScaleDataWcDS0906": [],
+  "ScaleDataWcDS0907": [],
+  "ScaleDataWcDS09": [],
+  "WcDS08Chunk0": [
+   "neutralIV106W02QPW_cD_s08chunk0"
+  ],
+  "WcDS08Chunk1": [
+   "neutralIV106W02QPW_cD_s08chunk1"
+  ],
+  "WcDS08Chunk2": [
+   "neutralIV106W02QPW_cD_s08chunk2"
+  ],
+  "WcDS08Chunk3": [
+   "neutralIV106W02QPW_cD_s08chunk3"
+  ],
+  "WcDS08Assembly": [
+   "neutralIV106W02QPW_cD_s08Family",
+   "neutralIV106W02QPW_cD_s08Pairs",
+   "neutralIV106W02QPW_cD_s08Stage"
+  ],
+  "ScaleDataWcDS1000": [],
+  "ScaleDataWcDS1001": [],
+  "ScaleDataWcDS1002": [],
+  "ScaleDataWcDS1003": [],
+  "ScaleDataWcDS1004": [],
+  "ScaleDataWcDS1005": [],
+  "ScaleDataWcDS1006": [],
+  "ScaleDataWcDS1007": [],
+  "ScaleDataWcDS10": [],
+  "WcDS09Chunk0": [
+   "neutralIV106W02QPW_cD_s09chunk0"
+  ],
+  "WcDS09Chunk1": [
+   "neutralIV106W02QPW_cD_s09chunk1"
+  ],
+  "WcDS09Chunk2": [
+   "neutralIV106W02QPW_cD_s09chunk2"
+  ],
+  "WcDS09Chunk3": [
+   "neutralIV106W02QPW_cD_s09chunk3"
+  ],
+  "WcDS09Assembly": [
+   "neutralIV106W02QPW_cD_s09Family",
+   "neutralIV106W02QPW_cD_s09Pairs",
+   "neutralIV106W02QPW_cD_s09Stage"
+  ],
+  "ScaleDataWcDS1100": [],
+  "ScaleDataWcDS1101": [],
+  "ScaleDataWcDS1102": [],
+  "ScaleDataWcDS1103": [],
+  "ScaleDataWcDS1104": [],
+  "ScaleDataWcDS1105": [],
+  "ScaleDataWcDS1106": [],
+  "ScaleDataWcDS1107": [],
+  "ScaleDataWcDS11": [],
+  "WcDS10Chunk0": [
+   "neutralIV106W02QPW_cD_s10chunk0"
+  ],
+  "WcDS10Chunk1": [
+   "neutralIV106W02QPW_cD_s10chunk1"
+  ],
+  "WcDS10Chunk2": [
+   "neutralIV106W02QPW_cD_s10chunk2"
+  ],
+  "WcDS10Chunk3": [
+   "neutralIV106W02QPW_cD_s10chunk3"
+  ],
+  "WcDS10Assembly": [
+   "neutralIV106W02QPW_cD_s10Family",
+   "neutralIV106W02QPW_cD_s10Pairs",
+   "neutralIV106W02QPW_cD_s10Stage"
+  ],
+  "ScaleDataWcDS1200": [],
+  "ScaleDataWcDS1201": [],
+  "ScaleDataWcDS1202": [],
+  "ScaleDataWcDS1203": [],
+  "ScaleDataWcDS1204": [],
+  "ScaleDataWcDS1205": [],
+  "ScaleDataWcDS1206": [],
+  "ScaleDataWcDS1207": [],
+  "ScaleDataWcDS12": [],
+  "WcDS11Chunk0": [
+   "neutralIV106W02QPW_cD_s11chunk0"
+  ],
+  "WcDS11Chunk1": [
+   "neutralIV106W02QPW_cD_s11chunk1"
+  ],
+  "WcDS11Chunk2": [
+   "neutralIV106W02QPW_cD_s11chunk2"
+  ],
+  "WcDS11Chunk3": [
+   "neutralIV106W02QPW_cD_s11chunk3"
+  ],
+  "WcDS11Assembly": [
+   "neutralIV106W02QPW_cD_s11Family",
+   "neutralIV106W02QPW_cD_s11Pairs",
+   "neutralIV106W02QPW_cD_s11Stage"
+  ],
+  "ScaleDataWcDS1300": [],
+  "ScaleDataWcDS1301": [],
+  "ScaleDataWcDS1302": [],
+  "ScaleDataWcDS1303": [],
+  "ScaleDataWcDS1304": [],
+  "ScaleDataWcDS1305": [],
+  "ScaleDataWcDS1306": [],
+  "ScaleDataWcDS1307": [],
+  "ScaleDataWcDS13": [],
+  "WcDS12Chunk0": [
+   "neutralIV106W02QPW_cD_s12chunk0"
+  ],
+  "WcDS12Chunk1": [
+   "neutralIV106W02QPW_cD_s12chunk1"
+  ],
+  "WcDS12Chunk2": [
+   "neutralIV106W02QPW_cD_s12chunk2"
+  ],
+  "WcDS12Chunk3": [
+   "neutralIV106W02QPW_cD_s12chunk3"
+  ],
+  "WcDS12Assembly": [
+   "neutralIV106W02QPW_cD_s12Family",
+   "neutralIV106W02QPW_cD_s12Pairs",
+   "neutralIV106W02QPW_cD_s12Stage"
+  ],
+  "WcDChain": [
+   "neutralIV106W02QPW_cD_hz",
+   "neutralIV106W02QPW_cD_hT",
+   "neutralIV106W02QPW_cD_run00",
+   "neutralIV106W02QPW_cD_run01",
+   "neutralIV106W02QPW_cD_run02",
+   "neutralIV106W02QPW_cD_run03",
+   "neutralIV106W02QPW_cD_run04",
+   "neutralIV106W02QPW_cD_run05",
+   "neutralIV106W02QPW_cD_run06",
+   "neutralIV106W02QPW_cD_run07",
+   "neutralIV106W02QPW_cD_run08",
+   "neutralIV106W02QPW_cD_run09",
+   "neutralIV106W02QPW_cD_run10",
+   "neutralIV106W02QPW_cD_run11",
+   "neutralIV106W02QPW_cD_run12",
+   "neutralIV106W02QPW_cD_run13",
+   "neutralIV106W02QPW_cD_wrongRadius",
+   "neutralIV106W02QPW_cD_wrongOutput"
+  ]
+ },
+ "rA": {
+  "ProductionCore": [
+   "neutralIV106W02QPS_divScale",
+   "neutralIV106W02QPS_floor",
+   "neutralIV106W02QPS_ceil",
+   "neutralIV106W02QPS_zero",
+   "neutralIV106W02QPS_scanOne",
+   "neutralIV106W02QPS_largeRoot",
+   "neutralIV106W02QPS_tableAttach"
+  ],
+  "PilotCore": [
+   "neutralIV106W02QPP_step",
+   "neutralIV106W02QPP_advance"
+  ],
+  "ScaleDataZ00": [],
+  "ScaleDataZ01": [],
+  "ScaleDataZ02": [],
+  "ScaleDataZ03": [],
+  "ScaleDataZ": [],
+  "ScaleTable00": [
+   "neutralIV106W02QSU_table00"
+  ],
+  "ScaleTable01": [
+   "neutralIV106W02QSU_table01"
+  ],
+  "ScaleTable02": [
+   "neutralIV106W02QSU_table02"
+  ],
+  "ScaleTable03": [
+   "neutralIV106W02QSU_table03"
+  ],
+  "ScaleTable04": [
+   "neutralIV106W02QSU_table04"
+  ],
+  "ScaleTable05": [
+   "neutralIV106W02QSU_table05"
+  ],
+  "ScaleTable06": [
+   "neutralIV106W02QSU_table06"
+  ],
+  "ScaleTable07": [
+   "neutralIV106W02QSU_table07"
+  ],
+  "ScaleTable08": [
+   "neutralIV106W02QSU_table08"
+  ],
+  "ScaleTable09": [
+   "neutralIV106W02QSU_table09"
+  ],
+  "ScaleTable10": [
+   "neutralIV106W02QSU_table10"
+  ],
+  "ScaleTable11": [
+   "neutralIV106W02QSU_table11"
+  ],
+  "ScaleTable12": [
+   "neutralIV106W02QSU_table12"
+  ],
+  "ScaleTable13": [
+   "neutralIV106W02QSU_table13"
+  ],
+  "ScaleTable14": [
+   "neutralIV106W02QSU_table14"
+  ],
+  "ScaleTable15": [
+   "neutralIV106W02QSU_table15"
+  ],
+  "ScalePrefix4096": [
+   "neutralIV106W02QSU_tableFamily16",
+   "neutralIV106W02QSU_prefix4096"
+  ],
+  "ScaleDataWrAS0100": [],
+  "ScaleDataWrAS0101": [],
+  "ScaleDataWrAS0102": [],
+  "ScaleDataWrAS0103": [],
+  "ScaleDataWrAS0104": [],
+  "ScaleDataWrAS0105": [],
+  "ScaleDataWrAS0106": [],
+  "ScaleDataWrAS0107": [],
+  "ScaleDataWrAS01": [],
+  "WrAInput": [],
+  "WrARadii": [
+   "neutralIV106W02QPW_rA_E0"
+  ],
+  "ScaleDataWrAAQ0000": [],
+  "ScaleDataWrAAQ00": [],
+  "WrAAQ00Check": [
+   "neutralIV106W02QPW_rA_WrAAQ00OK"
+  ],
+  "ScaleDataWrAAQ0100": [],
+  "ScaleDataWrAAQ01": [],
+  "WrAAQ01Check": [
+   "neutralIV106W02QPW_rA_WrAAQ01OK"
+  ],
+  "ScaleDataWrAAQ0200": [],
+  "ScaleDataWrAAQ02": [],
+  "WrAAQ02Check": [
+   "neutralIV106W02QPW_rA_WrAAQ02OK"
+  ],
+  "ScaleDataWrAAQ0300": [],
+  "ScaleDataWrAAQ03": [],
+  "WrAAQ03Check": [
+   "neutralIV106W02QPW_rA_WrAAQ03OK"
+  ],
+  "ScaleDataWrAAQ0400": [],
+  "ScaleDataWrAAQ04": [],
+  "WrAAQ04Check": [
+   "neutralIV106W02QPW_rA_WrAAQ04OK"
+  ],
+  "ScaleDataWrAAQ0500": [],
+  "ScaleDataWrAAQ05": [],
+  "WrAAQ05Check": [
+   "neutralIV106W02QPW_rA_WrAAQ05OK"
+  ],
+  "ScaleDataWrAAP0000": [],
+  "ScaleDataWrAAP00": [],
+  "WrAAP00Check": [
+   "neutralIV106W02QPW_rA_WrAAP00OK"
+  ],
+  "ScaleDataWrAAP0100": [],
+  "ScaleDataWrAAP01": [],
+  "WrAAP01Check": [
+   "neutralIV106W02QPW_rA_WrAAP01OK"
+  ],
+  "ScaleDataWrAAP0200": [],
+  "ScaleDataWrAAP02": [],
+  "WrAAP02Check": [
+   "neutralIV106W02QPW_rA_WrAAP02OK"
+  ],
+  "ScaleDataWrAAP0300": [],
+  "ScaleDataWrAAP03": [],
+  "WrAAP03Check": [
+   "neutralIV106W02QPW_rA_WrAAP03OK"
+  ],
+  "ScaleDataWrAAP0400": [],
+  "ScaleDataWrAAP04": [],
+  "WrAAP04Check": [
+   "neutralIV106W02QPW_rA_WrAAP04OK"
+  ],
+  "ScaleDataWrAAP0500": [],
+  "ScaleDataWrAAP05": [],
+  "WrAAP05Check": [
+   "neutralIV106W02QPW_rA_WrAAP05OK"
+  ],
+  "ScaleDataWrAAP0600": [],
+  "ScaleDataWrAAP06": [],
+  "WrAAP06Check": [
+   "neutralIV106W02QPW_rA_WrAAP06OK"
+  ],
+  "ScaleDataWrAAP0700": [],
+  "ScaleDataWrAAP07": [],
+  "WrAAP07Check": [
+   "neutralIV106W02QPW_rA_WrAAP07OK"
+  ],
+  "WrAParentAssembly": [
+   "neutralIV106W02QPW_rA_parentIdsOK",
+   "neutralIV106W02QPW_rA_parentSlots",
+   "neutralIV106W02QPW_rA_parentFamily",
+   "neutralIV106W02QPW_rA_parentAll",
+   "neutralIV106W02QPW_rA_parentZero"
+  ],
+  "WrAS00Chunk0": [
+   "neutralIV106W02QPW_rA_s00chunk0"
+  ],
+  "WrAS00Chunk1": [
+   "neutralIV106W02QPW_rA_s00chunk1"
+  ],
+  "WrAS00Chunk2": [
+   "neutralIV106W02QPW_rA_s00chunk2"
+  ],
+  "WrAS00Chunk3": [
+   "neutralIV106W02QPW_rA_s00chunk3"
+  ],
+  "WrAS00Assembly": [
+   "neutralIV106W02QPW_rA_s00Family",
+   "neutralIV106W02QPW_rA_s00Pairs",
+   "neutralIV106W02QPW_rA_s00Stage"
+  ],
+  "ScaleDataWrAS0200": [],
+  "ScaleDataWrAS0201": [],
+  "ScaleDataWrAS0202": [],
+  "ScaleDataWrAS0203": [],
+  "ScaleDataWrAS0204": [],
+  "ScaleDataWrAS0205": [],
+  "ScaleDataWrAS0206": [],
+  "ScaleDataWrAS0207": [],
+  "ScaleDataWrAS02": [],
+  "WrAS01Chunk0": [
+   "neutralIV106W02QPW_rA_s01chunk0"
+  ],
+  "WrAS01Chunk1": [
+   "neutralIV106W02QPW_rA_s01chunk1"
+  ],
+  "WrAS01Chunk2": [
+   "neutralIV106W02QPW_rA_s01chunk2"
+  ],
+  "WrAS01Chunk3": [
+   "neutralIV106W02QPW_rA_s01chunk3"
+  ],
+  "WrAS01Assembly": [
+   "neutralIV106W02QPW_rA_s01Family",
+   "neutralIV106W02QPW_rA_s01Pairs",
+   "neutralIV106W02QPW_rA_s01Stage"
+  ],
+  "ScaleDataWrAS0300": [],
+  "ScaleDataWrAS0301": [],
+  "ScaleDataWrAS0302": [],
+  "ScaleDataWrAS0303": [],
+  "ScaleDataWrAS0304": [],
+  "ScaleDataWrAS0305": [],
+  "ScaleDataWrAS0306": [],
+  "ScaleDataWrAS0307": [],
+  "ScaleDataWrAS03": [],
+  "WrAS02Chunk0": [
+   "neutralIV106W02QPW_rA_s02chunk0"
+  ],
+  "WrAS02Chunk1": [
+   "neutralIV106W02QPW_rA_s02chunk1"
+  ],
+  "WrAS02Chunk2": [
+   "neutralIV106W02QPW_rA_s02chunk2"
+  ],
+  "WrAS02Chunk3": [
+   "neutralIV106W02QPW_rA_s02chunk3"
+  ],
+  "WrAS02Assembly": [
+   "neutralIV106W02QPW_rA_s02Family",
+   "neutralIV106W02QPW_rA_s02Pairs",
+   "neutralIV106W02QPW_rA_s02Stage"
+  ],
+  "ScaleDataWrAS0400": [],
+  "ScaleDataWrAS0401": [],
+  "ScaleDataWrAS0402": [],
+  "ScaleDataWrAS0403": [],
+  "ScaleDataWrAS0404": [],
+  "ScaleDataWrAS0405": [],
+  "ScaleDataWrAS0406": [],
+  "ScaleDataWrAS0407": [],
+  "ScaleDataWrAS04": [],
+  "WrAS03Chunk0": [
+   "neutralIV106W02QPW_rA_s03chunk0"
+  ],
+  "WrAS03Chunk1": [
+   "neutralIV106W02QPW_rA_s03chunk1"
+  ],
+  "WrAS03Chunk2": [
+   "neutralIV106W02QPW_rA_s03chunk2"
+  ],
+  "WrAS03Chunk3": [
+   "neutralIV106W02QPW_rA_s03chunk3"
+  ],
+  "WrAS03Assembly": [
+   "neutralIV106W02QPW_rA_s03Family",
+   "neutralIV106W02QPW_rA_s03Pairs",
+   "neutralIV106W02QPW_rA_s03Stage"
+  ],
+  "ScaleDataWrAS0500": [],
+  "ScaleDataWrAS0501": [],
+  "ScaleDataWrAS0502": [],
+  "ScaleDataWrAS0503": [],
+  "ScaleDataWrAS0504": [],
+  "ScaleDataWrAS0505": [],
+  "ScaleDataWrAS0506": [],
+  "ScaleDataWrAS0507": [],
+  "ScaleDataWrAS05": [],
+  "WrAS04Chunk0": [
+   "neutralIV106W02QPW_rA_s04chunk0"
+  ],
+  "WrAS04Chunk1": [
+   "neutralIV106W02QPW_rA_s04chunk1"
+  ],
+  "WrAS04Chunk2": [
+   "neutralIV106W02QPW_rA_s04chunk2"
+  ],
+  "WrAS04Chunk3": [
+   "neutralIV106W02QPW_rA_s04chunk3"
+  ],
+  "WrAS04Assembly": [
+   "neutralIV106W02QPW_rA_s04Family",
+   "neutralIV106W02QPW_rA_s04Pairs",
+   "neutralIV106W02QPW_rA_s04Stage"
+  ],
+  "ScaleDataWrAS0600": [],
+  "ScaleDataWrAS0601": [],
+  "ScaleDataWrAS0602": [],
+  "ScaleDataWrAS0603": [],
+  "ScaleDataWrAS0604": [],
+  "ScaleDataWrAS0605": [],
+  "ScaleDataWrAS0606": [],
+  "ScaleDataWrAS0607": [],
+  "ScaleDataWrAS06": [],
+  "WrAS05Chunk0": [
+   "neutralIV106W02QPW_rA_s05chunk0"
+  ],
+  "WrAS05Chunk1": [
+   "neutralIV106W02QPW_rA_s05chunk1"
+  ],
+  "WrAS05Chunk2": [
+   "neutralIV106W02QPW_rA_s05chunk2"
+  ],
+  "WrAS05Chunk3": [
+   "neutralIV106W02QPW_rA_s05chunk3"
+  ],
+  "WrAS05Assembly": [
+   "neutralIV106W02QPW_rA_s05Family",
+   "neutralIV106W02QPW_rA_s05Pairs",
+   "neutralIV106W02QPW_rA_s05Stage"
+  ],
+  "ScaleDataWrAS0700": [],
+  "ScaleDataWrAS0701": [],
+  "ScaleDataWrAS0702": [],
+  "ScaleDataWrAS0703": [],
+  "ScaleDataWrAS0704": [],
+  "ScaleDataWrAS0705": [],
+  "ScaleDataWrAS0706": [],
+  "ScaleDataWrAS0707": [],
+  "ScaleDataWrAS07": [],
+  "WrAS06Chunk0": [
+   "neutralIV106W02QPW_rA_s06chunk0"
+  ],
+  "WrAS06Chunk1": [
+   "neutralIV106W02QPW_rA_s06chunk1"
+  ],
+  "WrAS06Chunk2": [
+   "neutralIV106W02QPW_rA_s06chunk2"
+  ],
+  "WrAS06Chunk3": [
+   "neutralIV106W02QPW_rA_s06chunk3"
+  ],
+  "WrAS06Assembly": [
+   "neutralIV106W02QPW_rA_s06Family",
+   "neutralIV106W02QPW_rA_s06Pairs",
+   "neutralIV106W02QPW_rA_s06Stage"
+  ],
+  "ScaleDataWrAS0800": [],
+  "ScaleDataWrAS0801": [],
+  "ScaleDataWrAS0802": [],
+  "ScaleDataWrAS0803": [],
+  "ScaleDataWrAS0804": [],
+  "ScaleDataWrAS0805": [],
+  "ScaleDataWrAS0806": [],
+  "ScaleDataWrAS0807": [],
+  "ScaleDataWrAS08": [],
+  "WrAS07Chunk0": [
+   "neutralIV106W02QPW_rA_s07chunk0"
+  ],
+  "WrAS07Chunk1": [
+   "neutralIV106W02QPW_rA_s07chunk1"
+  ],
+  "WrAS07Chunk2": [
+   "neutralIV106W02QPW_rA_s07chunk2"
+  ],
+  "WrAS07Chunk3": [
+   "neutralIV106W02QPW_rA_s07chunk3"
+  ],
+  "WrAS07Assembly": [
+   "neutralIV106W02QPW_rA_s07Family",
+   "neutralIV106W02QPW_rA_s07Pairs",
+   "neutralIV106W02QPW_rA_s07Stage"
+  ],
+  "ScaleDataWrAS0900": [],
+  "ScaleDataWrAS0901": [],
+  "ScaleDataWrAS0902": [],
+  "ScaleDataWrAS0903": [],
+  "ScaleDataWrAS0904": [],
+  "ScaleDataWrAS0905": [],
+  "ScaleDataWrAS0906": [],
+  "ScaleDataWrAS0907": [],
+  "ScaleDataWrAS09": [],
+  "WrAS08Chunk0": [
+   "neutralIV106W02QPW_rA_s08chunk0"
+  ],
+  "WrAS08Chunk1": [
+   "neutralIV106W02QPW_rA_s08chunk1"
+  ],
+  "WrAS08Chunk2": [
+   "neutralIV106W02QPW_rA_s08chunk2"
+  ],
+  "WrAS08Chunk3": [
+   "neutralIV106W02QPW_rA_s08chunk3"
+  ],
+  "WrAS08Assembly": [
+   "neutralIV106W02QPW_rA_s08Family",
+   "neutralIV106W02QPW_rA_s08Pairs",
+   "neutralIV106W02QPW_rA_s08Stage"
+  ],
+  "ScaleDataWrAS1000": [],
+  "ScaleDataWrAS1001": [],
+  "ScaleDataWrAS1002": [],
+  "ScaleDataWrAS1003": [],
+  "ScaleDataWrAS1004": [],
+  "ScaleDataWrAS1005": [],
+  "ScaleDataWrAS1006": [],
+  "ScaleDataWrAS1007": [],
+  "ScaleDataWrAS10": [],
+  "WrAS09Chunk0": [
+   "neutralIV106W02QPW_rA_s09chunk0"
+  ],
+  "WrAS09Chunk1": [
+   "neutralIV106W02QPW_rA_s09chunk1"
+  ],
+  "WrAS09Chunk2": [
+   "neutralIV106W02QPW_rA_s09chunk2"
+  ],
+  "WrAS09Chunk3": [
+   "neutralIV106W02QPW_rA_s09chunk3"
+  ],
+  "WrAS09Assembly": [
+   "neutralIV106W02QPW_rA_s09Family",
+   "neutralIV106W02QPW_rA_s09Pairs",
+   "neutralIV106W02QPW_rA_s09Stage"
+  ],
+  "ScaleDataWrAS1100": [],
+  "ScaleDataWrAS1101": [],
+  "ScaleDataWrAS1102": [],
+  "ScaleDataWrAS1103": [],
+  "ScaleDataWrAS1104": [],
+  "ScaleDataWrAS1105": [],
+  "ScaleDataWrAS1106": [],
+  "ScaleDataWrAS1107": [],
+  "ScaleDataWrAS11": [],
+  "WrAS10Chunk0": [
+   "neutralIV106W02QPW_rA_s10chunk0"
+  ],
+  "WrAS10Chunk1": [
+   "neutralIV106W02QPW_rA_s10chunk1"
+  ],
+  "WrAS10Chunk2": [
+   "neutralIV106W02QPW_rA_s10chunk2"
+  ],
+  "WrAS10Chunk3": [
+   "neutralIV106W02QPW_rA_s10chunk3"
+  ],
+  "WrAS10Assembly": [
+   "neutralIV106W02QPW_rA_s10Family",
+   "neutralIV106W02QPW_rA_s10Pairs",
+   "neutralIV106W02QPW_rA_s10Stage"
+  ],
+  "ScaleDataWrAS1200": [],
+  "ScaleDataWrAS1201": [],
+  "ScaleDataWrAS1202": [],
+  "ScaleDataWrAS1203": [],
+  "ScaleDataWrAS1204": [],
+  "ScaleDataWrAS1205": [],
+  "ScaleDataWrAS1206": [],
+  "ScaleDataWrAS1207": [],
+  "ScaleDataWrAS12": [],
+  "WrAS11Chunk0": [
+   "neutralIV106W02QPW_rA_s11chunk0"
+  ],
+  "WrAS11Chunk1": [
+   "neutralIV106W02QPW_rA_s11chunk1"
+  ],
+  "WrAS11Chunk2": [
+   "neutralIV106W02QPW_rA_s11chunk2"
+  ],
+  "WrAS11Chunk3": [
+   "neutralIV106W02QPW_rA_s11chunk3"
+  ],
+  "WrAS11Assembly": [
+   "neutralIV106W02QPW_rA_s11Family",
+   "neutralIV106W02QPW_rA_s11Pairs",
+   "neutralIV106W02QPW_rA_s11Stage"
+  ],
+  "ScaleDataWrAS1300": [],
+  "ScaleDataWrAS1301": [],
+  "ScaleDataWrAS1302": [],
+  "ScaleDataWrAS1303": [],
+  "ScaleDataWrAS1304": [],
+  "ScaleDataWrAS1305": [],
+  "ScaleDataWrAS1306": [],
+  "ScaleDataWrAS1307": [],
+  "ScaleDataWrAS13": [],
+  "WrAS12Chunk0": [
+   "neutralIV106W02QPW_rA_s12chunk0"
+  ],
+  "WrAS12Chunk1": [
+   "neutralIV106W02QPW_rA_s12chunk1"
+  ],
+  "WrAS12Chunk2": [
+   "neutralIV106W02QPW_rA_s12chunk2"
+  ],
+  "WrAS12Chunk3": [
+   "neutralIV106W02QPW_rA_s12chunk3"
+  ],
+  "WrAS12Assembly": [
+   "neutralIV106W02QPW_rA_s12Family",
+   "neutralIV106W02QPW_rA_s12Pairs",
+   "neutralIV106W02QPW_rA_s12Stage"
+  ],
+  "WrAChain": [
+   "neutralIV106W02QPW_rA_hz",
+   "neutralIV106W02QPW_rA_hT",
+   "neutralIV106W02QPW_rA_run00",
+   "neutralIV106W02QPW_rA_run01",
+   "neutralIV106W02QPW_rA_run02",
+   "neutralIV106W02QPW_rA_run03",
+   "neutralIV106W02QPW_rA_run04",
+   "neutralIV106W02QPW_rA_run05",
+   "neutralIV106W02QPW_rA_run06",
+   "neutralIV106W02QPW_rA_run07",
+   "neutralIV106W02QPW_rA_run08",
+   "neutralIV106W02QPW_rA_run09",
+   "neutralIV106W02QPW_rA_run10",
+   "neutralIV106W02QPW_rA_run11",
+   "neutralIV106W02QPW_rA_run12",
+   "neutralIV106W02QPW_rA_run13",
+   "neutralIV106W02QPW_rA_wrongRadius",
+   "neutralIV106W02QPW_rA_wrongOutput"
+  ]
+ },
+ "rB": {
+  "ProductionCore": [
+   "neutralIV106W02QPS_divScale",
+   "neutralIV106W02QPS_floor",
+   "neutralIV106W02QPS_ceil",
+   "neutralIV106W02QPS_zero",
+   "neutralIV106W02QPS_scanOne",
+   "neutralIV106W02QPS_largeRoot",
+   "neutralIV106W02QPS_tableAttach"
+  ],
+  "PilotCore": [
+   "neutralIV106W02QPP_step",
+   "neutralIV106W02QPP_advance"
+  ],
+  "ScaleDataZ00": [],
+  "ScaleDataZ01": [],
+  "ScaleDataZ02": [],
+  "ScaleDataZ03": [],
+  "ScaleDataZ": [],
+  "ScaleTable00": [
+   "neutralIV106W02QSU_table00"
+  ],
+  "ScaleTable01": [
+   "neutralIV106W02QSU_table01"
+  ],
+  "ScaleTable02": [
+   "neutralIV106W02QSU_table02"
+  ],
+  "ScaleTable03": [
+   "neutralIV106W02QSU_table03"
+  ],
+  "ScaleTable04": [
+   "neutralIV106W02QSU_table04"
+  ],
+  "ScaleTable05": [
+   "neutralIV106W02QSU_table05"
+  ],
+  "ScaleTable06": [
+   "neutralIV106W02QSU_table06"
+  ],
+  "ScaleTable07": [
+   "neutralIV106W02QSU_table07"
+  ],
+  "ScaleTable08": [
+   "neutralIV106W02QSU_table08"
+  ],
+  "ScaleTable09": [
+   "neutralIV106W02QSU_table09"
+  ],
+  "ScaleTable10": [
+   "neutralIV106W02QSU_table10"
+  ],
+  "ScaleTable11": [
+   "neutralIV106W02QSU_table11"
+  ],
+  "ScaleTable12": [
+   "neutralIV106W02QSU_table12"
+  ],
+  "ScaleTable13": [
+   "neutralIV106W02QSU_table13"
+  ],
+  "ScaleTable14": [
+   "neutralIV106W02QSU_table14"
+  ],
+  "ScaleTable15": [
+   "neutralIV106W02QSU_table15"
+  ],
+  "ScalePrefix4096": [
+   "neutralIV106W02QSU_tableFamily16",
+   "neutralIV106W02QSU_prefix4096"
+  ],
+  "ScaleDataWrBS0100": [],
+  "ScaleDataWrBS0101": [],
+  "ScaleDataWrBS0102": [],
+  "ScaleDataWrBS0103": [],
+  "ScaleDataWrBS0104": [],
+  "ScaleDataWrBS0105": [],
+  "ScaleDataWrBS0106": [],
+  "ScaleDataWrBS0107": [],
+  "ScaleDataWrBS01": [],
+  "WrBInput": [],
+  "WrBRadii": [
+   "neutralIV106W02QPW_rB_E0"
+  ],
+  "ScaleDataWrBAQ0000": [],
+  "ScaleDataWrBAQ00": [],
+  "WrBAQ00Check": [
+   "neutralIV106W02QPW_rB_WrBAQ00OK"
+  ],
+  "ScaleDataWrBAQ0100": [],
+  "ScaleDataWrBAQ01": [],
+  "WrBAQ01Check": [
+   "neutralIV106W02QPW_rB_WrBAQ01OK"
+  ],
+  "ScaleDataWrBAQ0200": [],
+  "ScaleDataWrBAQ02": [],
+  "WrBAQ02Check": [
+   "neutralIV106W02QPW_rB_WrBAQ02OK"
+  ],
+  "ScaleDataWrBAQ0300": [],
+  "ScaleDataWrBAQ03": [],
+  "WrBAQ03Check": [
+   "neutralIV106W02QPW_rB_WrBAQ03OK"
+  ],
+  "ScaleDataWrBAQ0400": [],
+  "ScaleDataWrBAQ04": [],
+  "WrBAQ04Check": [
+   "neutralIV106W02QPW_rB_WrBAQ04OK"
+  ],
+  "ScaleDataWrBAQ0500": [],
+  "ScaleDataWrBAQ05": [],
+  "WrBAQ05Check": [
+   "neutralIV106W02QPW_rB_WrBAQ05OK"
+  ],
+  "ScaleDataWrBAP0000": [],
+  "ScaleDataWrBAP00": [],
+  "WrBAP00Check": [
+   "neutralIV106W02QPW_rB_WrBAP00OK"
+  ],
+  "ScaleDataWrBAP0100": [],
+  "ScaleDataWrBAP01": [],
+  "WrBAP01Check": [
+   "neutralIV106W02QPW_rB_WrBAP01OK"
+  ],
+  "ScaleDataWrBAP0200": [],
+  "ScaleDataWrBAP02": [],
+  "WrBAP02Check": [
+   "neutralIV106W02QPW_rB_WrBAP02OK"
+  ],
+  "ScaleDataWrBAP0300": [],
+  "ScaleDataWrBAP03": [],
+  "WrBAP03Check": [
+   "neutralIV106W02QPW_rB_WrBAP03OK"
+  ],
+  "ScaleDataWrBAP0400": [],
+  "ScaleDataWrBAP04": [],
+  "WrBAP04Check": [
+   "neutralIV106W02QPW_rB_WrBAP04OK"
+  ],
+  "ScaleDataWrBAP0500": [],
+  "ScaleDataWrBAP05": [],
+  "WrBAP05Check": [
+   "neutralIV106W02QPW_rB_WrBAP05OK"
+  ],
+  "ScaleDataWrBAP0600": [],
+  "ScaleDataWrBAP06": [],
+  "WrBAP06Check": [
+   "neutralIV106W02QPW_rB_WrBAP06OK"
+  ],
+  "ScaleDataWrBAP0700": [],
+  "ScaleDataWrBAP07": [],
+  "WrBAP07Check": [
+   "neutralIV106W02QPW_rB_WrBAP07OK"
+  ],
+  "WrBParentAssembly": [
+   "neutralIV106W02QPW_rB_parentIdsOK",
+   "neutralIV106W02QPW_rB_parentSlots",
+   "neutralIV106W02QPW_rB_parentFamily",
+   "neutralIV106W02QPW_rB_parentAll",
+   "neutralIV106W02QPW_rB_parentZero"
+  ],
+  "WrBS00Chunk0": [
+   "neutralIV106W02QPW_rB_s00chunk0"
+  ],
+  "WrBS00Chunk1": [
+   "neutralIV106W02QPW_rB_s00chunk1"
+  ],
+  "WrBS00Chunk2": [
+   "neutralIV106W02QPW_rB_s00chunk2"
+  ],
+  "WrBS00Chunk3": [
+   "neutralIV106W02QPW_rB_s00chunk3"
+  ],
+  "WrBS00Assembly": [
+   "neutralIV106W02QPW_rB_s00Family",
+   "neutralIV106W02QPW_rB_s00Pairs",
+   "neutralIV106W02QPW_rB_s00Stage"
+  ],
+  "ScaleDataWrBS0200": [],
+  "ScaleDataWrBS0201": [],
+  "ScaleDataWrBS0202": [],
+  "ScaleDataWrBS0203": [],
+  "ScaleDataWrBS0204": [],
+  "ScaleDataWrBS0205": [],
+  "ScaleDataWrBS0206": [],
+  "ScaleDataWrBS0207": [],
+  "ScaleDataWrBS02": [],
+  "WrBS01Chunk0": [
+   "neutralIV106W02QPW_rB_s01chunk0"
+  ],
+  "WrBS01Chunk1": [
+   "neutralIV106W02QPW_rB_s01chunk1"
+  ],
+  "WrBS01Chunk2": [
+   "neutralIV106W02QPW_rB_s01chunk2"
+  ],
+  "WrBS01Chunk3": [
+   "neutralIV106W02QPW_rB_s01chunk3"
+  ],
+  "WrBS01Assembly": [
+   "neutralIV106W02QPW_rB_s01Family",
+   "neutralIV106W02QPW_rB_s01Pairs",
+   "neutralIV106W02QPW_rB_s01Stage"
+  ],
+  "ScaleDataWrBS0300": [],
+  "ScaleDataWrBS0301": [],
+  "ScaleDataWrBS0302": [],
+  "ScaleDataWrBS0303": [],
+  "ScaleDataWrBS0304": [],
+  "ScaleDataWrBS0305": [],
+  "ScaleDataWrBS0306": [],
+  "ScaleDataWrBS0307": [],
+  "ScaleDataWrBS03": [],
+  "WrBS02Chunk0": [
+   "neutralIV106W02QPW_rB_s02chunk0"
+  ],
+  "WrBS02Chunk1": [
+   "neutralIV106W02QPW_rB_s02chunk1"
+  ],
+  "WrBS02Chunk2": [
+   "neutralIV106W02QPW_rB_s02chunk2"
+  ],
+  "WrBS02Chunk3": [
+   "neutralIV106W02QPW_rB_s02chunk3"
+  ],
+  "WrBS02Assembly": [
+   "neutralIV106W02QPW_rB_s02Family",
+   "neutralIV106W02QPW_rB_s02Pairs",
+   "neutralIV106W02QPW_rB_s02Stage"
+  ],
+  "ScaleDataWrBS0400": [],
+  "ScaleDataWrBS0401": [],
+  "ScaleDataWrBS0402": [],
+  "ScaleDataWrBS0403": [],
+  "ScaleDataWrBS0404": [],
+  "ScaleDataWrBS0405": [],
+  "ScaleDataWrBS0406": [],
+  "ScaleDataWrBS0407": [],
+  "ScaleDataWrBS04": [],
+  "WrBS03Chunk0": [
+   "neutralIV106W02QPW_rB_s03chunk0"
+  ],
+  "WrBS03Chunk1": [
+   "neutralIV106W02QPW_rB_s03chunk1"
+  ],
+  "WrBS03Chunk2": [
+   "neutralIV106W02QPW_rB_s03chunk2"
+  ],
+  "WrBS03Chunk3": [
+   "neutralIV106W02QPW_rB_s03chunk3"
+  ],
+  "WrBS03Assembly": [
+   "neutralIV106W02QPW_rB_s03Family",
+   "neutralIV106W02QPW_rB_s03Pairs",
+   "neutralIV106W02QPW_rB_s03Stage"
+  ],
+  "ScaleDataWrBS0500": [],
+  "ScaleDataWrBS0501": [],
+  "ScaleDataWrBS0502": [],
+  "ScaleDataWrBS0503": [],
+  "ScaleDataWrBS0504": [],
+  "ScaleDataWrBS0505": [],
+  "ScaleDataWrBS0506": [],
+  "ScaleDataWrBS0507": [],
+  "ScaleDataWrBS05": [],
+  "WrBS04Chunk0": [
+   "neutralIV106W02QPW_rB_s04chunk0"
+  ],
+  "WrBS04Chunk1": [
+   "neutralIV106W02QPW_rB_s04chunk1"
+  ],
+  "WrBS04Chunk2": [
+   "neutralIV106W02QPW_rB_s04chunk2"
+  ],
+  "WrBS04Chunk3": [
+   "neutralIV106W02QPW_rB_s04chunk3"
+  ],
+  "WrBS04Assembly": [
+   "neutralIV106W02QPW_rB_s04Family",
+   "neutralIV106W02QPW_rB_s04Pairs",
+   "neutralIV106W02QPW_rB_s04Stage"
+  ],
+  "ScaleDataWrBS0600": [],
+  "ScaleDataWrBS0601": [],
+  "ScaleDataWrBS0602": [],
+  "ScaleDataWrBS0603": [],
+  "ScaleDataWrBS0604": [],
+  "ScaleDataWrBS0605": [],
+  "ScaleDataWrBS0606": [],
+  "ScaleDataWrBS0607": [],
+  "ScaleDataWrBS06": [],
+  "WrBS05Chunk0": [
+   "neutralIV106W02QPW_rB_s05chunk0"
+  ],
+  "WrBS05Chunk1": [
+   "neutralIV106W02QPW_rB_s05chunk1"
+  ],
+  "WrBS05Chunk2": [
+   "neutralIV106W02QPW_rB_s05chunk2"
+  ],
+  "WrBS05Chunk3": [
+   "neutralIV106W02QPW_rB_s05chunk3"
+  ],
+  "WrBS05Assembly": [
+   "neutralIV106W02QPW_rB_s05Family",
+   "neutralIV106W02QPW_rB_s05Pairs",
+   "neutralIV106W02QPW_rB_s05Stage"
+  ],
+  "ScaleDataWrBS0700": [],
+  "ScaleDataWrBS0701": [],
+  "ScaleDataWrBS0702": [],
+  "ScaleDataWrBS0703": [],
+  "ScaleDataWrBS0704": [],
+  "ScaleDataWrBS0705": [],
+  "ScaleDataWrBS0706": [],
+  "ScaleDataWrBS0707": [],
+  "ScaleDataWrBS07": [],
+  "WrBS06Chunk0": [
+   "neutralIV106W02QPW_rB_s06chunk0"
+  ],
+  "WrBS06Chunk1": [
+   "neutralIV106W02QPW_rB_s06chunk1"
+  ],
+  "WrBS06Chunk2": [
+   "neutralIV106W02QPW_rB_s06chunk2"
+  ],
+  "WrBS06Chunk3": [
+   "neutralIV106W02QPW_rB_s06chunk3"
+  ],
+  "WrBS06Assembly": [
+   "neutralIV106W02QPW_rB_s06Family",
+   "neutralIV106W02QPW_rB_s06Pairs",
+   "neutralIV106W02QPW_rB_s06Stage"
+  ],
+  "ScaleDataWrBS0800": [],
+  "ScaleDataWrBS0801": [],
+  "ScaleDataWrBS0802": [],
+  "ScaleDataWrBS0803": [],
+  "ScaleDataWrBS0804": [],
+  "ScaleDataWrBS0805": [],
+  "ScaleDataWrBS0806": [],
+  "ScaleDataWrBS0807": [],
+  "ScaleDataWrBS08": [],
+  "WrBS07Chunk0": [
+   "neutralIV106W02QPW_rB_s07chunk0"
+  ],
+  "WrBS07Chunk1": [
+   "neutralIV106W02QPW_rB_s07chunk1"
+  ],
+  "WrBS07Chunk2": [
+   "neutralIV106W02QPW_rB_s07chunk2"
+  ],
+  "WrBS07Chunk3": [
+   "neutralIV106W02QPW_rB_s07chunk3"
+  ],
+  "WrBS07Assembly": [
+   "neutralIV106W02QPW_rB_s07Family",
+   "neutralIV106W02QPW_rB_s07Pairs",
+   "neutralIV106W02QPW_rB_s07Stage"
+  ],
+  "ScaleDataWrBS0900": [],
+  "ScaleDataWrBS0901": [],
+  "ScaleDataWrBS0902": [],
+  "ScaleDataWrBS0903": [],
+  "ScaleDataWrBS0904": [],
+  "ScaleDataWrBS0905": [],
+  "ScaleDataWrBS0906": [],
+  "ScaleDataWrBS0907": [],
+  "ScaleDataWrBS09": [],
+  "WrBS08Chunk0": [
+   "neutralIV106W02QPW_rB_s08chunk0"
+  ],
+  "WrBS08Chunk1": [
+   "neutralIV106W02QPW_rB_s08chunk1"
+  ],
+  "WrBS08Chunk2": [
+   "neutralIV106W02QPW_rB_s08chunk2"
+  ],
+  "WrBS08Chunk3": [
+   "neutralIV106W02QPW_rB_s08chunk3"
+  ],
+  "WrBS08Assembly": [
+   "neutralIV106W02QPW_rB_s08Family",
+   "neutralIV106W02QPW_rB_s08Pairs",
+   "neutralIV106W02QPW_rB_s08Stage"
+  ],
+  "ScaleDataWrBS1000": [],
+  "ScaleDataWrBS1001": [],
+  "ScaleDataWrBS1002": [],
+  "ScaleDataWrBS1003": [],
+  "ScaleDataWrBS1004": [],
+  "ScaleDataWrBS1005": [],
+  "ScaleDataWrBS1006": [],
+  "ScaleDataWrBS1007": [],
+  "ScaleDataWrBS10": [],
+  "WrBS09Chunk0": [
+   "neutralIV106W02QPW_rB_s09chunk0"
+  ],
+  "WrBS09Chunk1": [
+   "neutralIV106W02QPW_rB_s09chunk1"
+  ],
+  "WrBS09Chunk2": [
+   "neutralIV106W02QPW_rB_s09chunk2"
+  ],
+  "WrBS09Chunk3": [
+   "neutralIV106W02QPW_rB_s09chunk3"
+  ],
+  "WrBS09Assembly": [
+   "neutralIV106W02QPW_rB_s09Family",
+   "neutralIV106W02QPW_rB_s09Pairs",
+   "neutralIV106W02QPW_rB_s09Stage"
+  ],
+  "ScaleDataWrBS1100": [],
+  "ScaleDataWrBS1101": [],
+  "ScaleDataWrBS1102": [],
+  "ScaleDataWrBS1103": [],
+  "ScaleDataWrBS1104": [],
+  "ScaleDataWrBS1105": [],
+  "ScaleDataWrBS1106": [],
+  "ScaleDataWrBS1107": [],
+  "ScaleDataWrBS11": [],
+  "WrBS10Chunk0": [
+   "neutralIV106W02QPW_rB_s10chunk0"
+  ],
+  "WrBS10Chunk1": [
+   "neutralIV106W02QPW_rB_s10chunk1"
+  ],
+  "WrBS10Chunk2": [
+   "neutralIV106W02QPW_rB_s10chunk2"
+  ],
+  "WrBS10Chunk3": [
+   "neutralIV106W02QPW_rB_s10chunk3"
+  ],
+  "WrBS10Assembly": [
+   "neutralIV106W02QPW_rB_s10Family",
+   "neutralIV106W02QPW_rB_s10Pairs",
+   "neutralIV106W02QPW_rB_s10Stage"
+  ],
+  "ScaleDataWrBS1200": [],
+  "ScaleDataWrBS1201": [],
+  "ScaleDataWrBS1202": [],
+  "ScaleDataWrBS1203": [],
+  "ScaleDataWrBS1204": [],
+  "ScaleDataWrBS1205": [],
+  "ScaleDataWrBS1206": [],
+  "ScaleDataWrBS1207": [],
+  "ScaleDataWrBS12": [],
+  "WrBS11Chunk0": [
+   "neutralIV106W02QPW_rB_s11chunk0"
+  ],
+  "WrBS11Chunk1": [
+   "neutralIV106W02QPW_rB_s11chunk1"
+  ],
+  "WrBS11Chunk2": [
+   "neutralIV106W02QPW_rB_s11chunk2"
+  ],
+  "WrBS11Chunk3": [
+   "neutralIV106W02QPW_rB_s11chunk3"
+  ],
+  "WrBS11Assembly": [
+   "neutralIV106W02QPW_rB_s11Family",
+   "neutralIV106W02QPW_rB_s11Pairs",
+   "neutralIV106W02QPW_rB_s11Stage"
+  ],
+  "ScaleDataWrBS1300": [],
+  "ScaleDataWrBS1301": [],
+  "ScaleDataWrBS1302": [],
+  "ScaleDataWrBS1303": [],
+  "ScaleDataWrBS1304": [],
+  "ScaleDataWrBS1305": [],
+  "ScaleDataWrBS1306": [],
+  "ScaleDataWrBS1307": [],
+  "ScaleDataWrBS13": [],
+  "WrBS12Chunk0": [
+   "neutralIV106W02QPW_rB_s12chunk0"
+  ],
+  "WrBS12Chunk1": [
+   "neutralIV106W02QPW_rB_s12chunk1"
+  ],
+  "WrBS12Chunk2": [
+   "neutralIV106W02QPW_rB_s12chunk2"
+  ],
+  "WrBS12Chunk3": [
+   "neutralIV106W02QPW_rB_s12chunk3"
+  ],
+  "WrBS12Assembly": [
+   "neutralIV106W02QPW_rB_s12Family",
+   "neutralIV106W02QPW_rB_s12Pairs",
+   "neutralIV106W02QPW_rB_s12Stage"
+  ],
+  "WrBChain": [
+   "neutralIV106W02QPW_rB_hz",
+   "neutralIV106W02QPW_rB_hT",
+   "neutralIV106W02QPW_rB_run00",
+   "neutralIV106W02QPW_rB_run01",
+   "neutralIV106W02QPW_rB_run02",
+   "neutralIV106W02QPW_rB_run03",
+   "neutralIV106W02QPW_rB_run04",
+   "neutralIV106W02QPW_rB_run05",
+   "neutralIV106W02QPW_rB_run06",
+   "neutralIV106W02QPW_rB_run07",
+   "neutralIV106W02QPW_rB_run08",
+   "neutralIV106W02QPW_rB_run09",
+   "neutralIV106W02QPW_rB_run10",
+   "neutralIV106W02QPW_rB_run11",
+   "neutralIV106W02QPW_rB_run12",
+   "neutralIV106W02QPW_rB_run13",
+   "neutralIV106W02QPW_rB_wrongRadius",
+   "neutralIV106W02QPW_rB_wrongOutput"
+  ]
+ },
+ "rC": {
+  "ProductionCore": [
+   "neutralIV106W02QPS_divScale",
+   "neutralIV106W02QPS_floor",
+   "neutralIV106W02QPS_ceil",
+   "neutralIV106W02QPS_zero",
+   "neutralIV106W02QPS_scanOne",
+   "neutralIV106W02QPS_largeRoot",
+   "neutralIV106W02QPS_tableAttach"
+  ],
+  "PilotCore": [
+   "neutralIV106W02QPP_step",
+   "neutralIV106W02QPP_advance"
+  ],
+  "ScaleDataZ00": [],
+  "ScaleDataZ01": [],
+  "ScaleDataZ02": [],
+  "ScaleDataZ03": [],
+  "ScaleDataZ": [],
+  "ScaleTable00": [
+   "neutralIV106W02QSU_table00"
+  ],
+  "ScaleTable01": [
+   "neutralIV106W02QSU_table01"
+  ],
+  "ScaleTable02": [
+   "neutralIV106W02QSU_table02"
+  ],
+  "ScaleTable03": [
+   "neutralIV106W02QSU_table03"
+  ],
+  "ScaleTable04": [
+   "neutralIV106W02QSU_table04"
+  ],
+  "ScaleTable05": [
+   "neutralIV106W02QSU_table05"
+  ],
+  "ScaleTable06": [
+   "neutralIV106W02QSU_table06"
+  ],
+  "ScaleTable07": [
+   "neutralIV106W02QSU_table07"
+  ],
+  "ScaleTable08": [
+   "neutralIV106W02QSU_table08"
+  ],
+  "ScaleTable09": [
+   "neutralIV106W02QSU_table09"
+  ],
+  "ScaleTable10": [
+   "neutralIV106W02QSU_table10"
+  ],
+  "ScaleTable11": [
+   "neutralIV106W02QSU_table11"
+  ],
+  "ScaleTable12": [
+   "neutralIV106W02QSU_table12"
+  ],
+  "ScaleTable13": [
+   "neutralIV106W02QSU_table13"
+  ],
+  "ScaleTable14": [
+   "neutralIV106W02QSU_table14"
+  ],
+  "ScaleTable15": [
+   "neutralIV106W02QSU_table15"
+  ],
+  "ScalePrefix4096": [
+   "neutralIV106W02QSU_tableFamily16",
+   "neutralIV106W02QSU_prefix4096"
+  ],
+  "ScaleDataWrCS0100": [],
+  "ScaleDataWrCS0101": [],
+  "ScaleDataWrCS0102": [],
+  "ScaleDataWrCS0103": [],
+  "ScaleDataWrCS0104": [],
+  "ScaleDataWrCS0105": [],
+  "ScaleDataWrCS0106": [],
+  "ScaleDataWrCS0107": [],
+  "ScaleDataWrCS01": [],
+  "WrCInput": [],
+  "WrCRadii": [
+   "neutralIV106W02QPW_rC_E0"
+  ],
+  "ScaleDataWrCAQ0000": [],
+  "ScaleDataWrCAQ00": [],
+  "WrCAQ00Check": [
+   "neutralIV106W02QPW_rC_WrCAQ00OK"
+  ],
+  "ScaleDataWrCAQ0100": [],
+  "ScaleDataWrCAQ01": [],
+  "WrCAQ01Check": [
+   "neutralIV106W02QPW_rC_WrCAQ01OK"
+  ],
+  "ScaleDataWrCAQ0200": [],
+  "ScaleDataWrCAQ02": [],
+  "WrCAQ02Check": [
+   "neutralIV106W02QPW_rC_WrCAQ02OK"
+  ],
+  "ScaleDataWrCAQ0300": [],
+  "ScaleDataWrCAQ03": [],
+  "WrCAQ03Check": [
+   "neutralIV106W02QPW_rC_WrCAQ03OK"
+  ],
+  "ScaleDataWrCAQ0400": [],
+  "ScaleDataWrCAQ04": [],
+  "WrCAQ04Check": [
+   "neutralIV106W02QPW_rC_WrCAQ04OK"
+  ],
+  "ScaleDataWrCAQ0500": [],
+  "ScaleDataWrCAQ05": [],
+  "WrCAQ05Check": [
+   "neutralIV106W02QPW_rC_WrCAQ05OK"
+  ],
+  "ScaleDataWrCAP0000": [],
+  "ScaleDataWrCAP00": [],
+  "WrCAP00Check": [
+   "neutralIV106W02QPW_rC_WrCAP00OK"
+  ],
+  "ScaleDataWrCAP0100": [],
+  "ScaleDataWrCAP01": [],
+  "WrCAP01Check": [
+   "neutralIV106W02QPW_rC_WrCAP01OK"
+  ],
+  "ScaleDataWrCAP0200": [],
+  "ScaleDataWrCAP02": [],
+  "WrCAP02Check": [
+   "neutralIV106W02QPW_rC_WrCAP02OK"
+  ],
+  "ScaleDataWrCAP0300": [],
+  "ScaleDataWrCAP03": [],
+  "WrCAP03Check": [
+   "neutralIV106W02QPW_rC_WrCAP03OK"
+  ],
+  "ScaleDataWrCAP0400": [],
+  "ScaleDataWrCAP04": [],
+  "WrCAP04Check": [
+   "neutralIV106W02QPW_rC_WrCAP04OK"
+  ],
+  "ScaleDataWrCAP0500": [],
+  "ScaleDataWrCAP05": [],
+  "WrCAP05Check": [
+   "neutralIV106W02QPW_rC_WrCAP05OK"
+  ],
+  "ScaleDataWrCAP0600": [],
+  "ScaleDataWrCAP06": [],
+  "WrCAP06Check": [
+   "neutralIV106W02QPW_rC_WrCAP06OK"
+  ],
+  "ScaleDataWrCAP0700": [],
+  "ScaleDataWrCAP07": [],
+  "WrCAP07Check": [
+   "neutralIV106W02QPW_rC_WrCAP07OK"
+  ],
+  "WrCParentAssembly": [
+   "neutralIV106W02QPW_rC_parentIdsOK",
+   "neutralIV106W02QPW_rC_parentSlots",
+   "neutralIV106W02QPW_rC_parentFamily",
+   "neutralIV106W02QPW_rC_parentAll",
+   "neutralIV106W02QPW_rC_parentZero"
+  ],
+  "WrCS00Chunk0": [
+   "neutralIV106W02QPW_rC_s00chunk0"
+  ],
+  "WrCS00Chunk1": [
+   "neutralIV106W02QPW_rC_s00chunk1"
+  ],
+  "WrCS00Chunk2": [
+   "neutralIV106W02QPW_rC_s00chunk2"
+  ],
+  "WrCS00Chunk3": [
+   "neutralIV106W02QPW_rC_s00chunk3"
+  ],
+  "WrCS00Assembly": [
+   "neutralIV106W02QPW_rC_s00Family",
+   "neutralIV106W02QPW_rC_s00Pairs",
+   "neutralIV106W02QPW_rC_s00Stage"
+  ],
+  "ScaleDataWrCS0200": [],
+  "ScaleDataWrCS0201": [],
+  "ScaleDataWrCS0202": [],
+  "ScaleDataWrCS0203": [],
+  "ScaleDataWrCS0204": [],
+  "ScaleDataWrCS0205": [],
+  "ScaleDataWrCS0206": [],
+  "ScaleDataWrCS0207": [],
+  "ScaleDataWrCS02": [],
+  "WrCS01Chunk0": [
+   "neutralIV106W02QPW_rC_s01chunk0"
+  ],
+  "WrCS01Chunk1": [
+   "neutralIV106W02QPW_rC_s01chunk1"
+  ],
+  "WrCS01Chunk2": [
+   "neutralIV106W02QPW_rC_s01chunk2"
+  ],
+  "WrCS01Chunk3": [
+   "neutralIV106W02QPW_rC_s01chunk3"
+  ],
+  "WrCS01Assembly": [
+   "neutralIV106W02QPW_rC_s01Family",
+   "neutralIV106W02QPW_rC_s01Pairs",
+   "neutralIV106W02QPW_rC_s01Stage"
+  ],
+  "ScaleDataWrCS0300": [],
+  "ScaleDataWrCS0301": [],
+  "ScaleDataWrCS0302": [],
+  "ScaleDataWrCS0303": [],
+  "ScaleDataWrCS0304": [],
+  "ScaleDataWrCS0305": [],
+  "ScaleDataWrCS0306": [],
+  "ScaleDataWrCS0307": [],
+  "ScaleDataWrCS03": [],
+  "WrCS02Chunk0": [
+   "neutralIV106W02QPW_rC_s02chunk0"
+  ],
+  "WrCS02Chunk1": [
+   "neutralIV106W02QPW_rC_s02chunk1"
+  ],
+  "WrCS02Chunk2": [
+   "neutralIV106W02QPW_rC_s02chunk2"
+  ],
+  "WrCS02Chunk3": [
+   "neutralIV106W02QPW_rC_s02chunk3"
+  ],
+  "WrCS02Assembly": [
+   "neutralIV106W02QPW_rC_s02Family",
+   "neutralIV106W02QPW_rC_s02Pairs",
+   "neutralIV106W02QPW_rC_s02Stage"
+  ],
+  "ScaleDataWrCS0400": [],
+  "ScaleDataWrCS0401": [],
+  "ScaleDataWrCS0402": [],
+  "ScaleDataWrCS0403": [],
+  "ScaleDataWrCS0404": [],
+  "ScaleDataWrCS0405": [],
+  "ScaleDataWrCS0406": [],
+  "ScaleDataWrCS0407": [],
+  "ScaleDataWrCS04": [],
+  "WrCS03Chunk0": [
+   "neutralIV106W02QPW_rC_s03chunk0"
+  ],
+  "WrCS03Chunk1": [
+   "neutralIV106W02QPW_rC_s03chunk1"
+  ],
+  "WrCS03Chunk2": [
+   "neutralIV106W02QPW_rC_s03chunk2"
+  ],
+  "WrCS03Chunk3": [
+   "neutralIV106W02QPW_rC_s03chunk3"
+  ],
+  "WrCS03Assembly": [
+   "neutralIV106W02QPW_rC_s03Family",
+   "neutralIV106W02QPW_rC_s03Pairs",
+   "neutralIV106W02QPW_rC_s03Stage"
+  ],
+  "ScaleDataWrCS0500": [],
+  "ScaleDataWrCS0501": [],
+  "ScaleDataWrCS0502": [],
+  "ScaleDataWrCS0503": [],
+  "ScaleDataWrCS0504": [],
+  "ScaleDataWrCS0505": [],
+  "ScaleDataWrCS0506": [],
+  "ScaleDataWrCS0507": [],
+  "ScaleDataWrCS05": [],
+  "WrCS04Chunk0": [
+   "neutralIV106W02QPW_rC_s04chunk0"
+  ],
+  "WrCS04Chunk1": [
+   "neutralIV106W02QPW_rC_s04chunk1"
+  ],
+  "WrCS04Chunk2": [
+   "neutralIV106W02QPW_rC_s04chunk2"
+  ],
+  "WrCS04Chunk3": [
+   "neutralIV106W02QPW_rC_s04chunk3"
+  ],
+  "WrCS04Assembly": [
+   "neutralIV106W02QPW_rC_s04Family",
+   "neutralIV106W02QPW_rC_s04Pairs",
+   "neutralIV106W02QPW_rC_s04Stage"
+  ],
+  "ScaleDataWrCS0600": [],
+  "ScaleDataWrCS0601": [],
+  "ScaleDataWrCS0602": [],
+  "ScaleDataWrCS0603": [],
+  "ScaleDataWrCS0604": [],
+  "ScaleDataWrCS0605": [],
+  "ScaleDataWrCS0606": [],
+  "ScaleDataWrCS0607": [],
+  "ScaleDataWrCS06": [],
+  "WrCS05Chunk0": [
+   "neutralIV106W02QPW_rC_s05chunk0"
+  ],
+  "WrCS05Chunk1": [
+   "neutralIV106W02QPW_rC_s05chunk1"
+  ],
+  "WrCS05Chunk2": [
+   "neutralIV106W02QPW_rC_s05chunk2"
+  ],
+  "WrCS05Chunk3": [
+   "neutralIV106W02QPW_rC_s05chunk3"
+  ],
+  "WrCS05Assembly": [
+   "neutralIV106W02QPW_rC_s05Family",
+   "neutralIV106W02QPW_rC_s05Pairs",
+   "neutralIV106W02QPW_rC_s05Stage"
+  ],
+  "ScaleDataWrCS0700": [],
+  "ScaleDataWrCS0701": [],
+  "ScaleDataWrCS0702": [],
+  "ScaleDataWrCS0703": [],
+  "ScaleDataWrCS0704": [],
+  "ScaleDataWrCS0705": [],
+  "ScaleDataWrCS0706": [],
+  "ScaleDataWrCS0707": [],
+  "ScaleDataWrCS07": [],
+  "WrCS06Chunk0": [
+   "neutralIV106W02QPW_rC_s06chunk0"
+  ],
+  "WrCS06Chunk1": [
+   "neutralIV106W02QPW_rC_s06chunk1"
+  ],
+  "WrCS06Chunk2": [
+   "neutralIV106W02QPW_rC_s06chunk2"
+  ],
+  "WrCS06Chunk3": [
+   "neutralIV106W02QPW_rC_s06chunk3"
+  ],
+  "WrCS06Assembly": [
+   "neutralIV106W02QPW_rC_s06Family",
+   "neutralIV106W02QPW_rC_s06Pairs",
+   "neutralIV106W02QPW_rC_s06Stage"
+  ],
+  "ScaleDataWrCS0800": [],
+  "ScaleDataWrCS0801": [],
+  "ScaleDataWrCS0802": [],
+  "ScaleDataWrCS0803": [],
+  "ScaleDataWrCS0804": [],
+  "ScaleDataWrCS0805": [],
+  "ScaleDataWrCS0806": [],
+  "ScaleDataWrCS0807": [],
+  "ScaleDataWrCS08": [],
+  "WrCS07Chunk0": [
+   "neutralIV106W02QPW_rC_s07chunk0"
+  ],
+  "WrCS07Chunk1": [
+   "neutralIV106W02QPW_rC_s07chunk1"
+  ],
+  "WrCS07Chunk2": [
+   "neutralIV106W02QPW_rC_s07chunk2"
+  ],
+  "WrCS07Chunk3": [
+   "neutralIV106W02QPW_rC_s07chunk3"
+  ],
+  "WrCS07Assembly": [
+   "neutralIV106W02QPW_rC_s07Family",
+   "neutralIV106W02QPW_rC_s07Pairs",
+   "neutralIV106W02QPW_rC_s07Stage"
+  ],
+  "ScaleDataWrCS0900": [],
+  "ScaleDataWrCS0901": [],
+  "ScaleDataWrCS0902": [],
+  "ScaleDataWrCS0903": [],
+  "ScaleDataWrCS0904": [],
+  "ScaleDataWrCS0905": [],
+  "ScaleDataWrCS0906": [],
+  "ScaleDataWrCS0907": [],
+  "ScaleDataWrCS09": [],
+  "WrCS08Chunk0": [
+   "neutralIV106W02QPW_rC_s08chunk0"
+  ],
+  "WrCS08Chunk1": [
+   "neutralIV106W02QPW_rC_s08chunk1"
+  ],
+  "WrCS08Chunk2": [
+   "neutralIV106W02QPW_rC_s08chunk2"
+  ],
+  "WrCS08Chunk3": [
+   "neutralIV106W02QPW_rC_s08chunk3"
+  ],
+  "WrCS08Assembly": [
+   "neutralIV106W02QPW_rC_s08Family",
+   "neutralIV106W02QPW_rC_s08Pairs",
+   "neutralIV106W02QPW_rC_s08Stage"
+  ],
+  "ScaleDataWrCS1000": [],
+  "ScaleDataWrCS1001": [],
+  "ScaleDataWrCS1002": [],
+  "ScaleDataWrCS1003": [],
+  "ScaleDataWrCS1004": [],
+  "ScaleDataWrCS1005": [],
+  "ScaleDataWrCS1006": [],
+  "ScaleDataWrCS1007": [],
+  "ScaleDataWrCS10": [],
+  "WrCS09Chunk0": [
+   "neutralIV106W02QPW_rC_s09chunk0"
+  ],
+  "WrCS09Chunk1": [
+   "neutralIV106W02QPW_rC_s09chunk1"
+  ],
+  "WrCS09Chunk2": [
+   "neutralIV106W02QPW_rC_s09chunk2"
+  ],
+  "WrCS09Chunk3": [
+   "neutralIV106W02QPW_rC_s09chunk3"
+  ],
+  "WrCS09Assembly": [
+   "neutralIV106W02QPW_rC_s09Family",
+   "neutralIV106W02QPW_rC_s09Pairs",
+   "neutralIV106W02QPW_rC_s09Stage"
+  ],
+  "ScaleDataWrCS1100": [],
+  "ScaleDataWrCS1101": [],
+  "ScaleDataWrCS1102": [],
+  "ScaleDataWrCS1103": [],
+  "ScaleDataWrCS1104": [],
+  "ScaleDataWrCS1105": [],
+  "ScaleDataWrCS1106": [],
+  "ScaleDataWrCS1107": [],
+  "ScaleDataWrCS11": [],
+  "WrCS10Chunk0": [
+   "neutralIV106W02QPW_rC_s10chunk0"
+  ],
+  "WrCS10Chunk1": [
+   "neutralIV106W02QPW_rC_s10chunk1"
+  ],
+  "WrCS10Chunk2": [
+   "neutralIV106W02QPW_rC_s10chunk2"
+  ],
+  "WrCS10Chunk3": [
+   "neutralIV106W02QPW_rC_s10chunk3"
+  ],
+  "WrCS10Assembly": [
+   "neutralIV106W02QPW_rC_s10Family",
+   "neutralIV106W02QPW_rC_s10Pairs",
+   "neutralIV106W02QPW_rC_s10Stage"
+  ],
+  "ScaleDataWrCS1200": [],
+  "ScaleDataWrCS1201": [],
+  "ScaleDataWrCS1202": [],
+  "ScaleDataWrCS1203": [],
+  "ScaleDataWrCS1204": [],
+  "ScaleDataWrCS1205": [],
+  "ScaleDataWrCS1206": [],
+  "ScaleDataWrCS1207": [],
+  "ScaleDataWrCS12": [],
+  "WrCS11Chunk0": [
+   "neutralIV106W02QPW_rC_s11chunk0"
+  ],
+  "WrCS11Chunk1": [
+   "neutralIV106W02QPW_rC_s11chunk1"
+  ],
+  "WrCS11Chunk2": [
+   "neutralIV106W02QPW_rC_s11chunk2"
+  ],
+  "WrCS11Chunk3": [
+   "neutralIV106W02QPW_rC_s11chunk3"
+  ],
+  "WrCS11Assembly": [
+   "neutralIV106W02QPW_rC_s11Family",
+   "neutralIV106W02QPW_rC_s11Pairs",
+   "neutralIV106W02QPW_rC_s11Stage"
+  ],
+  "ScaleDataWrCS1300": [],
+  "ScaleDataWrCS1301": [],
+  "ScaleDataWrCS1302": [],
+  "ScaleDataWrCS1303": [],
+  "ScaleDataWrCS1304": [],
+  "ScaleDataWrCS1305": [],
+  "ScaleDataWrCS1306": [],
+  "ScaleDataWrCS1307": [],
+  "ScaleDataWrCS13": [],
+  "WrCS12Chunk0": [
+   "neutralIV106W02QPW_rC_s12chunk0"
+  ],
+  "WrCS12Chunk1": [
+   "neutralIV106W02QPW_rC_s12chunk1"
+  ],
+  "WrCS12Chunk2": [
+   "neutralIV106W02QPW_rC_s12chunk2"
+  ],
+  "WrCS12Chunk3": [
+   "neutralIV106W02QPW_rC_s12chunk3"
+  ],
+  "WrCS12Assembly": [
+   "neutralIV106W02QPW_rC_s12Family",
+   "neutralIV106W02QPW_rC_s12Pairs",
+   "neutralIV106W02QPW_rC_s12Stage"
+  ],
+  "WrCChain": [
+   "neutralIV106W02QPW_rC_hz",
+   "neutralIV106W02QPW_rC_hT",
+   "neutralIV106W02QPW_rC_run00",
+   "neutralIV106W02QPW_rC_run01",
+   "neutralIV106W02QPW_rC_run02",
+   "neutralIV106W02QPW_rC_run03",
+   "neutralIV106W02QPW_rC_run04",
+   "neutralIV106W02QPW_rC_run05",
+   "neutralIV106W02QPW_rC_run06",
+   "neutralIV106W02QPW_rC_run07",
+   "neutralIV106W02QPW_rC_run08",
+   "neutralIV106W02QPW_rC_run09",
+   "neutralIV106W02QPW_rC_run10",
+   "neutralIV106W02QPW_rC_run11",
+   "neutralIV106W02QPW_rC_run12",
+   "neutralIV106W02QPW_rC_run13",
+   "neutralIV106W02QPW_rC_wrongRadius",
+   "neutralIV106W02QPW_rC_wrongOutput"
+  ]
+ },
+ "rD": {
+  "ProductionCore": [
+   "neutralIV106W02QPS_divScale",
+   "neutralIV106W02QPS_floor",
+   "neutralIV106W02QPS_ceil",
+   "neutralIV106W02QPS_zero",
+   "neutralIV106W02QPS_scanOne",
+   "neutralIV106W02QPS_largeRoot",
+   "neutralIV106W02QPS_tableAttach"
+  ],
+  "PilotCore": [
+   "neutralIV106W02QPP_step",
+   "neutralIV106W02QPP_advance"
+  ],
+  "ScaleDataZ00": [],
+  "ScaleDataZ01": [],
+  "ScaleDataZ02": [],
+  "ScaleDataZ03": [],
+  "ScaleDataZ": [],
+  "ScaleTable00": [
+   "neutralIV106W02QSU_table00"
+  ],
+  "ScaleTable01": [
+   "neutralIV106W02QSU_table01"
+  ],
+  "ScaleTable02": [
+   "neutralIV106W02QSU_table02"
+  ],
+  "ScaleTable03": [
+   "neutralIV106W02QSU_table03"
+  ],
+  "ScaleTable04": [
+   "neutralIV106W02QSU_table04"
+  ],
+  "ScaleTable05": [
+   "neutralIV106W02QSU_table05"
+  ],
+  "ScaleTable06": [
+   "neutralIV106W02QSU_table06"
+  ],
+  "ScaleTable07": [
+   "neutralIV106W02QSU_table07"
+  ],
+  "ScaleTable08": [
+   "neutralIV106W02QSU_table08"
+  ],
+  "ScaleTable09": [
+   "neutralIV106W02QSU_table09"
+  ],
+  "ScaleTable10": [
+   "neutralIV106W02QSU_table10"
+  ],
+  "ScaleTable11": [
+   "neutralIV106W02QSU_table11"
+  ],
+  "ScaleTable12": [
+   "neutralIV106W02QSU_table12"
+  ],
+  "ScaleTable13": [
+   "neutralIV106W02QSU_table13"
+  ],
+  "ScaleTable14": [
+   "neutralIV106W02QSU_table14"
+  ],
+  "ScaleTable15": [
+   "neutralIV106W02QSU_table15"
+  ],
+  "ScalePrefix4096": [
+   "neutralIV106W02QSU_tableFamily16",
+   "neutralIV106W02QSU_prefix4096"
+  ],
+  "ScaleDataWrDS0100": [],
+  "ScaleDataWrDS0101": [],
+  "ScaleDataWrDS0102": [],
+  "ScaleDataWrDS0103": [],
+  "ScaleDataWrDS0104": [],
+  "ScaleDataWrDS0105": [],
+  "ScaleDataWrDS0106": [],
+  "ScaleDataWrDS0107": [],
+  "ScaleDataWrDS01": [],
+  "WrDInput": [],
+  "WrDRadii": [
+   "neutralIV106W02QPW_rD_E0"
+  ],
+  "ScaleDataWrDAQ0000": [],
+  "ScaleDataWrDAQ00": [],
+  "WrDAQ00Check": [
+   "neutralIV106W02QPW_rD_WrDAQ00OK"
+  ],
+  "ScaleDataWrDAQ0100": [],
+  "ScaleDataWrDAQ01": [],
+  "WrDAQ01Check": [
+   "neutralIV106W02QPW_rD_WrDAQ01OK"
+  ],
+  "ScaleDataWrDAQ0200": [],
+  "ScaleDataWrDAQ02": [],
+  "WrDAQ02Check": [
+   "neutralIV106W02QPW_rD_WrDAQ02OK"
+  ],
+  "ScaleDataWrDAQ0300": [],
+  "ScaleDataWrDAQ03": [],
+  "WrDAQ03Check": [
+   "neutralIV106W02QPW_rD_WrDAQ03OK"
+  ],
+  "ScaleDataWrDAQ0400": [],
+  "ScaleDataWrDAQ04": [],
+  "WrDAQ04Check": [
+   "neutralIV106W02QPW_rD_WrDAQ04OK"
+  ],
+  "ScaleDataWrDAQ0500": [],
+  "ScaleDataWrDAQ05": [],
+  "WrDAQ05Check": [
+   "neutralIV106W02QPW_rD_WrDAQ05OK"
+  ],
+  "ScaleDataWrDAP0000": [],
+  "ScaleDataWrDAP00": [],
+  "WrDAP00Check": [
+   "neutralIV106W02QPW_rD_WrDAP00OK"
+  ],
+  "ScaleDataWrDAP0100": [],
+  "ScaleDataWrDAP01": [],
+  "WrDAP01Check": [
+   "neutralIV106W02QPW_rD_WrDAP01OK"
+  ],
+  "ScaleDataWrDAP0200": [],
+  "ScaleDataWrDAP02": [],
+  "WrDAP02Check": [
+   "neutralIV106W02QPW_rD_WrDAP02OK"
+  ],
+  "ScaleDataWrDAP0300": [],
+  "ScaleDataWrDAP03": [],
+  "WrDAP03Check": [
+   "neutralIV106W02QPW_rD_WrDAP03OK"
+  ],
+  "ScaleDataWrDAP0400": [],
+  "ScaleDataWrDAP04": [],
+  "WrDAP04Check": [
+   "neutralIV106W02QPW_rD_WrDAP04OK"
+  ],
+  "ScaleDataWrDAP0500": [],
+  "ScaleDataWrDAP05": [],
+  "WrDAP05Check": [
+   "neutralIV106W02QPW_rD_WrDAP05OK"
+  ],
+  "ScaleDataWrDAP0600": [],
+  "ScaleDataWrDAP06": [],
+  "WrDAP06Check": [
+   "neutralIV106W02QPW_rD_WrDAP06OK"
+  ],
+  "ScaleDataWrDAP0700": [],
+  "ScaleDataWrDAP07": [],
+  "WrDAP07Check": [
+   "neutralIV106W02QPW_rD_WrDAP07OK"
+  ],
+  "WrDParentAssembly": [
+   "neutralIV106W02QPW_rD_parentIdsOK",
+   "neutralIV106W02QPW_rD_parentSlots",
+   "neutralIV106W02QPW_rD_parentFamily",
+   "neutralIV106W02QPW_rD_parentAll",
+   "neutralIV106W02QPW_rD_parentZero"
+  ],
+  "WrDS00Chunk0": [
+   "neutralIV106W02QPW_rD_s00chunk0"
+  ],
+  "WrDS00Chunk1": [
+   "neutralIV106W02QPW_rD_s00chunk1"
+  ],
+  "WrDS00Chunk2": [
+   "neutralIV106W02QPW_rD_s00chunk2"
+  ],
+  "WrDS00Chunk3": [
+   "neutralIV106W02QPW_rD_s00chunk3"
+  ],
+  "WrDS00Assembly": [
+   "neutralIV106W02QPW_rD_s00Family",
+   "neutralIV106W02QPW_rD_s00Pairs",
+   "neutralIV106W02QPW_rD_s00Stage"
+  ],
+  "ScaleDataWrDS0200": [],
+  "ScaleDataWrDS0201": [],
+  "ScaleDataWrDS0202": [],
+  "ScaleDataWrDS0203": [],
+  "ScaleDataWrDS0204": [],
+  "ScaleDataWrDS0205": [],
+  "ScaleDataWrDS0206": [],
+  "ScaleDataWrDS0207": [],
+  "ScaleDataWrDS02": [],
+  "WrDS01Chunk0": [
+   "neutralIV106W02QPW_rD_s01chunk0"
+  ],
+  "WrDS01Chunk1": [
+   "neutralIV106W02QPW_rD_s01chunk1"
+  ],
+  "WrDS01Chunk2": [
+   "neutralIV106W02QPW_rD_s01chunk2"
+  ],
+  "WrDS01Chunk3": [
+   "neutralIV106W02QPW_rD_s01chunk3"
+  ],
+  "WrDS01Assembly": [
+   "neutralIV106W02QPW_rD_s01Family",
+   "neutralIV106W02QPW_rD_s01Pairs",
+   "neutralIV106W02QPW_rD_s01Stage"
+  ],
+  "ScaleDataWrDS0300": [],
+  "ScaleDataWrDS0301": [],
+  "ScaleDataWrDS0302": [],
+  "ScaleDataWrDS0303": [],
+  "ScaleDataWrDS0304": [],
+  "ScaleDataWrDS0305": [],
+  "ScaleDataWrDS0306": [],
+  "ScaleDataWrDS0307": [],
+  "ScaleDataWrDS03": [],
+  "WrDS02Chunk0": [
+   "neutralIV106W02QPW_rD_s02chunk0"
+  ],
+  "WrDS02Chunk1": [
+   "neutralIV106W02QPW_rD_s02chunk1"
+  ],
+  "WrDS02Chunk2": [
+   "neutralIV106W02QPW_rD_s02chunk2"
+  ],
+  "WrDS02Chunk3": [
+   "neutralIV106W02QPW_rD_s02chunk3"
+  ],
+  "WrDS02Assembly": [
+   "neutralIV106W02QPW_rD_s02Family",
+   "neutralIV106W02QPW_rD_s02Pairs",
+   "neutralIV106W02QPW_rD_s02Stage"
+  ],
+  "ScaleDataWrDS0400": [],
+  "ScaleDataWrDS0401": [],
+  "ScaleDataWrDS0402": [],
+  "ScaleDataWrDS0403": [],
+  "ScaleDataWrDS0404": [],
+  "ScaleDataWrDS0405": [],
+  "ScaleDataWrDS0406": [],
+  "ScaleDataWrDS0407": [],
+  "ScaleDataWrDS04": [],
+  "WrDS03Chunk0": [
+   "neutralIV106W02QPW_rD_s03chunk0"
+  ],
+  "WrDS03Chunk1": [
+   "neutralIV106W02QPW_rD_s03chunk1"
+  ],
+  "WrDS03Chunk2": [
+   "neutralIV106W02QPW_rD_s03chunk2"
+  ],
+  "WrDS03Chunk3": [
+   "neutralIV106W02QPW_rD_s03chunk3"
+  ],
+  "WrDS03Assembly": [
+   "neutralIV106W02QPW_rD_s03Family",
+   "neutralIV106W02QPW_rD_s03Pairs",
+   "neutralIV106W02QPW_rD_s03Stage"
+  ],
+  "ScaleDataWrDS0500": [],
+  "ScaleDataWrDS0501": [],
+  "ScaleDataWrDS0502": [],
+  "ScaleDataWrDS0503": [],
+  "ScaleDataWrDS0504": [],
+  "ScaleDataWrDS0505": [],
+  "ScaleDataWrDS0506": [],
+  "ScaleDataWrDS0507": [],
+  "ScaleDataWrDS05": [],
+  "WrDS04Chunk0": [
+   "neutralIV106W02QPW_rD_s04chunk0"
+  ],
+  "WrDS04Chunk1": [
+   "neutralIV106W02QPW_rD_s04chunk1"
+  ],
+  "WrDS04Chunk2": [
+   "neutralIV106W02QPW_rD_s04chunk2"
+  ],
+  "WrDS04Chunk3": [
+   "neutralIV106W02QPW_rD_s04chunk3"
+  ],
+  "WrDS04Assembly": [
+   "neutralIV106W02QPW_rD_s04Family",
+   "neutralIV106W02QPW_rD_s04Pairs",
+   "neutralIV106W02QPW_rD_s04Stage"
+  ],
+  "ScaleDataWrDS0600": [],
+  "ScaleDataWrDS0601": [],
+  "ScaleDataWrDS0602": [],
+  "ScaleDataWrDS0603": [],
+  "ScaleDataWrDS0604": [],
+  "ScaleDataWrDS0605": [],
+  "ScaleDataWrDS0606": [],
+  "ScaleDataWrDS0607": [],
+  "ScaleDataWrDS06": [],
+  "WrDS05Chunk0": [
+   "neutralIV106W02QPW_rD_s05chunk0"
+  ],
+  "WrDS05Chunk1": [
+   "neutralIV106W02QPW_rD_s05chunk1"
+  ],
+  "WrDS05Chunk2": [
+   "neutralIV106W02QPW_rD_s05chunk2"
+  ],
+  "WrDS05Chunk3": [
+   "neutralIV106W02QPW_rD_s05chunk3"
+  ],
+  "WrDS05Assembly": [
+   "neutralIV106W02QPW_rD_s05Family",
+   "neutralIV106W02QPW_rD_s05Pairs",
+   "neutralIV106W02QPW_rD_s05Stage"
+  ],
+  "ScaleDataWrDS0700": [],
+  "ScaleDataWrDS0701": [],
+  "ScaleDataWrDS0702": [],
+  "ScaleDataWrDS0703": [],
+  "ScaleDataWrDS0704": [],
+  "ScaleDataWrDS0705": [],
+  "ScaleDataWrDS0706": [],
+  "ScaleDataWrDS0707": [],
+  "ScaleDataWrDS07": [],
+  "WrDS06Chunk0": [
+   "neutralIV106W02QPW_rD_s06chunk0"
+  ],
+  "WrDS06Chunk1": [
+   "neutralIV106W02QPW_rD_s06chunk1"
+  ],
+  "WrDS06Chunk2": [
+   "neutralIV106W02QPW_rD_s06chunk2"
+  ],
+  "WrDS06Chunk3": [
+   "neutralIV106W02QPW_rD_s06chunk3"
+  ],
+  "WrDS06Assembly": [
+   "neutralIV106W02QPW_rD_s06Family",
+   "neutralIV106W02QPW_rD_s06Pairs",
+   "neutralIV106W02QPW_rD_s06Stage"
+  ],
+  "ScaleDataWrDS0800": [],
+  "ScaleDataWrDS0801": [],
+  "ScaleDataWrDS0802": [],
+  "ScaleDataWrDS0803": [],
+  "ScaleDataWrDS0804": [],
+  "ScaleDataWrDS0805": [],
+  "ScaleDataWrDS0806": [],
+  "ScaleDataWrDS0807": [],
+  "ScaleDataWrDS08": [],
+  "WrDS07Chunk0": [
+   "neutralIV106W02QPW_rD_s07chunk0"
+  ],
+  "WrDS07Chunk1": [
+   "neutralIV106W02QPW_rD_s07chunk1"
+  ],
+  "WrDS07Chunk2": [
+   "neutralIV106W02QPW_rD_s07chunk2"
+  ],
+  "WrDS07Chunk3": [
+   "neutralIV106W02QPW_rD_s07chunk3"
+  ],
+  "WrDS07Assembly": [
+   "neutralIV106W02QPW_rD_s07Family",
+   "neutralIV106W02QPW_rD_s07Pairs",
+   "neutralIV106W02QPW_rD_s07Stage"
+  ],
+  "ScaleDataWrDS0900": [],
+  "ScaleDataWrDS0901": [],
+  "ScaleDataWrDS0902": [],
+  "ScaleDataWrDS0903": [],
+  "ScaleDataWrDS0904": [],
+  "ScaleDataWrDS0905": [],
+  "ScaleDataWrDS0906": [],
+  "ScaleDataWrDS0907": [],
+  "ScaleDataWrDS09": [],
+  "WrDS08Chunk0": [
+   "neutralIV106W02QPW_rD_s08chunk0"
+  ],
+  "WrDS08Chunk1": [
+   "neutralIV106W02QPW_rD_s08chunk1"
+  ],
+  "WrDS08Chunk2": [
+   "neutralIV106W02QPW_rD_s08chunk2"
+  ],
+  "WrDS08Chunk3": [
+   "neutralIV106W02QPW_rD_s08chunk3"
+  ],
+  "WrDS08Assembly": [
+   "neutralIV106W02QPW_rD_s08Family",
+   "neutralIV106W02QPW_rD_s08Pairs",
+   "neutralIV106W02QPW_rD_s08Stage"
+  ],
+  "ScaleDataWrDS1000": [],
+  "ScaleDataWrDS1001": [],
+  "ScaleDataWrDS1002": [],
+  "ScaleDataWrDS1003": [],
+  "ScaleDataWrDS1004": [],
+  "ScaleDataWrDS1005": [],
+  "ScaleDataWrDS1006": [],
+  "ScaleDataWrDS1007": [],
+  "ScaleDataWrDS10": [],
+  "WrDS09Chunk0": [
+   "neutralIV106W02QPW_rD_s09chunk0"
+  ],
+  "WrDS09Chunk1": [
+   "neutralIV106W02QPW_rD_s09chunk1"
+  ],
+  "WrDS09Chunk2": [
+   "neutralIV106W02QPW_rD_s09chunk2"
+  ],
+  "WrDS09Chunk3": [
+   "neutralIV106W02QPW_rD_s09chunk3"
+  ],
+  "WrDS09Assembly": [
+   "neutralIV106W02QPW_rD_s09Family",
+   "neutralIV106W02QPW_rD_s09Pairs",
+   "neutralIV106W02QPW_rD_s09Stage"
+  ],
+  "ScaleDataWrDS1100": [],
+  "ScaleDataWrDS1101": [],
+  "ScaleDataWrDS1102": [],
+  "ScaleDataWrDS1103": [],
+  "ScaleDataWrDS1104": [],
+  "ScaleDataWrDS1105": [],
+  "ScaleDataWrDS1106": [],
+  "ScaleDataWrDS1107": [],
+  "ScaleDataWrDS11": [],
+  "WrDS10Chunk0": [
+   "neutralIV106W02QPW_rD_s10chunk0"
+  ],
+  "WrDS10Chunk1": [
+   "neutralIV106W02QPW_rD_s10chunk1"
+  ],
+  "WrDS10Chunk2": [
+   "neutralIV106W02QPW_rD_s10chunk2"
+  ],
+  "WrDS10Chunk3": [
+   "neutralIV106W02QPW_rD_s10chunk3"
+  ],
+  "WrDS10Assembly": [
+   "neutralIV106W02QPW_rD_s10Family",
+   "neutralIV106W02QPW_rD_s10Pairs",
+   "neutralIV106W02QPW_rD_s10Stage"
+  ],
+  "ScaleDataWrDS1200": [],
+  "ScaleDataWrDS1201": [],
+  "ScaleDataWrDS1202": [],
+  "ScaleDataWrDS1203": [],
+  "ScaleDataWrDS1204": [],
+  "ScaleDataWrDS1205": [],
+  "ScaleDataWrDS1206": [],
+  "ScaleDataWrDS1207": [],
+  "ScaleDataWrDS12": [],
+  "WrDS11Chunk0": [
+   "neutralIV106W02QPW_rD_s11chunk0"
+  ],
+  "WrDS11Chunk1": [
+   "neutralIV106W02QPW_rD_s11chunk1"
+  ],
+  "WrDS11Chunk2": [
+   "neutralIV106W02QPW_rD_s11chunk2"
+  ],
+  "WrDS11Chunk3": [
+   "neutralIV106W02QPW_rD_s11chunk3"
+  ],
+  "WrDS11Assembly": [
+   "neutralIV106W02QPW_rD_s11Family",
+   "neutralIV106W02QPW_rD_s11Pairs",
+   "neutralIV106W02QPW_rD_s11Stage"
+  ],
+  "ScaleDataWrDS1300": [],
+  "ScaleDataWrDS1301": [],
+  "ScaleDataWrDS1302": [],
+  "ScaleDataWrDS1303": [],
+  "ScaleDataWrDS1304": [],
+  "ScaleDataWrDS1305": [],
+  "ScaleDataWrDS1306": [],
+  "ScaleDataWrDS1307": [],
+  "ScaleDataWrDS13": [],
+  "WrDS12Chunk0": [
+   "neutralIV106W02QPW_rD_s12chunk0"
+  ],
+  "WrDS12Chunk1": [
+   "neutralIV106W02QPW_rD_s12chunk1"
+  ],
+  "WrDS12Chunk2": [
+   "neutralIV106W02QPW_rD_s12chunk2"
+  ],
+  "WrDS12Chunk3": [
+   "neutralIV106W02QPW_rD_s12chunk3"
+  ],
+  "WrDS12Assembly": [
+   "neutralIV106W02QPW_rD_s12Family",
+   "neutralIV106W02QPW_rD_s12Pairs",
+   "neutralIV106W02QPW_rD_s12Stage"
+  ],
+  "WrDChain": [
+   "neutralIV106W02QPW_rD_hz",
+   "neutralIV106W02QPW_rD_hT",
+   "neutralIV106W02QPW_rD_run00",
+   "neutralIV106W02QPW_rD_run01",
+   "neutralIV106W02QPW_rD_run02",
+   "neutralIV106W02QPW_rD_run03",
+   "neutralIV106W02QPW_rD_run04",
+   "neutralIV106W02QPW_rD_run05",
+   "neutralIV106W02QPW_rD_run06",
+   "neutralIV106W02QPW_rD_run07",
+   "neutralIV106W02QPW_rD_run08",
+   "neutralIV106W02QPW_rD_run09",
+   "neutralIV106W02QPW_rD_run10",
+   "neutralIV106W02QPW_rD_run11",
+   "neutralIV106W02QPW_rD_run12",
+   "neutralIV106W02QPW_rD_run13",
+   "neutralIV106W02QPW_rD_wrongRadius",
+   "neutralIV106W02QPW_rD_wrongOutput"
+  ]
+ }
+}
