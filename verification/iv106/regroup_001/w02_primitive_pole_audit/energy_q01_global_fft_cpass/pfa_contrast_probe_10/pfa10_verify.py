@@ -30,7 +30,7 @@ assert srcs[0] == srcs[1]
 files = {n: b.decode() for n, b in srcs[0].items()}
 rec['deterministic_sources'] = len(files)
 # 3. Manifest, forbidden tokens, imports, job partition.
-assert len(exp) == 377 and sum(map(len, exp.values())) == 403
+assert len(exp) == 377 and sum(map(len, exp.values())) == 419
 for n, names in exp.items():
     assert re.findall(r'^theorem (\w+)\b', files[n], re.M) == names, n
     assert not re.search(r'\b(sorry|admit|axiom|native_decide|unsafe|implemented_by|extern|ofReduceBool)\b', files[n]), n
@@ -51,7 +51,7 @@ for n, ds in imp.items():  # a job imports only its own or earlier jobs' modules
 count = {}
 for n in exp: count[owner(n)] = count.get(owner(n), 0) + 1
 assert count == {'s0': 82, 's1': 81, 'chunks': 146, 'final': 68}, count
-rec['jobs'] = count; rec['names'] = 403; rec['new_names'] = 403 - len(exp['ProductionCore']) - len(exp['ProdRadii'])
+rec['jobs'] = count; rec['names'] = 419; rec['new_names'] = 419 - len(exp['ProductionCore']) - len(exp['ProdRadii'])
 for n in exp:
     if n.startswith('ScaleDataCS'): assert re.findall(r'^(\w+ )?def ', files[n], re.M) and not re.search(r'^def ', files[n], re.M), n  # all noncomputable
 # 4. Independent data: parse the contrast rows from the archive by following the ++ definition.
