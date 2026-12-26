@@ -8,6 +8,6 @@ Scope admitted: the pilot-specific declarations of FFT_PARENT_PILOT_EXPECTED_NAM
 
 Custody note: per the owner's 2026-12-26 decision, the 104 stage-state data block objects are kept as SHA256 receipts only; their sources are retained.
 
-Inventory: 157 audited pilot names, of which 45 are the reused admitted staging declarations; 112 new names admitted here. Cumulative scoped Q01 inventory 396 = 284 + 112. Not a fresh consolidated audit; not a count across branches.
+Inventory: 157 audited pilot names, of which 28 are reused admitted staging declarations (from 45 reused staging modules); 129 new names admitted here. Cumulative scoped Q01 inventory 413 = 284 + 129. Not a fresh consolidated audit; not a count across branches.
 
 Not admitted or claimed: the other seven parent transforms; both contrast transforms; QIR terminal enclosure attachment; J/Jp; signed symbol; pole; energy; four terminal bounds; Wave03; Bank27; RH. The full production campaign remains on owner hold.
