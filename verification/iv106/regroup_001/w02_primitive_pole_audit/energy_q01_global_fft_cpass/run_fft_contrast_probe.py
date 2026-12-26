@@ -177,7 +177,7 @@ def main():
     shutil.copyfile(base/(prefix+'ProductionCore.lean'),src/(prefix+'ProductionCore.lean'))
     actual={f.stem[len(prefix):]:f for f in src.glob('*.lean') if f.stem.startswith(prefix)}
     assert set(expected)<=set(actual) and len(expected)==377
-    assert sum(map(len,expected.values()))==403
+    assert sum(map(len,expected.values()))==419
     for n in expected:verify_source(n,actual[n])
     receive()
     # Representatives first; any near-cap representative stops the job.

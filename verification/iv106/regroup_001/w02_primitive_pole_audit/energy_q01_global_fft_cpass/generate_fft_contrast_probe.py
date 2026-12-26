@@ -109,12 +109,23 @@ def inputs(root):
             body+=thm(f'in{k:03d}',f'∀ i : Fin {BLOCK}, {PS}perm {L} {M} {nQ} ({k*BLOCK}+i.val)={a} ({k*BLOCK}+i.val)',
                       f'simp only [{PS}perm]\ndecide +kernel')
         emit(root,f'ContrastSeamIn{m:02d}',['ProductionCore','ScaleDataCSa'],body)
-    fam=f'∀ c : Fin {nb}, ∀ i : Fin {BLOCK}, {PS}perm {L} {M} {nQ} (c.val*{BLOCK}+i.val)={a} (c.val*{BLOCK}+i.val)'
-    body=thm('inFamily',fam,'intro c\nfin_cases c <;> first'+''.join(f' | exact {CS}in{k:03d}' for k in range(nb)))
+    # Two-level family with no failing exact attempts (run 51975342735 showed a
+    # 256-way first-search over perm hits the 120 s cap): fin_cases goals come
+    # in order 0..15, and each goal is closed by its own check.
+    G=nb//GROUP;body=''
+    for g in range(G):
+        stmt=(f'∀ r : Fin {GROUP}, ∀ i : Fin {BLOCK}, {PS}perm {L} {M} {nQ} (({g*GROUP}+r.val)*{BLOCK}+i.val)'
+              f'={a} (({g*GROUP}+r.val)*{BLOCK}+i.val)')
+        body+=thm(f'inGroup{g:02d}',stmt,'intro r\nfin_cases r\n'+'\n'.join(f'· exact {CS}in{g*GROUP+r:03d}' for r in range(GROUP)))
+    key=(f'∀ g : Fin {G}, ∀ r : Fin {GROUP}, ∀ i : Fin {BLOCK}, {PS}perm {L} {M} {nQ} ((g.val*{GROUP}+r.val)*{BLOCK}+i.val)'
+         f'={a} ((g.val*{GROUP}+r.val)*{BLOCK}+i.val)')
+    body+=thm('inKey',key,'intro g\nfin_cases g\n'+'\n'.join(f'· exact {CS}inGroup{g:02d}' for g in range(G)))
+    W=GROUP*BLOCK
     body+=thm('inAll',f'∀ i : ℕ, i < {N} → {PS}perm {L} {M} {nQ} i={a} i',
-              f'intro i hi\nobtain ⟨hc,hr,he⟩ := neutralIV106W02QFS_decode {BLOCK} {nb} i (by decide) hi\n'
-              f'have H := {CS}inFamily ⟨i/{BLOCK},hc⟩ ⟨i%{BLOCK},hr⟩\n'
-              f'change {PS}perm {L} {M} {nQ} ((i/{BLOCK})*{BLOCK}+i%{BLOCK}) = {a} ((i/{BLOCK})*{BLOCK}+i%{BLOCK}) at H\n'
+              f'intro i hi\nhave hg : i/{W} < {G} := by omega\nhave hr : (i%{W})/{BLOCK} < {GROUP} := by omega\n'
+              f'have hk : i%{BLOCK} < {BLOCK} := by omega\nhave he : ((i/{W})*{GROUP}+(i%{W})/{BLOCK})*{BLOCK}+i%{BLOCK} = i := by omega\n'
+              f'have H := {CS}inKey ⟨i/{W},hg⟩ ⟨(i%{W})/{BLOCK},hr⟩ ⟨i%{BLOCK},hk⟩\n'
+              f'change {PS}perm {L} {M} {nQ} (((i/{W})*{GROUP}+(i%{W})/{BLOCK})*{BLOCK}+i%{BLOCK}) = {a} (((i/{W})*{GROUP}+(i%{W})/{BLOCK})*{BLOCK}+i%{BLOCK}) at H\n'
               'rw [he] at H\nexact H')
     # Same binder form as the admitted contrastZero (no rewrite at hf).
     body+=thm('zero',f'∃ f : ℕ → QGSPoint, {RUN0}=some (f,1) ∧ ∀ i : ℕ, i < {N} → f i={a} i',
