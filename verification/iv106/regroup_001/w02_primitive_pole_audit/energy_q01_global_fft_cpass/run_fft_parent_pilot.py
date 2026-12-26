@@ -20,6 +20,9 @@ class Stop(Exception):
         self.kind,self.detail=kind,detail
         super().__init__(kind+': '+detail)
 def sha(b): return hashlib.sha256(b).hexdigest()
+# Owner decision 2026-12-26: stage-state data block modules (definitions only,
+# no theorems) keep source and object SHA256 receipts, not object bytes.
+def hash_only(name): return re.fullmatch(r'ScaleDataPA\d{4}',name) is not None and not expected.get(name)
 def blob(b): return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
 def save():
     (ev/'measurements.json').write_text(json.dumps(results,indent=2,sort_keys=True)+'\n')
@@ -105,7 +108,8 @@ def build(name):
     dst.write_bytes(b);obj.unlink(missing_ok=True)
     run(name+'_build',['lake','env','lean',str(dst),'-o',str(obj)])
     if not obj.is_file() or not obj.stat().st_size:raise Stop('B_NATIVE','missing fresh object '+name)
-    ob=obj.read_bytes();(objects/obj.name).write_bytes(ob)
+    ob=obj.read_bytes()
+    if not hash_only(name):(objects/obj.name).write_bytes(ob)
     results[name+'_build'].update(source_sha256=sha(b),source_bytes=len(b),object_sha256=sha(ob),object_bytes=len(ob))
     if expected[name]:
         af=logs/(name+'_audit.lean')
@@ -167,9 +171,12 @@ def main():
     for n in expected:
         r=results[n+'_build'];f=arith/(prefix+n+'.lean');obj=lib/(prefix+n+'.olean')
         assert sha(f.read_bytes())==r['source_sha256']
-        assert sha(obj.read_bytes())==r['object_sha256']==sha((objects/obj.name).read_bytes())
+        assert sha(obj.read_bytes())==r['object_sha256']
+        if not hash_only(n):assert r['object_sha256']==sha((objects/obj.name).read_bytes())
+        else:assert not (objects/obj.name).exists()
     route.update(verified_modules=sorted(built),audited_names=sum(map(len,expected.values())),
-                 actual_objects_retained=len(built),disposition='CANDIDATE_PARENT_TRANSFORM_PILOT')
+                 actual_objects_retained=sum(not hash_only(n) for n in built),hash_only_objects=sum(hash_only(n) for n in built),
+                 disposition='CANDIDATE_PARENT_TRANSFORM_PILOT')
     archive_guard();save()
     (ev/'disposition.txt').write_text('CANDIDATE_PARENT_TRANSFORM_PILOT\n')
 try:
