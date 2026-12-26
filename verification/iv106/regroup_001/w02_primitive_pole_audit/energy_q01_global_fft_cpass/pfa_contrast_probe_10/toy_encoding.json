@@ -1,0 +1,12 @@
+{
+ "note": "Local Lean 4.34.0 core-only toy (no Mathlib, QGSPoint as Int x Int); not the native stack.",
+ "dense_block_ScaleDataCSd00_points": "identical to admitted ScaleDataPA1300",
+ "computable_def_object_bytes": 6406712,
+ "admitted_pilot_ScaleDataPA1300_object_bytes": 6407152,
+ "noncomputable_def_object_bytes": 593072,
+ "ratio": 10.8,
+ "build_seconds_computable": 6.9,
+ "build_seconds_noncomputable": 7.2,
+ "sparse_states_CSa_CSb_total_object_bytes": "about 36 MB for 164 modules",
+ "kernel_check_through_both_noncomputable_states": "1024 pairs at the deepest chunk (start 130048), decide +kernel, about 9.7 s, OK"
+}

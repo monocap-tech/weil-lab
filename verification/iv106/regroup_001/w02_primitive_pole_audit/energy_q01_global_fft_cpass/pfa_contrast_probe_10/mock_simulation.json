@@ -1,0 +1,8 @@
+{
+ "note": "Local mock run of run_fft_contrast_probe.py (candidate ac2481af) with a stand-in lake that writes placeholder objects and a stand-in axiom printer; tests job split, hand-off manifests and receive checks only, not Lean.",
+ "jobs": {"s0": {"exit": 0, "modules": 82, "names": 0},
+          "s1": {"exit": 0, "modules": 81, "names": 0},
+          "chunks": {"exit": 0, "modules": 146, "names": 131, "received_modules": 163},
+          "final": {"exit": 0, "modules": 68, "names": 272, "received_modules": 309}},
+ "tamper_test": {"change": "one byte flipped in the s1 object ScaleDataCSb07", "exit": 1, "disposition": "B_NATIVE", "stop_detail": "AssertionError('ScaleDataCSb07')", "objects_placed_before_stop": 0}
+}
