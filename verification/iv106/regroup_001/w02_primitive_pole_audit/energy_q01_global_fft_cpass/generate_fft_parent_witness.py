@@ -60,14 +60,14 @@ class Gen:
         for lab,start,c in aq:
             vals=[quant(x) for x in a[start:start+c]];data(s.root,lab,vals+[(0,0)]*(1024-c))
             emit(s.root,lab+'Check',[m+'Input','ScaleData'+lab],
-                 s.thm(lab+'OK',f'∀ i : Fin {c}, {PS}quant {n} ({start}+i.val)={SU+lab} i.val',f'simp only [{PS}quant, {n}]\ndecide +kernel'))
+                 s.thm(lab+'OK',f'∀ i : Fin {c}, {PS}quant {n} ({start}+i.val)={SU+lab} i.val',f'simp only [{PS}quant]\ndecide +kernel'))
         for lab,start,c in apm:
             data(s.root,lab,[perm(a,i) for i in range(start,start+c)])
             emit(s.root,lab+'Check',[m+'Input','ScaleData'+lab],
-                 s.thm(lab+'OK',f'∀ i : Fin {c}, {PS}perm 13 665 {n} ({start}+i.val)={SU+lab} i.val',f'simp only [{PS}perm, {n}]\ndecide +kernel'))
+                 s.thm(lab+'OK',f'∀ i : Fin {c}, {PS}perm 13 665 {n} ({start}+i.val)={SU+lab} i.val',f'simp only [{PS}perm]\ndecide +kernel'))
         i=next(i for i in range(M) if quant(a[i])[1]==1)
         emit(s.root,m+'Radii',[m+'Input'],s.thm('E0',f'neutralIV106W02QIB_scan (10^40) (2^1074) {n} 665=1',
-             f'apply {PS}scanOne {n} 665 {i} (by decide)\nsimp only [{n}]\ndecide +kernel'))
+             f'apply {PS}scanOne {n} 665 {i} (by decide)\ndecide +kernel'))
         ids=list(range(8))
         body=f'def {W}parentIds : List ℕ := ['+','.join(map(str,ids))+']\n'
         body+=s.thm('parentIdsOK',f'{PS}coverage 8 {W}parentIds',f'unfold {PS}coverage\ndecide +kernel')
