@@ -18,7 +18,7 @@ jobs:
         run: echo "IV106_STAGING_JOB_START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: be941da83e67521cc73385b367bcf7683c5132f8
+          ref: c2226f1815a4b8210c565d9d6bf307122ad2c16a
           path: candidate
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -174,7 +174,7 @@ jobs:
         run: |
           set -euo pipefail
           d="candidate/verification/iv106/regroup_001/w02_primitive_pole_audit/energy_q01_global_fft_cpass"
-          test "$(git -C candidate rev-parse HEAD)" = be941da83e67521cc73385b367bcf7683c5132f8
+          test "$(git -C candidate rev-parse HEAD)" = c2226f1815a4b8210c565d9d6bf307122ad2c16a
           test "$(git hash-object "$d/ActualZetaIV106W02EnergyQ01ProductionCore.lean")" = 1bd816c36ba38f3818a2b13d62b1557814314fee
           test "$(git hash-object "$d/generate_fft_production_staging.py")" = b584feb3e244ba9d688d9050214123868bbf92f4
           test "$(git hash-object "$d/run_fft_production_staging.py")" = df5bba998ad75a682893e50a247741ec0c58950d
@@ -183,7 +183,7 @@ jobs:
           test "$(git hash-object "$d/ActualZetaIV106W02EnergyQ01ProbeCore.lean")" = 3b13bd59d3c90e5e2e48e7ff0ea0d59de2e4e241
           test "$(git hash-object "$d/ActualZetaIV106W02EnergyQ01ScaleCore.lean")" = f6d0d9ba83b8a79c74529b48bef89f451a66c487
           test "$(git hash-object "$d/generate_fft_parent_pilot.py")" = 12f9ea89c595513e8c2e8bab84df508a8376bcb0
-          test "$(git hash-object "$d/run_fft_parent_pilot.py")" = 900089b0774c288dbfb1924057082e10f48a022c
+          test "$(git hash-object "$d/run_fft_parent_pilot.py")" = e5b7816f71fdf5f8e295ce17a81af233c2a3bf7f
           test "$(git hash-object "$d/ActualZetaIV106W02EnergyQ01PilotCore.lean")" = 07b6b62b269713ecefdf7d260eb04126762a1415
           test "$(git hash-object "$d/FFT_PARENT_PILOT_EXPECTED_NAMES.json")" = 2f87e67e65aca5c6618324b78a7d1a34f4784151
           mkdir -p evidence/staging_inputs
