@@ -1,18 +1,18 @@
-# Worker packet: F42 receiver closures, batches c1 and c2 prepared (P29m13), not dispatched
+# Worker packet: F42 receiver closures, batches c1 and c2 production (P29m13)
 
 Format: monocap-tech/provenance (private) protocols/PROVIDER_NEUTRAL_CONTINUATION_v0_1.md, plus status, dependency and unchecked fields. Follows WEIL-LAB-F42-20261225-5 (Batch04, NEEDS-OWNER for the receiver closure).
 
 ```yaml
 packet_id: WEIL-LAB-F42-20261226-1
-status: NEEDS-OWNER
+status: SUBMITTED
 claimed_utc: 2026-12-26T22:05:00Z
-observed_utc: 2026-12-26T22:40:00Z
+observed_utc: 2026-12-27T00:20:00Z
 role: worker
 repository: monocap-tech/weil-lab
-jurisdiction: Weil-Lab formalization master ledger #898; owner order item 1; owner go-ahead 2026-12-26 22:03 UTC to prepare the first two receiver batches with CI skipped
+jurisdiction: Weil-Lab formalization master ledger #898; owner order item 1; owner go-ahead 2026-12-26 22:03 UTC to prepare the first two receiver batches with CI skipped; owner "Launch both" 2026-12-26 22:28 UTC
 branch: formalization/f42-p07c-packed-pilot
 target_obligation: F42 P29 residual receiver closures (NF696Concrete.Receiver 1108, NF698Unified.Receiver 2476, join 1)
-standing: PREPARED_NOT_DISPATCHED
+standing: PASS_BOUNDED_PRODUCTION_CANDIDATES_C1_C2; independent acceptance required
 statement_and_hypotheses: >
   Archive recovery of compatible NF696/NF698 compiled objects found none (producer and combined runs uploaded
   source and evidence only; NF701/NF703 checkpoints hold none of the modules). P29m13 freezes two bounded production
@@ -20,19 +20,28 @@ statement_and_hypotheses: >
   (shared Real0001-0003 + Pair00-05, 1269), with sources from DIRECT custody 37f58fe3. See P29M13_DISPATCH.md.
 dependency: INDEPENDENT (compilation and axiom receipts; no use of GRH or its consequences)
 verification:
-  native_runs: none
+  production_run: https://github.com/monocap-tech/weil-lab/actions/runs/52018238284 (attempt 1, head cda54f4241079050c30e4b0fcc8e2e80e6f53491, success)
+  static_logs:
+    - "P29m13 c1 static gate PASS 1108 749 2444" (job 160836258997; real P29m12 archive, committed plan re-derived byte-equal)
+    - "P29m13 c2 static gate PASS 1269 749 68" (job 160836259402)
+  production_logs:
+    - "P29m13 c1 production candidate PASS 1108 2444; independent acceptance required" (job 160836570453, compile 22:38-00:03Z, 1108 module PASS lines, sorryAx 0)
+    - "P29m13 c2 production candidate PASS 1269 68; independent acceptance required" (job 160836570403, compile 22:38-00:16Z, 1269 module PASS lines, sorryAx 0)
   offline: Python compile, pyflakes, YAML parse, deterministic plan emit, synthetic-gate PASS and planted-fault failures
 custody:
+  - artifact 17943572405 f42-p29m13-c1-production, 40865001 bytes, sha256:0c9cafed088f1b1f63c0948ff6c782528b87b6a20f969a9651018ec1f2d751cc (expires 2027-03-26)
+  - artifact 17943938138 f42-p29m13-c2-production, 40858564 bytes, sha256:a292bda6e002888c91ece509c062c4184566fa89625af60c4b339a13d8a94e0b (expires 2027-03-26)
+  - artifacts 17939217562 f42-p29m13-c1-static-validation, 17939506530 f42-p29m13-c2-static-validation
+  - readback: job logs and API metadata only; bytes not downloaded by the agent
   - plans verification/f42/p0/p29m13/c1-plan.json sha256:898c0614b53aa81ac220a30cca758512478b05b7a4a25559ebb158701a404592, c2-plan.json sha256:6bafc695de02e8fda74d04058932788b0471a349ffc11b7c618de53b97555b86
 blockers:
-  - Dispatch of c1 and c2 needs the owner's word (push of P29M13_RECEIVERS_LAUNCH.txt).
+  - Accepted coverage stays 5699/9284 until an independent P29m14 acceptance of c1 and c2 passes (verifier not written yet).
 next_permitted_operation: >
-  On the owner's word, launch P29m13 (c1 and c2 in parallel). Then write and run an independent P29m14 acceptance.
+  Write and run an independent P29m14 acceptance of c1 and c2 (expected 5699 -> 8076 accepted, residual 1208).
   c3 (part B, which imports the 21 shared c2 objects) and the NF690Combined join need their own owner decisions.
 forbidden_inference: >
   No compiled-object acceptance, no payment-gate theorem PASS, no F41 full-bank compile, no NF712 closure, no RH.
 unchecked:
-  - Real P29m12 archive bytes and field names (checked only on a synthetic archive).
-  - Native PFA, Lean compilation time and the axiom audit for these batches.
+  - Artifact bytes from the agent's side.
   - Actions caches as a recovery source.
 ```
