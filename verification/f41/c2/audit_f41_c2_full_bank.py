@@ -55,6 +55,13 @@ def artifact(run,name):
     need(p.stat().st_size==m["size_in_bytes"] and sha(p)==m["digest"][7:],"artifact bytes "+name)
     z=zipfile.ZipFile(p);ns=z.namelist();need(z.testzip() is None and len(ns)==len(set(ns)) and all(safe(n) for n in ns),"artifact integrity "+name)
     return m,z,p
+def fetch_id(aid,pin):
+    m=api(f"actions/artifacts/{aid}");need(m["id"]==aid and m["digest"]=="sha256:"+pin and m["expired"] is False,"artifact record "+str(aid))
+    q=out/f"{aid}.zip"
+    with q.open("wb") as f:subprocess.run(["gh","api",f"repos/{REPO}/actions/artifacts/{aid}/zip"],stdout=f,check=True)
+    need(sha(q)==pin,"artifact bytes "+str(aid))
+    z=zipfile.ZipFile(q);need(z.testzip() is None and all(safe(n) for n in z.namelist()),"artifact integrity "+str(aid))
+    return z
 def member(z,n):
     a=[x for x in z.namelist() if x==n or x.endswith("/"+n)];need(len(a)==1,"member "+n);return a[0]
 def main():
@@ -108,7 +115,16 @@ def main():
                 data=z.read(pre+"objects/"+path);need(len(data)==o["bytes"] and H(data)==o["sha256"],"exported object "+path);objects[path]=o
             lg=z.read(pre+f"logs/{i:03d}-{n.split('.')[-1]}.log");need(H(lg)==c["log_sha256"],"log digest "+n)
             text=lg.decode(errors="replace");need("declaration uses 'sorry'" not in text and not re.search(r"^\S+:\d+:\d+: error",text,re.M) and "Exit status: 0" in text,"log content "+n)
-        need(H(canon(objects))==p["objects_inventory_sha256"],"compiled object inventory")
+        # The production driver labels its own outputs "c1", the same label as the accepted F42 receiver batch c1, so
+        # its objects_inventory_sha256 covers both sets. Recompute it from the accepted F42 c1 production receipt
+        # (bound by the P29m18 residual partition) and the 247 modules' exported objects checked above.
+        with fetch_id(M18_ID,M18_PIN) as zm:d18=json.loads(zm.read(member(zm,"residual-coverage.json")))
+        cr=d18["c1"];need(cr["standing"]=="PASS_SCOPED_COMPILED_OBJECT_ACCEPTANCE" and len(cr["modules"])==1108,"accepted F42 c1 record")
+        with fetch_id(cr["artifact"],cr["archive_sha256"]) as zc:craw=zc.read(member(zc,"c1-production/receipt.json"))
+        need(H(craw)==cr["receipt_sha256"],"accepted F42 c1 production receipt")
+        cq=json.loads(craw);f42c1={k:b for n in cr["modules"] for k,b in cq["compiled"][n]["output_members"].items()}
+        need(not set(f42c1)&set(objects) and {k for k,o in own["owner"].items() if o=="c1"}==set(f42c1),"F42 c1 objects in the union record")
+        need(H(canon({**f42c1,**objects}))==p["objects_inventory_sha256"],"compiled object inventory (F41 modules plus the F42 c1 batch)")
         # 5. Axiom report re-parsed from the archived Audit log.
         names=v["audit"]["targets"];alog=z.read(pre+f"logs/{len(rows)-1:03d}-Audit.log").decode();found={}
         need(H(alog.encode())==p["audit_log_sha256"],"audit log digest")
@@ -126,7 +142,7 @@ def main():
         need(any(x.startswith(f"F41-c1 production candidate PASS {len(rows)} {len(names)};") for x in lines) and not any("Traceback" in x for x in lines),"final production line")
         tables,moments=P1.TERMINAL
         rec.update(status="PASS",standing=STANDING,plan_sha256=PLAN_PIN,production={"artifact":pm["id"],"archive_sha256":pm["digest"][7:],"receipt_sha256":H(raw)},
-            static={"artifact":sm["id"],"archive_sha256":sm["digest"][7:]},modules=len(rows),objects=len(objects),objects_inventory_sha256=p["objects_inventory_sha256"],
+            static={"artifact":sm["id"],"archive_sha256":sm["digest"][7:]},modules=len(rows),objects=len(objects),objects_inventory_sha256=H(canon(objects)),receipt_objects_inventory_sha256=p["objects_inventory_sha256"],
             union_inventory_sha256=u["inventory_sha256"],native_axioms_sha256=H(canon(found)),terminal_axioms={t:found[t] for t in P1.TERMINAL},
             scope="Compiled-object and native-receipt acceptance of one F41-c1 run for the exact original NF690 bank universal table theorem and the concrete all-moments receiver; no second kernel replay; no downstream physical solve, F41 enclosure wrapper, global theorem or merge.")
         save()
