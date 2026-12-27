@@ -1,0 +1,33 @@
+{
+  "schema": "F41-enclosure-integration-release-v1",
+  "authorization": {
+    "actor": "owner, explicit conversation instruction",
+    "literal": "release & record",
+    "context": "Owner reply on 2026-12-27 to the report that F41-c2 accepted the full-bank compile and that the F41 enclosure step stays held under the Nov 29 hold until released; recorded by an agent on that instruction.",
+    "date_local": "2026-12-27",
+    "time_utc": "2026-12-27T21:04:01Z"
+  },
+  "prior": {
+    "release_commit": "7991de4da38205e26a6156ab561642031e320004",
+    "release_blob": "bb1eb378504dd97b23e4567b1d9eaa8a27e47c06",
+    "hold_blob": "70d3cda2327515d188f9ec9cb9551b6c72a5a4d4"
+  },
+  "decision": "SCOPED_RELEASE_F41_ENCLOSURE_INTEGRATION_ONLY",
+  "allow_terminal_universal_assembly": true,
+  "allow_downstream_integration": "F41_ENCLOSURE_WRAPPER_ONLY",
+  "allow_global_promotion": false,
+  "allow_global_merge": false,
+  "scope": "Discharge the moment hypothesis hM of the F41 enclosure wrapper (f41OriginalEnclosures_of_moment_soundness) with WeilDefect.nf618OriginalUniversalAllMoments, on formalization/f41-nf690-moment-soundness, using the accepted F41-c1 objects only, followed by its own strict audit and independent acceptance. No other downstream physical solve, no global theorem dispatch, no promotion and no merge.",
+  "accepted_inputs": {
+    "production_run": 52158868322,
+    "production_artifact": {"id": 17996798779, "sha256": "dd1232d83e7e5a5211ae3690b817756247a8a2047ba76399ced1356aabab9ed2"},
+    "acceptance_run": 52164989621,
+    "acceptance_artifact": {"id": 17998406634, "sha256": "0508b995fc4ce6412e007407c6c6d78fc3553fbef4650c17e5aaccf075739403"},
+    "packet_commit": "3663afe3b5e98ab411bb55e27170e16952d30a7c",
+    "terminal": ["WeilDefect.nf618OriginalUniversalTables", "WeilDefect.nf618OriginalUniversalAllMoments"],
+    "axioms": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "retained_holds": ["global promotion", "global merge", "any downstream integration other than the F41 enclosure wrapper"],
+  "next": "Plan the F41 enclosure wrapper compile on the accepted objects; any CI launch waits for the owner's word.",
+  "status": "OWNER_AUTHORIZED_SCOPED_RELEASE"
+}
