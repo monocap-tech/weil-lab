@@ -28,6 +28,11 @@ SMALL=frozenset(('CZ','CFc12','CFc17','CFr14','CFr15','CFr17'))
 # split over two jobs: blocks 0..127 with groups 0..7, then blocks 128..255
 # with groups 8..15 and the top, which needs the first half (EC 14).
 SPLIT=frozenset(('CFc12','CFr15'))
+# Stages whose assembly reached the 120 s target cap in run 52045222320 (the
+# 128-way first-search in Family) get an ordered two-level family in a module
+# of its own, ContrastFull<T>S<s>Family; Pairs and Stage stay in Assembly. All
+# other stages keep the assembly that run built natively (EC 15).
+FIXASM=frozenset(('cs05','cs06','cs07','cs08','cs09','cs10','cs11','cs12','cs13','cs14','cs15','cs16','cs17','rs05','rs06','rs07','rs08','rs09','rs10','rs11','rs12','rs13','rs14','rs15','rs16','rs17'))
 def sha(b): return hashlib.sha256(b).hexdigest()
 
 def thm(nm,statement,proof):
@@ -162,6 +167,7 @@ def stage(s,a,z,E):
     return out,maxima,B,2*E+(T*(B+E)+P-1)//P+2
 def chunkmod(t,s,c): return f'ContrastFull{t.upper()}S{s:02d}Chunk{c:03d}'
 def asmmod(t,s): return f'ContrastFull{t.upper()}S{s:02d}Assembly'
+def fammod(t,s): return f'ContrastFull{t.upper()}S{s:02d}Family'
 def stage_mods(root,t,s,maxima,B,E,R):
     a,out,z=topfn(label(t,s)),topfn(label(t,s+1)),SU+'CZ';h=2**s;q=N//(2*h)
     for c in range(K):
@@ -170,15 +176,36 @@ def stage_mods(root,t,s,maxima,B,E,R):
              thm(f'{t}s{s:02d}chunk{c:03d}',f'{SU}chunk {h} {q} {C} {start} {a} {z} {out} {Bc}',
                  f'simp only [{SU}chunk,{SU}pair,{SU}u,{SU}v]\ndecide +kernel'))
     nm=f'{t}s{s:02d}';Mx=CF+nm+'Max'
-    body=f'def {Mx} (c : Fin {K}) : ℤ :=\n  [{",".join(str(max(maxima[c*C:(c+1)*C])) for c in range(K))}].getD c.val 0\n'
-    body+=thm(nm+'Family',f'∀ c : Fin {K}, {SU}chunk {h} {q} {C} (c.val*{C}) {a} {z} {out} ({Mx} c)',
-              'intro c\nfin_cases c <;> first'+''.join(f' | exact {CF}{nm}chunk{c:03d}' for c in range(K)))
+    mxs=",".join(str(max(maxima[c*C:(c+1)*C])) for c in range(K))
+    fam_stmt=f'∀ c : Fin {K}, {SU}chunk {h} {q} {C} (c.val*{C}) {a} {z} {out} ({Mx} c)'
+    if nm in FIXASM:
+        MxN=Mx+'N';G=K//GROUP
+        fb=f'def {MxN} (c : ℕ) : ℤ :=\n  [{mxs}].getD c 0\n'
+        fb+=f'def {Mx} (c : Fin {K}) : ℤ := {MxN} c.val\n'
+        for g in range(G):
+            fb+=thm(f'{nm}Group{g:02d}',f'∀ r : Fin {GROUP}, {SU}chunk {h} {q} {C} (({g*GROUP}+r.val)*{C}) {a} {z} {out} ({MxN} ({g*GROUP}+r.val))',
+                    'intro r\nfin_cases r\n'+'\n'.join(f'· exact {CF}{nm}chunk{g*GROUP+r:03d}' for r in range(GROUP)))
+        fb+=thm(nm+'Key',f'∀ g : Fin {G}, ∀ r : Fin {GROUP}, {SU}chunk {h} {q} {C} ((g.val*{GROUP}+r.val)*{C}) {a} {z} {out} ({MxN} (g.val*{GROUP}+r.val))',
+                'intro g\nfin_cases g\n'+'\n'.join(f'· exact {CF}{nm}Group{g:02d}' for g in range(G)))
+        fb+=thm(nm+'Family',fam_stmt,
+                f'intro c\nhave hg : c.val/{GROUP} < {G} := by omega\nhave hr : c.val%{GROUP} < {GROUP} := Nat.mod_lt _ (by decide)\n'
+                f'have he : c.val/{GROUP}*{GROUP}+c.val%{GROUP} = c.val := by omega\n'
+                f'have H := {CF}{nm}Key ⟨c.val/{GROUP},hg⟩ ⟨c.val%{GROUP},hr⟩\n'
+                f'change {SU}chunk {h} {q} {C} ((c.val/{GROUP}*{GROUP}+c.val%{GROUP})*{C}) {a} {z} {out} ({MxN} (c.val/{GROUP}*{GROUP}+c.val%{GROUP})) at H\n'
+                'rw [he] at H\nexact H')
+        emit(root,fammod(t,s),[chunkmod(t,s,c) for c in range(K)],fb)
+        body='';imports=[fammod(t,s)]
+    else:
+        body=f'def {Mx} (c : Fin {K}) : ℤ :=\n  [{mxs}].getD c.val 0\n'
+        body+=thm(nm+'Family',fam_stmt,
+                  'intro c\nfin_cases c <;> first'+''.join(f' | exact {CF}{nm}chunk{c:03d}' for c in range(K)))
+        imports=[chunkmod(t,s,c) for c in range(K)]
     body+=thm(nm+'Pairs',f'(∀ b<{q}, ∀ j<{h}, {SU}pair {h} {q} {a} {z} {out} {B} b j) ∧ ∃ i<{N}, neutralIV106W02QSC_size ({a} i)={B}',
               f'exact {SU}assemble {h} {q} {C} {K} {a} {z} {out} {Mx} {B} (by decide) (by decide) (by decide) {CF}{nm}Family (by decide +kernel) (by decide +kernel)')
     body+=thm(nm+'Stage',(f'(∀ i<{N}, {out} i=neutralIV106W02QFS_stage {L} {s} {SU}p {z} {a} i) ∧ '
                           f'{B}=neutralIV106W02QSC_scan {a} {N} ∧ {R}=neutralIV106W02QSC_error {SU}p {T} {E} {N} {a}'),
               f'exact {SU}stage {L} {s} {a} {z} {out} {T} {E} {B} {R} (by decide) (by norm_num) {CF}{nm}Pairs.1 {CF}{nm}Pairs.2 (by decide +kernel)')
-    emit(root,asmmod(t,s),[chunkmod(t,s,c) for c in range(K)],body)
+    emit(root,asmmod(t,s),imports,body)
 
 def chain(root,t,n,Es,final):
     RUN=runexpr(n)
@@ -227,7 +254,7 @@ def plan(root):
             j=f'{t}d{s:02d}' if s>=2 else f'{t}d00'
             return [j,j+'h'] if j+'h' in jobs else [j]
         for s in range(L):
-            jobs[f'{t}s{s:02d}']=dict(modules=sorted(m for m in mods if re.fullmatch(f'ContrastFull{T_}S{s:02d}(Chunk\\d{{3}}|Assembly)',m)),
+            jobs[f'{t}s{s:02d}']=dict(modules=sorted(m for m in mods if re.fullmatch(f'ContrastFull{T_}S{s:02d}(Chunk\\d{{3}}|Family|Assembly)',m)),
                                      upstream=sorted({*dj(s),*dj(s+1),'table'}),local=[])
         jobs[f'{t}chain']=dict(modules=[f'ContrastFull{T_}Chain'],
                                upstream=sorted({f'{t}d00',*[j for s in range(2,L+1) for j in dj(s)],f'{t}in','table',*[f'{t}s{s:02d}' for s in range(L)]}),

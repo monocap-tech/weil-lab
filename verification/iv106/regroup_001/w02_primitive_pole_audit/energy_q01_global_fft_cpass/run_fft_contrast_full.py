@@ -182,8 +182,8 @@ def main():
     for n in ('ProdRadii',):shutil.copyfile(src/'staging'/(prefix+n+'.lean'),src/(prefix+n+'.lean'))
     for n in ('ProductionCore','PilotCore'):shutil.copyfile(base/(prefix+n+'.lean'),src/(prefix+n+'.lean'))
     actual={f.stem[len(prefix):]:f for f in src.glob('*.lean') if f.stem.startswith(prefix)}
-    assert set(expected)<=set(actual) and len(expected)==9020
-    assert sum(map(len,expected.values()))==5872
+    assert set(expected)<=set(actual) and len(expected)==9046
+    assert sum(map(len,expected.values()))==6106
     assert set(expected)==set(OWNER)|{m for v in PLAN.values() for m in v['local']}
     for n in mine:verify_source(n,actual[n])
     for up in UP[job]:
