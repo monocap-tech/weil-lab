@@ -30,7 +30,7 @@ def sha(b): return hashlib.sha256(b).hexdigest()
 def blob(b): return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
 # Owner decision 2026-12-26 ("Hashes for data files"): data modules with no
 # theorems keep source and object SHA256 receipts, not object bytes.
-def hash_only(n): return re.fullmatch(r'ScaleData(CZ|CSa|CSb|CF[cr]\d\d)\d\d',n) is not None and not expected[n]
+def hash_only(n): return re.fullmatch(r'ScaleData(CZ|CSa|CSb|CF[cr]\d\d)(\d\d|B\d{3})',n) is not None and not expected[n]
 OWNER={m:j for j,v in PLAN.items() for m in v['modules']}
 def owner(n):
     if n in OWNER:return OWNER[n]
@@ -182,7 +182,7 @@ def main():
     for n in ('ProdRadii',):shutil.copyfile(src/'staging'/(prefix+n+'.lean'),src/(prefix+n+'.lean'))
     for n in ('ProductionCore','PilotCore'):shutil.copyfile(base/(prefix+n+'.lean'),src/(prefix+n+'.lean'))
     actual={f.stem[len(prefix):]:f for f in src.glob('*.lean') if f.stem.startswith(prefix)}
-    assert set(expected)<=set(actual) and len(expected)==7964
+    assert set(expected)<=set(actual) and len(expected)==9020
     assert sum(map(len,expected.values()))==5872
     assert set(expected)==set(OWNER)|{m for v in PLAN.values() for m in v['local']}
     for n in mine:verify_source(n,actual[n])

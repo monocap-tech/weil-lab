@@ -20,6 +20,10 @@ ROOT=(9999999997127567068494139722186417760890,-23968449808418218729186577165021
 ARCH='0f7b815d3e6412ced56c2f9cdbb56b9bde55273e2d4697832c628fdf8478f48c'
 SRC='a7210597b860f7d9a3491d1735aa4c3333fa6bfeda38ae1775b8bfc48b83f129'
 ZN=N//2;ZCH=256;ZK=ZN//ZCH          # 131072 entries, 512 checked chunks of 256
+# States whose 4-block data modules reached the 90 s near-cap or the 120 s cap
+# in run 52011542967 are emitted one block per module (EC 13). All other
+# states keep the 4-block layout that run built natively.
+SMALL=frozenset(('CZ','CFc12','CFc17','CFr14','CFr15','CFr17'))
 def sha(b): return hashlib.sha256(b).hexdigest()
 
 def thm(nm,statement,proof):
@@ -52,10 +56,32 @@ def label(t,s):
     if t=='c' and s==1: return 'CSb'
     return f'CF{t}{s:02d}'
 def topfn(lab): return SU+lab
+def ncdata(root,lab,vals):
+    if lab not in SMALL: return probe.ncdata(root,lab,vals)
+    nb=len(vals)//BLOCK;assert len(vals)==nb*BLOCK and nb%GROUP==0
+    for k in range(nb):
+        blk=vals[k*BLOCK:(k+1)*BLOCK];d=probe.blockfn(lab,k);body=''
+        for tt in range(BLOCK//TILE):
+            xs=blk[tt*TILE:(tt+1)*TILE]
+            body+=f'noncomputable def {d}_{tt:02d} : List QGSPoint := [\n  '+',\n  '.join(map(probe.point,xs))+'\n]\n'
+        body+=f'noncomputable def {d} (i : ℕ) : QGSPoint :=\n  match i/64 with\n'
+        for tt in range(BLOCK//TILE): body+=f'  | {tt} => ({d}_{tt:02d}).getD (i%64) (0,0)\n'
+        body+='  | _ => (0,0)\n'
+        emit(root,f'ScaleData{lab}B{k:03d}',['ScaleCore'],body)
+    for g in range(nb//GROUP):
+        body=f'noncomputable def {probe.groupfn(lab,g)} (i : ℕ) : QGSPoint :=\n  match i/{BLOCK} with\n'
+        for r in range(GROUP): body+=f'  | {r} => {probe.blockfn(lab,g*GROUP+r)} (i%{BLOCK})\n'
+        body+='  | _ => (0,0)\n'
+        emit(root,f'ScaleData{lab}G{g:02d}',[f'ScaleData{lab}B{k:03d}' for k in range(g*GROUP,(g+1)*GROUP)],body)
+    W=GROUP*BLOCK
+    body=f'noncomputable def {topfn(lab)} (i : ℕ) : QGSPoint :=\n  match i/{W} with\n'
+    for g in range(nb//GROUP): body+=f'  | {g} => {probe.groupfn(lab,g)} (i%{W})\n'
+    body+='  | _ => (0,0)\n'
+    emit(root,'ScaleData'+lab,[f'ScaleData{lab}G{g:02d}' for g in range(nb//GROUP)],body)
 
 # ---- table ----------------------------------------------------------------
 def table(root,z):
-    probe.ncdata(root,'CZ',z)
+    ncdata(root,'CZ',z)
     for m in range(ZK//8):
         body=''.join(thm(f'table{k:03d}',f'{SU}tableChunk 262144 {ZN} {ZCH} {k*ZCH} {SU}CZ',
                           f'simp only [{SU}tableChunk,{PS}largeRoot.1]\ndecide +kernel') for k in range(8*m,8*m+8))
@@ -177,7 +203,7 @@ def chain(root,t,n,Es,final):
 def plan(root):
     pre=len(PRE);mods={f.stem[pre:] for f in root.glob(PRE+'*.lean')}
     jobs={}
-    def state_mods(lab): return sorted(m for m in mods if re.fullmatch(f'ScaleData{lab}(\\d\\d|G\\d\\d)?',m))
+    def state_mods(lab): return sorted(m for m in mods if re.fullmatch(f'ScaleData{lab}(\\d\\d|B\\d{{3}}|G\\d\\d)?',m))
     jobs['table']=dict(modules=state_mods('CZ')+sorted(m for m in mods if re.fullmatch(r'ContrastFullTable(\d\d|All)',m)),upstream=[],local=['ProductionCore'])
     for t in 'cr':
         T_=t.upper()
@@ -196,7 +222,7 @@ def plan(root):
                                local=['ProductionCore','PilotCore']+(['ProdRadii'] if t=='c' else []))
     owned=[m for j in jobs.values() for m in j['modules']]
     assert len(owned)==len(set(owned))
-    want={m for m in mods if re.fullmatch(r'ScaleData(CZ|CSa|CSb|CF[cr]\d\d)(\d\d|G\d\d)?|ContrastFull\w+|ContrastSeamIn(\d\d|All)',m)}
+    want={m for m in mods if re.fullmatch(r'ScaleData(CZ|CSa|CSb|CF[cr]\d\d)(\d\d|B\d{3}|G\d\d)?|ContrastFull\w+|ContrastSeamIn(\d\d|All)',m)}
     assert set(owned)==want,(sorted(want-set(owned))[:5],sorted(set(owned)-want)[:5])
     return jobs
 
@@ -226,11 +252,11 @@ def main():
         S=[perm(ms,i) for i in range(N)]
         if t=='c': assert S==[perm_coarse(L,ms,i) for i in range(N)]
         Es=[1];meta=[]
-        probe.ncdata(root,label(t,0),S)  # coarse: emit() asserts byte identity with the probe's CSa
+        ncdata(root,label(t,0),S)  # coarse: emit() asserts byte identity with the probe's CSa
         if t=='r': ri=refined_inputs(root,ms)
         for s in range(L):
             out,mx,B,R=stage(s,S,z,Es[-1])
-            probe.ncdata(root,label(t,s+1),out)  # coarse S1: identity with the probe's CSb
+            ncdata(root,label(t,s+1),out)  # coarse S1: identity with the probe's CSb
             stage_mods(root,t,s,mx,B,Es[-1],R)
             Es.append(R);meta.append(dict(B=B,R=R));S=out
         chain(root,t,PS+'contrastN' if t=='c' else CF+'rN',Es,S)
