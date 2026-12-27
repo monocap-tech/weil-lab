@@ -6,7 +6,7 @@ Format: monocap-tech/provenance (private) protocols/PROVIDER_NEUTRAL_CONTINUATIO
 packet_id: WEIL-LAB-F42-20261226-1
 status: SUBMITTED
 claimed_utc: 2026-12-26T22:05:00Z
-observed_utc: 2026-12-27T04:20:00Z
+observed_utc: 2026-12-27T05:20:00Z
 role: worker
 repository: monocap-tech/weil-lab
 jurisdiction: Weil-Lab formalization master ledger #898; owner order item 1; owner go-ahead 2026-12-26 22:03 UTC to prepare the first two receiver batches with CI skipped; owner "Launch both" 2026-12-26 22:28 UTC; owner "Write and run it" (acceptance) 2026-12-27 00:46 UTC
@@ -52,7 +52,11 @@ next_permitted_operation: >
   only. P29m16 (owner "Write and run it" 04:03 UTC) run 52054589697 head 1139dbcf SUCCESS, job 160953294289, full
   log cross-check: "P29m16 c3 independent acceptance PASS 1206 67 accepted imports 21", "P29m16 receiver c3 independent
   acceptance PASS 1206 9282 2". Artifact 17954026545 (248985 bytes, sha256:af427ff521cb15bedfdb0713d783d27f78a298ae1cc177c6351c8d0b3dd24f3b).
-  Residual 2: NF698Unified.Receiver and NF690Combined.Receiver, which import accepted receiver objects (owner decision). NF698Unified.Receiver moves to the final step with the join (it imports
+  Residual 2: NF698Unified.Receiver and NF690Combined.Receiver, which import accepted receiver objects (owner decision).
+- P29m17 final step c4 (owner "Reuse them" 04:47 UTC: the final step may reuse all accepted receiver objects): prepared
+  with CI skipped, not launched. Plan p29m17/c4-plan.json (sha256 628785e3...): 2 modules on 9394 accepted predecessors
+  (stage 764, c1 1108, c2 1269, c3 1206, NF701 1436, NF703 3600, Takeoff02 11). Join source only in artifact 15147925501
+  (expires 2027-02-24). See verification/f42/p0/P29M17_DISPATCH.md. Launch needs a separate owner word. NF698Unified.Receiver moves to the final step with the join (it imports
   all of c2). See P29M15_DISPATCH.md.
   Recording the c1/c2 acceptance in #898 is the owner's call.
   c3 (part B, which imports the 21 shared c2 objects) and the NF690Combined join need their own owner decisions.
