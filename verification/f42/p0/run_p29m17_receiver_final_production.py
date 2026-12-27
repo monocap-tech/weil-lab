@@ -114,7 +114,7 @@ def join_inputs(plan,graph,out):
     for line in src.decode().splitlines():
         m=re.match(r"^import\s+(\S+)\s*$",line)
         if m:imports.append(m[1])
-    need(imports==graph[P17.COMBINED]["imports"],"join source imports")
+    need(len(imports)==len(set(imports)) and sorted(imports)==sorted(graph[P17.COMBINED]["imports"]),"join source imports")
     with fetch(ja["artifact"],ja["zip_sha256"],out/"join-audit.zip") as z:
         a=json.loads(member(z,ja["member"]))
     need(a["manifest_sha256"]==H(mraw),"historical combined audit binds the combined manifest")

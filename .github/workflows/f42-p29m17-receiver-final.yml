@@ -82,7 +82,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C direct rev-parse HEAD)" = 37f58fe3cfdcb50e9d9afabdb02b1349ba7cf3c9
-          test "$(git hash-object f42-control/verification/f42/p0/run_p29m17_receiver_final_production.py)" = 36c261084feed9db05d18a3a3780f5ff1ac5fd17
+          test "$(git hash-object f42-control/verification/f42/p0/run_p29m17_receiver_final_production.py)" = ad31a59c071f5627079e7538eb48b371b22278bd
           test "$(git hash-object f42-control/verification/f42/p0/plan_p29m17_receiver_final.py)" = 50be793c58e2a47b5e8101d1b67bf2d8dcc260fa
           test "$(git hash-object f42-control/verification/f42/p0/plan_p29m13_receivers.py)" = bd04a22386a6255f4ab69667e260846ca8b7965b
           test "$(git hash-object f42-control/verification/f42/p0/p29m17/c4-plan.json)" = c4dcebee99b2c4d05121411db28b911618844ad8
@@ -418,7 +418,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C ../direct rev-parse HEAD)" = 37f58fe3cfdcb50e9d9afabdb02b1349ba7cf3c9
-          test "$(git hash-object ../f42-control/verification/f42/p0/run_p29m17_receiver_final_production.py)" = 36c261084feed9db05d18a3a3780f5ff1ac5fd17
+          test "$(git hash-object ../f42-control/verification/f42/p0/run_p29m17_receiver_final_production.py)" = ad31a59c071f5627079e7538eb48b371b22278bd
           test "$(git hash-object ../f42-control/verification/f42/p0/plan_p29m17_receiver_final.py)" = 50be793c58e2a47b5e8101d1b67bf2d8dcc260fa
           test "$(git hash-object ../f42-control/verification/f42/p0/plan_p29m13_receivers.py)" = bd04a22386a6255f4ab69667e260846ca8b7965b
           test "$(git hash-object ../f42-control/verification/f42/p0/p29m17/c4-plan.json)" = c4dcebee99b2c4d05121411db28b911618844ad8
