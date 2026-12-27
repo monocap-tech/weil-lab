@@ -1,4 +1,4 @@
-# Worker packet: F42 receiver closures, batches c1 and c2 production (P29m13)
+# Worker packet: F42 receiver closures, batches c1 and c2 production (P29m13) and independent acceptance (P29m14)
 
 Format: monocap-tech/provenance (private) protocols/PROVIDER_NEUTRAL_CONTINUATION_v0_1.md, plus status, dependency and unchecked fields. Follows WEIL-LAB-F42-20261225-5 (Batch04, NEEDS-OWNER for the receiver closure).
 
@@ -6,13 +6,13 @@ Format: monocap-tech/provenance (private) protocols/PROVIDER_NEUTRAL_CONTINUATIO
 packet_id: WEIL-LAB-F42-20261226-1
 status: SUBMITTED
 claimed_utc: 2026-12-26T22:05:00Z
-observed_utc: 2026-12-27T00:20:00Z
+observed_utc: 2026-12-27T00:55:00Z
 role: worker
 repository: monocap-tech/weil-lab
-jurisdiction: Weil-Lab formalization master ledger #898; owner order item 1; owner go-ahead 2026-12-26 22:03 UTC to prepare the first two receiver batches with CI skipped; owner "Launch both" 2026-12-26 22:28 UTC
+jurisdiction: Weil-Lab formalization master ledger #898; owner order item 1; owner go-ahead 2026-12-26 22:03 UTC to prepare the first two receiver batches with CI skipped; owner "Launch both" 2026-12-26 22:28 UTC; owner "Write and run it" (acceptance) 2026-12-27 00:46 UTC
 branch: formalization/f42-p07c-packed-pilot
 target_obligation: F42 P29 residual receiver closures (NF696Concrete.Receiver 1108, NF698Unified.Receiver 2476, join 1)
-standing: PASS_BOUNDED_PRODUCTION_CANDIDATES_C1_C2; independent acceptance required
+standing: PASS_SCOPED_RECEIVER_C1_C2_COMPILED_OBJECT_ACCEPTANCE
 statement_and_hypotheses: >
   Archive recovery of compatible NF696/NF698 compiled objects found none (producer and combined runs uploaded
   source and evidence only; NF701/NF703 checkpoints hold none of the modules). P29m13 freezes two bounded production
@@ -27,20 +27,28 @@ verification:
   production_logs:
     - "P29m13 c1 production candidate PASS 1108 2444; independent acceptance required" (job 160836570453, compile 22:38-00:03Z, 1108 module PASS lines, sorryAx 0)
     - "P29m13 c2 production candidate PASS 1269 68; independent acceptance required" (job 160836570403, compile 22:38-00:16Z, 1269 module PASS lines, sorryAx 0)
+  acceptance_run: https://github.com/monocap-tech/weil-lab/actions/runs/52034036295 (attempt 1, head adf93725, success, job 160887066696, full job-log cross-check, no fallback)
+  acceptance_log:
+    - "P29m14 c1 independent acceptance PASS 1108 2444"
+    - "P29m14 c2 independent acceptance PASS 1269 68"
+    - "P29m14 receiver c1 c2 independent acceptance PASS 2377 8076 1208"
+    - "P29m14 next receiver batch c3 (NF698 part B, 1207 modules) needs the 21 shared c2 objects accepted here; owner decision; no plan emitted; residual 1208"
   offline: Python compile, pyflakes, YAML parse, deterministic plan emit, synthetic-gate PASS and planted-fault failures
 custody:
   - artifact 17943572405 f42-p29m13-c1-production, 40865001 bytes, sha256:0c9cafed088f1b1f63c0948ff6c782528b87b6a20f969a9651018ec1f2d751cc (expires 2027-03-26)
   - artifact 17943938138 f42-p29m13-c2-production, 40858564 bytes, sha256:a292bda6e002888c91ece509c062c4184566fa89625af60c4b339a13d8a94e0b (expires 2027-03-26)
   - artifacts 17939217562 f42-p29m13-c1-static-validation, 17939506530 f42-p29m13-c2-static-validation
+  - artifact 17945482076 f42-p29m14-receivers-acceptance, 439752 bytes, sha256:ceff5df8951356685be01f413012689c8ddbc277583f934bd649b2dac9facaed (expires 2027-03-27)
   - readback: job logs and API metadata only; bytes not downloaded by the agent
   - plans verification/f42/p0/p29m13/c1-plan.json sha256:898c0614b53aa81ac220a30cca758512478b05b7a4a25559ebb158701a404592, c2-plan.json sha256:6bafc695de02e8fda74d04058932788b0471a349ffc11b7c618de53b97555b86
 blockers:
-  - Accepted coverage stays 5699/9284 until an independent P29m14 acceptance of c1 and c2 passes (verifier not written yet).
+  - Remaining residual 1208: NF698 part B c3 (Pair06-11 + receiver, 1207) imports the 21 shared c2 objects accepted here, an accepted-object import the receiver plans so far exclude; then the NF690Combined join (1).
 next_permitted_operation: >
-  Write and run an independent P29m14 acceptance of c1 and c2 (expected 5699 -> 8076 accepted, residual 1208).
+  Owner decides whether c3 may import the 21 accepted shared c2 objects; then plan c3 and the join the same way.
+  Recording the c1/c2 acceptance in #898 is the owner's call.
   c3 (part B, which imports the 21 shared c2 objects) and the NF690Combined join need their own owner decisions.
 forbidden_inference: >
-  No compiled-object acceptance, no payment-gate theorem PASS, no F41 full-bank compile, no NF712 closure, no RH.
+  Scoped compiled-object acceptance only; no new finite admission, no payment-gate theorem PASS, no F41 full-bank compile, no NF712 closure, no RH.
 unchecked:
   - Artifact bytes from the agent's side.
   - Actions caches as a recovery source.
