@@ -44,7 +44,9 @@ custody:
 blockers:
   - Remaining residual 1208: NF698 part B c3 (Pair06-11 + receiver, 1207) imports the 21 shared c2 objects accepted here, an accepted-object import the receiver plans so far exclude; then the NF690Combined join (1).
 next_permitted_operation: >
-  Owner decides whether c3 may import the 21 accepted shared c2 objects; then plan c3 and the join the same way.
+  c3 prepared as P29m15 (2026-12-27, owner go-ahead 01:14 UTC to reuse the 21 shared c2 objects): 1206 modules, not
+  dispatched; launch needs the owner's word. NF698Unified.Receiver moves to the final step with the join (it imports
+  all of c2). See P29M15_DISPATCH.md.
   Recording the c1/c2 acceptance in #898 is the owner's call.
   c3 (part B, which imports the 21 shared c2 objects) and the NF690Combined join need their own owner decisions.
 forbidden_inference: >
