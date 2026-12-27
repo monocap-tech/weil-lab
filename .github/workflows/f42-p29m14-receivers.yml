@@ -1,0 +1,63 @@
+name: F42 P29m14 receiver batches c1 and c2 independent acceptance
+# Independent acceptance of the P29m13 production candidates (run 52018238284); no compilation, no next plan.
+on:
+  push:
+    branches: [formalization/f42-p07c-packed-pilot]
+    paths: ['verification/f42/p0/P29M14_RECEIVERS_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f42-p29m14
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 37f58fe3cfdcb50e9d9afabdb02b1349ba7cf3c9
+          path: direct
+          persist-credentials: false
+          sparse-checkout: |
+            archives/14560118454
+            archives/14565840709
+            archives/15087489586
+            archives/14582778463
+            archives/15084125240
+            archives/15031976389
+            archives/15041197414
+            archives/15070833157
+            archives/15072009607
+            archives/15074942849
+            archives/15077310729
+            archives/15078157802
+            archives/15078852980
+            archives/15089991892
+            archives/15087287089
+      - name: Independently authenticate receiver batches c1 and c2 and update the exact residual partition
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(cat verification/f42/p0/P29M14_RECEIVERS_LAUNCH.txt)" = F42-P29M14-RECEIVERS
+          test "$(git hash-object verification/f42/p0/audit_p29m14_receivers.py)" = 2406c63b0b047363a7d87ca04c68e98c66dd8e8e
+          test "$(git hash-object verification/f42/p0/plan_p29m13_receivers.py)" = bd04a22386a6255f4ab69667e260846ca8b7965b
+          test "$(git hash-object verification/f42/p0/NF618Wave01PFAPostflightM4.py)" = 030bd1823807db68e7607c0edf19cbfce0a13c7e
+          test "$(git hash-object verification/f42/p0/p29m13/c1-plan.json)" = e8afba733af317852d9d8279ceb7710d48b5473d
+          test "$(git hash-object verification/f42/p0/p29m13/c2-plan.json)" = 79f97cf6d3e2944a13beb35c4890be98f3901ea0
+          test "$(git -C direct rev-parse HEAD)" = 37f58fe3cfdcb50e9d9afabdb02b1349ba7cf3c9
+          python3 -m py_compile verification/f42/p0/audit_p29m14_receivers.py verification/f42/p0/plan_p29m13_receivers.py verification/f42/p0/NF618Wave01PFAPostflightM4.py
+          python3 -u verification/f42/p0/audit_p29m14_receivers.py direct
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f42-p29m14-receivers-acceptance
+          path: |
+            p29m14-evidence/*.json
+          if-no-files-found: error
