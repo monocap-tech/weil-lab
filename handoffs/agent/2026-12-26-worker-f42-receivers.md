@@ -6,7 +6,7 @@ Format: monocap-tech/provenance (private) protocols/PROVIDER_NEUTRAL_CONTINUATIO
 packet_id: WEIL-LAB-F42-20261226-1
 status: SUBMITTED
 claimed_utc: 2026-12-26T22:05:00Z
-observed_utc: 2026-12-27T05:20:00Z
+observed_utc: 2026-12-27T05:55:00Z
 role: worker
 repository: monocap-tech/weil-lab
 jurisdiction: Weil-Lab formalization master ledger #898; owner order item 1; owner go-ahead 2026-12-26 22:03 UTC to prepare the first two receiver batches with CI skipped; owner "Launch both" 2026-12-26 22:28 UTC; owner "Write and run it" (acceptance) 2026-12-27 00:46 UTC
@@ -56,7 +56,13 @@ next_permitted_operation: >
 - P29m17 final step c4 (owner "Reuse them" 04:47 UTC: the final step may reuse all accepted receiver objects): prepared
   with CI skipped, not launched. Plan p29m17/c4-plan.json (sha256 628785e3...): 2 modules on 9394 accepted predecessors
   (stage 764, c1 1108, c2 1269, c3 1206, NF701 1436, NF703 3600, Takeoff02 11). Join source only in artifact 15147925501
-  (expires 2027-02-24). See verification/f42/p0/P29M17_DISPATCH.md. Launch needs a separate owner word. NF698Unified.Receiver moves to the final step with the join (it imports
+  (expires 2027-02-24). See verification/f42/p0/P29M17_DISPATCH.md. Launch needs a separate owner word.
+- P29m17 launched on owner "Launch it" (05:37 UTC). Run 52063825657 (6ea7af5e) failed closed in the static gate on an
+  agent bug (join imports compared in source order vs the sorted graph list; nothing compiled); fixed in 4c717b80.
+  Run 52064003697 (4c717b80) SUCCESS: static "P29m17 c4 static gate PASS 2 9394 8630 6" (job 160983325899, artifact
+  17957546889); replay job 160983679933: both modules PASS, "production candidate PASS 2 6" (6 historical audits exact),
+  artifact 17958087123 (2151144 bytes, sha256:55539863dd51f131ad784441ef6cbdc559b33385539a2c3db1dbbb2d3b729422).
+  Production candidate only; coverage stays 9282/9284 until an independent P29m18 acceptance. NF698Unified.Receiver moves to the final step with the join (it imports
   all of c2). See P29M15_DISPATCH.md.
   Recording the c1/c2 acceptance in #898 is the owner's call.
   c3 (part B, which imports the 21 shared c2 objects) and the NF690Combined join need their own owner decisions.
