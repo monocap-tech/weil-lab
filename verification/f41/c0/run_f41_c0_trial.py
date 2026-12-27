@@ -330,7 +330,7 @@ def production():
             n=row["module"];b=zd.read(row["file"]);need(H(b)==row["source_sha256"],"selected source "+n)
             src=live/(n.replace(".","/")+".lean");need(not src.exists(),"live source shadow "+n);src.parent.mkdir(parents=True,exist_ok=True);src.write_bytes(b)
             need(all(U.has(m) for m in row["imports"] if m.startswith("WeilDefect.")),"selected imports in the union "+n)
-            o=root/obj(n);need(not o.exists(),"selected object guard "+n)
+            o=root/obj(n);need(not o.exists(),"selected object guard "+n);o.parent.mkdir(parents=True,exist_ok=True)
             log=out/"logs"/f"{i:02d}-{n.split('.')[-1]}.log";log.parent.mkdir(exist_ok=True)
             try:
                 stat=bounded(["lake","env","env","LEAN_PATH="+search,"lean","-o",str(o.resolve()),str(src.relative_to(live))],live,log,BLOCK_SECONDS[i])
