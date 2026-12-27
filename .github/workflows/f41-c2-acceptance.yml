@@ -1,0 +1,46 @@
+name: F41-c2 independent acceptance of the F41-c1 full-bank production candidate (no compilation)
+# Re-derives the plan from git custody and checks the named F41-c1 run, its exact code, both archives byte for byte,
+# every module's source, object and log, the 981-target axiom report and the job log. No Lean. Holds kept.
+# Dormant until verification/f41/c2/F41_C2_ACCEPT_LAUNCH.txt ("F41-C2-ACCEPT <run id>") is pushed (owner word).
+on:
+  push:
+    branches: [formalization/f41-nf690-moment-soundness]
+    paths: ['verification/f41/c2/F41_C2_ACCEPT_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f41-c2
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8c81b700445b32db2c9a79c7c8f768958ac15f94
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: f41-control
+          persist-credentials: false
+      - name: Independently accept the named F41-c1 run without Lean
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 8c81b700445b32db2c9a79c7c8f768958ac15f94
+          test "$(git hash-object f41-control/verification/f41/c2/audit_f41_c2_full_bank.py)" = 07576c394358c77e1bf863b071e7938b3e23ba7f
+          test "$(git hash-object f41-control/verification/f41/c1/plan_f41_c1.py)" = b87bb1b1debd2d6f7eb0c96a8df3d860e765208a
+          test "$(git hash-object f41-control/verification/f41/c0/plan_f41_c0.py)" = d937d186b74671e7f59c8492ebee37f3c5252895
+          test "$(git hash-object f41-control/verification/f41/c1/c1-plan.json)" = dbeb391ec4d7d999e86cd89b3379327b0199ea26
+          python3 -m py_compile f41-control/verification/f41/c2/audit_f41_c2_full_bank.py
+          python3 -u f41-control/verification/f41/c2/audit_f41_c2_full_bank.py f41-control
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f41-c2-full-bank-acceptance
+          path: |
+            f41-c2-evidence/*.json
+          if-no-files-found: error
