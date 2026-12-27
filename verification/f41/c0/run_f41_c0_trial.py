@@ -338,7 +338,12 @@ def production():
             except BaseException as e:
                 rec["compiled"][n]={"status":"FAIL","error":repr(e),"seconds_limit":BLOCK_SECONDS[i],"log_sha256":sha(log) if log.exists() else None};failures.append(n);save()
                 for q2 in o.parent.glob(o.name+"*"):q2.chmod(0o644);q2.unlink()
-                print("F41-c0 selected Block FAIL",n,repr(e),flush=True);continue
+                print("F41-c0 selected Block FAIL",n,repr(e),flush=True)
+                if log.exists():
+                    tail=log.read_text(errors="replace").splitlines()[-80:]
+                    print("F41-c0 Lean log tail for",n,flush=True)
+                    for line in tail:print("  | "+line[:400],flush=True)
+                continue
             outputs={}
             for q2 in sorted(o.parent.glob(o.name+"*")):
                 path=str(q2.relative_to(root));vq={"sha256":sha(q2),"bytes":q2.stat().st_size};outputs[path]=vq;U.expected[path]=vq;U.owner[path]="c0"
@@ -363,6 +368,8 @@ def production():
             rec["union_probe"]={"status":"PASS","roots":len(roots),"blocks":[r2["module"] for r2 in done],"native_axioms":found,"resource":stat,"log_sha256":sha(log),"source_sha256":sha(probe)}
         except BaseException as e:
             rec["union_probe"]={"status":"FAIL","error":repr(e),"log_sha256":sha(log) if log.exists() else None};failures.append("union_probe")
+        print("F41-c0 union summary",json.dumps({k:v for k,v in rec["union"].items()},sort_keys=True),flush=True)
+        print("F41-c0 union probe",json.dumps(rec["union_probe"],sort_keys=True)[:3000],flush=True)
         need(inventory()==U.expected,"final inventory drift")
         phase("probe")
         rec["status"]="PASS_TRIAL_MEASUREMENT_ONLY" if not failures else "PARTIAL_TRIAL_MEASUREMENT"
