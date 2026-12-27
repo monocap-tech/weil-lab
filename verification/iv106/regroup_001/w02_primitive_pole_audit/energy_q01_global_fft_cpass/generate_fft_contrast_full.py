@@ -24,6 +24,10 @@ ZN=N//2;ZCH=256;ZK=ZN//ZCH          # 131072 entries, 512 checked chunks of 256
 # in run 52011542967 are emitted one block per module (EC 13). All other
 # states keep the 4-block layout that run built natively.
 SMALL=frozenset(('CZ','CFc12','CFc17','CFr14','CFr15','CFr17'))
+# One-block states whose single job ran out of job time in run 52032522159 are
+# split over two jobs: blocks 0..127 with groups 0..7, then blocks 128..255
+# with groups 8..15 and the top, which needs the first half (EC 14).
+SPLIT=frozenset(('CFc12','CFr15'))
 def sha(b): return hashlib.sha256(b).hexdigest()
 
 def thm(nm,statement,proof):
@@ -208,17 +212,25 @@ def plan(root):
     for t in 'cr':
         T_=t.upper()
         jobs[f'{t}d00']=dict(modules=state_mods(label(t,0))+state_mods(label(t,1)),upstream=[],local=[])
-        for s in range(2,L+1):jobs[f'{t}d{s:02d}']=dict(modules=state_mods(label(t,s)),upstream=[],local=[])
+        for s in range(2,L+1):
+            lab=label(t,s);ms=state_mods(lab)
+            if lab in SPLIT:
+                first=[m for m in ms if re.fullmatch(f'ScaleData{lab}(B(0\\d\\d|1[01]\\d|12[0-7])|G0[0-7])',m)]
+                jobs[f'{t}d{s:02d}']=dict(modules=first,upstream=[],local=[])
+                jobs[f'{t}d{s:02d}h']=dict(modules=[m for m in ms if m not in first],upstream=[f'{t}d{s:02d}'],local=[])
+            else:jobs[f'{t}d{s:02d}']=dict(modules=ms,upstream=[],local=[])
         if t=='c':
             jobs['cin']=dict(modules=sorted(m for m in mods if re.fullmatch(r'ContrastSeamIn(\d\d|All)',m)),upstream=['cd00'],local=['ProductionCore','ProdRadii'])
         else:
             jobs['rin']=dict(modules=sorted(m for m in mods if re.fullmatch(r'ContrastFullR(Input|In\d\d|InAll)',m)),upstream=['rd00'],local=['ProductionCore'])
-        def dj(s): return f'{t}d{max(s,1):02d}' if s>=2 else f'{t}d00'
+        def dj(s):
+            j=f'{t}d{s:02d}' if s>=2 else f'{t}d00'
+            return [j,j+'h'] if j+'h' in jobs else [j]
         for s in range(L):
             jobs[f'{t}s{s:02d}']=dict(modules=sorted(m for m in mods if re.fullmatch(f'ContrastFull{T_}S{s:02d}(Chunk\\d{{3}}|Assembly)',m)),
-                                     upstream=sorted({dj(s),dj(s+1),'table'}),local=[])
+                                     upstream=sorted({*dj(s),*dj(s+1),'table'}),local=[])
         jobs[f'{t}chain']=dict(modules=[f'ContrastFull{T_}Chain'],
-                               upstream=sorted({f'{t}d00',*[f'{t}d{s:02d}' for s in range(2,L+1)],f'{t}in','table',*[f'{t}s{s:02d}' for s in range(L)]}),
+                               upstream=sorted({f'{t}d00',*[j for s in range(2,L+1) for j in dj(s)],f'{t}in','table',*[f'{t}s{s:02d}' for s in range(L)]}),
                                local=['ProductionCore','PilotCore']+(['ProdRadii'] if t=='c' else []))
     owned=[m for j in jobs.values() for m in j['modules']]
     assert len(owned)==len(set(owned))
