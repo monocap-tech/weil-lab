@@ -6,7 +6,7 @@ Format: monocap-tech/provenance (private) protocols/PROVIDER_NEUTRAL_CONTINUATIO
 packet_id: WEIL-LAB-F42-20261226-1
 status: SUBMITTED
 claimed_utc: 2026-12-26T22:05:00Z
-observed_utc: 2026-12-27T00:55:00Z
+observed_utc: 2026-12-27T03:45:00Z
 role: worker
 repository: monocap-tech/weil-lab
 jurisdiction: Weil-Lab formalization master ledger #898; owner order item 1; owner go-ahead 2026-12-26 22:03 UTC to prepare the first two receiver batches with CI skipped; owner "Launch both" 2026-12-26 22:28 UTC; owner "Write and run it" (acceptance) 2026-12-27 00:46 UTC
@@ -44,8 +44,12 @@ custody:
 blockers:
   - Remaining residual 1208: NF698 part B c3 (Pair06-11 + receiver, 1207) imports the 21 shared c2 objects accepted here, an accepted-object import the receiver plans so far exclude; then the NF690Combined join (1).
 next_permitted_operation: >
-  c3 prepared as P29m15 (2026-12-27, owner go-ahead 01:14 UTC to reuse the 21 shared c2 objects): 1206 modules, not
-  dispatched; launch needs the owner's word. NF698Unified.Receiver moves to the final step with the join (it imports
+  c3 (P29m15, owner go-ahead 01:14 UTC to reuse the 21 shared c2 objects; launched on "Launch it" 01:24 UTC):
+  run 52037724402 head 85189e4a SUCCESS. Static job 160898994848 "P29m15 c3 static gate PASS 1206 770 21 67"; replay
+  job 160899377541 compile 01:36-03:41Z, 1206 module PASS lines, sorryAx 0, "P29m15 c3 production candidate PASS
+  1206 67; independent acceptance required". Artifact 17952653348 f42-p29m15-c3-production, 39020520 bytes,
+  sha256:7424d56cd56d4cb20ded7f8075997acadc392f5726b837b6a417799adef9f01d; static 17947146162. Production candidate
+  only; accepted coverage stays 8076/9284 until an independent P29m16 acceptance. NF698Unified.Receiver moves to the final step with the join (it imports
   all of c2). See P29M15_DISPATCH.md.
   Recording the c1/c2 acceptance in #898 is the owner's call.
   c3 (part B, which imports the 21 shared c2 objects) and the NF690Combined join need their own owner decisions.
