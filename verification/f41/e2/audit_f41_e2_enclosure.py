@@ -69,7 +69,7 @@ def fetch_id(aid,pin):
     return openzip(p),p
 def member(z,n):
     a=[x for x in z.namelist() if x==n or x.endswith("/"+n)];need(len(a)==1,"member "+n);return a[0]
-def joblog(job):return subprocess.check_output(["gh","api",f"repos/{REPO}/actions/jobs/{job}/logs"],text=True,errors="replace")
+def joblog(job):return subprocess.check_output(["gh","api",f"repos/{REPO}/actions/jobs/{job}/logs","--allow-escape-sequences"],text=True,errors="replace")
 def ws(s):return " ".join(s.split())
 def expected_wrapper(agg_src,receiver_src):
     """The wrapper statement re-derived from the Dec 3 source: the admitted conclusion, verbatim, with hM supplied."""

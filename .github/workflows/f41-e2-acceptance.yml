@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = 8c81b700445b32db2c9a79c7c8f768958ac15f94
-          test "$(git hash-object f41-control/verification/f41/e2/audit_f41_e2_enclosure.py)" = 7fed34d80c14e42a8ef3703648065f5f2964867f
+          test "$(git hash-object f41-control/verification/f41/e2/audit_f41_e2_enclosure.py)" = 04c44b17b8207dbf6d9e48397d69c0276eb434fd
           python3 -m py_compile f41-control/verification/f41/e2/audit_f41_e2_enclosure.py
           python3 -u f41-control/verification/f41/e2/audit_f41_e2_enclosure.py f41-control
       - uses: actions/upload-artifact@v4
