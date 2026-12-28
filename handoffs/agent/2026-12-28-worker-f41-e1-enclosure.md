@@ -1,9 +1,9 @@
-# Worker packet: F41 enclosure wrapper compile (F41-e1), production candidate PASS
+# Worker packet: F41 enclosure wrapper compile (F41-e1), production candidate PASS and independent acceptance PASS
 
 ```yaml
 packet_id: WEIL-LAB-F41-20261228-1
-status: SUBMITTED
-observed_utc: 2026-12-28T19:27:00Z
+status: ACCEPTED-SCOPED
+observed_utc: 2026-12-28T21:20:00Z
 claimed_utc: 2026-12-28T19:06:00Z
 role: worker
 repository: monocap-tech/weil-lab
@@ -31,14 +31,24 @@ production_result: >
 statement_and_hypotheses:
   - name: WeilDefect.f41OriginalEnclosures
     hypotheses: none (hM discharged)
-    checked: driver-enforced named axiom report in run 52364978958 (standard three only, no sorry); the report bytes are in artifact 18080657214, which this agent could not download, so they are not read here; independent acceptance required
+    checked: >
+      run 52364978958 (driver-enforced named axiom report, standard three only, no sorry) and independently accepted by
+      F41-e2 run 52386838782, which re-parsed the archived axiom logs; the archive bytes themselves were not downloaded by this agent
 dependency: INDEPENDENT
 forbidden_inference: >
   A run PASS is a production candidate only. Not the unique original physical solve (hcov, htri, hcache, hpay),
   residual/inverse/conditioning closure, full F41, F42 signed form, global Weil positivity or RH. No promotion or merge.
+acceptance_result: >
+  Owner word 2026-12-28 21:07 UTC. Checker audit_f41_e2_enclosure.py (no Lean, no driver code; the wrapper statement is
+  re-derived from the Dec 3 source and the dispatch Receiver in git). First run 52386550600 failed closed at its last
+  step, the job-log read (gh refused output with terminal escape sequences), after the archive, object and axiom checks
+  had passed; fixed in d0c8b07 (--allow-escape-sequences, as F41-c2). Run 52386838782 job 162041135995 SUCCESS:
+  "F41-e2 independent acceptance PASS WeilDefect.f41OriginalEnclosures standard axioms; aggregate shared 685 new 2938;
+  holds kept". Artifact f41-e2-enclosure-acceptance 18088571300 (sha256 8668af6a...).
+  Scope: compiled-object and native-receipt acceptance of one run; no second kernel replay.
 unchecked:
-  - Archive contents (receipt, merge record, axiom logs): downloads blocked for this agent; the independent checker reads them.
+  - Archive bytes were read by the checker on the runner, not by this agent (downloads blocked here).
   - No second kernel replay.
-next_permitted_operation: independent acceptance of run 52364978958 (no Lean), on a separate owner word.
-waits_on_owner: the checker's go-ahead; any #898 record.
+next_permitted_operation: owner only: any #898 record. Global promotion, merge and all other downstream integration stay HELD.
+waits_on_owner: "#898 record."
 ```
