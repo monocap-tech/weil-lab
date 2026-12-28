@@ -1,0 +1,45 @@
+name: F41-e2 independent acceptance of the F41-e1 enclosure wrapper production candidate (no compilation)
+# Re-derives the wrapper statement from the Dec 3 aggregate source and the dispatch Receiver in git, and checks the
+# named F41-e1 run, its exact code, both archives byte for byte, both compiled modules' sources, objects and logs,
+# the named axiom reports and the job log. No Lean. Global promotion, merge and other integration HELD.
+# Owner word to run the checker 2026-12-28 21:07 UTC. Runs when verification/f41/e2/F41_E2_ACCEPT_LAUNCH.txt
+# ("F41-E2-ACCEPT <run id>") is pushed.
+on:
+  push:
+    branches: [formalization/f41-nf690-moment-soundness]
+    paths: ['verification/f41/e2/F41_E2_ACCEPT_LAUNCH.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: f41-e2
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8c81b700445b32db2c9a79c7c8f768958ac15f94
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: f41-control
+          persist-credentials: false
+      - name: Independently accept the named F41-e1 run without Lean
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 8c81b700445b32db2c9a79c7c8f768958ac15f94
+          test "$(git hash-object f41-control/verification/f41/e2/audit_f41_e2_enclosure.py)" = 7fed34d80c14e42a8ef3703648065f5f2964867f
+          python3 -m py_compile f41-control/verification/f41/e2/audit_f41_e2_enclosure.py
+          python3 -u f41-control/verification/f41/e2/audit_f41_e2_enclosure.py f41-control
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f41-e2-enclosure-acceptance
+          path: |
+            f41-e2-evidence/*.json
+          if-no-files-found: error
