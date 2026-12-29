@@ -1,0 +1,8 @@
+# FC-07 passes 03–04 — recovered custody
+PAPER_ONLY / NONPROMOTING. Prior head 30d9e29ec1f93007212b631cebc8fd9eeb539b5f. Control #193.
+
+Pass 03: inspected research/return109l/LogCarrierGammaRemainderBound.lean at 5a9e4d5752d7: gammaBracket(r)=Re digamma(1/4+ir/2)-log pi. With angular Fourier convention, the digamma integral gives off-diagonal kernel K(s)=-exp(-|s|/2)/(1-exp(-2|s|)). For f in L2[-c,c], x>c, Gamma residual = -sum_{j>=0} exp(-(2j+1/2)x) M_f(2j+1/2), M_f(lambda)=integral exp(lambda y)f(y)dy. Local uniform convergence for Re x>c follows from |M_f(lambda)|<=sqrt(2c) exp(lambda c)||f||2. Vanishing on an open exterior interval implies all coefficients vanish by analytic uniqueness and power-series uniqueness (factor exp(-x/2), variable exp(-2x)); polynomial density in exp(2y) implies f=0. This concerns Gamma alone, not total residual. Native carrier attachment and normalization not verified; imported GammaMetric path lookup failed.
+
+Pass 04: in the schematic prime translation model -sum Lambda(n)/sqrt(n) [f(x-log n)+f(x+log n)], right exterior receives only first translation, locally finite with n in [exp(x-c),exp(x+c)]. Powers of two have spacing log 2, so for 2c>log 2 their potential translated support intervals cover [log 2-c,infinity). At c>=11/10 there is no right exterior interval free of potential prime contributions by support geometry alone. This does not prove actual prime residual nonvanishing; cancellation or smaller support is not excluded. Native normalization remains unchecked.
+
+Next: coupled Laplace identity, with full-line versus exterior truncation distinguished. No Lean, CI, admission, or FC-07 discharge.
