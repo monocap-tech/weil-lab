@@ -1,0 +1,40 @@
+name: Preserve Weil evidence artifacts (copy to draft release, no Lean)
+# Copies the Actions artifacts listed in archive/weil-evidence-20261229/manifest.json into the
+# draft release weil-evidence-20261229, each checked against the SHA-256 GitHub reported on Dec 29.
+# Prepared Dec 29, 2026; runs only when archive/weil-evidence-20261229/LAUNCH.txt is pushed,
+# which needs the owner's word. Not a lane computation.
+on:
+  push:
+    branches: [archive/weil-evidence-20261229]
+    paths: ['archive/weil-evidence-20261229/LAUNCH.txt']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: weil-evidence-archive
+  cancel-in-progress: false
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure the draft release exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view weil-evidence-20261229 >/dev/null 2>&1 || \
+            gh release create weil-evidence-20261229 --draft --target "$GITHUB_SHA" \
+              --title "Weil evidence archive (Dec 29, 2026)" \
+              --notes-file archive/weil-evidence-20261229/README.md
+      - name: Copy and verify each artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -u archive/weil-evidence-20261229/preserve.py
+      - name: Upload the checksum list and results
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp /tmp/SHA256SUMS "SHA256SUMS-$GITHUB_RUN_ID.txt" && cp /tmp/copy-results.json "copy-results-$GITHUB_RUN_ID.json" && \
+          gh release upload weil-evidence-20261229 "SHA256SUMS-$GITHUB_RUN_ID.txt" "copy-results-$GITHUB_RUN_ID.json" --clobber
