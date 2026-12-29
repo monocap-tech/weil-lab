@@ -36,5 +36,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp /tmp/SHA256SUMS "SHA256SUMS-$GITHUB_RUN_ID.txt" && cp /tmp/copy-results.json "copy-results-$GITHUB_RUN_ID.json" && \
-          gh release upload weil-evidence-20261229 "SHA256SUMS-$GITHUB_RUN_ID.txt" "copy-results-$GITHUB_RUN_ID.json" --clobber
+          cp /tmp/copy-results.json "copy-results-$GITHUB_RUN_ID.json"
+          gh release upload weil-evidence-20261229 "copy-results-$GITHUB_RUN_ID.json" --clobber
+          if [ -s /tmp/SHA256SUMS ]; then
+            cp /tmp/SHA256SUMS "SHA256SUMS-$GITHUB_RUN_ID.txt"
+            gh release upload weil-evidence-20261229 "SHA256SUMS-$GITHUB_RUN_ID.txt" --clobber
+          fi

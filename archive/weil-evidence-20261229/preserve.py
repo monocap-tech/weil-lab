@@ -7,7 +7,7 @@ draft release only if the hash equals the digest GitHub reported when the manife
 written. Any mismatch, missing or expired artifact is recorded and makes the job fail at
 the end; nothing is overwritten. No Lean, no mathematics.
 """
-import hashlib, json, os, subprocess, sys, urllib.request
+import hashlib, json, os, subprocess, sys, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.environ["GITHUB_REPOSITORY"]
@@ -23,11 +23,26 @@ def api(path):
         return json.load(r)
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
 def download(aid, dest):
+    # The API answers with a redirect to signed blob storage. Follow it by hand and
+    # without the Authorization header, which the storage host rejects.
     req = urllib.request.Request(f"https://api.github.com/repos/{REPO}/actions/artifacts/{aid}/zip",
                                  headers={"Authorization": f"Bearer {TOKEN}"})
+    opener = urllib.request.build_opener(_NoRedirect)
+    try:
+        opener.open(req)
+        raise RuntimeError("no redirect from the artifact API")
+    except urllib.error.HTTPError as e:
+        if e.code not in (301, 302, 303, 307, 308):
+            raise
+        location = e.headers["Location"]
     h = hashlib.sha256()
-    with urllib.request.urlopen(req) as r, open(dest, "wb") as f:
+    with urllib.request.urlopen(location) as r, open(dest, "wb") as f:
         while True:
             b = r.read(1 << 20)
             if not b:
@@ -64,8 +79,10 @@ def main():
             os.remove(path)
             rec["result"] = "COPIED"
         except Exception as e:  # record and continue; fail at the end
-            rec["result"] = f"FAILED: {e}"
+            rec["result"] = f"FAILED: {type(e).__name__}: {e}"
             bad += 1
+            if bad <= 5:
+                print(f"::error title=copy failed {a['id']}::{rec['result']}", flush=True)
         print(json.dumps(rec), flush=True)
         results.append(rec)
     with open("/tmp/copy-results.json", "w") as f:
@@ -74,6 +91,8 @@ def main():
         for r in results:
             if r["result"] in ("COPIED", "ALREADY-PRESENT"):
                 f.write(f"{r['expected_sha256']}  {r['asset']}\n")
+    summary = f"selected {len(rows)} copied {sum(r['result']=='COPIED' for r in results)} already {sum(r['result']=='ALREADY-PRESENT' for r in results)} failed {bad}"
+    print(f"::notice title=copy summary::{summary}", flush=True)
     print(f"selected {len(rows)} copied {sum(r['result']=='COPIED' for r in results)} failed {bad}")
     sys.exit(1 if bad else 0)
 
