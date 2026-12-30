@@ -2,13 +2,14 @@
   "version": 1,
   "issue": 193,
   "branch": "research/fc07-right-continuation",
-  "pass": 29,
-  "last_packet": "handoffs/agent/fc07-claude-pass029.md",
-  "last_source_commit": "8cd2ee86668d25ec8d30f87ac05ce3c19e1084bf",
-  "cursor": "Pass 30: power-scale boundary regularity of actual radical vectors. Starting from the Pass 29 identity W f = -[M_chi,W] f - chi(Rf+Bf-P_{N_a} f) on ker(1+compactPart a N), a>0 (no PSD, trace or Sobolev assumption; f in every H^{log,s}), decide whether the radical equation forces a power-rate Fourier tail int_{|u|>R}|Ff|^2 <= C_theta(a)||f||^2 R^{-theta} for some theta>0 uniformly on the radical, and in particular whether int |u||Ff|^2 < inf (the H^{1/2}-type bound that makes the first-order dilation derivative of the prime term exist and gives |q_b(F)|=O(d) by 29.2(ii)). Method: localize at each endpoint +-a; on the half-line, the high-frequency part log(2 pi|D|) of W is dilation-covariant up to an additive constant, which turns the compression of that part into a first-order differential relation in the Mellin variable (the low-frequency difference W - log(2 pi|D|) must be handled separately, since it is not a bounded multiplier near u=0); solve it rigorously (Wiener-Hopf/Mellin), derive the endpoint profile and its exponent, then propagate endpoint singularities through the prime seams +-a -+ log n, 2<=n<=e^{2a}. A formal (unverified) Mellin computation suggests a logarithmic-type endpoint profile, which would sit at the borderline of H^{1/2}; determine this exactly rather than assume it. Otherwise give an explicit obstruction (a solution of the one-endpoint model equation without power regularity, or a seam mechanism preventing it). If theta>0 or H^{1/2} is obtained, record the resulting critical-direction modulus, compare it with the pass-25 coupling bound k0(c,h)^2 and the pass-22 leakage term, and state explicitly that magnitude control supplies no sign. Paper only; no Lean/CI/promotion.",
+  "pass": 30,
+  "last_packet": "handoffs/agent/fc07-claude-pass030.md",
+  "last_source_commit": "de580a84ceb958d46c3f7b0d3e7092586e9e645e",
+  "cursor": "Pass 31: endpoint profile and first variation of actual radicals, or stop for direction. Using Theorem 30.1 (f in H^sigma for all sigma<1/2, uniform), Lemma 30.4 (exact Mellin covariance log(2 pi|D|)x_+^alpha=(-log x+psi(1+alpha)+(pi/2)cot(pi alpha))x^alpha) and Proposition 30.3 (model not in H^{1/2}_w), decide rigorously whether every radical vector admits an endpoint expansion f(+-(a-t)) = c_+- (log 1/t)^{-1/2}(1+o(1)) + r_+-, with r_+- in H^{1/2}_w near the endpoint (one-endpoint Wiener-Hopf/Mellin with a controlled contour, the other endpoint and the seams +-a-+log n as perturbations), and then whether the one-sided aperture derivative d^+/dc q_c(F) at c=a exists despite H^{1/2} failure (prime correlations C_F(log n/a) are differentiable when no endpoint/seam collision occurs) and equals an explicit Hadamard/Pohozaev-type formula with a boundary term in |c_+|^2+|c_-|^2. Report the sign structure honestly: a first variation of one test vector gives only an upper-bound test for lambda_min(b) and cannot by itself contradict a first crossing; if no sign mechanism beyond passes 23-27 emerges, record that the regularity/magnitude sub-lane is saturated and stop for owner direction rather than continuing magnitude refinements. Paper only; no Lean/CI/promotion.",
   "nonadvancing": 0,
   "fingerprints": [
-    "f51d420b08924ce0be21961201a80d5cf0e20c1f695708c3c2e3daebeca1633e"
+    "f51d420b08924ce0be21961201a80d5cf0e20c1f695708c3c2e3daebeca1633e",
+    "9b5df254ea00100b089512719b15ecfa0101d9637f5416c579ecd818b9ee2ec4"
   ],
   "status": "READY"
 }
