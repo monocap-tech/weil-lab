@@ -1,0 +1,30 @@
+name: Archive FINAL-COMP original evidence
+on:
+  push:
+    branches: [custody/final-comp-15347051335]
+    paths: [.github/workflows/archive-final-comp-15347051335.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preserve exact original ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p archives/final-comp
+          p=archives/final-comp/15347051335.zip
+          gh api repos/monocap-tech/weil-lab/actions/artifacts/15347051335/zip > "$p"
+          echo "41f125ebc2d7223d6f4a79ca8985342c5de504d82af6e00b85f6a68816b908c5  $p" | sha256sum -c -
+          unzip -t "$p"
+          sha256sum "$p" > "$p.sha256"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$p" "$p.sha256"
+          git commit -m "Preserve verified original FINAL-COMP artifact 15347051335"
+          git push origin HEAD:refs/heads/custody/final-comp-15347051335
