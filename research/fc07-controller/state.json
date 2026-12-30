@@ -2,14 +2,15 @@
   "version": 1,
   "issue": 193,
   "branch": "research/fc07-right-continuation",
-  "pass": 30,
-  "last_packet": "handoffs/agent/fc07-claude-pass030.md",
-  "last_source_commit": "de580a84ceb958d46c3f7b0d3e7092586e9e645e",
-  "cursor": "Pass 31 (C-pass, owner direction 2026-12-29 21:43 PST): witness equivalence. The regularity/magnitude sub-lane (passes 28-31) is PARKED; passes 29-30 stand as published derivations; the Pass 31 candidate and review are unpublished custody (handoffs/agent/fc07-claude-pass031-unpublished-custody.md), and its Corollary 31.5 is not a general impossibility theorem for approximate sign mechanisms. Reconcile with the Dec 29 witness-equivalence record (branch research/weil-handoff-notes-20261229 @ 2ef1a43580d21ee83d95ff5c0ad7e37bba7a8d2d, notes/handoff-20261229/HANDOFF.md section 5 and final-comp/manifest-vs-nov30-run-2026-12-29.md Part 2: Levels 1-3, S1-S4, principle U) and the #193 positivity-supplier reconciliation (comment 8210622829; branch research/positivity-reconciliation-20261230 @ d61cc684a9745fee13f4122f3675ddec32140d18). Address: (1) the exact global obligation; (2) the proposed witness and its mathematical jurisdiction; (3) the necessary and sufficient implications between witness validity and global closure; (4) the first missing implication; (5) whether that implication has an independent proof mechanism or merely restates an RH-strength positivity condition. Separate new analytical content from results already native in Lean. MC-1 stays a separate exploratory carrier-construction question. Stop at the first precisely localized unresolved implication. Paper and source inspection only: no numerical waves, Lean builds, CI, promotion or downstream admission.",
-  "nonadvancing": 0,
+  "pass": 31,
+  "last_packet": "handoffs/agent/fc07-claude-pass031.md",
+  "last_source_commit": "95ac76734df8fc3c37d6081b0d5bee7097b6f5a0",
+  "cursor": "Stop for owner direction. The first missing implication of FC-07 closure is localized (I4: for c >= n0 with ArithmeticNonneg c, ker(1 + compactPart c N) = 0) and is the Dec 21 target, RH-equivalent by the Dec 27 record; this pass does not reduce it, and it is RECOVERY apart from Lemma C.6(ii)-(vi) and the Check of Theorem C.8 assembled on it. Options, none on the closure path and none authorized here: (A) independent review of Lemma C.6 and the precise Check of Theorem C.8 for recording on #193 as the paper Level-2 answer to Q-struct (paper only); (B) a bounded paper pass making the S1 enclosures explicit (digamma and 1/logWeight integrals with explicit tails), or a formalization plan for C.5, C.6, C.7(iv), C.9 (plan only, no Lean run); (C) MC-1 as a separate exploratory carrier-construction question outside this controller. No numerical waves, Lean, CI, promotion or admission.",
+  "nonadvancing": 1,
   "fingerprints": [
     "f51d420b08924ce0be21961201a80d5cf0e20c1f695708c3c2e3daebeca1633e",
-    "9b5df254ea00100b089512719b15ecfa0101d9637f5416c579ecd818b9ee2ec4"
+    "9b5df254ea00100b089512719b15ecfa0101d9637f5416c579ecd818b9ee2ec4",
+    "3e8f6fa059e77a6faf1a536ff577768a573b07cbe82226f13d3e7b1ccd307b9c"
   ],
   "status": "READY"
 }
