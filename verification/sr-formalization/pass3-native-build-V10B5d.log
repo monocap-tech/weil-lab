@@ -1,0 +1,37 @@
+660:✖ [8968/8973] Building WeilDefect.MasterRecon.V10B5d (6.9s)
+661:trace: .> LEAN_PATH=/home/claude/sr-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/claude/sr-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/claude/sr-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/claude/sr-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/claude/sr-lean/.lak
+662:error: WeilDefect/MasterRecon/V10B5d.lean:77:4: Type mismatch: After simplification, term
+663-  HasDerivAt.const_add (↑s) (HasDerivAt.mul_const (hasDerivAt_id ↑y) Complex.I)
+664- has type
+665-  @HasDerivAt ℂ DenselyNormedField.toNontriviallyNormedField ℂ Complex.instNormedAddCommGroup.toAddCommGroup
+666-    (CommCStarAlgebra.toNonUnitalCommCStarAlgebra ℂ).toNonUnitalCStarAlgebra.toModule
+667-    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun x => ↑s + id x * Complex.I) Complex.I ↑y
+668-but is expected to have type
+669-  @HasDerivAt ℂ DenselyNormedField.toNontriviallyNormedField ℂ Complex.addCommGroup Semiring.toModule
+670-    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun z => ↑s + z * Complex.I) Complex.I ↑y
+671:warning: WeilDefect/MasterRecon/V10B5d.lean:105:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+672-
+673-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+674:info: WeilDefect/MasterRecon/V10B5d.lean:166:0: 'WeilDefect.MasterRecon.V10B5d.continuous_unit_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+675:info: WeilDefect/MasterRecon/V10B5d.lean:167:0: 'WeilDefect.MasterRecon.V10B5d.row_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+676:info: WeilDefect/MasterRecon/V10B5d.lean:168:0: 'WeilDefect.MasterRecon.V10B5d.moment_outer_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+677:info: WeilDefect/MasterRecon/V10B5d.lean:169:0: 'WeilDefect.MasterRecon.V10B5d.angular_horizontal_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+678:info: WeilDefect/MasterRecon/V10B5d.lean:170:0: 'WeilDefect.MasterRecon.V10B5d.angular_vertical_deriv' depends on axioms: [propext,
+679- sorryAx,
+680- Classical.choice,
+681- Quot.sound]
+682:info: WeilDefect/MasterRecon/V10B5d.lean:171:0: 'WeilDefect.MasterRecon.V10B5d.real_deriv_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+683:info: WeilDefect/MasterRecon/V10B5d.lean:172:0: 'WeilDefect.MasterRecon.V10B5d.imag_deriv_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+684:info: WeilDefect/MasterRecon/V10B5d.lean:173:0: 'WeilDefect.MasterRecon.V10B5d.angular_rectangle_eval' depends on axioms: [propext,
+685- sorryAx,
+686- Classical.choice,
+687- Quot.sound]
+688:info: WeilDefect/MasterRecon/V10B5d.lean:174:0: 'WeilDefect.MasterRecon.V10B5d.energy_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+689:info: WeilDefect/MasterRecon/V10B5d.lean:175:0: 'WeilDefect.MasterRecon.V10B5d.global_energy_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+690:info: WeilDefect/MasterRecon/V10B5d.lean:176:0: 'WeilDefect.MasterRecon.V10B5d.bounded_strip_sampling' depends on axioms: [propext,
+691- sorryAx,
+692- Classical.choice,
+693- Quot.sound]
+694-Some required targets logged failures:
+695:- WeilDefect.MasterRecon.V10B5d
+696-error: build failed
