@@ -78,6 +78,17 @@ theorem residue_ne_zero {m : ℕ} (hm : 1 ≤ m) {ρ : ℂ} (h0 : ρ ≠ 0) (h1 
   · simp; omega
   · exact mul_ne_zero h0 (sub_ne_zero.2 h1)
 
+
+/-- **Laurent cancellation at `z = 1` (CT-09 C), algebraic core.** If near `1`,
+`-ζ'(z)/ζ(z) = 1/(z-1) - γ + (z-1) h(z)`, then the closed form of `M_G` equals
+`(h(z) + 1 + γ)/z`, so both the double and the simple pole cancel. -/
+theorem laurent_cancel {z γ h : ℂ} (hz0 : z ≠ 0) (hz1 : z ≠ 1) :
+    (1 / (z - 1) - γ + (z - 1) * h) / (z * (z - 1)) - 1 / (z - 1) ^ 2 + (1 + γ) / (z - 1)
+      = (h + 1 + γ) / z := by
+  have hw : z - 1 ≠ 0 := sub_ne_zero.2 hz1
+  field_simp
+  ring
+
 /-- **Conditional direct ramp receiver (CT-09 C).**
 Hypotheses (typed contracts, none supplied here):
 * `hpole`: at every strip zero `ρ` with `Re ρ > 1/2`, `(z - ρ) F(z) → r_ρ ≠ 0`;
