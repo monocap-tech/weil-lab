@@ -10,6 +10,8 @@ import WeilDefect.SRFrame.CycloCarrier
 import WeilDefect.SRFrame.Dilation
 import WeilDefect.SRFrame.Exclusion
 import WeilDefect.SRFrame.GluingArith
+import WeilDefect.SRFrame.GluingIndex
+import WeilDefect.SRFrame.GluingIndexZ
 import WeilDefect.SRFrame.Gram
 import WeilDefect.SRFrame.Growth
 import WeilDefect.SRFrame.LcmCarrier
@@ -22,6 +24,7 @@ import WeilDefect.SRFrame.Ramp
 import WeilDefect.SRFrame.RampReceiver
 import WeilDefect.SRFrame.ReturnExtract
 import WeilDefect.SRFrame.RiemannSum
+import WeilDefect.SRFrame.SizeBounds
 import WeilDefect.SRFrame.Spline
 import WeilDefect.SRFrame.Squeeze
 import WeilDefect.SRFrame.Tent
@@ -372,6 +375,28 @@ import WeilDefect.SRFrame.ZetaInstance
 #print axioms WeilDefect.SRFrame.NativeAttach.Q_le_D
 #print axioms WeilDefect.SRFrame.NativeAttach.G_le_Jθ
 #print axioms WeilDefect.SRFrame.NativeAttach.G_upper_of_Jθ_upper
+#print axioms WeilDefect.SRFrame.SizeBounds.geom_closed
+#print axioms WeilDefect.SRFrame.SizeBounds.Q_ge
+#print axioms WeilDefect.SRFrame.SizeBounds.tail_eq
+#print axioms WeilDefect.SRFrame.SizeBounds.tail_le_two_div_x
+#print axioms WeilDefect.SRFrame.SizeBounds.tail_le_two_div_sq
+#print axioms WeilDefect.SRFrame.SizeBounds.g_nonneg
+#print axioms WeilDefect.SRFrame.SizeBounds.block
+#print axioms WeilDefect.SRFrame.SizeBounds.dyadic
+#print axioms WeilDefect.SRFrame.SizeBounds.sum_upper_tail
+#print axioms WeilDefect.SRFrame.SizeBounds.D_sub_Q_le
+#print axioms WeilDefect.SRFrame.SizeBounds.Jθ_sub_G_sqrt
+#print axioms WeilDefect.SRFrame.GluingIndex.ker_diag
+#print axioms WeilDefect.SRFrame.GluingIndex.diff_surjective
+#print axioms WeilDefect.SRFrame.GluingIndex.ker_diff
+#print axioms WeilDefect.SRFrame.GluingIndex.index_range_diag
+#print axioms WeilDefect.SRFrame.GluingIndexZ.g_sub_p_mem
+#print axioms WeilDefect.SRFrame.GluingIndexZ.sup_eq
+#print axioms WeilDefect.SRFrame.GluingIndexZ.f_monic
+#print axioms WeilDefect.SRFrame.GluingIndexZ.f_natDegree
+#print axioms WeilDefect.SRFrame.GluingIndexZ.card_quot_natCast
+#print axioms WeilDefect.SRFrame.GluingIndexZ.card_quot_sup
+#print axioms WeilDefect.SRFrame.GluingIndexZ.gluing_step
 #print axioms WeilDefect.SRFrame.RampReceiver.mellin_kernel
 #print axioms WeilDefect.SRFrame.RampReceiver.LSeries_vonMangoldt
 #print axioms WeilDefect.SRFrame.RampReceiver.zeta_pos

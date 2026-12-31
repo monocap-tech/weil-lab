@@ -39,9 +39,12 @@ F20 classes for CT modules: **kernel-verified generic theorem**; **kernel-verifi
 | GluingArith | F16/F17 | CT-06/07 | kernel-verified actual arithmetic construction (closed-form K_N; Mathlib discriminant) | compiled (pass 4a) | 9 |
 | CarrierArith2 | F13/F15/F16/F17 | CT-03/05/06/07 | kernel-verified actual arithmetic construction | compiled (pass 4c) | 15 |
 | NativeAttach | F18 | CT-09A/B | kernel-verified native instantiation (prime-only window) + actual arithmetic (J_θ ≥ G) | compiled (pass 4b) | 7 |
+| SizeBounds | F17/F18 | CT-07B/09B | kernel-verified actual arithmetic construction (D − Q ≤ 18 log4/√x, J_θ − G = O(√x)) | compiled (pass 4d) | 11 |
+| GluingIndex | F16 | CT-06A | kernel-verified generic theorem (two-ideal exact sequence index) | compiled (pass 4d) | 4 |
+| GluingIndexZ | F16 | CT-06A | kernel-verified actual arithmetic construction (prime-power gluing step as an integral index) | compiled (pass 4d) | 7 |
 | RampReceiver | F19 | CT-09C/D | kernel-verified conditional implication (typed pole/Landau contracts) + Mellin kernel | compiled (pass 4b; laurent_cancel added pass 4c) | 7 |
 
-Compiled theorem count: 348 (full axiom audit `AuditAll.lean`: 348/348 on `[propext, Classical.choice, Quot.sound]` or a subset; 0 `sorryAx`).
+Compiled theorem count: 370 (full axiom audit `AuditAll.lean`: 370/370 on `[propext, Classical.choice, Quot.sound]` or a subset; 0 `sorryAx`).
 
 ## Paper-only and open items
 
@@ -54,7 +57,7 @@ Compiled theorem count: 348 (full axiom audit `AuditAll.lean`: 348/348 on `[prop
 - NA-02B correlated residual `√X C(X) + B(X;U,V)` at RH scale: **OPEN** (`Vaughan.CorrelatedCancellation`, a definition never used as a hypothesis).
 - NA-03D candidate geometric receiver and NA-03E supplier: paper-only / OPEN.
 - F1 build blocker: the pinned native module `WeilDefect.MasterRecon.V10B5d` (weil-lab@5a9e4d57) fails to compile in this environment at `V10B5d.lean:77:4` (`angular_vertical_deriv`, instance-path type mismatch in a `simpa`), so `V10B6d.LiteralCoordinates` could not be imported. `NativeFrame` restates the predicate as `LitCoord` (same statement); its identity with the native declaration is pending. The accepted file is unmodified. Evidence: `pass3-native-build-V10B5d.log`.
-- CT paper-level (not compiled this extension): integral cokernel ℤ[T]/(Φ_n) ↔ LCM jump quotient (F15); `K_N` as the actual index `[B_N : J_N A_N]` and the integral tensor identification (F16; only the closed formula, its recurrence and coprime law are compiled); `K_N² ∏ Δ_d = N^N` for general `N` (compiled for prime powers only, `CarrierArith2.joint_law_prime_pow`; Mathlib has cyclotomic discriminants for prime powers only) (F17); `D(L) - Q = O(x^{-1/2})` and the `O(√x)`, `O(x^{1/3})` sizes of `J_θ - G` (F17/F18); N=4 nonsplit extension, centered binomial aggregate, window/ramp realization (F13); `A_q` symbol, q=2,3 resonance, weighted operator norm, growing-mode obstruction (F14); regularized determinant error, exponential-sum form of Ramanujan sums, Parseval (F15/F16); real covolume Gram computation and singular-value index law (F17).
+- CT paper-level (not compiled this extension): integral cokernel ℤ[T]/(Φ_n) ↔ LCM jump quotient (F15); `K_N` as the actual index `[B_N : J_N A_N]` for general `N` and the integral tensor identification (F16; compiled: the closed formula, recurrence, coprime law, and the prime-power step as an actual index `GluingIndexZ.gluing_step`); `K_N² ∏ Δ_d = N^N` for general `N` (compiled for prime powers only, `CarrierArith2.joint_law_prime_pow`; **blocked implementation** for general `N`: Mathlib has cyclotomic discriminants for prime powers only) (F17); the `O(x^{1/3})` square-power refinement of `J_θ - G` (F18; the `O(x^{-1/2})` and `O(√x)` bounds are compiled in `SizeBounds`); N=4 nonsplit extension, centered binomial aggregate, window/ramp realization (F13); `A_q` symbol, q=2,3 resonance, weighted operator norm, growing-mode obstruction (F14); regularized determinant error, exponential-sum form of Ramanujan sums, Parseval (F15/F16); real covolume Gram computation and singular-value index law (F17).
 - F19 **blocked implementations**: sum-integral interchange for `M_G` on Re z > 1, meromorphic continuation, residue from zero multiplicity, ζ<0 on (0,1), and the nonnegative-Laplace Landau theorem (not in Mathlib; same blocker as `Blocked.LandauAbscissa`). `RampReceiver.conditional_RH` takes them as typed contracts; the decisive one-sided bound on G is an explicit hypothesis, never proved.
 - NA-04 kernel-level identification of native zeros with principal `L` zeros mod `M`, and every source contract (polar residue identity, Landau, twist avoidance, eventual prime-error bound): not formalized; typed hypotheses of `ConditionalReceiver.conditional_pole_exclusion` only. No #935 petition.
 
@@ -92,6 +95,9 @@ CycloCarrier <- (Mathlib only)
 GluingArith <- (Mathlib only)
 CarrierArith2 <- LcmCarrier, GluingArith
 NativeAttach <- PrimePowers
+SizeBounds <- NativeAttach
+GluingIndex <- (Mathlib only)
+GluingIndexZ <- GluingIndex, GluingArith
 RampReceiver <- ZetaInstance
 ```
 
@@ -160,6 +166,12 @@ No SRFrame module imports `ConditionalReceiver` (quarantine); `RampReceiver` doe
 **CarrierArith2** (`WeilDefect.SRFrame.CarrierArith2`): `sum_floor_antidiag`, `sum_moebius_antidiag`, `floor_moebius_inversion`, `log_L_moebius`, `c_one`, `c_periodic`, `c_self`, `c_zero`, `not_isPrimePow_mul`, `vonMangoldt_coprime_mul`, `log_K_div_mul`, `K_coprime_mul`, `joint_exponent_int`, `K_prime_pow_eq`, `joint_law_prime_pow`
 
 **NativeAttach** (`WeilDefect.SRFrame.NativeAttach`): `P_sub_PD_nonneg`, `P_sub_PD_bounded`, `Jθ_sub_G`, `geom_partial_le`, `Q_le_D`, `G_le_Jθ`, `G_upper_of_Jθ_upper`
+
+**SizeBounds** (`WeilDefect.SRFrame.SizeBounds`): `geom_closed`, `Q_ge`, `tail_eq`, `tail_le_two_div_x`, `tail_le_two_div_sq`, `g_nonneg`, `block`, `dyadic`, `sum_upper_tail`, `D_sub_Q_le`, `Jθ_sub_G_sqrt`
+
+**GluingIndex** (`WeilDefect.SRFrame.GluingIndex`): `ker_diag`, `diff_surjective`, `ker_diff`, `index_range_diag`
+
+**GluingIndexZ** (`WeilDefect.SRFrame.GluingIndexZ`): `g_sub_p_mem`, `sup_eq`, `f_monic`, `f_natDegree`, `card_quot_natCast`, `card_quot_sup`, `gluing_step`
 
 **RampReceiver** (`WeilDefect.SRFrame.RampReceiver`): `mellin_kernel`, `LSeries_vonMangoldt`, `zeta_pos`, `residue_zero_of_differentiableAt`, `residue_ne_zero`, `laurent_cancel`, `conditional_RH`
 
