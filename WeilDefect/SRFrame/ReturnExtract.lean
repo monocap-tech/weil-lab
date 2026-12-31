@@ -4,7 +4,8 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Tactic
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.MeasureTheory.Integral.ExpDecay
 
 /-!
 # Verbatim extraction of RETURN109-L `exponential_series_coefficient`
@@ -12,7 +13,8 @@ import Mathlib.Tactic
 SOURCE: weil-lab@5a9e4d5752d7a16b60380d68a5901e7b3c01f719,
 `research/return109l/LogCarrierTerminalImplication.lean`, git blob
 4f182f0b397a83d24e3a6106458eea1a39ea59e6, lines 36–378 (statement and proof copied
-byte-for-byte; only the enclosing namespace differs). The original module cannot be imported
+byte-for-byte; only the enclosing namespace differs; the source's blanket `import Mathlib` is replaced by the
+specific Mathlib modules above, which changes no statement or proof term). The original module cannot be imported
 without the CI-transported RETURN closure, so the zeta-free terminal analytic lemma is
 recompiled here from its own source text. This is reuse of an existing declaration's proof,
 not a new proof. The original is listed in the ER inventory as N18 (K).

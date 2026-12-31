@@ -19,6 +19,8 @@ tent (SR-06 paper glue, errata E9). These are RH *criteria*, not certificates.
 
 namespace WeilDefect.SRFrame.ZetaInstance
 
+open Real
+
 open WeilDefect.SRFrame.TranslationGroup WeilDefect.SRFrame.Growth WeilDefect.SRFrame.Tent
 open Complex
 open scoped ComplexConjugate
@@ -62,22 +64,21 @@ theorem nontrivial_in_strip {ρ : ℂ} (hz : riemannZeta ρ = 0)
     obtain ⟨k, hk⟩ := Complex.cos_eq_zero_iff.1 hcos
     have hsk : s = 2 * k + 1 := by
       have hπ : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-      have := hk
-      field_simp at this
-      linear_combination this / π
+      apply mul_left_cancel₀ hπ
+      linear_combination 2 * hk
     have hρ : ρ = -2 * k := by rw [show ρ = 1 - s by simp [s], hsk]; ring
     -- k ≥ 1
     have hk1 : 1 ≤ k := by
       have hre := congrArg Complex.re hρ
       simp at hre
-      have : ρ.re ≠ 0 ∨ ρ.im ≠ 0 := by
+      have hor : ρ.re ≠ 0 ∨ ρ.im ≠ 0 := by
         by_contra hc; push_neg at hc; exact h0 (Complex.ext hc.1 hc.2)
       by_contra hk0; push_neg at hk0
       have hk0' : k ≤ 0 := by omega
       have : (k : ℝ) ≤ 0 := by exact_mod_cast hk0'
       have him := congrArg Complex.im hρ
       simp at him
-      rcases this with h | h
+      rcases hor with h | h
       · apply h; nlinarith
       · exact h him
     apply htriv
@@ -124,7 +125,7 @@ noncomputable def zetaExp : ExpData StripZero where
 noncomputable def zetaRefl : Reflection zetaExp where
   σ := σ
   invol := σ_invol
-  lam_σ := fun ρ => by simp [zetaExp, σ]; ring
+  lam_σ := fun ρ => by simp [zetaExp, σ, map_ofNat]; ring
 
 /-- Strip-zero form of RH. -/
 theorem rh_iff_strip : RiemannHypothesis ↔ ∀ ρ : StripZero, ρ.1.re = 1 / 2 := by
@@ -167,27 +168,27 @@ theorem tent_coord_ne_zero (wt : StripZero → ℂ) (hwt : ∀ ρ, wt ρ ≠ 0) 
   apply tentF_ne_zero_of_re_ne_zero
   simp; intro h; apply hρ; linarith
 
-variable (wt : StripZero → ℂ) (hwt : ∀ ρ, wt ρ ≠ 0)
+variable (wt : StripZero → ℂ)
   (hmem : Memℓp (fun ρ : StripZero => wt ρ * tentF (ρ.1 - 1 / 2)) 2)
 
 /-- The tent coordinate vector `z₀`. -/
 noncomputable def z0 : Coef StripZero := ⟨fun ρ => wt ρ * tentF (ρ.1 - 1 / 2), hmem⟩
 
 /-- **SR-06A (b): bounded tent orbit ⇔ RH.** -/
-theorem bounded_orbit_iff_rh :
+theorem bounded_orbit_iff_rh (hwt : ∀ ρ, wt ρ ≠ 0) :
     (∃ C, ∀ s ≥ 0, ‖flow zetaExp s (z0 wt hmem)‖ ≤ C) ↔ RiemannHypothesis := by
   rw [bounded_iff]
   exact coord_condition_iff_rh _ (fun ρ hρ => tent_coord_ne_zero wt hwt ρ hρ)
 
 /-- **SR-06A (a): subexponential tent orbit ⇔ RH.** -/
-theorem subexp_orbit_iff_rh :
+theorem subexp_orbit_iff_rh (hwt : ∀ ρ, wt ρ ≠ 0) :
     (∀ ε > 0, ∃ C, ∀ s ≥ 0, ‖flow zetaExp s (z0 wt hmem)‖ ≤ C * Real.exp (ε * s)) ↔
       RiemannHypothesis := by
   rw [subexp_iff]
   exact coord_condition_iff_rh _ (fun ρ hρ => tent_coord_ne_zero wt hwt ρ hρ)
 
 /-- **SR-06A growth exponent:** the rate is `d_*`, and `d_* = 0` iff RH. -/
-theorem growth_exponent_zero_iff_rh :
+theorem growth_exponent_zero_iff_rh (hwt : ∀ ρ, wt ρ ≠ 0) :
     dstar zetaExp (z0 wt hmem) = 0 ↔ RiemannHypothesis := by
   rw [dstar_eq_zero_iff]
   exact coord_condition_iff_rh _ (fun ρ hρ => tent_coord_ne_zero wt hwt ρ hρ)
@@ -203,12 +204,13 @@ theorem flow_isometry_of_rh (hRH : RiemannHypothesis) (s : ℝ) (x : Coef StripZ
     congr 1; ext ρ; simp [hre ρ]
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 h2
 
-theorem uniform_bound_iff_rh :
+theorem uniform_bound_iff_rh (w : StripZero → ℂ) (hw : ∀ ρ, w ρ ≠ 0)
+    (hm : Memℓp (fun ρ : StripZero => w ρ * tentF (ρ.1 - 1 / 2)) 2) :
     (∃ C, ∀ s : ℝ, ‖flow zetaExp s‖ ≤ C) ↔ RiemannHypothesis := by
   constructor
   · rintro ⟨C, hC⟩
-    apply (bounded_orbit_iff_rh wt hwt hmem).1
-    exact ⟨C * ‖z0 wt hmem‖, fun s _ => (flow zetaExp s).le_opNorm _ |>.trans (by
+    apply (bounded_orbit_iff_rh w hm hw).1
+    exact ⟨C * ‖z0 w hm‖, fun s _ => (flow zetaExp s).le_opNorm _ |>.trans (by
       gcongr; exact hC s)⟩
   · intro hRH
     refine ⟨1, fun s => ?_⟩
