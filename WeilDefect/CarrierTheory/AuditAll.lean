@@ -1,0 +1,142 @@
+import WeilDefect.CarrierTheory.Constitution
+import WeilDefect.CarrierTheory.Accounting
+import WeilDefect.CarrierTheory.Transport
+import WeilDefect.CarrierTheory.Cylinder
+import WeilDefect.CarrierTheory.Governance
+import WeilDefect.CarrierTheory.Duality
+import WeilDefect.CarrierTheory.Obstruction
+import WeilDefect.CarrierTheory.Correlations
+import WeilDefect.CarrierTheory.Terminal
+
+/-! Carrier Theory axiom audit: `#print axioms` for every theorem of the CarrierTheory package
+(PASS = only `propext`, `Classical.choice`, `Quot.sound`; any `sorryAx` or other axiom fails). -/
+
+#print axioms WeilDefect.CarrierTheory.V_reads_H
+#print axioms WeilDefect.CarrierTheory.Vadj_V
+#print axioms WeilDefect.CarrierTheory.V_Vadj
+#print axioms WeilDefect.CarrierTheory.V_mul
+#print axioms WeilDefect.CarrierTheory.commutator_N_V
+#print axioms WeilDefect.CarrierTheory.E_mul_E
+#print axioms WeilDefect.CarrierTheory.E_V
+#print axioms WeilDefect.CarrierTheory.inner_V
+#print axioms WeilDefect.CarrierTheory.N_eq_sum_vonMangoldt
+#print axioms WeilDefect.CarrierTheory.vonMangoldt_prime_pow
+#print axioms WeilDefect.CarrierTheory.large_primes_disjoint
+#print axioms WeilDefect.CarrierTheory.E_large_orthogonal
+#print axioms WeilDefect.CarrierTheory.large_prime_sq_not_dvd
+#print axioms WeilDefect.CarrierTheory.unique_cofactor
+#print axioms WeilDefect.CarrierTheory.Lsym_nonneg
+#print axioms WeilDefect.CarrierTheory.Csym_nonneg
+#print axioms WeilDefect.CarrierTheory.log_eq_sum_factorization
+#print axioms WeilDefect.CarrierTheory.log_eq_C_add_L
+#print axioms WeilDefect.CarrierTheory.L_C_on_cofactor
+#print axioms WeilDefect.CarrierTheory.filtered_nonneg
+#print axioms WeilDefect.CarrierTheory.Lsym_eq_sum_range
+#print axioms WeilDefect.CarrierTheory.filtered_trace_cofactor
+#print axioms WeilDefect.CarrierTheory.mem_smallPrimes
+#print axioms WeilDefect.CarrierTheory.log_factorial_eq_sum
+#print axioms WeilDefect.CarrierTheory.sum_factorization_eq
+#print axioms WeilDefect.CarrierTheory.fract_div_le
+#print axioms WeilDefect.CarrierTheory.geom_term
+#print axioms WeilDefect.CarrierTheory.summable_div_pow
+#print axioms WeilDefect.CarrierTheory.tsum_div_pow
+#print axioms WeilDefect.CarrierTheory.summable_fract
+#print axioms WeilDefect.CarrierTheory.fracTail_nonneg
+#print axioms WeilDefect.CarrierTheory.natDiv_eq
+#print axioms WeilDefect.CarrierTheory.legendre_real
+#print axioms WeilDefect.CarrierTheory.Csym_eq_sum_small
+#print axioms WeilDefect.CarrierTheory.sum_Csym
+#print axioms WeilDefect.CarrierTheory.aggregate_identity
+#print axioms WeilDefect.CarrierTheory.BQ_nonneg
+#print axioms WeilDefect.CarrierTheory.aggregate_interval
+#print axioms WeilDefect.CarrierTheory.error_telescopes
+#print axioms WeilDefect.CarrierTheory.fracTail_le
+#print axioms WeilDefect.CarrierTheory.logp_fracTail_le_small
+#print axioms WeilDefect.CarrierTheory.logp_fracTail_le_large
+#print axioms WeilDefect.CarrierTheory.theta_small_le
+#print axioms WeilDefect.CarrierTheory.BQ_le_sqrt
+#print axioms WeilDefect.CarrierTheory.abel_transfer
+#print axioms WeilDefect.CarrierTheory.Lsym_eq_sum_le
+#print axioms WeilDefect.CarrierTheory.AQ_eq_floor_sum
+#print axioms WeilDefect.CarrierTheory.sum_floor_swap
+#print axioms WeilDefect.CarrierTheory.AQ_cofactor
+#print axioms WeilDefect.CarrierTheory.TQ_eq_zero_of_le
+#print axioms WeilDefect.CarrierTheory.sum_floor_antidiag
+#print axioms WeilDefect.CarrierTheory.sum_moebius_antidiag
+#print axioms WeilDefect.CarrierTheory.weighted_floor_inversion
+#print axioms WeilDefect.CarrierTheory.filtered_inversion
+#print axioms WeilDefect.CarrierTheory.inverse_stability
+#print axioms WeilDefect.CarrierTheory.partial_zeta_le
+#print axioms WeilDefect.CarrierTheory.floor_points_distinct
+#print axioms WeilDefect.CarrierTheory.D_mul_succ_le
+#print axioms WeilDefect.CarrierTheory.inverse_norm_attained
+#print axioms WeilDefect.CarrierTheory.sum_inv_sq_le
+#print axioms WeilDefect.CarrierTheory.sum_abs_moebius_ge
+#print axioms WeilDefect.CarrierTheory.compression_rank
+#print axioms WeilDefect.CarrierTheory.relative_trace
+#print axioms WeilDefect.CarrierTheory.sum_divisors_swap
+#print axioms WeilDefect.CarrierTheory.integer_relative_trace
+#print axioms WeilDefect.CarrierTheory.boundary_leaving_count
+#print axioms WeilDefect.CarrierTheory.orthonormal_dist
+#print axioms WeilDefect.CarrierTheory.no_continuous_intertwining
+#print axioms WeilDefect.CarrierTheory.coherent_accumulation
+#print axioms WeilDefect.CarrierTheory.Vfull_not_surjective
+#print axioms WeilDefect.CarrierTheory.empirical_covariance
+#print axioms WeilDefect.CarrierTheory.quotient_covariance
+#print axioms WeilDefect.CarrierTheory.support_cardinality_tv
+#print axioms WeilDefect.CarrierTheory.affine_covariance
+#print axioms WeilDefect.CarrierTheory.residue_count
+#print axioms WeilDefect.CarrierTheory.principal_character_identity
+#print axioms WeilDefect.CarrierTheory.cylinder_discrepancy
+#print axioms WeilDefect.CarrierTheory.smoothPart_dvd
+#print axioms WeilDefect.CarrierTheory.smoothPart_pos
+#print axioms WeilDefect.CarrierTheory.smoothPart_mono
+#print axioms WeilDefect.CarrierTheory.Ffilt_nonneg
+#print axioms WeilDefect.CarrierTheory.Ffilt_antitone
+#print axioms WeilDefect.CarrierTheory.refinement_telescopes
+#print axioms WeilDefect.CarrierTheory.one_jump_variation
+#print axioms WeilDefect.CarrierTheory.smoothPart_common_mode
+#print axioms WeilDefect.CarrierTheory.Ffilt_common_mode
+#print axioms WeilDefect.CarrierTheory.proj_diag_mem
+#print axioms WeilDefect.CarrierTheory.trace_compression_loss
+#print axioms WeilDefect.CarrierTheory.encoding_bracket
+#print axioms WeilDefect.CarrierTheory.encoding_bracket_residue
+#print axioms WeilDefect.CarrierTheory.encoding_lipschitz_cost
+#print axioms WeilDefect.CarrierTheory.loss_budget
+#print axioms WeilDefect.CarrierTheory.exists_lt_apply_real
+#print axioms WeilDefect.CarrierTheory.dual_prod_norm
+#print axioms WeilDefect.CarrierTheory.weak_duality
+#print axioms WeilDefect.CarrierTheory.strong_duality
+#print axioms WeilDefect.CarrierTheory.robustModulus_eq_min
+#print axioms WeilDefect.CarrierTheory.two_budget_dual
+#print axioms WeilDefect.CarrierTheory.dual_pi_norm
+#print axioms WeilDefect.CarrierTheory.coordFun_apply
+#print axioms WeilDefect.CarrierTheory.coordFun_single
+#print axioms WeilDefect.CarrierTheory.robust_duality_coords
+#print axioms WeilDefect.CarrierTheory.modulus_div_sqrt_tendsto
+#print axioms WeilDefect.CarrierTheory.matched_bin
+#print axioms WeilDefect.CarrierTheory.prefix_of_blocks
+#print axioms WeilDefect.CarrierTheory.dirichlet_double_sum
+#print axioms WeilDefect.CarrierTheory.mobius_reconstruction
+#print axioms WeilDefect.CarrierTheory.filtered_profile
+#print axioms WeilDefect.CarrierTheory.mellin_obstruction
+#print axioms WeilDefect.CarrierTheory.tentPhi_ne_zero
+#print axioms WeilDefect.CarrierTheory.exact_law_rigidity
+#print axioms WeilDefect.CarrierTheory.MQ_eq_half
+#print axioms WeilDefect.CarrierTheory.BQ_decomposition
+#print axioms WeilDefect.CarrierTheory.sawtooth_mean_zero
+#print axioms WeilDefect.CarrierTheory.sum_range_cast
+#print axioms WeilDefect.CarrierTheory.sum_range_sq
+#print axioms WeilDefect.CarrierTheory.sawtooth_energy
+#print axioms WeilDefect.CarrierTheory.fract_periodic
+#print axioms WeilDefect.CarrierTheory.freq_separation
+#print axioms WeilDefect.CarrierTheory.freq_separation_same
+#print axioms WeilDefect.CarrierTheory.sep_ge_Q
+#print axioms WeilDefect.CarrierTheory.coefficient_energy_le
+#print axioms WeilDefect.CarrierTheory.R1_mean_square
+#print axioms WeilDefect.CarrierTheory.fract_div_floor
+#print axioms WeilDefect.CarrierTheory.BQR_eq
+#print axioms WeilDefect.CarrierTheory.prime_power_complement
+#print axioms WeilDefect.CarrierTheory.prime_power_complement_sqrt
+#print axioms WeilDefect.CarrierTheory.small_base_sum_le
+#print axioms WeilDefect.CarrierTheory.multiplier_ne_zero
