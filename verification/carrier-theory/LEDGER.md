@@ -1,4 +1,4 @@
-# Carrier Theory v0.1 — audited theorem ledger and paper-to-Lean crosswalk (pass 1)
+# Carrier Theory F1–F12 — integrated theorem ledger and paper-to-Lean crosswalk (passes 1–2)
 
 Source of record: `monocap-tech/provenance@76c63730b58e2240ac17ac9f4610d1f7fa299f75`,
 `research/joint-induced-realization/20270101-carrier-theory-consolidation-v0.1.md`; originating
@@ -199,3 +199,105 @@ transferred to the signed arithmetic weights `g_a(d)` (RG08 §4).
   off-line zero is never cancelled (`F_tent(w) ≠ 0` for `Re w ≠ 0`), and on the line a single
   zero with ordinate `∉ 2πℤ` suffices (e.g. the first zero, ordinate `≈ 14.13`, lies strictly
   between `4π ≈ 12.57` and `6π ≈ 18.85`). Lean isolates exactly this as hypothesis (H2).
+
+
+---
+
+# Pass 2 — F8–F11 (extension assignment, handoff CT-T05)
+
+Source of record: `monocap-tech/provenance@0e5d8ee99a87cab79a6f5fba4e32b1ef179a1230`
+(branch `research/na-native-deformation-20261231`), `research/joint-induced-realization/`:
+CT-E06, CT-E07, CT-T01-02, CT-T03, CT-T04, CT-T05 (handoff). Lean commits on the same branch:
+`d16dc98` (F8, F9), `c0ea175` (F10), `e12d698` (F11). Build: `lake build
+WeilDefect.CarrierTheory.AuditAll` → success; **196/196** theorems standard axioms; 0
+`sorryAx`; evidence `AXIOM-AUDIT-pass2.txt`. Labels as above.
+
+## F8 — Collective recovery and predictive obstruction (CT-E06–07) — `Collective.lean`, `Ellipsoid.lean`
+
+| # | Statement (Lean form) | Source | Lean | Status |
+|---|---|---|---|---|
+| 8.1 | Slab weak duality: `|ℓ y| ≤ ‖ℓ - ∑ c_i b_i‖ + ∑ δ_i |c_i|` on `{‖y‖ ≤ 1, |b_i y| ≤ δ_i}` (any `δ`) | E06 §2 | `slab_weak_duality` | K |
+| 8.2 | **Slab duality with attainment**, `δ_i > 0`, `K` = unit ball of a real normed space: `r = min_c [‖ℓ - ∑ c_i b_i‖ + ∑ δ_i |c_i|]` | E06 §2 | `slab_duality` (via pass-1 `robustModulus_eq_min`, `dual_pi_norm`) | K |
+| 8.3 | General compact convex symmetric `K` ⇒ unit ball of its gauge on `span K` (`h_K` = dual gauge) | E06 §2 | — | P (N8) |
+| 8.4 | Zero tolerances: restriction to common kernel; no attainment claimed | E06 §2 | — | P |
+| 8.5 | **Exposed-face criterion**: compact `K`, closed `C`, `K∩C ≠ ∅`: `max_{K∩C} q = max_K q` ⇔ `C` meets `F_q(K)` | E06 §2 | `zero_gain_iff_face` | K |
+| 8.6 | Singleton exposed face: zero gain of each slab ⇒ the maximizer lies in every slab (zero bundle gain) | E06 §2 | `singleton_face_bundle` | K |
+| 8.7 | **Whitened one-slab update**, no-gain branch `t ≥ ρ`: radius `‖a‖` (attained) | E06 §3 | `slab1_no_gain` | K |
+| 8.8 | Gain branch `t < ρ`: radius `|⟪a,e⟫| t + √(‖a‖² - ⟪a,e⟫²)√(1 - t²)` (attained); scalar step; orthogonal decomposition | E06 §3 | `slab1_gain`, `scalar_step`, `decomp_bound` | K |
+| 8.9 | Collinear `ρ = 1`: linear truncation `‖a‖ t`; orthogonal `ρ = 0` is the no-gain branch | E06 §3 | `slab1_collinear` (+ 8.7) | K |
+| 8.10 | Square `[-1,1]²`, slabs `|x₁ ± x₂| ≤ δ`: singleton radii 1, joint radius `δ`, submodularity fails | E06 §4 | `square_empty`, `square_single_plus/minus`, `square_joint`, `square_not_submodular` | K |
+| 8.11 | Disk, slabs `|ηx₁ ± x₂| ≤ δ`: singleton feasible points `(1,∓η)/√(1+η²)`, singleton gain `≤ η²/2`, **joint radius `min(1, δ/η)`** (attained), `δ/η = X^{α-β}` | E06 §4 | `disk_single_plus_lb`, `disk_single_minus_lb`, `disk_single_gain_le`, `disk_joint`, `disk_scale` | K |
+| 8.12 | **Helly certificate**: `K` compact convex, slabs closed convex containing `0 ∈ K`: some `J ⊆ S`, `#J ≤ finrank`, has `r(J) = r(S)` (no sequences needed: minimise over small sub-libraries, then Helly) | E07 §2 | `helly_certificate` (Mathlib `Convex.helly_theorem'`) | K |
+| 8.13 | Sparse dual (Carathéodory on the supporting face), `δ > 0` | E07 §2 | — | P (LG-13) |
+| 8.14 | Sharp coordinate example `r(S) = 1 - (1-δ)|S|/d` | E07 §3 | `coordinate_example` | K |
+| 8.15 | **Corrected box** `[-1,1]×[-(2d-3),2d-3]^{d-1}`: all `d` observations ⇒ `|x₁| ≤ δ` (exact: `x₁ = 0`); every proper sub-library keeps a point with `x₁ = 1` | E07 §3 | `box_full`, `box_omit_last`, `box_omit_first`, `omitWitness` | K |
+| 8.16 | **Rejected unit-cube draft is false** (for `d ≥ 3`): omitting a first slab admits no `x₁ = 1` | E07 §3 | `unit_cube_draft_fails` | K (refutation) |
+| 8.17 | E05 effective-resistance / rank-one common-energy update | E06 preamble | — | not formalized (optional in handoff) |
+
+## F9 — Correspondence and resolution cost (CT-T01–02, IR-RG04) — `Resolution.lean`
+
+| # | Statement | Source | Lean | Status |
+|---|---|---|---|---|
+| 9.1 | Pointwise weighted-median bound `|a₁-a₂| min(w₁,w₂) ≤ w₁|g-a₁| + w₂|g-a₂|` and attainment | T01 | `pointwise_overlap`, `pointwise_overlap_attained`, `median` | K |
+| 9.2 | **Integrated overlap** for densities `f_i = dμ_i/dν`: lower bound and measurable minimizer attaining `|a₁-a₂| ∫ min(f₁,f₂)` | T01 | `overlap_lower`, `overlap_attained` | K |
+| 9.3 | `μ_i ↦ dμ_i/d(μ₁+μ₂)` (Radon–Nikodym) | T01 | — | P (LG-11) |
+| 9.4 | Disjoint supports ⇒ zero unrestricted obstruction | T01 | `disjoint_supports_zero` | K |
+| 9.5 | Uniform risk convergence under weak convergence + bounded equicontinuous class (finite nets) | T01 | — | P |
+| 9.6 | Pair bound `|a₁-a₂| - Lh ≤ |g x - a₁| + |g y - a₂|` from `|g x - g y| ≤ Lh` | T02 | `lipschitz_pair` | K |
+| 9.7 | **Local inequality** `min(M₁,M_m) D ≤ E₁ + E_m` for `D ≥ 0` (with `D = (Δ - L_X H/X)_+`) | T02 | `local_overlap` | K |
+| 9.8 | **Window aggregation** `∑_v ∑_{v<n≤v+H} w(n) ≤ H ∑ w` | T02 | `window_aggregation` | K |
+| 9.9 | **Resolution lower bound, conditional**: good-window count `≥ κX`, masses `≥ cH` ⇒ `c₀cκX(Δ-LH/X)_+ ≤ E` | T02 | `resolution_lower_conditional` | KC (short-interval supplier) |
+| 9.10 | Threshold `E ≤ ηX` ⇒ `L ≥ (Δ - η/c) X/H` | T02 | `lipschitz_threshold` | K |
+| 9.11 | Jia (1996) statement as an interface | T02 | `ShortIntervalSupplier` | D |
+| 9.12 | Jia theorem itself (exponent `1/20`, exceptional set, `0.005`), transfer to channel `m` (`n = ⌊v/m⌋`, `≤ m` lifts) | T02 | — | PC (external; see DEPENDENCIES §A1) |
+| 9.13 | **Scalar benchmark**: `1/X`-separated labels, values in `[0,1]` ⇒ `X`-Lipschitz exact encoder | T02 | `scalar_interpolation` (Mathlib `LipschitzOnWith.extend_real`) | K |
+| 9.14 | Packet-norm composition `‖C_X‖ ≥ L_min/κ` | T02 | `packet_norm_lower` | K (algebra) |
+| 9.15 | RG04 trace-distance bound `Lip(g_X) ≤ 2‖f₀'‖₂‖C_X‖/ℓ` | RG04 | — | P (pass 1 N2) |
+
+## F10 — Spectral amplification (CT-T03, IR-RG06) — `Spectral.lean`
+
+| # | Statement | Source | Lean | Status |
+|---|---|---|---|---|
+| 10.1 | `g_a = μ * id^{-a}` multiplicative; `g_a(p^k) = p^{-ka} - p^{-(k-1)a}`; `|g_a| ≤ 1` (`a ≥ 0`) | T03 §1 | `powNeg_isMultiplicative`, `gA_isMultiplicative`, `gA_prime_pow`, `abs_gA_le_one` | K |
+| 10.2 | Pointwise cap `|K_a^{(N)}(u)| ≤ C(b/u)²`, uniform in the truncation `N` | T03 §1 | `kernel_cap` | K |
+| 10.3 | **`𝒜(δ) ≤ C b²(δ⁻¹ - b⁻¹) ≤ C b²/δ`** (truncations; `K_a` is locally a finite sum) | T03 §1 | `modulus_cap` | K |
+| 10.4 | Weak direction `|∫ E K| ≤ ∫|K|` for `|E| ≤ 1` | T03 §1 | `modulus_weak` | K |
+| 10.5 | Reverse direction (smooth sign approximation) ⇒ `𝒜(δ) = ∫_δ^b |K_a|` | T03 §1 | — | P (N9) |
+| 10.6 | **Dirichlet factor**: `∑ g_a(n) n^{-s}` converges absolutely and equals `ζ(s+a)/ζ(s)` on `Re s > 1` | T03 §2 | `LSeriesSummable_gA`, `LSeries_gA` | K |
+| 10.7 | Sum–integral exchange ⇒ `M(s) = sΦ(s)ζ(s+a)/ζ(s)` | T03 §2 | — | P (LG-16) |
+| 10.8 | `𝒜 = O(δ^{-σ})` ⇒ `M` holomorphic on `Re s > σ` (dyadic domination) | T03 §2 | — | P |
+| 10.9 | Zero reflection `ζ(ρ)=0 ⇒ ζ(1 - conj ρ)=0` in the strip | T03 §3 | `zero_reflect` | K |
+| 10.10 | **Surviving off-line pole**: `ρ` off `Re = 1/2` ⇒ `ρ'` with `Re ρ' > 1/2`, same ordinate, `Φ(ρ') ≠ 0`, `ζ(ρ'+a) ≠ 0` | T03 §3 | `surviving_pole_offline`, `tentPhi_ne_zero_offline` | K |
+| 10.11 | **Growth obstruction, conditional**: `M` holomorphic on `Re s > σ` + off-line zero with `Im > 0` ⇒ `σ ≥ Re ρ' > 1/2` | T03 §§2–3 | `growth_obstruction_conditional` | KC (holomorphy hypothesis = 10.8; `Φ` entire = LG-10) |
+| 10.12 | Endpoint `𝒜 ≠ o(δ^{-β})` (integration by parts in `𝒜`), pole-order refinement | T03 §2 | — | P |
+| 10.13 | Critical-line branch (Riemann–von Mangoldt vs tent lattice) ⇒ `Θ_K ≥ 1/2`, subsequential `Ω(δ^{-1/2})` | T03 §3 | — | PC (RvM) |
+| 10.14 | Finite transfer only in the order fixed `δ` → fixed `E_δ` → large `X` | T03 §4 | pass-1 `modulus_div_sqrt_tendsto` (same quantifier shape) | K (shape) / P |
+
+## F11 — Prime-power hierarchy (CT-T04, IR-RG07–08) — `Hierarchy.lean`
+
+| # | Statement | Source | Lean | Status |
+|---|---|---|---|---|
+| 11.1 | **Rounding**: `0 ≤ {x/q} - {⌊x⌋/q} < 1/q`, integer `q ≥ 1` | T04 §2 | `fract_floor_div` | K |
+| 11.2 | Layer rounding `0 ≤ B_{j,Q}(x) - B_{j,Q}(⌊x⌋) ≤ ∑_{p≤Q} log p/p^j` (one-sided) | T04 §2 | `layer`, `layer_rounding` | K |
+| 11.3 | **Exact discrete centering** `∑_{v<q} {v/q} = (q-1)/2` | T04 §4 | `sawtooth_period_sum` | K |
+| 11.4 | `π(n) log n ≤ (2 log 4 + 4) n` | T04 §1 | `primeCount_log_le`, `log_le_two_sqrt` | K |
+| 11.5 | **Dyadic Chebyshev tail** `∑_{W≤p≤Q} log p/p^r ≤ 4 log 4 / W^{r-1}` (`r ≥ 2`) | T04 §1 | `dyadic_tail` | K |
+| 11.6 | Per-prime tails: `∑_{j>J}{v/p^j} ≤ ∑_{j≥1}{v/p^j}` and `≤ 2v/p^{J+1}` | T04 §1 | `fracTailFrom_le_fracTail`, `fracTailFrom_le_large` | K |
+| 11.7 | **Uniform higher-power tail** `∑_{j>J} B_{j,Q}(v) ≤ ((J+1)(2 log 4+4) + 10 log 4) W` for `v < W^{J+1}`; `≤ 2C_J v^{1/(J+1)}` uniformly in `Q`, `v ≥ 1` | T04 §1 | `hierarchy_tail`, `hierarchy_tail_rpow` | K |
+| 11.8 | Profile convergence `B_{j,Q}(⌊sQ^j⌋)/Q → F_j(s)` uniformly on `[0,T]` | T04 §2 | — | PC (PNT) |
+| 11.9 | Closed forms `F_1(s) = s(1-γ+log(1/s))`, `F_j(s) = -ζ(1/j)s^{1/j} - s/(j-1)` (`0<s≤1`), `F_j(s) → 1/2` | T04 §2 | — | P + numerical check (`profile_check.py`) |
+| 11.10 | Rate `≪ D_Q^{1/(j+1)} + log Q/Q` (BV/Stieltjes, truncation `η = D_Q^{1/(j+1)}`) | T04 §3 | — | P (LG-14) |
+| 11.11 | Fourier bound `|S_{j,w} - M_{j,Q}∫w| ≪ Q(Q^j/V)^k`; crossover with error `(D_Q+1/Q)^{1/(J+2)} + log Q/Q + V^{1/(J+1)}/Q`; plateaus `r/2 ∫w` | T04 §4 | — | P (tail term = 11.7, centering = 11.3) |
+
+## Notes (pass 2)
+
+* **N8 (gauge).** 8.2 is stated for the unit ball of a norm. A compact convex centrally symmetric
+  `K` that spans `V₀ = span K` is the closed unit ball of its Minkowski gauge on `V₀`, and
+  `h_K(f) = ‖f|_{V₀}‖_*`; linear functionals are restricted to `V₀`. This is the standard gauge
+  construction (Mathlib has `gauge`/`gaugeSeminorm`, but the normed-space packaging was not
+  built here).
+* **N9 (sign approximation).** The reverse inequality in 10.5 needs `C_c^∞` approximants of
+  `sign K_a` on compact subintervals of `(δ, b)`; the paper argument is correct (continuous
+  kernel on each compact piece), not formalized.
+* **N10 (profiles).** 11.8–11.11 rest on PNT (`D_Q → 0`) or on the discrepancy `D_Q` as an
+  explicit quantity; the finite ingredients they use (11.1–11.7) are kernel-checked.

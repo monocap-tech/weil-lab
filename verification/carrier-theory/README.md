@@ -1,5 +1,51 @@
-# Carrier Theory v0.1 — independent verification and formalization (pass 1)
+# Carrier Theory F1–F12 — independent verification, formalization and integration (passes 1–2)
 
+2027-01-01. Owner assignments "Carrier Theory — Independent Mathematical Verification and
+Formalization" (F1–F7, pass 1) and "Carrier Theory — Formalization Extension F8–F12" (pass 2,
+handoff CT-T05 at provenance `0e5d8ee9`). Nonpromoting. The RH specialization is kept
+separate; M0 route 2 is unchanged. No master, issue, FC-07, CG or accepted proof-chain file
+was modified.
+
+## Pass 2 (F8–F12) at a glance
+
+- **Sources:** `monocap-tech/provenance@0e5d8ee99a87cab79a6f5fba4e32b1ef179a1230`,
+  `research/joint-induced-realization/`: CT-E06, CT-E07, CT-T01-02, CT-T03, CT-T04, CT-T05.
+- **Lean:** same branch; commits `d16dc98` (F8 `Collective`, `Ellipsoid`; F9 `Resolution`),
+  `c0ea175` (F10 `Spectral`), `e12d698` (F11 `Hierarchy`). 14 modules, **196 theorems**
+  (67 new), all `[propext, Classical.choice, Quot.sound]`, 0 `sorryAx`, no
+  `axiom`/`sorry`/`admit` (`AXIOM-AUDIT-pass2.txt`). Command:
+  `lake build WeilDefect.CarrierTheory.AuditAll` (exit 0). New Mathlib dependencies used:
+  `Convex.helly_theorem'`, `LipschitzOnWith.extend_real`, `LSeries_mul'`,
+  `LSeries_zeta_mul_Lseries_moebius`, `riemannZeta_one_sub`, `riemannZeta_conj`, `integral_zpow`.
+- **F12 documents:** `SYNTHESIS.md` (ten-part organization, dependency graph, shared objects,
+  notation reconciliation, generation/obstruction pairs, RH-relevant findings),
+  `LEDGER.md` (integrated F1–F11 ledger and crosswalk), `ERRATA.md` (CT-E1…E20),
+  `DEPENDENCIES.md` (external analytic A1–A7, library LG-10…LG-17), `INVENTORY.md`
+  (verified core, conditional, unresolved), `profile_check.py` (numerical audit of F_j).
+- **Verdict:** no false statement in the final F8–F11 records; the two in-record corrections
+  (unit-cube draft, tentative `F_j` coefficient) are independently confirmed (kernel refutation;
+  numerics). CT-T04's tail bound is kernel-checked with an explicit constant and, for `J = 2`,
+  without the `log` loss noted in pass-1 CT-E4.
+- **Conditional / external:** Jia 1996 (interface only; exceptional set and constant not
+  checked against the primary text), PNT for profiles, RvM for the critical-line branch,
+  holomorphy-from-growth step, tent entirety.
+
+### Resumable cursor (pass 2 → next)
+
+1. F10: entirety of `tentF` (LG-10), then instantiate `growth_obstruction_conditional` with
+   the tent; sign approximation (LG-15) for the reverse modulus inequality.
+2. F11: Abel/Stieltjes with BV tests (LG-14) to kernel-check the `D_Q^{1/(j+1)}` profile rate;
+   ζ(α) fractional-part integral (A7) for the closed forms.
+3. F8: gauge packaging (LG-12) for general `K`; sparse dual via Carathéodory (LG-13);
+   optional E05 effective-resistance update.
+4. F9: Radon–Nikodym packaging (LG-11); primary-text audit of Jia when the source is reachable.
+5. Pass-1 cursor items 1–3 and 5 stand (IR16 `R(u)`/`J_M`, AC02 assembly, caps rescaling, BV
+   Riemann sums); item 4 is done by `hierarchy_tail`.
+Resume from `weil-lab@e12d698` (+ docs commit) with `lake build WeilDefect.CarrierTheory.AuditAll`.
+
+---
+
+# Pass 1 record (F1–F7)
 2027-01-01. Owner assignment "Carrier Theory — Independent Mathematical Verification and
 Formalization" (F1–F7). Nonpromoting. The RH specialization is kept separate; M0 route 2 is
 unchanged. No master, issue, FC-07, CG or accepted proof-chain file was modified.

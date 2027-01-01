@@ -7,6 +7,11 @@ import WeilDefect.CarrierTheory.Duality
 import WeilDefect.CarrierTheory.Obstruction
 import WeilDefect.CarrierTheory.Correlations
 import WeilDefect.CarrierTheory.Terminal
+import WeilDefect.CarrierTheory.Collective
+import WeilDefect.CarrierTheory.Ellipsoid
+import WeilDefect.CarrierTheory.Resolution
+import WeilDefect.CarrierTheory.Spectral
+import WeilDefect.CarrierTheory.Hierarchy
 
 /-! Carrier Theory axiom audit: `#print axioms` for every theorem of the CarrierTheory package
 (PASS = only `propext`, `Classical.choice`, `Quot.sound`; any `sorryAx` or other axiom fails). -/
@@ -140,3 +145,70 @@ import WeilDefect.CarrierTheory.Terminal
 #print axioms WeilDefect.CarrierTheory.prime_power_complement_sqrt
 #print axioms WeilDefect.CarrierTheory.small_base_sum_le
 #print axioms WeilDefect.CarrierTheory.multiplier_ne_zero
+#print axioms WeilDefect.CarrierTheory.Collective.slab_weak_duality
+#print axioms WeilDefect.CarrierTheory.Collective.feasible_scaledObs
+#print axioms WeilDefect.CarrierTheory.Collective.slab_duality
+#print axioms WeilDefect.CarrierTheory.Collective.zero_gain_iff_face
+#print axioms WeilDefect.CarrierTheory.Collective.singleton_face_bundle
+#print axioms WeilDefect.CarrierTheory.Collective.square_empty
+#print axioms WeilDefect.CarrierTheory.Collective.square_single_plus
+#print axioms WeilDefect.CarrierTheory.Collective.square_single_minus
+#print axioms WeilDefect.CarrierTheory.Collective.square_joint
+#print axioms WeilDefect.CarrierTheory.Collective.square_not_submodular
+#print axioms WeilDefect.CarrierTheory.Collective.disk_single_plus_lb
+#print axioms WeilDefect.CarrierTheory.Collective.disk_single_minus_lb
+#print axioms WeilDefect.CarrierTheory.Collective.disk_single_gain_le
+#print axioms WeilDefect.CarrierTheory.Collective.disk_joint
+#print axioms WeilDefect.CarrierTheory.Collective.disk_scale
+#print axioms WeilDefect.CarrierTheory.Collective.helly_certificate
+#print axioms WeilDefect.CarrierTheory.Collective.coordinate_example
+#print axioms WeilDefect.CarrierTheory.Collective.box_full
+#print axioms WeilDefect.CarrierTheory.Collective.box_omit_last
+#print axioms WeilDefect.CarrierTheory.Collective.box_omit_first
+#print axioms WeilDefect.CarrierTheory.Collective.unit_cube_draft_fails
+#print axioms WeilDefect.CarrierTheory.Ellipsoid.scalar_step
+#print axioms WeilDefect.CarrierTheory.Ellipsoid.decomp_bound
+#print axioms WeilDefect.CarrierTheory.Ellipsoid.slab1_no_gain
+#print axioms WeilDefect.CarrierTheory.Ellipsoid.slab1_gain
+#print axioms WeilDefect.CarrierTheory.Ellipsoid.slab1_collinear
+#print axioms WeilDefect.CarrierTheory.Resolution.pointwise_overlap
+#print axioms WeilDefect.CarrierTheory.Resolution.pointwise_overlap_attained
+#print axioms WeilDefect.CarrierTheory.Resolution.overlap_lower
+#print axioms WeilDefect.CarrierTheory.Resolution.overlap_attained
+#print axioms WeilDefect.CarrierTheory.Resolution.disjoint_supports_zero
+#print axioms WeilDefect.CarrierTheory.Resolution.lipschitz_pair
+#print axioms WeilDefect.CarrierTheory.Resolution.local_overlap
+#print axioms WeilDefect.CarrierTheory.Resolution.window_aggregation
+#print axioms WeilDefect.CarrierTheory.Resolution.resolution_lower_conditional
+#print axioms WeilDefect.CarrierTheory.Resolution.lipschitz_threshold
+#print axioms WeilDefect.CarrierTheory.Resolution.scalar_interpolation
+#print axioms WeilDefect.CarrierTheory.Resolution.packet_norm_lower
+#print axioms WeilDefect.CarrierTheory.Spectral.powNeg_apply
+#print axioms WeilDefect.CarrierTheory.Spectral.powNeg_isMultiplicative
+#print axioms WeilDefect.CarrierTheory.Spectral.gA_isMultiplicative
+#print axioms WeilDefect.CarrierTheory.Spectral.gA_prime_pow
+#print axioms WeilDefect.CarrierTheory.Spectral.abs_gA_le_one
+#print axioms WeilDefect.CarrierTheory.Spectral.kernel_cap
+#print axioms WeilDefect.CarrierTheory.Spectral.modulus_cap
+#print axioms WeilDefect.CarrierTheory.Spectral.modulus_weak
+#print axioms WeilDefect.CarrierTheory.Spectral.term_powNegC
+#print axioms WeilDefect.CarrierTheory.Spectral.LSeriesSummable_powNegC
+#print axioms WeilDefect.CarrierTheory.Spectral.LSeries_powNegC
+#print axioms WeilDefect.CarrierTheory.Spectral.coe_moebius_C
+#print axioms WeilDefect.CarrierTheory.Spectral.LSeriesSummable_gA
+#print axioms WeilDefect.CarrierTheory.Spectral.LSeries_gA
+#print axioms WeilDefect.CarrierTheory.Spectral.zero_reflect
+#print axioms WeilDefect.CarrierTheory.Spectral.surviving_pole_offline
+#print axioms WeilDefect.CarrierTheory.Spectral.tentPhi_ne_zero_offline
+#print axioms WeilDefect.CarrierTheory.Spectral.growth_obstruction_conditional
+#print axioms WeilDefect.CarrierTheory.Hierarchy.fract_floor_div
+#print axioms WeilDefect.CarrierTheory.Hierarchy.layer_rounding
+#print axioms WeilDefect.CarrierTheory.Hierarchy.sawtooth_period_sum
+#print axioms WeilDefect.CarrierTheory.Hierarchy.theta_le
+#print axioms WeilDefect.CarrierTheory.Hierarchy.log_le_two_sqrt
+#print axioms WeilDefect.CarrierTheory.Hierarchy.primeCount_log_le
+#print axioms WeilDefect.CarrierTheory.Hierarchy.dyadic_tail
+#print axioms WeilDefect.CarrierTheory.Hierarchy.fracTailFrom_le_fracTail
+#print axioms WeilDefect.CarrierTheory.Hierarchy.fracTailFrom_le_large
+#print axioms WeilDefect.CarrierTheory.Hierarchy.hierarchy_tail
+#print axioms WeilDefect.CarrierTheory.Hierarchy.hierarchy_tail_rpow
