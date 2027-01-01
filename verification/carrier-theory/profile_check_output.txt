@@ -1,0 +1,16 @@
+j=1 check (s in (0,1]):
+  s=0.1: numeric 0.272537  closed 0.272537
+  s=0.5: numeric 0.557966  closed 0.557966
+  s=1.0: numeric 0.422784  closed 0.422784
+j=2: zeta(1/j) = -1.460355
+  s=0.1: numeric 0.361805  final 0.361805  tentative(/j) 0.130902
+  s=0.5: numeric 0.532627  final 0.532627  tentative(/j) 0.016313
+  s=1.0: numeric 0.460355  final 0.460355  tentative(/j) -0.269823
+j=3: zeta(1/j) = -0.973360
+  s=0.1: numeric 0.401794  final 0.401794  tentative(/j) 0.100598
+  s=0.5: numeric 0.522557  final 0.522557  tentative(/j) 0.007519
+  s=1.0: numeric 0.473360  final 0.473360  tentative(/j) -0.175547
+large-s limit (expect -> 0.5):
+  j=1: F_j(50) = 0.49833
+  j=2: F_j(50) = 0.49917
+  j=3: F_j(50) = 0.49944
