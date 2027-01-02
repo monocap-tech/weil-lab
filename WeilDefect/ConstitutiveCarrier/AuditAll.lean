@@ -1,0 +1,67 @@
+import WeilDefect.ConstitutiveCarrier.Examples
+
+/-! Constitutive-carrier axiom audit: `#print axioms` for every theorem of the package
+(PASS = only `propext`, `Classical.choice`, `Quot.sound`, or none; any `sorryAx` fails). -/
+
+#print axioms WeilDefect.ConstitutiveCarrier.restr_apply
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.mem_joint
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.mem_locus
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.joint_anti
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.inducedBy_anti
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.mem_inducedBy
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.restr_mem_inducedBy
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.mem_inducedBy_single
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.carrierOn_subset_single
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.carrierOn_subset_iInter
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.carrierOn_subset_iff
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.carrierOn_restrict
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.lateral_eq_interConstraint
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.genuinelyCollective_iff
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.not_collective_iff_eq
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.collective_not_presupposed
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.not_collective_univ
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.not_collective_of_unique
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.decomposableAt_card
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.decoupled_not_collective
+#print axioms WeilDefect.ConstitutiveCarrier.ConstitutiveCarrier.ext'
+#print axioms WeilDefect.ConstitutiveCarrier.ConstitutiveCarrier.lateral_eq
+#print axioms WeilDefect.ConstitutiveCarrier.TransportCarrier.tautological_faithful
+#print axioms WeilDefect.ConstitutiveCarrier.TransportCarrier.locus_eq
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.isInduced_iff
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.CollectiveSign.not_encodes
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.CollectiveSign.genuinelyCollective
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.CollectiveSign.not_conjunctive
+#print axioms WeilDefect.ConstitutiveCarrier.RelSystem.isInduced_of_not_consistent
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.mem_U02
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.collective_of_witness
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.chain_carrierOn
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.chain_collective
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.indep_not_collective
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.free_not_derived
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.stip_carrierOn
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.stip_not_collective
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.overlap_without_coupling
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.U02_restr
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.overlap_not_collective
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.order_collective
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.same_locus
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.same_transport
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.closed_presupposed
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.closed_not_collective
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.collective_not_locus_invariant
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.sign_single
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.sign_collective
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.imposed_encodes
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.imposed_not_collective
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.imposed_on_transport
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.chain3_drop
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.chain3_not_decomposable_two
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.chain3_decomposable_three
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.dvd_carrierOn
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.dvd_collective
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.lcm_single
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.lcm_conjunctive
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.lcm_not_collective
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.tri_inconsistent
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.tri_vacuous
+#print axioms WeilDefect.ConstitutiveCarrier.Examples.tri_no_collective_sign

@@ -1,0 +1,98 @@
+'WeilDefect.ConstitutiveCarrier.restr_apply' does not depend on any axioms
+'WeilDefect.ConstitutiveCarrier.RelSystem.mem_joint' does not depend on any axioms
+'WeilDefect.ConstitutiveCarrier.RelSystem.mem_locus' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.joint_anti' does not depend on any axioms
+'WeilDefect.ConstitutiveCarrier.RelSystem.inducedBy_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.mem_inducedBy' depends on axioms: [Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.restr_mem_inducedBy' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.mem_inducedBy_single' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.carrierOn_subset_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.carrierOn_subset_iInter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.carrierOn_subset_iff' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.carrierOn_restrict' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.lateral_eq_interConstraint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.genuinelyCollective_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.not_collective_iff_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.collective_not_presupposed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.not_collective_univ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.not_collective_of_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.decomposableAt_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.decoupled_not_collective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.ConstitutiveCarrier.ext'' depends on axioms: [Quot.sound]
+'WeilDefect.ConstitutiveCarrier.ConstitutiveCarrier.lateral_eq' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.TransportCarrier.tautological_faithful' does not depend on any axioms
+'WeilDefect.ConstitutiveCarrier.TransportCarrier.locus_eq' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.isInduced_iff' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.CollectiveSign.not_encodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.CollectiveSign.genuinelyCollective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.RelSystem.CollectiveSign.not_conjunctive' does not depend on any axioms
+'WeilDefect.ConstitutiveCarrier.RelSystem.isInduced_of_not_consistent' does not depend on any axioms
+'WeilDefect.ConstitutiveCarrier.Examples.mem_U02' depends on axioms: [propext]
+'WeilDefect.ConstitutiveCarrier.Examples.collective_of_witness' does not depend on any axioms
+'WeilDefect.ConstitutiveCarrier.Examples.chain_carrierOn' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.chain_collective' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.indep_not_collective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.free_not_derived' depends on axioms: [propext]
+'WeilDefect.ConstitutiveCarrier.Examples.stip_carrierOn' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.stip_not_collective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.overlap_without_coupling' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.U02_restr' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.overlap_not_collective' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.order_collective' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.same_locus' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.same_transport' depends on axioms: [propext]
+'WeilDefect.ConstitutiveCarrier.Examples.closed_presupposed' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.closed_not_collective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.collective_not_locus_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.sign_single' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.sign_collective' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.imposed_encodes' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.imposed_not_collective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.imposed_on_transport' depends on axioms: [propext]
+'WeilDefect.ConstitutiveCarrier.Examples.chain3_drop' depends on axioms: [propext]
+'WeilDefect.ConstitutiveCarrier.Examples.chain3_not_decomposable_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.chain3_decomposable_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.dvd_carrierOn' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.dvd_collective' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.lcm_single' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.lcm_conjunctive' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.lcm_not_collective' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrier.Examples.tri_inconsistent' depends on axioms: [propext]
+'WeilDefect.ConstitutiveCarrier.Examples.tri_vacuous' depends on axioms: [propext]
+'WeilDefect.ConstitutiveCarrier.Examples.tri_no_collective_sign' depends on axioms: [propext]
