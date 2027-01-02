@@ -1,0 +1,26 @@
+'WeilDefect.ConstitutiveCarrierReview.constitution_eq_iff' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.lateral_eq_projection_gap' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Proj.fin2' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Proj.Q1_idem' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Proj.Q2_idem' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Proj.fix_P1' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Proj.fix_Q1' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Proj.fix_P2' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Proj.fix_Q2' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Proj.same_constitution' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Proj.orth_compose' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Proj.obl_iterate' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Recoord.fin3' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Recoord.ψ_φ' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Recoord.φ_ψ' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Recoord.rel_iff' depends on axioms: [propext]
+'WeilDefect.ConstitutiveCarrierReview.Recoord.chain_collective' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Recoord.dec_not_collective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Dummy.tri4_reads_not_3' depends on axioms: [propext]
+'WeilDefect.ConstitutiveCarrierReview.Dummy.tri4_collective_on_dummy' depends on axioms: [propext, Quot.sound]
+'WeilDefect.ConstitutiveCarrierReview.Escape.esc_consistent' depends on axioms: [propext]
+'WeilDefect.ConstitutiveCarrierReview.Escape.esc_not_decomposable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
